@@ -108,5 +108,6 @@
  "bought": "Cumpărată",
  "goOn": "Continuă cu capitolul {n}",
  "openBook": "Deschide cartea",
- "shelfP": "Un singur cont pentru toate limbile tale. Fiecare carte se cumpără separat, {price}."
+ "shelfP": "Un singur cont pentru toate limbile tale. Fiecare carte se cumpără separat, {price}.",
+ "elsewhere": "Cărți în alte limbi"
 }

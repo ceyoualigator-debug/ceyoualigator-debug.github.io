@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/icon.svg">
-<link rel="stylesheet" href="fonts/literata.css?v=27">
-<link rel="stylesheet" href="site.css?v=27">
+<link rel="stylesheet" href="fonts/literata.css?v=28">
+<link rel="stylesheet" href="site.css?v=28">
 </head><body data-view="choose">
 <header>
   <a class="name" href="#">Learnlanguage</a>
@@ -18,12 +18,8 @@
   <h1 id="ask"></h1>
   <p id="pitch"></p>
   <p id="first" role="status" hidden></p>
-  <form id="pair" novalidate>
-    <div><label for="reads" id="readsL"></label><select id="reads"></select></div>
-    <div><label for="learns" id="learnsL"></label><select id="learns"></select></div>
-    <button class="go" id="pairGo"></button>
-    <p id="pairNote" aria-live="polite"></p>
-  </form>
+  <div id="speaks"><label for="reads" id="readsL"></label><select id="reads"></select></div>
+  <h2 id="learnH"></h2>
   <div id="covers">
     <section class="cover" id="cover-en" data-course="en">
 <svg viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
@@ -64,9 +60,31 @@
 <path d="M206 58Q300 22 394 58V74H206Z" fill="#c4262e"/><path d="M200 72H400V108H200Z" fill="#a81b24"/><path d="M226 80H374V100H226Z" fill="#fff6d8"/><path d="M208 108H392V416H208Z" fill="#c4262e"/><path d="M196 408H404V424H196Z" fill="#7d1219"/><path d="M230 124H370V392H230Z" fill="#ffdf8c"/>
 <path d="M276 178H324V256H276Z" fill="#2b2030"/><circle cx="300" cy="226" r="15" fill="none" stroke="#ffdf8c" stroke-width="5" stroke-dasharray="4 5"/><path d="M276 190H324" stroke="#ffdf8c" stroke-width="4"/><path d="M324 244C350 262 346 300 334 330" fill="none" stroke="#2b2030" stroke-width="5" stroke-linecap="round"/><path d="M322 328Q318 322 325 319L343 328Q349 332 344 337L338 336L322 366L325 372Q321 380 314 375L300 366Q296 360 303 358L309 361L323 336Z" fill="#2b2030"/>
 <path d="M230 191H370M230 258H370M230 325H370M277 124V392M323 124V392" stroke="#c4262e" stroke-width="6" opacity=".9"/></svg>    </section>
+    <section class="cover" id="cover-es-en" data-course="es-en">
+<svg viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f3dc"/><stop offset="1" stop-color="#b9d6cf"/></linearGradient><linearGradient id="er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8323a"/><stop offset="1" stop-color="#ad1220"/></linearGradient></defs>
+<circle cx="310" cy="205" r="180" fill="url(#em)"/>
+<path d="M-1600 372H1600V460H-1600Z" fill="#082a33"/>
+<ellipse cx="325" cy="390" rx="205" ry="16" fill="#041a20"/>
+<path d="M178 385C172 330 206 300 226 232Q232 210 256 210H364Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H190Q179 392 178 385Z" fill="url(#er)"/>
+<path d="M364 210Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H396C408 330 380 270 364 210Z" fill="#7f0b18" opacity=".55"/>
+<path d="M250 212V186H270V200H350V186H370V212Z" fill="#8d0f1c"/>
+<path d="M146 190C140 130 220 112 310 112S480 130 474 190Q472 206 456 206H408Q394 206 392 192C390 172 350 166 310 166S230 172 228 192Q226 206 212 206H164Q148 206 146 190Z" fill="url(#er)"/>
+<path d="M164 160C190 130 250 124 310 124" fill="none" stroke="#ff8f86" stroke-width="6" stroke-linecap="round"/>
+<circle cx="310" cy="300" r="66" fill="#f3efe0"/><circle cx="310" cy="300" r="66" fill="none" stroke="#7f0b18" stroke-width="6"/>
+<g fill="#0e3a45" ><circle cx="332.0" cy="261.9" r="9"/><circle cx="348.1" cy="278.0" r="9"/><circle cx="354.0" cy="300.0" r="9"/><circle cx="348.1" cy="322.0" r="9"/><circle cx="332.0" cy="338.1" r="9"/><circle cx="310.0" cy="344.0" r="9"/><circle cx="288.0" cy="338.1" r="9"/><circle cx="271.9" cy="322.0" r="9"/><circle cx="266.0" cy="300.0" r="9"/><circle cx="271.9" cy="278.0" r="9"/></g><circle cx="310" cy="300" r="20" fill="#b8141f"/>
+<path d="M442 376C500 372 474 420 520 414S548 392 566 398" fill="none" stroke="#e8323a" stroke-width="8"/>
+<path d="M566 398l14-9M566 398l17 1M566 398l13 10" stroke="#e9b48a" stroke-width="3" stroke-linecap="round"/>
+</svg>    </section>
   </div>
+  <form id="pair" novalidate>
+    <label for="learns" id="learnsL"></label>
+    <div><select id="learns"></select><button class="go" id="pairGo"></button></div>
+    <p id="pairNote" aria-live="polite"></p>
+  </form>
+  <details id="more"><summary id="moreS"></summary><ul></ul></details>
   <div id="panel" tabindex="-1" hidden></div>
 </main>
 <footer><a id="footAbout" class="small" href="#about"></a></footer>
-<script type="module" src="site.js?v=27"></script>
+<script type="module" src="site.js?v=28"></script>
 </body></html>

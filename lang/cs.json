@@ -108,5 +108,6 @@
  "bought": "Koupeno",
  "goOn": "Pokračovat kapitolou {n}",
  "openBook": "Otevřít knihu",
- "shelfP": "Jeden účet pro všechny tvoje jazyky. Každá kniha se kupuje zvlášť za {price}."
+ "shelfP": "Jeden účet pro všechny tvoje jazyky. Každá kniha se kupuje zvlášť za {price}.",
+ "elsewhere": "Knihy v jiných jazycích"
 }

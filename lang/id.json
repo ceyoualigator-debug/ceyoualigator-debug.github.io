@@ -108,5 +108,6 @@
  "bought": "Sudah dibeli",
  "goOn": "Lanjutkan ke bab {n}",
  "openBook": "Buka buku",
- "shelfP": "Satu akun untuk semua bahasamu. Setiap buku dibeli terpisah, {price}."
+ "shelfP": "Satu akun untuk semua bahasamu. Setiap buku dibeli terpisah, {price}.",
+ "elsewhere": "Buku dalam bahasa lain"
 }

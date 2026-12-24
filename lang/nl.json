@@ -108,5 +108,6 @@
  "bought": "Gekocht",
  "goOn": "Verder met hoofdstuk {n}",
  "openBook": "Open het boek",
- "shelfP": "Eén account voor al je talen. Je koopt elk boek apart, {price}."
+ "shelfP": "Eén account voor al je talen. Je koopt elk boek apart, {price}.",
+ "elsewhere": "Boeken in andere talen"
 }

@@ -108,5 +108,6 @@
  "bought": "Satın alındı",
  "goOn": "{n}. bölümle devam et",
  "openBook": "Kitabı aç",
- "shelfP": "Bütün dillerin için tek hesap. Her kitabı ayrı satın alırsın, {price}."
+ "shelfP": "Bütün dillerin için tek hesap. Her kitabı ayrı satın alırsın, {price}.",
+ "elsewhere": "Başka dillerdeki kitaplar"
 }

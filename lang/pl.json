@@ -108,5 +108,6 @@
  "bought": "Kupiona",
  "goOn": "Czytaj dalej: rozdział {n}",
  "openBook": "Otwórz książkę",
- "shelfP": "Jedno konto dla wszystkich twoich języków. Każdą książkę kupujesz osobno, {price}."
+ "shelfP": "Jedno konto dla wszystkich twoich języków. Każdą książkę kupujesz osobno, {price}.",
+ "elsewhere": "Książki w innych językach"
 }

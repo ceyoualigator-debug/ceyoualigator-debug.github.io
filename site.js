@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=27';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=27';
-import { CONTACT } from './config.js?v=27';
-import { VOICES, SPEECH } from './credits.js?v=27';
-import * as auth from './auth.js?v=27';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=28';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=28';
+import { CONTACT } from './config.js?v=28';
+import { VOICES, SPEECH } from './credits.js?v=28';
+import * as auth from './auth.js?v=28';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -35,9 +35,13 @@ for (const [id, c] of Object.entries(COURSES)) {
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
-function arrange() { // books written in the visitor's language come first, then those in English, then the rest
-  const place = id => [lang, 'en'].indexOf(COURSES[id].from) + 1 || 3, want = Object.keys(COURSES).sort((a, b) => place(a) - place(b)).map(id => $('cover-' + id));
-  if (want.some((c, i) => c !== $('covers').children[i])) $('covers').append(...want);
+function arrange() { // large covers for the books this visitor can read; the others in a list below, those in English first
+  const mine = [], others = [], n = names();
+  for (const id in COURSES) { (COURSES[id].from === lang ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', COURSES[id].from !== lang); }
+  others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
+  $('more').querySelector('ul').innerHTML = others.map(id => { const c = COURSES[id], l = HTML_LANG[c.from];
+    return `<li data-course="${id}"><span><b>${capital(n(pairOf(id).learns))}</b><bdi lang="${l}" dir="ltr">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
+  $('covers').classList.toggle('one', mine.length === 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
@@ -60,27 +64,22 @@ const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
   return T[lang].pair ? capital(t('pair', { reads: n(reads), learns: n(learns) })) : `${t('speak')}: ${n(reads)}. ${t('learn')}: ${n(learns)}.`; };
 const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
-function drawMenus() {
-  const n = names(), options = LANGUAGES.map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
-  for (const id of ['reads', 'learns']) {
-    const s = $(id), kept = s.value || (id === 'reads' ? lang : '');
-    s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = kept;
-  }
-  $('readsL').textContent = t('speak'); $('learnsL').textContent = t('learn'); drawPair();
+function drawMenus() { // what the visitor speaks is also the language of the site; languages without a book are in the second menu
+  const n = names(), s = $('learns'), kept = s.value, options = LANGUAGES.filter(c => c !== lang && !bookFor(lang, c)).map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
+  s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = options.some(o => o[0] === kept) ? kept : '';
+  $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('elsewhere');
+  $('learnsL').textContent = t('other'); $('learnsL').hidden = !Object.values(COURSES).some(c => c.from === lang); drawPair();
 }
 function drawPair() {
-  const reads = $('reads').value, learns = $('learns').value, id = bookFor(reads, learns), ready = reads && learns && reads !== learns;
-  $('pairGo').hidden = !ready; $('pairGo').textContent = id ? COURSES[id].go : t('request'); $('pairGo').lang = id ? HTML_LANG[COURSES[id].from] : '';
-  $('pairNote').textContent = reads && reads === learns ? t('same') : ready && !id ? t('notYet') : '';
+  const ready = !!$('learns').value;
+  $('pairGo').hidden = !ready; $('pairGo').textContent = t('request'); $('pairNote').textContent = ready ? t('notYet') : '';
 }
-$('lang').replaceChildren(...LANGUAGES.map(c => new Option(capital(new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c)), c)).sort((a, b) => a.text.localeCompare(b.text)));
+for (const menu of ['lang', 'reads']) $(menu).replaceChildren(...LANGUAGES.map(c => new Option(capital(new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c)), c)).sort((a, b) => a.text.localeCompare(b.text)));
 $('pair').addEventListener('change', drawPair);
+$('more').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
 $('pair').addEventListener('submit', async e => {
   e.preventDefault(); if ($('pairGo').hidden || busy) return;
-  const reads = $('reads').value, learns = $('learns').value, id = bookFor(reads, learns);
-  if (id) return start(id);
-  if (!store.get('lang')) await speak(reads);
-  wish([reads, learns]);
+  wish([lang, $('learns').value]);
   if (!me) return go('register');
   busy = true; try { await enter(); } finally { busy = false; }
 });
@@ -186,9 +185,11 @@ function draw(moved) {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
-  arrange(); drawMenus(); $('pair').hidden = view !== 'choose';
+  arrange(); drawMenus(); for (const id of ['speaks', 'learnH', 'pair', 'more']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
   $('footAbout').textContent = t('about');
-  for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); n.textContent = COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = document.documentElement.dir; }
+  for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); const own = view === 'choose'; // on the front page the language is already chosen, so the book's name says more
+    n.textContent = own ? COURSES[id].book : COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = own ? 'ltr' : document.documentElement.dir;
+    const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(names()(pairOf(id).learns)) : COURSES[id].title; }
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
@@ -285,7 +286,7 @@ async function act(button, work) {
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
 $('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(book|show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
 $('panel').addEventListener('change', e => { if (e.target.id === 'country') { paying.country = e.target.value; paying.method = ''; $('ways').innerHTML = drawMethods(); } else if (e.target.name === 'way') paying.method = e.target.value; });
-$('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('lang', lang);
+for (const menu of ['lang', 'reads']) $(menu).addEventListener('change', async e => { await speak(e.target.value); store.set('lang', lang);
   const kept = [...$('panel').querySelectorAll('input:not([type=radio])')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
 addEventListener('hashchange', show);

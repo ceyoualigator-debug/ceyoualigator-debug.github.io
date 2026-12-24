@@ -108,5 +108,6 @@
  "bought": "Megvéve",
  "goOn": "Folytatás a(z) {n}. fejezettel",
  "openBook": "A könyv megnyitása",
- "shelfP": "Egyetlen fiók az összes nyelvedhez. Minden könyvet külön veszel meg, {price}."
+ "shelfP": "Egyetlen fiók az összes nyelvedhez. Minden könyvet külön veszel meg, {price}.",
+ "elsewhere": "Könyvek más nyelveken"
 }

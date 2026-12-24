@@ -108,5 +108,6 @@
  "bought": "Ostettu",
  "goOn": "Jatka luvusta {n}",
  "openBook": "Avaa kirja",
- "shelfP": "Yksi tili kaikille kielillesi. Jokainen kirja ostetaan erikseen, {price}."
+ "shelfP": "Yksi tili kaikille kielillesi. Jokainen kirja ostetaan erikseen, {price}.",
+ "elsewhere": "Kirjoja muilla kielillä"
 }
