@@ -65,3 +65,4 @@ footer{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content
 .admin main{padding:0 clamp(16px,3vw,40px) 48px;display:block}.admin h1{padding-inline:0}.admin h2{font-size:24px;margin:40px 0 10px}#sign{max-width:460px}
 #counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin:0;max-width:1000px}#counts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}#counts dd{margin:0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}#latest{border-collapse:collapse;width:100%;max-width:1000px;font-size:16px}#latest :is(th,td){text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+#first{margin:-8px 0 0;padding:0 clamp(16px,3vw,40px) 24px;font-size:20px;font-weight:600}

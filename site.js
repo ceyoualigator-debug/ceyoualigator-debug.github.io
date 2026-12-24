@@ -13,7 +13,7 @@ const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password'
 let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
 if (!T[lang]) lang = 'en';
 let course = COURSES[store.get('course')] ? store.get('course') : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '';
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
 
 /* covers */
@@ -47,11 +47,11 @@ const PAGES = {
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
-    `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>`,
+    `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="#register">${t('register')}</a></p>`,
   code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
     form(`<div class="field"><label for="code">${t('code')}</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
-    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
-  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
+    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
+  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
     return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#">${t('other')}</a></p>`; },
@@ -74,7 +74,7 @@ function draw() {
   document.documentElement.lang = HTML_LANG[lang];
   document.body.dataset.view = view; document.body.dataset.course = course;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
-  $('ask').textContent = t('ask'); $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
+  $('ask').textContent = t('ask'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
@@ -86,6 +86,7 @@ function draw() {
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
+  toRegister = want === 'register' && v === 'choose'; // she must pick a language before the form can open
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
   const change = () => { view = v; draw(); message = ''; if (moved) scrollTo(0, 0); };
   if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(change).updateCallbackDone.then(focusPage);

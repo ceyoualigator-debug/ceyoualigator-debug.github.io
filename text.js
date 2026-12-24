@@ -24,7 +24,7 @@ export const COURSES = {
 
 export const T = {
   zh: {
-    ask: '你想学哪种语言？', signIn: '登录', signOut: '退出登录', account: '账号', books: '我的书', menu: '网站语言', other: '换一种语言',
+    ask: '你想学哪种语言？', first: '注册前，请先选一种语言，按下面的白色按钮。', signIn: '登录', signOut: '退出登录', account: '账号', books: '我的书', menu: '网站语言', other: '换一种语言',
     preview: '这是预览版：不会真的注册账号，填写的内容不会发送，也不会保存。', previewCode: '预览版不发邮件，随便填六个数字就行。',
     registerT: '注册', registerP: '有了账号，在你的每一部手机和电脑上，网站都记得你在读哪本书。', registerAll: '注册以后，可以读第二章到第十章。', again: '再试一次', email: '邮箱', password: '密码', newPassword: '新密码', rule: '至少 8 个字符',
     show: '显示', hide: '隐藏', agree: '我同意按照隐私说明，把我的邮箱保存在瑞典。', readPrivacy: '阅读隐私说明', register: '注册', have: '已经有账号了？', none: '还没有账号？',
@@ -39,7 +39,7 @@ export const T = {
     policy: [['我们保存什么', '你的邮箱、你选的语言，以及注册和登录的时间。密码经过加密处理，我们看不到。登录服务还会记录 IP 地址，用来防止盗用账号。'], ['用来做什么', '只用来让你登录和重设密码。我们不发广告，也不出售你的资料。'], ['存在哪里', '资料保存在瑞典斯德哥尔摩的服务器上，由 Supabase 公司代为处理。如果你在中国，这意味着你的邮箱会传到境外。'], ['留在你手机里的', '单词复习的进度只保存在你自己的浏览器里。你说话的录音不会离开你的设备。'], ['你的权利', '你可以随时在“账号”里删除账号，资料也会一起删除。你也可以要求查看或更正自己的资料。']], contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
-    ask: 'Vilket språk vill du lära dig?', signIn: 'Logga in', signOut: 'Logga ut', account: 'Konto', books: 'Min bok', menu: 'Sidans språk', other: 'Välj ett annat språk',
+    ask: 'Vilket språk vill du lära dig?', first: 'Välj språk först med en av de vita knapparna. Sedan skapar du kontot.', signIn: 'Logga in', signOut: 'Logga ut', account: 'Konto', books: 'Min bok', menu: 'Sidans språk', other: 'Välj ett annat språk',
     preview: 'Det här är en förhandsvisning. Inget konto skapas, och det du skriver skickas eller sparas inte.', previewCode: 'Förhandsvisningen skickar ingen e-post. Skriv sex valfria siffror.',
     registerT: 'Skapa konto', registerP: 'Med ett konto minns sidan vilken bok du läser, på alla dina telefoner och datorer.', registerAll: 'Med ett konto kan du läsa kapitel 2 till 10.', again: 'Försök igen', email: 'E-post', password: 'Lösenord', newPassword: 'Nytt lösenord', rule: 'Minst 8 tecken',
     show: 'Visa', hide: 'Dölj', agree: 'Jag godkänner att min e-postadress sparas i Sverige enligt integritetstexten.', readPrivacy: 'Läs integritetstexten', register: 'Skapa konto', have: 'Har du redan ett konto?', none: 'Har du inget konto?',
@@ -54,7 +54,7 @@ export const T = {
     policy: [['Det här sparar vi', 'Din e-postadress, språket du valt och när du skapade kontot och loggade in. Lösenordet sparas bara i krypterad form, så vi kan inte se det. Inloggningstjänsten sparar också IP-adresser för att skydda kontona.'], ['Vad det används till', 'Bara till att logga in dig och byta lösenord. Vi skickar ingen reklam och säljer inga uppgifter.'], ['Var det finns', 'På en server i Stockholm. Företaget Supabase sköter den åt oss.'], ['Det som stannar hos dig', 'Hur det går med ordövningarna sparas bara i din egen webbläsare. Inspelningar av din röst lämnar aldrig din telefon eller dator.'], ['Dina rättigheter', 'Du kan ta bort kontot när du vill under Konto, och då försvinner uppgifterna. Du kan också be att få se eller rätta dem, och klaga hos Integritetsskyddsmyndigheten.']], contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
-    ask: 'Which language do you want to learn?', signIn: 'Sign in', signOut: 'Sign out', account: 'Account', books: 'My book', menu: 'Site language', other: 'Choose another language',
+    ask: 'Which language do you want to learn?', first: 'Choose a language first with one of the white buttons. Then you can register.', signIn: 'Sign in', signOut: 'Sign out', account: 'Account', books: 'My book', menu: 'Site language', other: 'Choose another language',
     preview: 'This is a preview. No account is created, and what you type is not sent or saved.', previewCode: 'The preview sends no email. Type any six digits.',
     registerT: 'Register', registerP: 'With an account the site remembers which book you are reading, on every phone and computer you use.', registerAll: 'With an account you can read chapters 2 to 10.', again: 'Try again', email: 'Email', password: 'Password', newPassword: 'New password', rule: 'At least 8 characters',
     show: 'Show', hide: 'Hide', agree: 'I agree that my email address is kept in Sweden as the privacy text says.', readPrivacy: 'Read the privacy text', register: 'Register', have: 'Already have an account?', none: 'No account yet?',
