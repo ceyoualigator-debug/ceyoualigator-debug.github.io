@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Learnlanguage</title>
+<meta name="claude:search" content="Welcome page of a site that teaches languages through suspense stories. A visitor chooses between learning English from Chinese and Japanese from Swedish, presses a sample word to hear it, then registers, signs in or changes a password. Two tall illustrated book covers side by side: a red telephone in moonlight and a white door in a red wooden house. A landing page with sign-up and login.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<link rel="icon" href="art/icon.svg">
+<link rel="stylesheet" href="site.css">
+</head><body data-view="choose">
+<header>
+  <a class="name" href="#">Learnlanguage</a>
+  <nav><a id="navBook" href="#books" hidden></a><a id="navAccount" href="#account" hidden></a><a id="navSign" href="#sign-in"></a>
+  <select id="lang"><option value="zh">中文</option><option value="sv">Svenska</option><option value="en">English</option></select></nav>
+</header>
+<p id="preview" hidden></p>
+<main>
+  <h1 id="ask"></h1>
+  <div id="covers">
+    <section class="cover" id="cover-en" data-course="en">
+<svg viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f3dc"/><stop offset="1" stop-color="#b9d6cf"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8323a"/><stop offset="1" stop-color="#ad1220"/></linearGradient></defs>
+<circle cx="310" cy="205" r="180" fill="url(#m)"/>
+<path d="M-1600 372H1600V460H-1600Z" fill="#082a33"/>
+<ellipse cx="325" cy="390" rx="205" ry="16" fill="#041a20"/>
+<path d="M178 385C172 330 206 300 226 232Q232 210 256 210H364Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H190Q179 392 178 385Z" fill="url(#r)"/>
+<path d="M364 210Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H396C408 330 380 270 364 210Z" fill="#7f0b18" opacity=".55"/>
+<path d="M250 212V186H270V200H350V186H370V212Z" fill="#8d0f1c"/>
+<path d="M146 190C140 130 220 112 310 112S480 130 474 190Q472 206 456 206H408Q394 206 392 192C390 172 350 166 310 166S230 172 228 192Q226 206 212 206H164Q148 206 146 190Z" fill="url(#r)"/>
+<path d="M164 160C190 130 250 124 310 124" fill="none" stroke="#ff8f86" stroke-width="6" stroke-linecap="round"/>
+<circle cx="310" cy="300" r="66" fill="#f3efe0"/><circle cx="310" cy="300" r="66" fill="none" stroke="#7f0b18" stroke-width="6"/>
+<g fill="#0e3a45" ><circle cx="332.0" cy="261.9" r="9"/><circle cx="348.1" cy="278.0" r="9"/><circle cx="354.0" cy="300.0" r="9"/><circle cx="348.1" cy="322.0" r="9"/><circle cx="332.0" cy="338.1" r="9"/><circle cx="310.0" cy="344.0" r="9"/><circle cx="288.0" cy="338.1" r="9"/><circle cx="271.9" cy="322.0" r="9"/><circle cx="266.0" cy="300.0" r="9"/><circle cx="271.9" cy="278.0" r="9"/></g><circle cx="310" cy="300" r="20" fill="#b8141f"/>
+<path d="M442 376C500 372 474 420 520 414S548 392 566 398" fill="none" stroke="#e8323a" stroke-width="8"/>
+<path d="M566 398l14-9M566 398l17 1M566 398l13 10" stroke="#e9b48a" stroke-width="3" stroke-linecap="round"/>
+</svg>    </section>
+    <section class="cover" id="cover-ja" data-course="ja">
+<svg viewBox="0 0 600 460"  aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9b8"/></linearGradient><clipPath id="dc"><path d="M196 44H404V424H196Z"/></clipPath></defs>
+<pattern id="w" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H50V50H0Z" fill="#7b2118"/><path d="M1.5 0V50" stroke="#5f1710" stroke-width="3"/><path d="M4 0V50" stroke="#91301f" stroke-width="2"/></pattern><path d="M-1600 -1600H2200V460H-1600Z" fill="url(#w)"/><path d="M-1600 446H2200V470H-1600Z" fill="#5d1a12"/>
+<path d="M172 20H428V424H172Z" fill="#fffaf0"/><path d="M160 8H440V30H160Z" fill="#efe2d3"/>
+<path d="M196 44H404V424H196Z" fill="url(#dg)"/>
+<g fill="none" stroke="#b9a593" stroke-width="4"><path d="M196 44H404V424H196Z"/><path d="M220 212H292V396H220ZM308 212H380V396H308Z"/></g>
+<path d="M220 68H292V186H220ZM308 68H380V186H308Z" fill="#ffd267"/><path d="M256 68V186M220 127H292M344 68V186M308 127H380" stroke="#fffaf0" stroke-width="6"/>
+<g clip-path="url(#dc)" fill="#2b0f0b" opacity=".62"><path d="M262 150C262 112 340 112 340 150C340 176 330 192 322 198C376 210 398 246 402 430H190C196 250 220 212 280 198C270 190 262 172 262 150Z"/><path d="M240 142C262 128 340 128 364 142C340 150 262 150 240 142Z"/><path d="M262 140C264 96 338 96 340 140Z"/></g>
+<circle cx="384" cy="268" r="13" fill="#c69a3c"/><path d="M384 268v34M384 292h9M384 301h9" stroke="#e9c25f" stroke-width="6" stroke-linecap="round"/><circle cx="384" cy="262" r="5" fill="#2b0f0b"/><ellipse cx="384" cy="252" rx="13" ry="10" fill="none" stroke="#e9c25f" stroke-width="5"/>
+<path d="M140 424H460V446H140Z" fill="#b8a694"/><path d="M110 446H490V460H110Z" fill="#8f7e6e"/>
+<g stroke="#ffe9df" stroke-width="2.5" stroke-linecap="round" opacity=".55"><path d="M-20 0l-9 34"/><path d="M63 137l-9 34"/><path d="M146 274l-9 34"/><path d="M229 411l-9 34"/><path d="M312 108l-9 34"/><path d="M395 245l-9 34"/><path d="M478 382l-9 34"/><path d="M561 79l-9 34"/><path d="M4 216l-9 34"/><path d="M87 353l-9 34"/><path d="M170 50l-9 34"/><path d="M253 187l-9 34"/><path d="M336 324l-9 34"/><path d="M419 21l-9 34"/><path d="M502 158l-9 34"/><path d="M585 295l-9 34"/><path d="M28 432l-9 34"/><path d="M111 129l-9 34"/><path d="M194 266l-9 34"/><path d="M277 403l-9 34"/><path d="M360 100l-9 34"/><path d="M443 237l-9 34"/><path d="M526 374l-9 34"/><path d="M609 71l-9 34"/><path d="M52 208l-9 34"/><path d="M135 345l-9 34"/><path d="M218 42l-9 34"/><path d="M301 179l-9 34"/><path d="M384 316l-9 34"/><path d="M467 13l-9 34"/><path d="M550 150l-9 34"/><path d="M-7 287l-9 34"/><path d="M76 424l-9 34"/><path d="M159 121l-9 34"/><path d="M242 258l-9 34"/><path d="M325 395l-9 34"/><path d="M408 92l-9 34"/><path d="M491 229l-9 34"/><path d="M574 366l-9 34"/><path d="M17 63l-9 34"/><path d="M100 200l-9 34"/><path d="M183 337l-9 34"/><path d="M266 34l-9 34"/><path d="M349 171l-9 34"/><path d="M432 308l-9 34"/><path d="M515 5l-9 34"/></g></svg>    </section>
+  </div>
+  <div id="panel" tabindex="-1" hidden></div>
+</main>
+<footer><a id="footPrivacy" href="#privacy"></a><span class="small" lang="en">Voices: Kokoro, VOICEVOX Nemo</span></footer>
+<script type="module" src="site.js"></script>
+</body></html>

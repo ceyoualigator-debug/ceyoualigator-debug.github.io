@@ -1,0 +1,167 @@
+import { COURSES, T, HTML_LANG } from './text.js';
+import { CONTACT } from './config.js';
+import * as auth from './auth.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const store = { // the choice of language and book is remembered on this device
+  get(k) { try { return localStorage.getItem('ll-' + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
+};
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy'];
+
+let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
+if (!T[lang]) lang = 'en';
+let course = COURSES[store.get('course')] ? store.get('course') : '';
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '';
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
+
+/* covers */
+for (const [id, c] of Object.entries(COURSES)) {
+  const word = c.kana ? `<ruby>${c.word}<rt lang="ja">${c.kana}</rt></ruby>` : c.word;
+  $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
+    <div lang="${HTML_LANG[c.from]}"><p class="sample">${c.before}<button class="w" type="button" lang="${c.wordLang}">${word}</button>${c.after}</p>
+    <p class="hint" aria-live="polite">${c.press}</p><button class="go" type="button">${c.go}</button></div></div>`);
+  const box = $('cover-' + id), w = box.querySelector('.w'), sound = new Audio();
+  sound.preload = 'none'; sound.src = c.sound;
+  w.addEventListener('click', () => {
+    w.classList.add('on');
+    box.querySelector('.hint').innerHTML = `<img src="art/icon.svg" alt=""><span>${c.meaning}</span>`;
+    sound.currentTime = 0; sound.play().catch(() => {});
+  });
+  box.querySelector('.go').addEventListener('click', async () => {
+    course = id; store.set('course', id);
+    if (lang !== c.from && !store.get('lang')) lang = c.from; // from here on the site speaks the reader's language
+    if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
+    go(me ? 'books' : 'register');
+  });
+}
+
+/* pages */
+const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
+const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
+const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
+const PAGES = {
+  register: () => `<h2>${t('registerT')}</h2><p>${t('registerP')}</p>` + form(email() + password(true) +
+    `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
+    `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
+  'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
+    `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>`,
+  code: () => `<h2>${t('codeT')}</h2><p>${t('codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
+    form(`<div class="field"><label for="code">${t('code')}</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
+    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p><p><a href="#sign-in">${t('signIn')}</a></p>`,
+  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
+  'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
+  books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
+    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p><p class="small">${t('rest')}</p><p class="also"><a href="#">${t('other')}</a></p>`; },
+  account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p>
+    <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
+  privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? esc(CONTACT) : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
+};
+
+const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
+function allowed(v) { // which page a visitor may see right now
+  if (!VIEWS.includes(v)) return 'choose';
+  if (['books', 'account', 'new-password'].includes(v) && !me) return 'sign-in';
+  if (['register', 'sign-in'].includes(v) && me) return 'books';
+  if (v === 'code' && !pending?.type) return 'sign-in';
+  if (['register', 'books'].includes(v) && !course) return 'choose';
+  return v;
+}
+function draw() {
+  const L = COURSES[course]?.from;
+  document.documentElement.lang = HTML_LANG[lang];
+  document.body.dataset.view = view; document.body.dataset.course = course;
+  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
+  $('ask').textContent = t('ask'); $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
+  $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
+  $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
+  $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
+  $('footPrivacy').textContent = t('privacy');
+  for (const id in COURSES) $('cover-' + id).querySelector('.note').textContent = COURSES[id].note[lang];
+  const p = $('panel'); p.hidden = view === 'choose';
+  p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
+  if (view === 'code') tick();
+}
+function show() {
+  const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
+  if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
+  const change = () => { view = v; draw(); message = ''; if (moved) scrollTo(0, 0); };
+  if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(change).updateCallbackDone.then(focusPage);
+  else { change(); if (moved && !first) focusPage(); }
+}
+const focusPage = () => { if (view !== 'choose') $('panel').focus({ preventScroll: true }); };
+function tick() {
+  clearInterval(timer);
+  const f = () => { const b = $('resend'), s = pending ? Math.ceil((pending.sent + 60000 - Date.now()) / 1000) : 0; if (!b || !pending) return clearInterval(timer);
+    b.disabled = s > 0; b.textContent = s > 0 ? t('resendIn', { s }) : t('resend'); if (s <= 0) clearInterval(timer); };
+  timer = setInterval(f, 1000); f();
+}
+
+/* what the forms and buttons do */
+const fail = (code, field) => { const e = $('err'); if (e) e.textContent = T[lang].err[code] || T[lang].err.other; if (field) { $(field).setAttribute('aria-invalid', 'true'); $(field).focus(); } };
+const signedIn = async () => { me = await auth.user(); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
+const SUBMIT = {
+  async register() {
+    const e = $('email').value.trim(), p = $('password').value;
+    if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
+    if (p.length < 8) return fail('short', 'password');
+    if (!$('agree').checked) return fail('agree', 'agree');
+    await auth.register(e, p, course, lang);
+    pending = { email: e, type: 'signup', sent: Date.now() }; go('code');
+  },
+  async 'sign-in'() {
+    const e = $('email').value.trim(), p = $('password').value;
+    if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
+    if (!p) return fail('invalid_credentials', 'password');
+    try { await auth.signIn(e, p); } catch (x) {
+      if (x.message !== 'email_not_confirmed') throw x;
+      await auth.resend(e, 'signup'); // registered but never confirmed: send a fresh code
+      pending = { email: e, type: 'signup', sent: Date.now() }; return go('code');
+    }
+    await signedIn(); pending = null; go(course ? 'books' : 'choose');
+  },
+  async code() {
+    const c = $('code').value.replace(/\s/g, '');
+    if (!/^\d{6}$/.test(c)) return fail('code', 'code');
+    const { type, email: e } = pending;
+    await auth.confirmCode(e, c, type); await signedIn(); pending = null;
+    go(type === 'recovery' ? 'new-password' : course ? 'books' : 'choose');
+  },
+  async forgot() {
+    const e = $('email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
+    await auth.sendReset(e); pending = { email: e, type: 'recovery', sent: Date.now() }; go('code');
+  },
+  async 'new-password'() {
+    const p = $('password').value; if (p.length < 8) return fail('short', 'password');
+    await auth.newPassword(p); message = t('saved'); go(course ? 'books' : 'account');
+  },
+};
+const DO = {
+  show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
+  async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
+  async out() { await auth.signOut(); me = null; go('choose'); },
+  async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
+  'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
+  keep() { $('sure').hidden = true; },
+  async delete() { await auth.deleteAccount(); me = null; message = t('deleted'); go('sign-in'); },
+  back() { history.length > 1 ? history.back() : go('choose'); },
+};
+async function act(button, work) {
+  if (busy) return; busy = true;
+  const label = button.textContent, err = $('err'); if (err) err.textContent = '';
+  document.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  const slow = setTimeout(() => { button.disabled = true; button.textContent = t('wait'); }, 150);
+  try { await work(); } catch (x) { fail(x.message); }
+  finally { clearTimeout(slow); busy = false; if (button.isConnected && button.disabled && button.id !== 'resend') { button.disabled = false; button.textContent = label; } else if (button.isConnected && button.id === 'resend' && pending) tick(); }
+}
+$('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back)$/.test(b.dataset.do) ? f(b) : act(b, f); });
+$('lang').addEventListener('change', e => { lang = e.target.value; store.set('lang', lang);
+  const kept = [...$('panel').querySelectorAll('input')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
+  for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
+addEventListener('hashchange', show);
+
+await signedIn();
+show();

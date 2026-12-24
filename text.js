@@ -1,0 +1,69 @@
+// Every word on the site, in the three languages of the menu.
+export const LANGS = { zh: '中文', sv: 'Svenska', en: 'English' };
+export const HTML_LANG = { zh: 'zh-CN', sv: 'sv', en: 'en' };
+
+// One entry per language a reader can learn. `from` is the language the book is written in.
+export const COURSES = {
+  en: {
+    from: 'zh', word: 'key', wordLang: 'en', art: 'phone', sound: 'sound/key.mp3',
+    title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
+    before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
+    go: '开始学英语', book: '半夜的电话', chapter: 'https://ceyoualigator-debug.github.io/midnight-phone/',
+    line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
+  },
+  ja: {
+    from: 'sv', word: 'kagi', kana: 'かぎ', wordLang: 'ja-Latn', art: 'door', sound: 'sound/kagi.mp3',
+    title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
+    before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
+    go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'https://ceyoualigator-debug.github.io/fem-minuter-hemifran/',
+    line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
+  },
+};
+
+export const T = {
+  zh: {
+    ask: '你想学哪种语言？', signIn: '登录', signOut: '退出登录', account: '账号', books: '我的书', menu: '网站语言', other: '换一种语言',
+    preview: '这是预览版：不会真的注册账号，填写的内容不会发送，也不会保存。', previewCode: '预览版不发邮件，随便填六个数字就行。',
+    registerT: '注册', registerP: '有了账号，在你的每一部手机和电脑上，网站都记得你在读哪本书。', email: '邮箱', password: '密码', newPassword: '新密码', rule: '至少 8 个字符',
+    show: '显示', hide: '隐藏', agree: '我同意按照隐私说明，把我的邮箱保存在瑞典。', readPrivacy: '阅读隐私说明', register: '注册', have: '已经有账号了？', none: '还没有账号？',
+    signInT: '登录', forgot: '忘记密码？',
+    codeT: '输入验证码', codeP: '我们给 {email} 发了一封邮件，里面有六位数字的验证码。', code: '验证码', confirm: '确认', resend: '重新发送', resendIn: '{s} 秒后可以重新发送', resent: '新的验证码已发送。',
+    codeHelp: '没收到？看看垃圾邮件。如果这个邮箱已经注册过，就不会收到验证码，请直接登录。', codeHelpReset: '没收到？看看垃圾邮件，也请检查邮箱有没有写错。只有注册过的邮箱才会收到验证码。',
+    forgotT: '重设密码', forgotP: '填写注册时用的邮箱，我们会把验证码发给你。', send: '发送验证码', newT: '设置新密码', save: '保存新密码', saved: '新密码已保存。',
+    chapter1: '读第一章', rest: '后面的九章还没有开放。',
+    accountP: '你用 {email} 登录。', changePw: '更改密码', del: '删除账号', delP: '账号和邮箱会被永久删除，无法恢复。', delYes: '永久删除账号', cancel: '取消', deleted: '账号已删除。',
+    privacy: '隐私说明', back: '返回', wait: '请稍等…',
+    err: { email: '请填写完整的邮箱，例如 name@example.com。', short: '密码至少要有 8 个字符。', agree: '请先勾选同意，才能注册。', code: '验证码是六位数字。', invalid_credentials: '邮箱或密码不对。', otp_expired: '验证码不对，或者已经过期。请重新发送一个。', weak_password: '这个密码太容易被猜到，请换一个更长的。', same_password: '新密码不能和旧密码一样。', limit: '尝试的次数太多了，请过几分钟再试。', network: '连不上服务器。请检查网络，再试一次。', other: '没有成功。请再试一次。' },
+    policy: [['我们保存什么', '你的邮箱、你选的语言，以及注册和登录的时间。密码经过加密处理，我们看不到。登录服务还会记录 IP 地址，用来防止盗用账号。'], ['用来做什么', '只用来让你登录和重设密码。我们不发广告，也不出售你的资料。'], ['存在哪里', '资料保存在瑞典斯德哥尔摩的服务器上，由 Supabase 公司代为处理。如果你在中国，这意味着你的邮箱会传到境外。'], ['留在你手机里的', '单词复习的进度只保存在你自己的浏览器里。你说话的录音不会离开你的设备。'], ['你的权利', '你可以随时在“账号”里删除账号，资料也会一起删除。你也可以要求查看或更正自己的资料。']], contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
+  },
+  sv: {
+    ask: 'Vilket språk vill du lära dig?', signIn: 'Logga in', signOut: 'Logga ut', account: 'Konto', books: 'Min bok', menu: 'Sidans språk', other: 'Välj ett annat språk',
+    preview: 'Det här är en förhandsvisning. Inget konto skapas, och det du skriver skickas eller sparas inte.', previewCode: 'Förhandsvisningen skickar ingen e-post. Skriv sex valfria siffror.',
+    registerT: 'Skapa konto', registerP: 'Med ett konto minns sidan vilken bok du läser, på alla dina telefoner och datorer.', email: 'E-post', password: 'Lösenord', newPassword: 'Nytt lösenord', rule: 'Minst 8 tecken',
+    show: 'Visa', hide: 'Dölj', agree: 'Jag godkänner att min e-postadress sparas i Sverige enligt integritetstexten.', readPrivacy: 'Läs integritetstexten', register: 'Skapa konto', have: 'Har du redan ett konto?', none: 'Har du inget konto?',
+    signInT: 'Logga in', forgot: 'Glömt lösenordet?',
+    codeT: 'Skriv in koden', codeP: 'Vi har skickat ett mejl till {email} med en kod på sex siffror.', code: 'Kod', confirm: 'Bekräfta', resend: 'Skicka en ny kod', resendIn: 'Du kan skicka en ny kod om {s} s', resent: 'En ny kod är skickad.',
+    codeHelp: 'Kom det inget? Titta i skräpposten. Om adressen redan har ett konto skickas ingen kod. Logga in i stället.', codeHelpReset: 'Kom det inget? Titta i skräpposten och kolla att adressen är rätt. Koden skickas bara till adresser som har ett konto.',
+    forgotT: 'Byt lösenord', forgotP: 'Skriv adressen du skapade kontot med, så skickar vi en kod dit.', send: 'Skicka koden', newT: 'Välj ett nytt lösenord', save: 'Spara nytt lösenord', saved: 'Det nya lösenordet är sparat.',
+    chapter1: 'Läs kapitel 1', rest: 'De nio andra kapitlen är inte öppna än.',
+    accountP: 'Du är inloggad som {email}.', changePw: 'Byt lösenord', del: 'Ta bort kontot', delP: 'Kontot och e-postadressen tas bort för alltid och kan inte återställas.', delYes: 'Ta bort kontot för alltid', cancel: 'Avbryt', deleted: 'Kontot är borttaget.',
+    privacy: 'Integritet', back: 'Tillbaka', wait: 'Vänta lite…',
+    err: { email: 'Skriv hela e-postadressen, till exempel namn@example.com.', short: 'Lösenordet måste ha minst 8 tecken.', agree: 'Kryssa i rutan för att skapa ett konto.', code: 'Koden har sex siffror.', invalid_credentials: 'Fel e-post eller lösenord.', otp_expired: 'Koden är fel eller för gammal. Skicka en ny.', weak_password: 'Lösenordet är för lätt att gissa. Välj ett längre.', same_password: 'Det nya lösenordet måste skilja sig från det gamla.', limit: 'Det blev för många försök. Vänta några minuter och försök igen.', network: 'Det går inte att nå servern. Kontrollera nätet och försök igen.', other: 'Det gick inte. Försök igen.' },
+    policy: [['Det här sparar vi', 'Din e-postadress, språket du valt och när du skapade kontot och loggade in. Lösenordet sparas bara i krypterad form, så vi kan inte se det. Inloggningstjänsten sparar också IP-adresser för att skydda kontona.'], ['Vad det används till', 'Bara till att logga in dig och byta lösenord. Vi skickar ingen reklam och säljer inga uppgifter.'], ['Var det finns', 'På en server i Stockholm. Företaget Supabase sköter den åt oss.'], ['Det som stannar hos dig', 'Hur det går med ordövningarna sparas bara i din egen webbläsare. Inspelningar av din röst lämnar aldrig din telefon eller dator.'], ['Dina rättigheter', 'Du kan ta bort kontot när du vill under Konto, och då försvinner uppgifterna. Du kan också be att få se eller rätta dem, och klaga hos Integritetsskyddsmyndigheten.']], contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
+  },
+  en: {
+    ask: 'Which language do you want to learn?', signIn: 'Sign in', signOut: 'Sign out', account: 'Account', books: 'My book', menu: 'Site language', other: 'Choose another language',
+    preview: 'This is a preview. No account is created, and what you type is not sent or saved.', previewCode: 'The preview sends no email. Type any six digits.',
+    registerT: 'Register', registerP: 'With an account the site remembers which book you are reading, on every phone and computer you use.', email: 'Email', password: 'Password', newPassword: 'New password', rule: 'At least 8 characters',
+    show: 'Show', hide: 'Hide', agree: 'I agree that my email address is kept in Sweden as the privacy text says.', readPrivacy: 'Read the privacy text', register: 'Register', have: 'Already have an account?', none: 'No account yet?',
+    signInT: 'Sign in', forgot: 'Forgot your password?',
+    codeT: 'Enter the code', codeP: 'We sent an email to {email} with a six-digit code.', code: 'Code', confirm: 'Confirm', resend: 'Send a new code', resendIn: 'You can send a new code in {s} s', resent: 'A new code is on its way.',
+    codeHelp: 'Nothing there? Look in your spam folder. If this address already has an account, no code is sent. Sign in instead.', codeHelpReset: 'Nothing there? Look in your spam folder, and check the address. Codes only go to addresses that have an account.',
+    forgotT: 'Change your password', forgotP: 'Enter the address you registered with and we will send a code there.', send: 'Send the code', newT: 'Choose a new password', save: 'Save new password', saved: 'Your new password is saved.',
+    chapter1: 'Read chapter 1', rest: 'The other nine chapters are not open yet.',
+    accountP: 'You are signed in as {email}.', changePw: 'Change password', del: 'Delete account', delP: 'Your account and email address are deleted for good and cannot be brought back.', delYes: 'Delete account for good', cancel: 'Cancel', deleted: 'Your account is deleted.',
+    privacy: 'Privacy', back: 'Back', wait: 'One moment…',
+    err: { email: 'Enter your whole email address, such as name@example.com.', short: 'The password needs at least 8 characters.', agree: 'Tick the box to register.', code: 'The code has six digits.', invalid_credentials: 'Wrong email or password.', otp_expired: 'That code is wrong or too old. Send a new one.', weak_password: 'That password is too easy to guess. Choose a longer one.', same_password: 'The new password must differ from the old one.', limit: 'Too many tries. Wait a few minutes and try again.', network: 'The server cannot be reached. Check your connection and try again.', other: 'That did not work. Try again.' },
+    policy: [['What we keep', 'Your email address, the language you chose, and when you registered and signed in. Your password is stored only in scrambled form, so we cannot see it. The sign-in service also keeps IP addresses to protect accounts.'], ['What it is for', 'Only to sign you in and change your password. We send no advertising and sell no data.'], ['Where it is', 'On a server in Stockholm, Sweden, run for us by the company Supabase. If you live in China, this means your email address leaves the country.'], ['What stays with you', 'Your progress in the word practice is kept only in your own browser. Recordings of your voice never leave your device.'], ['Your rights', 'You can delete your account at any time under Account, and the data goes with it. You can also ask to see or correct it.']], contact: 'Contact', noContact: 'Contact details will be added here before the site opens.',
+  },
+};
