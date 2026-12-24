@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Admin, Learnlanguage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<link rel="icon" href="art/icon.svg">
+<link rel="stylesheet" href="site.css">
+</head><body class="admin" data-view="choose">
+<header><a class="name" href="./">Learnlanguage</a><nav id="tools" hidden><button class="plain" type="button" id="again">Refresh</button><button class="plain" type="button" id="out">Sign out</button></nav></header>
+<main>
+  <h1>Admin</h1>
+  <p id="state" role="status"></p>
+  <form id="sign" novalidate hidden>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+    <button class="go">Sign in</button>
+    <p class="also"><a href="./#forgot">Forgot your password?</a></p>
+  </form>
+  <div id="data" hidden>
+    <dl id="counts"></dl>
+    <h2>Newest readers</h2>
+    <p id="none" hidden>Nobody has registered yet.</p>
+    <div class="scroll"><table id="latest"><thead><tr><th scope="col">Email</th><th scope="col">Learning</th><th scope="col">Registered</th><th scope="col">Last sign-in</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>

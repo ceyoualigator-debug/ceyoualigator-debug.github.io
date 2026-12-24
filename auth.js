@@ -59,6 +59,16 @@ export async function chapter(book, n) { // the whole page of one chapter; the s
   } catch { throw new Error('network'); }
   throw new Error('other');
 }
+export async function adminOverview() { // refused by the server for everyone but the owner
+  const { data } = await client.getSession();
+  let r;
+  try {
+    r = await fetch(SUPABASE_URL + '/rest/v1/rpc/admin_overview', { method: 'POST',
+      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token, 'content-type': 'application/json' }, body: '{}' });
+    if (r.ok) return await r.json();
+  } catch { throw new Error('network'); }
+  throw new Error(r.status === 403 ? 'not_admin' : 'other');
+}
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   const { data } = await client.getSession();

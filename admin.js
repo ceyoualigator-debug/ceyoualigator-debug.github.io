@@ -1,0 +1,37 @@
+// The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
+import { T } from './text.js';
+import * as auth from './auth.js';
+
+const $ = id => document.getElementById(id);
+const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish' };
+const course = c => COURSE[c] ?? 'Not chosen';
+const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never';
+// Emails and languages come from visitors, so they are only ever set as text, never as HTML.
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+function draw(d) {
+  const rows = [['Registered readers', d.total], ['New in the last 7 days', d.week], ['Signed in during the last 7 days', d.active],
+    ['Have not entered their code', d.waiting], ...Object.keys(COURSE).map(c => ['Learning ' + COURSE[c], d.courses[c] ?? 0])];
+  $('counts').replaceChildren(...rows.map(([name, n]) => { const box = el('div', ''); box.append(el('dt', name), el('dd', n)); return box; }));
+  $('latest').tBodies[0].replaceChildren(...d.latest.map(r => { const tr = el('tr', '');
+    tr.append(el('td', r.email), el('td', course(r.course)), el('td', day(r.joined)), el('td', r.confirmed ? day(r.seen) : 'Code not entered')); return tr; }));
+  $('latest').hidden = !d.latest.length; $('none').hidden = !!d.latest.length;
+}
+async function show() {
+  $('data').hidden = true; $('state').textContent = '';
+  const me = await auth.user();
+  $('sign').hidden = !!me; $('tools').hidden = !me;
+  if (!me) return;
+  $('state').textContent = 'One moment…';
+  try { draw(await auth.adminOverview()); $('state').textContent = ''; $('data').hidden = false; }
+  catch (x) { $('state').textContent = x.message === 'not_admin' ? `${me.email} can't open this page. Sign out, then sign in with the admin account.` : T.en.err[x.message] || T.en.err.other; }
+}
+$('sign').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('sign').querySelector('button'); b.disabled = true; $('state').textContent = '';
+  try { await auth.signIn($('email').value.trim(), $('password').value); $('password').value = ''; await show(); }
+  catch (x) { $('state').textContent = T.en.err[x.message] || T.en.err.other; }
+  b.disabled = false;
+});
+$('again').addEventListener('click', show);
+$('out').addEventListener('click', async () => { await auth.signOut(); show(); });
+show();
