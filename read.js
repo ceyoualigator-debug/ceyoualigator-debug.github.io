@@ -17,6 +17,7 @@ async function open() {
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     document.open(); document.write(html); document.close();
   } catch (x) {
+    if (x.message === 'locked') { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';
     const b = Object.assign(document.createElement('button'), { className: 'plain', type: 'button', textContent: t.again });
     b.addEventListener('click', open); state.append(b);

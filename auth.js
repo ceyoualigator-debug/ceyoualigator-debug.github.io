@@ -73,7 +73,7 @@ export const dropTestOrder = (reads, learns) => preview ? pretend(() => { tried 
   : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
 export const adminOrders = () => call('admin_orders');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
-export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to signed-in readers
+export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to readers who bought the book
   const { data } = await client.getSession();
   let r;
   try {
@@ -81,7 +81,7 @@ export async function chapter(book, n) { // the whole page of one chapter; the s
       { headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token } });
     if (r.ok) return await r.text();
   } catch { throw new Error('network'); }
-  throw new Error('other');
+  throw new Error(r.status < 500 ? 'locked' : 'other');
 }
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });

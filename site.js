@@ -95,7 +95,7 @@ const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label clas
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
 async function loadOrders() {
   try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
-  if (view === 'order') draw();
+  if (view === 'order' || view === 'books') draw();
 }
 async function loadWishes() {
   try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
@@ -107,8 +107,14 @@ const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 1
 const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
+const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, otherwise only their titles and the price
+  const bought = ordered();
+  return (bought || !orders ? '' : `<p class="buy">${t('costs', { price: PRICE })}</p><p><a class="go" href="#order">${t('orderLink')}</a></p>`) +
+    `<ol class="chapters${bought ? '' : ' locked'}" start="2" lang="${l}">${c.chapters.map((name, i) => `<li>${bought ? `<a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a>` : `<span>${name}</span>`}</li>`).join('')}</ol><p class="err" id="err" role="alert"></p>` +
+    (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
+};
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(isOpen(course) ? 'registerAll' : 'registerP')}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(isOpen(course) ? 'registerAll' : 'registerP', { price: PRICE })}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -119,7 +125,7 @@ const PAGES = {
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#order">${t('orderLink')}</a></p><p><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang])).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
@@ -160,7 +166,7 @@ function draw() {
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
-  if (view === 'order' && !orders) loadOrders();
+  if ((view === 'order' || view === 'books') && !orders && !auth.preview) loadOrders();
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
@@ -218,7 +224,7 @@ const SUBMIT = {
   async pay() {
     const { reads, learns } = pairOf(course);
     await auth.testOrder(reads, learns, paying.country, paying.method);
-    orders = null; paying = null; message = t('payDone'); go('order');
+    orders = await auth.myOrders(); paying = null; message = t('payDone'); go('books');
   },
   async 'new-password'() {
     const p = $('password').value; if (p.length < 8) return fail('short', 'password');

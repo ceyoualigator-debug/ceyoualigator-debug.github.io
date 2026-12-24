@@ -1,5 +1,5 @@
 // What a complete book costs and how a customer in each country would pay. For now the payment is only pretended.
-export const PRICE = '19.99 USD';
+export const PRICE = '19.99\u00a0USD';
 export const METHODS = { card: null, swish: 'Swish', klarna: 'Klarna', alipay: 'Alipay', wechat: 'WeChat Pay', apple: 'Apple Pay', google: 'Google Pay',
   ideal: 'iDEAL', bancontact: 'Bancontact', blik: 'BLIK', mobilepay: 'MobilePay', pix: 'Pix', upi: 'UPI', kakao: 'KakaoPay', naver: 'Naver Pay', konbini: 'Konbini' }; // the word for a card is in text.js
 export const CHINESE = { alipay: '支付宝', wechat: '微信支付' };
