@@ -4,7 +4,7 @@ import { METHODS } from './pay.js';
 import * as auth from './auth.js';
 
 const $ = id => document.getElementById(id);
-const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish' };
+const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish' };
 const names = new Intl.DisplayNames(['en'], { type: 'language' }), name = c => names.of(c);
 const course = c => COURSE[c] ?? 'Not chosen';
 const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never';

@@ -14,7 +14,6 @@ async function open() {
   try {
     let html = await auth.chapter(book, n);
     if (!html.includes('@font-face')) html = html.replace('</head>', '<link rel="stylesheet" href="fonts/literata.css"></head>'); // some chapters bring no font of their own
-    html = html.replace('Multilingual Spoken Words Corpus (MLCommons, CC BY 4.0)', '<a style="color:inherit" href="https://mlcommons.org/datasets/multilingual-spoken-words/" target="_blank" rel="noopener">Multilingual Spoken Words Corpus</a> (MLCommons, <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/deed.sv" target="_blank" rel="noopener">CC BY 4.0</a>)'); // the licence asks for these links
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     document.open(); document.write(html); document.close();
   } catch (x) {
@@ -25,6 +24,6 @@ async function open() {
 }
 if (!c?.chapters?.[n - 2]) location.replace('./#books');
 else if (!await auth.user()) {
-  try { localStorage.setItem('ll-course', book); } catch { /* private window */ } // the welcome page then knows which book this visitor wants
+  try { localStorage.setItem('ll-course', book); localStorage.setItem('ll-picked', book); } catch { /* private window */ } // the welcome page then knows which book this visitor wants
   location.replace('./#sign-in');
 } else open();

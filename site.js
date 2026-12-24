@@ -20,7 +20,7 @@ const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
 
 /* covers */
 for (const [id, c] of Object.entries(COURSES)) {
-  const word = c.kana ? `<ruby>${c.word}<rt lang="ja">${c.kana}</rt></ruby>` : c.word;
+  const word = c.above ? `<ruby>${c.word}<rt lang="${c.aboveLang}">${c.above}</rt></ruby>` : c.word;
   $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
     <div lang="${HTML_LANG[c.from]}"><p class="sample">${c.before}<button class="w" type="button" lang="${c.wordLang}">${word}</button>${c.after}</p>
     <p class="hint" aria-live="polite">${c.press}</p><button class="go" type="button">${c.go}</button></div></div>`);
@@ -28,7 +28,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   sound.preload = 'none'; sound.src = c.sound;
   w.addEventListener('click', () => {
     w.classList.add('on');
-    box.querySelector('.hint').innerHTML = `<img src="art/icon.svg" alt=""><span>${c.meaning}</span>`;
+    box.querySelector('.hint').innerHTML = `<img src="${c.icon}" alt=""><span>${c.meaning}</span>`;
     sound.currentTime = 0; sound.play().catch(() => {});
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
@@ -38,6 +38,7 @@ function start(id) { // a book that exists
   course = id; store.set('course', id);
   if (lang !== c.from && !store.get('lang')) lang = c.from; // from here on the site speaks the reader's language
   if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
+  else store.set('picked', id);
   go(me ? 'books' : 'register');
 }
 
@@ -74,7 +75,10 @@ $('pair').addEventListener('submit', async e => {
 });
 async function enter() { // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
-  const w = wished();
+  const picked = store.get('picked'), w = wished(); store.set('picked', '');
+  if (me && COURSES[picked] && picked !== me.course) { // the book chosen just before signing in wins over the one last read
+    course = me.course = picked; store.set('course', picked); auth.setCourse(picked).catch(() => {});
+  }
   if (!w) return go(course ? 'books' : 'choose');
   try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
   wishes = await auth.myRequests().catch(() => null); go('request');

@@ -10,7 +10,7 @@ export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 
 // `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).
 export const COURSES = {
   en: {
-    from: 'zh', word: 'key', wordLang: 'en', art: 'phone', sound: 'sound/key.mp3',
+    from: 'zh', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
     before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
     go: '开始学英语', book: '半夜的电话', chapter: 'https://ceyoualigator-debug.github.io/midnight-phone/',
@@ -18,12 +18,20 @@ export const COURSES = {
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
   },
   ja: {
-    from: 'sv', word: 'kagi', kana: 'かぎ', wordLang: 'ja-Latn', art: 'door', sound: 'sound/kagi.mp3',
+    from: 'sv', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
     title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
     before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
     go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'https://ceyoualigator-debug.github.io/fem-minuter-hemifran/',
     chapters: ['Våta fotspår', 'Fem minuter', 'Pappas rum', 'Mamma i luren', 'Pojken bredvid', 'Asken i muren', 'Priset', 'Mannen där ute', 'Öppna'],
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
+  },
+  zh: {
+    from: 'sv', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    title: 'Lär dig kinesiska', note: { zh: '中文，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Chinese, for Swedish speakers' },
+    before: 'Under lyktorna stod ett ', after: ' som ingen hade rört på tjugo år.', meaning: 'piano', press: 'Tryck på gāngqín och lyssna',
+    go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'https://ceyoualigator-debug.github.io/den-forsta-tonen/',
+    chapters: ['Sju lyktor', 'Pappas verkstad', 'Samma ton', 'Herr Wu', 'Kolonistugan', 'Bandet', 'Breven', 'Den trettonde', 'Tänd'],
+    line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
   },
 };
 
