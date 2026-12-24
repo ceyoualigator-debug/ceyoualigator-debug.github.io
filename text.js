@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '25'; // release.py writes the real one
+export const VERSION = '26'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -22,7 +22,7 @@ export function detect(wanted = navigator.languages ?? [navigator.language]) {
   return wanted.map(w => { const c = String(w).toLowerCase().split(/[-_]/)[0]; return old[c] ?? c; }).find(c => LANGUAGES.includes(c));
 }
 
-// One entry per language a reader can learn. `from` is the language the book is written in.
+// One entry per book. `from` is the language the book is written in, `learns` the language it teaches (the entry's own name if left out).
 // `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).
 export const COURSES = {
   en: {
@@ -48,6 +48,14 @@ export const COURSES = {
     go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'https://ceyoualigator-debug.github.io/den-forsta-tonen/',
     chapters: ['Sju lyktor', 'Pappas verkstad', 'Samma ton', 'Herr Wu', 'Kolonistugan', 'Bandet', 'Breven', 'Den trettonde', 'Tänd'],
     line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
+  },
+  'en-zh': {
+    from: 'en', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    title: 'Learn Chinese', note: { zh: '中文，写给说英语的人', sv: 'Kinesiska för dig som talar engelska', en: 'For English speakers' },
+    before: 'Someone had tuned the ', after: ' that nobody ever played.', meaning: 'piano', press: 'Press gāngqín and listen',
+    go: 'Start learning Chinese', book: 'The First Tone', chapter: 'https://ceyoualigator-debug.github.io/the-first-tone/',
+    chapters: ['Seven Lanterns', 'Dad’s Workshop', 'The Same Note', 'Mr Wu', 'The Garden Cottage', 'The Tape', 'The Letters', 'The Thirteenth', 'Light Up'],
+    line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
   },
 };
 

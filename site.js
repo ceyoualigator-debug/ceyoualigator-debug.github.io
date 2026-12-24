@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=25';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=25';
-import { CONTACT } from './config.js?v=25';
-import { VOICES, SPEECH } from './credits.js?v=25';
-import * as auth from './auth.js?v=25';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=26';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=26';
+import { CONTACT } from './config.js?v=26';
+import { VOICES, SPEECH } from './credits.js?v=26';
+import * as auth from './auth.js?v=26';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -34,6 +34,10 @@ for (const [id, c] of Object.entries(COURSES)) {
     sound.currentTime = 0; sound.play().catch(() => {});
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
+}
+function arrange() { // books written in the site's language come first
+  const own = id => COURSES[id].from === lang ? 0 : 1, want = Object.keys(COURSES).sort((a, b) => own(a) - own(b)).map(id => $('cover-' + id));
+  if (want.some((c, i) => c !== $('covers').children[i])) $('covers').append(...want);
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
@@ -182,7 +186,7 @@ function draw(moved) {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
-  drawMenus(); $('pair').hidden = view !== 'choose';
+  arrange(); drawMenus(); $('pair').hidden = view !== 'choose';
   $('footAbout').textContent = t('about');
   for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); n.textContent = COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = document.documentElement.dir; }
   const p = $('panel'); p.hidden = view === 'choose';
