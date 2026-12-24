@@ -149,7 +149,7 @@ function draw() {
   document.documentElement.lang = HTML_LANG[lang];
   document.body.dataset.view = view; document.body.dataset.course = course;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
-  $('ask').textContent = t('ask'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
+  $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
@@ -167,7 +167,7 @@ function show() {
   toRegister = want === 'register' && v === 'choose'; // she must pick a language before the form can open
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
   const change = () => { view = v; draw(); message = ''; if (moved) scrollTo(0, 0); };
-  if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(change).updateCallbackDone.then(focusPage);
+  if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const x = document.startViewTransition(change); x.ready.catch(() => {}); x.updateCallbackDone.then(focusPage); } // a quick second click skips the first animation
   else { change(); if (moved && !first) focusPage(); }
 }
 const focusPage = () => { if (view !== 'choose') $('panel').focus({ preventScroll: true }); };
