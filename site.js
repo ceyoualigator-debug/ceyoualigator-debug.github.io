@@ -1,6 +1,7 @@
 import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js';
 import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js';
 import { CONTACT } from './config.js';
+import { VOICES, SPEECH } from './credits.js';
 import * as auth from './auth.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +11,7 @@ const store = { // the choice of language and book is remembered on this device
   get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
   set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'request', 'order', 'pay'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay'];
 
 let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
 if (!T[lang]) lang = 'en';
@@ -128,6 +129,7 @@ const PAGES = {
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
   account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
+  about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
   privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? esc(CONTACT) : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
 };
 
@@ -152,7 +154,7 @@ function draw() {
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   drawMenus(); $('pair').hidden = view !== 'choose';
-  $('footPrivacy').textContent = t('privacy');
+  $('footAbout').textContent = t('about');
   for (const id in COURSES) $('cover-' + id).querySelector('.note').textContent = COURSES[id].note[lang];
   const p = $('panel'); p.hidden = view === 'choose';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
