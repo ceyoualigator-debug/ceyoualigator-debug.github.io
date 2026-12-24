@@ -4,6 +4,7 @@ import * as auth from './auth.js';
 
 const $ = id => document.getElementById(id);
 const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish' };
+const names = new Intl.DisplayNames(['en'], { type: 'language' }), name = c => names.of(c);
 const course = c => COURSE[c] ?? 'Not chosen';
 const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never';
 // Emails and languages come from visitors, so they are only ever set as text, never as HTML.
@@ -13,6 +14,10 @@ function draw(d) {
   const rows = [['Registered readers', d.total], ['New in the last 7 days', d.week], ['Signed in during the last 7 days', d.active],
     ['Have not entered their code', d.waiting], ...Object.keys(COURSE).map(c => ['Learning ' + COURSE[c], d.courses[c] ?? 0])];
   $('counts').replaceChildren(...rows.map(([name, n]) => { const box = el('div', ''); box.append(el('dt', name), el('dd', n)); return box; }));
+  $('requests').tBodies[0].replaceChildren(...d.requests.map(r => { const tr = el('tr', '');
+    tr.append(el('td', name(r.reads)), el('td', name(r.learns)), el('td', r.people), el('td', day(r.first)),
+      el('td', r.ready ? 'Ready ' + day(r.ready) : r.started ? 'Being made since ' + day(r.started) : 'Waiting')); return tr; }));
+  $('requests').hidden = !d.requests.length; $('noRequests').hidden = !!d.requests.length;
   $('latest').tBodies[0].replaceChildren(...d.latest.map(r => { const tr = el('tr', '');
     tr.append(el('td', r.email), el('td', course(r.course)), el('td', day(r.joined)), el('td', r.confirmed ? day(r.seen) : 'Code not entered')); return tr; }));
   $('latest').hidden = !d.latest.length; $('none').hidden = !!d.latest.length;

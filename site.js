@@ -1,19 +1,20 @@
-import { COURSES, T, HTML_LANG } from './text.js';
+import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js';
 import { CONTACT } from './config.js';
 import * as auth from './auth.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const memory = {}; // for private windows that refuse to store anything
 const store = { // the choice of language and book is remembered on this device
-  get(k) { try { return localStorage.getItem('ll-' + k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
+  get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
+  set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'request'];
 
 let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
 if (!T[lang]) lang = 'en';
 let course = COURSES[store.get('course')] ? store.get('course') : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false;
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
 
 /* covers */
@@ -29,12 +30,56 @@ for (const [id, c] of Object.entries(COURSES)) {
     box.querySelector('.hint').innerHTML = `<img src="art/icon.svg" alt=""><span>${c.meaning}</span>`;
     sound.currentTime = 0; sound.play().catch(() => {});
   });
-  box.querySelector('.go').addEventListener('click', async () => {
-    course = id; store.set('course', id);
-    if (lang !== c.from && !store.get('lang')) lang = c.from; // from here on the site speaks the reader's language
-    if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
-    go(me ? 'books' : 'register');
-  });
+  box.querySelector('.go').addEventListener('click', () => start(id));
+}
+function start(id) { // a book that exists
+  const c = COURSES[id]; wish(null);
+  course = id; store.set('course', id);
+  if (lang !== c.from && !store.get('lang')) lang = c.from; // from here on the site speaks the reader's language
+  if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
+  go(me ? 'books' : 'register');
+}
+
+/* the two menus: open the book, or have a free first chapter made */
+function wish(pair) { store.set('wish', pair ? pair.join('-') : ''); } // kept while the reader registers
+function wished() { const [reads, learns] = (store.get('wish') || '').split('-'); return LANGUAGES.includes(reads) && LANGUAGES.includes(learns) && reads !== learns ? { reads, learns } : null; }
+const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => d.of(c); };
+const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+const pairName = ({ reads, learns }) => { const n = names(); return capital(t('pair', { reads: n(reads), learns: n(learns) })); };
+const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
+function drawMenus() {
+  const n = names(), options = LANGUAGES.map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
+  for (const id of ['reads', 'learns']) {
+    const s = $(id), kept = s.value || (id === 'reads' ? lang : '');
+    s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = kept;
+  }
+  $('readsL').textContent = t('speak'); $('learnsL').textContent = t('learn'); drawPair();
+}
+function drawPair() {
+  const reads = $('reads').value, learns = $('learns').value, id = bookFor(reads, learns), ready = reads && learns && reads !== learns;
+  $('pairGo').hidden = !ready; $('pairGo').textContent = id ? COURSES[id].go : t('request'); $('pairGo').lang = id ? HTML_LANG[COURSES[id].from] : '';
+  $('pairNote').textContent = reads && reads === learns ? t('same') : ready && !id ? t('notYet') : '';
+}
+$('pair').addEventListener('change', drawPair);
+$('pair').addEventListener('submit', async e => {
+  e.preventDefault(); if ($('pairGo').hidden || busy) return;
+  const reads = $('reads').value, learns = $('learns').value, id = bookFor(reads, learns);
+  if (id) return start(id);
+  if (T[reads] && !store.get('lang')) lang = reads;
+  wish([reads, learns]);
+  if (!me) return go('register');
+  busy = true; try { await enter(); } finally { busy = false; }
+});
+async function enter() { // where a reader lands after signing in, or after a request
+  await signedIn(); pending = null;
+  const w = wished();
+  if (!w) return go(course ? 'books' : 'choose');
+  try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
+  wishes = await auth.myRequests().catch(() => null); go('request');
+}
+async function loadWishes() {
+  try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
+  if (view === 'request') draw();
 }
 
 /* pages */
@@ -43,7 +88,7 @@ const email = () => `<div class="field"><label for="email">${t('email')}</label>
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${t(isOpen(course) ? 'registerAll' : 'registerP')}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(isOpen(course) ? 'registerAll' : 'registerP')}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -55,7 +100,9 @@ const PAGES = {
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
     return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#">${t('other')}</a></p>`; },
-  account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p>
+  request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p><ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
+    `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
+  account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? esc(CONTACT) : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
 };
@@ -63,9 +110,10 @@ const PAGES = {
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
-  if (['books', 'account', 'new-password'].includes(v) && !me) return 'sign-in';
+  if (['books', 'account', 'new-password', 'request'].includes(v) && !me) return 'sign-in';
   if (['register', 'sign-in'].includes(v) && me) return 'books';
   if (v === 'code' && !pending?.type) return 'sign-in';
+  if (v === 'register' && wished()) return v;
   if (['register', 'books'].includes(v) && !course) return 'choose';
   return v;
 }
@@ -78,11 +126,13 @@ function draw() {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
+  drawMenus(); $('pair').hidden = view !== 'choose';
   $('footPrivacy').textContent = t('privacy');
   for (const id in COURSES) $('cover-' + id).querySelector('.note').textContent = COURSES[id].note[lang];
   const p = $('panel'); p.hidden = view === 'choose';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
+  if (view === 'request' && !wishes) loadWishes();
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
@@ -121,14 +171,15 @@ const SUBMIT = {
       await auth.resend(e, 'signup'); // registered but never confirmed: send a fresh code
       pending = { email: e, type: 'signup', sent: Date.now() }; return go('code');
     }
-    await signedIn(); pending = null; go(course ? 'books' : 'choose');
+    await enter();
   },
   async code() {
     const c = $('code').value.replace(/\s/g, '');
     if (!/^\d{6}$/.test(c)) return fail('code', 'code');
     const { type, email: e } = pending;
-    await auth.confirmCode(e, c, type); await signedIn(); pending = null;
-    go(type === 'recovery' ? 'new-password' : course ? 'books' : 'choose');
+    await auth.confirmCode(e, c, type);
+    if (type !== 'recovery') return enter();
+    await signedIn(); pending = null; go('new-password');
   },
   async forgot() {
     const e = $('email').value.trim();
@@ -143,11 +194,12 @@ const SUBMIT = {
 const DO = {
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
-  async out() { await auth.signOut(); me = null; go('choose'); },
+  async out() { await auth.signOut(); me = null; wishes = null; go('choose'); },
   async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
   keep() { $('sure').hidden = true; },
-  async delete() { await auth.deleteAccount(); me = null; message = t('deleted'); go('sign-in'); },
+  async delete() { await auth.deleteAccount(); me = null; wishes = null; message = t('deleted'); go('sign-in'); },
+  async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },
   back() { history.length > 1 ? history.back() : go('choose'); },
 };
 async function act(button, work) {
@@ -159,7 +211,7 @@ async function act(button, work) {
   finally { clearTimeout(slow); busy = false; if (button.isConnected && button.disabled && button.id !== 'resend') { button.disabled = false; button.textContent = label; } else if (button.isConnected && button.id === 'resend' && pending) tick(); }
 }
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back)$/.test(b.dataset.do) ? f(b) : act(b, f); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
 $('lang').addEventListener('change', e => { lang = e.target.value; store.set('lang', lang);
   const kept = [...$('panel').querySelectorAll('input')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });

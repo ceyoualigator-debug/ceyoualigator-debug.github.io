@@ -16,6 +16,12 @@
 <main>
   <h1 id="ask"></h1>
   <p id="first" role="status" hidden></p>
+  <form id="pair" novalidate>
+    <div><label for="reads" id="readsL"></label><select id="reads"></select></div>
+    <div><label for="learns" id="learnsL"></label><select id="learns"></select></div>
+    <button class="go" id="pairGo"></button>
+    <p id="pairNote" aria-live="polite"></p>
+  </form>
   <div id="covers">
     <section class="cover" id="cover-en" data-course="en">
 <svg viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax meet">

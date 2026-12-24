@@ -49,6 +49,24 @@ export async function newPassword(password) {
 export const setCourse = course => preview ? pretend(() => { fake.course = course; })
   : run(() => client.updateUser({ data: { course } }));
 export const signOut = () => preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' });
+async function rest(path, options) { // the data server, as the signed-in reader
+  const { data } = await client.getSession();
+  let r;
+  try {
+    r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options,
+      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token, 'content-type': 'application/json' } });
+  } catch { throw new Error('network'); }
+  const body = await r.json().catch(() => null); // empty when there is nothing to say
+  if (!r.ok) throw new Error(body?.message ?? 'other');
+  return body;
+}
+const call = (name, body = {}) => rest('rpc/' + name, { method: 'POST', body: JSON.stringify(body) });
+let wished = [];
+export const requestLanguage = (reads, learns) => preview ? pretend(() => { wished.push({ reads, learns }); }) : call('request_language', { p_reads: reads, p_learns: learns });
+export const myRequests = async () => preview ? wished : rest('language_requests?select=reads,learns&order=created_at');
+export const dropRequest = (reads, learns) => preview ? pretend(() => { wished = wished.filter(w => w.reads !== reads || w.learns !== learns); })
+  : rest(`language_requests?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
+export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
 export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to signed-in readers
   const { data } = await client.getSession();
   let r;
@@ -59,24 +77,8 @@ export async function chapter(book, n) { // the whole page of one chapter; the s
   } catch { throw new Error('network'); }
   throw new Error('other');
 }
-export async function adminOverview() { // refused by the server for everyone but the owner
-  const { data } = await client.getSession();
-  let r;
-  try {
-    r = await fetch(SUPABASE_URL + '/rest/v1/rpc/admin_overview', { method: 'POST',
-      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token, 'content-type': 'application/json' }, body: '{}' });
-    if (r.ok) return await r.json();
-  } catch { throw new Error('network'); }
-  throw new Error(r.status === 403 ? 'not_admin' : 'other');
-}
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
-  const { data } = await client.getSession();
-  let r;
-  try {
-    r = await fetch(SUPABASE_URL + '/rest/v1/rpc/delete_my_account', { method: 'POST',
-      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token, 'content-type': 'application/json' }, body: '{}' });
-  } catch { throw new Error('network'); }
-  if (!r.ok) throw new Error('other');
+  await call('delete_my_account');
   await client.signOut({ scope: 'local' });
 }
