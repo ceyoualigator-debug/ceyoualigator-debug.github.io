@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js';
-import { CONTACT } from './config.js';
-import { VOICES, SPEECH } from './credits.js';
-import * as auth from './auth.js';
+import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js?v=21';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=21';
+import { CONTACT } from './config.js?v=21';
+import { VOICES, SPEECH } from './credits.js?v=21';
+import * as auth from './auth.js?v=21';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -166,7 +166,7 @@ function draw() {
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
-  if ((view === 'order' || view === 'books') && !orders && !auth.preview) loadOrders();
+  if ((view === 'order' || view === 'books') && !orders) loadOrders();
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
@@ -262,3 +262,10 @@ addEventListener('hashchange', show);
 
 await signedIn();
 show();
+
+/* a saved copy of the page can be ten minutes old: if a newer version is out, load it, at most once in ten minutes and only before anything is typed */
+const VERSION = '21'; // release.py writes the real one
+if (VERSION !== 'dev' && view === 'choose') fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSION).then(v => {
+  if (!(Number(v) > Number(VERSION)) || view !== 'choose' || Date.now() - (sessionStorage.getItem('ll-reloaded') || 0) < 6e5) return;
+  sessionStorage.setItem('ll-reloaded', Date.now()); location.reload();
+}).catch(() => {}); // private window or no network: keep this page
