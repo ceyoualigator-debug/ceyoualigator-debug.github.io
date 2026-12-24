@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '26'; // release.py writes the real one
+export const VERSION = '27'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -56,6 +56,14 @@ export const COURSES = {
     go: 'Start learning Chinese', book: 'The First Tone', chapter: 'https://ceyoualigator-debug.github.io/the-first-tone/',
     chapters: ['Seven Lanterns', 'Dad’s Workshop', 'The Same Note', 'Mr Wu', 'The Garden Cottage', 'The Tape', 'The Letters', 'The Thirteenth', 'Light Up'],
     line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
+  },
+  'en-ja': {
+    from: 'en', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
+    title: 'Learn Japanese', note: { zh: '日语，写给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'For English speakers' },
+    before: 'Dad left his ', after: ' at home, twenty years ago.', meaning: 'key', press: 'Press kagi and listen',
+    go: 'Start learning Japanese', book: 'Five Minutes from Home', chapter: 'https://ceyoualigator-debug.github.io/five-minutes-from-home/',
+    chapters: ['Wet Footprints', 'Five Minutes', 'Dad’s Room', 'Mum on the Line', 'The Boy Next Door', 'The Tin in the Wall', 'The Price', 'The Man Outside', 'Open'],
+    line: 'Dad has been missing for twenty years. Tonight at twelve, he rings.',
   },
 };
 

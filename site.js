@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=26';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=26';
-import { CONTACT } from './config.js?v=26';
-import { VOICES, SPEECH } from './credits.js?v=26';
-import * as auth from './auth.js?v=26';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=27';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=27';
+import { CONTACT } from './config.js?v=27';
+import { VOICES, SPEECH } from './credits.js?v=27';
+import * as auth from './auth.js?v=27';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -35,8 +35,8 @@ for (const [id, c] of Object.entries(COURSES)) {
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
-function arrange() { // books written in the site's language come first
-  const own = id => COURSES[id].from === lang ? 0 : 1, want = Object.keys(COURSES).sort((a, b) => own(a) - own(b)).map(id => $('cover-' + id));
+function arrange() { // books written in the visitor's language come first, then those in English, then the rest
+  const place = id => [lang, 'en'].indexOf(COURSES[id].from) + 1 || 3, want = Object.keys(COURSES).sort((a, b) => place(a) - place(b)).map(id => $('cover-' + id));
   if (want.some((c, i) => c !== $('covers').children[i])) $('covers').append(...want);
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
