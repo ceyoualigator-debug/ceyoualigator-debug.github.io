@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=22';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=22';
-import { CONTACT } from './config.js?v=22';
-import { VOICES, SPEECH } from './credits.js?v=22';
-import * as auth from './auth.js?v=22';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=23';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=23';
+import { CONTACT } from './config.js?v=23';
+import { VOICES, SPEECH } from './credits.js?v=23';
+import * as auth from './auth.js?v=23';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -95,7 +95,7 @@ const orderLang = () => COURSES.en.note[lang] ? HTML_LANG[lang] : 'en'; // the t
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
 const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? { zh: 'CN', sv: 'SE', en: 'US' }[lang], method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
-const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
+const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="ltr">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
 async function loadOrders() {
   try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
   if (view === 'order' || view === 'books') draw();
@@ -128,7 +128,7 @@ const PAGES = {
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}"><bdi dir="ltr">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="ltr">${c.line}</bdi></p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
