@@ -1,5 +1,6 @@
 // The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
 import { T } from './text.js';
+import { METHODS } from './pay.js';
 import * as auth from './auth.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +11,9 @@ const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month
 // Emails and languages come from visitors, so they are only ever set as text, never as HTML.
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-function draw(d) {
+const place = new Intl.DisplayNames(['en'], { type: 'region' });
+
+function draw(d, orders) {
   const rows = [['Registered readers', d.total], ['New in the last 7 days', d.week], ['Signed in during the last 7 days', d.active],
     ['Have not entered their code', d.waiting], ...Object.keys(COURSE).map(c => ['Learning ' + COURSE[c], d.courses[c] ?? 0])];
   $('counts').replaceChildren(...rows.map(([name, n]) => { const box = el('div', ''); box.append(el('dt', name), el('dd', n)); return box; }));
@@ -18,6 +21,9 @@ function draw(d) {
     tr.append(el('td', name(r.reads)), el('td', name(r.learns)), el('td', r.people), el('td', day(r.first)),
       el('td', r.ready ? 'Ready ' + day(r.ready) : r.started ? 'Being made since ' + day(r.started) : 'Waiting')); return tr; }));
   $('requests').hidden = !d.requests.length; $('noRequests').hidden = !!d.requests.length;
+  $('orders').tBodies[0].replaceChildren(...orders.map(o => { const tr = el('tr', '');
+    tr.append(el('td', o.email), el('td', `${name(o.learns)} from ${name(o.reads)}`), el('td', (o.usd_cents / 100).toFixed(2) + ' USD'), el('td', place.of(o.country)), el('td', METHODS[o.method] ?? 'Card'), el('td', day(o.at))); return tr; }));
+  $('orders').hidden = !orders.length; $('noOrders').hidden = !!orders.length;
   $('latest').tBodies[0].replaceChildren(...d.latest.map(r => { const tr = el('tr', '');
     tr.append(el('td', r.email), el('td', course(r.course)), el('td', day(r.joined)), el('td', r.confirmed ? day(r.seen) : 'Code not entered')); return tr; }));
   $('latest').hidden = !d.latest.length; $('none').hidden = !!d.latest.length;
@@ -28,7 +34,7 @@ async function show() {
   $('sign').hidden = !!me; $('tools').hidden = !me;
   if (!me) return;
   $('state').textContent = 'One moment…';
-  try { draw(await auth.adminOverview()); $('state').textContent = ''; $('data').hidden = false; }
+  try { draw(...await Promise.all([auth.adminOverview(), auth.adminOrders()])); $('state').textContent = ''; $('data').hidden = false; }
   catch (x) { $('state').textContent = x.message === 'not_admin' ? `${me.email} can't open this page. Sign out, then sign in with the admin account.` : T.en.err[x.message] || T.en.err.other; }
 }
 $('sign').addEventListener('submit', async e => {

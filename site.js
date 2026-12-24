@@ -1,4 +1,5 @@
 import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js';
 import { CONTACT } from './config.js';
 import * as auth from './auth.js';
 
@@ -9,12 +10,12 @@ const store = { // the choice of language and book is remembered on this device
   get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
   set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'request'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'request', 'order', 'pay'];
 
 let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
 if (!T[lang]) lang = 'en';
 let course = COURSES[store.get('course')] ? store.get('course') : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null;
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null, orders = null, paying = null;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
 
 /* covers */
@@ -45,7 +46,8 @@ function wish(pair) { store.set('wish', pair ? pair.join('-') : ''); } // kept w
 function wished() { const [reads, learns] = (store.get('wish') || '').split('-'); return LANGUAGES.includes(reads) && LANGUAGES.includes(learns) && reads !== learns ? { reads, learns } : null; }
 const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => d.of(c); };
 const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
-const pairName = ({ reads, learns }) => { const n = names(); return capital(t('pair', { reads: n(reads), learns: n(learns) })); };
+const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
+  return capital(t('pair', { reads: n(reads), learns: n(learns) })); };
 const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
 function drawMenus() {
   const n = names(), options = LANGUAGES.map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
@@ -77,6 +79,19 @@ async function enter() { // where a reader lands after signing in, or after a re
   try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
   wishes = await auth.myRequests().catch(() => null); go('request');
 }
+
+/* ordering a complete book: a rehearsal, no money moves */
+const pairOf = id => ({ reads: COURSES[id].from, learns: COURSES[id].learns ?? id });
+const ordered = () => { const b = pairOf(course); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
+const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
+const countryName = c => new Intl.DisplayNames([HTML_LANG[lang]], { type: 'region' }).of(c);
+const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? { zh: 'CN', sv: 'SE', en: 'US' }[lang], method: '' };
+const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
+const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
+async function loadOrders() {
+  try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
+  if (view === 'order') draw();
+}
 async function loadWishes() {
   try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
   if (view === 'request') draw();
@@ -99,7 +114,12 @@ const PAGES = {
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#order">${t('orderLink')}</a></p><p><a href="#">${t('other')}</a></p>`; },
+  order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
+    `<p>${t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${t('orderDrop')}</button></p>`
+    : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang])).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
+    + `<p class="also"><a href="#books">${t('back')}</a></p>`,
+  pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
   request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p><ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
   account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
@@ -110,11 +130,12 @@ const PAGES = {
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
-  if (['books', 'account', 'new-password', 'request'].includes(v) && !me) return 'sign-in';
+  if (['books', 'account', 'new-password', 'request', 'order', 'pay'].includes(v) && !me) return 'sign-in';
   if (['register', 'sign-in'].includes(v) && me) return 'books';
   if (v === 'code' && !pending?.type) return 'sign-in';
   if (v === 'register' && wished()) return v;
-  if (['register', 'books'].includes(v) && !course) return 'choose';
+  if (['register', 'books', 'order', 'pay'].includes(v) && !course) return 'choose';
+  if (v === 'pay' && !paying?.method) return 'order';
   return v;
 }
 function draw() {
@@ -133,6 +154,7 @@ function draw() {
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
+  if (view === 'order' && !orders) loadOrders();
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
@@ -186,6 +208,12 @@ const SUBMIT = {
     if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     await auth.sendReset(e); pending = { email: e, type: 'recovery', sent: Date.now() }; go('code');
   },
+  async order() { paying.method = document.querySelector('[name=way]:checked').value; go('pay'); },
+  async pay() {
+    const { reads, learns } = pairOf(course);
+    await auth.testOrder(reads, learns, paying.country, paying.method);
+    orders = null; paying = null; message = t('payDone'); go('order');
+  },
   async 'new-password'() {
     const p = $('password').value; if (p.length < 8) return fail('short', 'password');
     await auth.newPassword(p); message = t('saved'); go(course ? 'books' : 'account');
@@ -194,12 +222,14 @@ const SUBMIT = {
 const DO = {
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
-  async out() { await auth.signOut(); me = null; wishes = null; go('choose'); },
+  async out() { await auth.signOut(); me = null; wishes = orders = paying = null; go('choose'); },
   async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
   keep() { $('sure').hidden = true; },
-  async delete() { await auth.deleteAccount(); me = null; wishes = null; message = t('deleted'); go('sign-in'); },
+  async delete() { await auth.deleteAccount(); me = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
   async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },
+  async unorder() { const { reads, learns } = pairOf(course); await auth.dropTestOrder(reads, learns); orders = null; draw(); },
+  unpaid() { paying.method = ''; message = t('payStopped'); go('order'); },
   back() { history.length > 1 ? history.back() : go('choose'); },
 };
 async function act(button, work) {
@@ -211,9 +241,10 @@ async function act(button, work) {
   finally { clearTimeout(slow); busy = false; if (button.isConnected && button.disabled && button.id !== 'resend') { button.disabled = false; button.textContent = label; } else if (button.isConnected && button.id === 'resend' && pending) tick(); }
 }
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
+$('panel').addEventListener('change', e => { if (e.target.id === 'country') { paying.country = e.target.value; paying.method = ''; $('ways').innerHTML = drawMethods(); } else if (e.target.name === 'way') paying.method = e.target.value; });
 $('lang').addEventListener('change', e => { lang = e.target.value; store.set('lang', lang);
-  const kept = [...$('panel').querySelectorAll('input')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
+  const kept = [...$('panel').querySelectorAll('input:not([type=radio])')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
 addEventListener('hashchange', show);
 

@@ -66,6 +66,12 @@ export const requestLanguage = (reads, learns) => preview ? pretend(() => { wish
 export const myRequests = async () => preview ? wished : rest('language_requests?select=reads,learns&order=created_at');
 export const dropRequest = (reads, learns) => preview ? pretend(() => { wished = wished.filter(w => w.reads !== reads || w.learns !== learns); })
   : rest(`language_requests?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
+let tried = [];
+export const testOrder = (reads, learns, country, method) => preview ? pretend(() => { tried.push({ reads, learns, country, method }); }) : rest('test_orders', { method: 'POST', body: JSON.stringify({ reads, learns, country, method }) });
+export const myOrders = async () => preview ? tried : rest('test_orders?select=reads,learns,country,method');
+export const dropTestOrder = (reads, learns) => preview ? pretend(() => { tried = tried.filter(o => o.reads !== reads || o.learns !== learns); })
+  : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
+export const adminOrders = () => call('admin_orders');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
 export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to signed-in readers
   const { data } = await client.getSession();
