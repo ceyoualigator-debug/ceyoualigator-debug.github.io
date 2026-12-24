@@ -22,6 +22,7 @@ export const COURSES = {
     title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
     before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
     go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'https://ceyoualigator-debug.github.io/fem-minuter-hemifran/',
+    chapters: ['Våta fotspår', 'Fem minuter', 'Pappas rum', 'Mamma i luren', 'Pojken bredvid', 'Asken i muren', 'Priset', 'Mannen där ute', 'Öppna'],
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
   },
 };

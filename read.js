@@ -12,7 +12,8 @@ document.documentElement.lang = HTML_LANG[lang] ?? 'en';
 async function open() {
   state.textContent = t.wait;
   try {
-    const html = await auth.chapter(book, n);
+    let html = await auth.chapter(book, n);
+    if (!html.includes('@font-face')) html = html.replace('</head>', '<link rel="stylesheet" href="fonts/literata.css"></head>'); // some chapters bring no font of their own
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     document.open(); document.write(html); document.close();
   } catch (x) {
@@ -22,5 +23,7 @@ async function open() {
   }
 }
 if (!c?.chapters?.[n - 2]) location.replace('./#books');
-else if (!await auth.user()) location.replace('./#sign-in');
-else open();
+else if (!await auth.user()) {
+  try { localStorage.setItem('ll-course', book); } catch { /* private window */ } // the welcome page then knows which book this visitor wants
+  location.replace('./#sign-in');
+} else open();
