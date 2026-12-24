@@ -1,10 +1,26 @@
 // Every word on the site, in the three languages of the menu.
-export const LANGS = { zh: '中文', sv: 'Svenska', en: 'English' };
-export const HTML_LANG = { zh: 'zh-CN', sv: 'sv', en: 'en' };
+export const VERSION = '22'; // release.py writes the real one
+export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
 // For a pair without a book in COURSES we make a free first chapter.
 export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'th', 'tr', 'uk', 'ur', 'vi', 'zh'];
+export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh: 'zh-CN', no: 'nb' };
+
+// The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
+// What a lang file lacks (the test order) is shown in English.
+export async function load(lang) {
+  if (T[lang]) return true;
+  try {
+    const r = await fetch(`lang/${lang}.json?v=${VERSION}`); if (!r.ok) return false;
+    T[lang] = { ...T.en, pair: '', ...await r.json() }; return true;
+  } catch { return false; }
+}
+// The first language in the visitor's browser settings that the site speaks.
+export function detect(wanted = navigator.languages ?? [navigator.language]) {
+  const old = { nb: 'no', nn: 'no', iw: 'he', in: 'id' };
+  return wanted.map(w => { const c = String(w).toLowerCase().split(/[-_]/)[0]; return old[c] ?? c; }).find(c => LANGUAGES.includes(c));
+}
 
 // One entry per language a reader can learn. `from` is the language the book is written in.
 // `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).

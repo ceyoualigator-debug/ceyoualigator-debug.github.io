@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG } from './text.js?v=21';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=21';
-import { CONTACT } from './config.js?v=21';
-import { VOICES, SPEECH } from './credits.js?v=21';
-import * as auth from './auth.js?v=21';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=22';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=22';
+import { CONTACT } from './config.js?v=22';
+import { VOICES, SPEECH } from './credits.js?v=22';
+import * as auth from './auth.js?v=22';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -13,16 +13,17 @@ const store = { // the choice of language and book is remembered on this device
 };
 const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay'];
 
-let lang = store.get('lang') || (/^(zh|sv)/.exec(navigator.language)?.[0] ?? 'en');
-if (!T[lang]) lang = 'en';
+let lang = 'en';
+async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; } // stays with the old language if the new one can't be fetched
+await speak(store.get('lang') || detect());
 let course = COURSES[store.get('course')] ? store.get('course') : '';
 let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null, orders = null, paying = null;
-const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => esc(v[n]));
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
 
 /* covers */
 for (const [id, c] of Object.entries(COURSES)) {
   const word = c.above ? `<ruby>${c.word}<rt lang="${c.aboveLang}">${c.above}</rt></ruby>` : c.word;
-  $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
+  $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words" dir="ltr"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
     <div lang="${HTML_LANG[c.from]}"><p class="sample">${c.before}<button class="w" type="button" lang="${c.wordLang}">${word}</button>${c.after}</p>
     <p class="hint" aria-live="polite">${c.press}</p><button class="go" type="button">${c.go}</button></div></div>`);
   const box = $('cover-' + id), w = box.querySelector('.w'), sound = new Audio();
@@ -34,10 +35,10 @@ for (const [id, c] of Object.entries(COURSES)) {
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
-function start(id) { // a book that exists
+async function start(id) { // a book that exists
   const c = COURSES[id]; wish(null);
   course = id; store.set('course', id);
-  if (lang !== c.from && !store.get('lang')) lang = c.from; // from here on the site speaks the reader's language
+  if (!store.get('lang') && !detect()) await speak(c.from); // a browser language the site doesn't speak: use the book's
   if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
   else store.set('picked', id);
   go(me ? 'books' : 'register');
@@ -49,7 +50,7 @@ function wished() { const [reads, learns] = (store.get('wish') || '').split('-')
 const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => d.of(c); };
 const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
-  return capital(t('pair', { reads: n(reads), learns: n(learns) })); };
+  return T[lang].pair ? capital(t('pair', { reads: n(reads), learns: n(learns) })) : `${t('speak')}: ${n(reads)}. ${t('learn')}: ${n(learns)}.`; };
 const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
 function drawMenus() {
   const n = names(), options = LANGUAGES.map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
@@ -64,12 +65,13 @@ function drawPair() {
   $('pairGo').hidden = !ready; $('pairGo').textContent = id ? COURSES[id].go : t('request'); $('pairGo').lang = id ? HTML_LANG[COURSES[id].from] : '';
   $('pairNote').textContent = reads && reads === learns ? t('same') : ready && !id ? t('notYet') : '';
 }
+$('lang').replaceChildren(...LANGUAGES.map(c => new Option(capital(new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c)), c)).sort((a, b) => a.text.localeCompare(b.text)));
 $('pair').addEventListener('change', drawPair);
 $('pair').addEventListener('submit', async e => {
   e.preventDefault(); if ($('pairGo').hidden || busy) return;
   const reads = $('reads').value, learns = $('learns').value, id = bookFor(reads, learns);
   if (id) return start(id);
-  if (T[reads] && !store.get('lang')) lang = reads;
+  if (!store.get('lang')) await speak(reads);
   wish([reads, learns]);
   if (!me) return go('register');
   busy = true; try { await enter(); } finally { busy = false; }
@@ -89,7 +91,8 @@ async function enter() { // where a reader lands after signing in, or after a re
 const pairOf = id => ({ reads: COURSES[id].from, learns: COURSES[id].learns ?? id });
 const ordered = () => { const b = pairOf(course); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
 const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
-const countryName = c => new Intl.DisplayNames([HTML_LANG[lang]], { type: 'region' }).of(c);
+const orderLang = () => COURSES.en.note[lang] ? HTML_LANG[lang] : 'en'; // the test order exists in Chinese, Swedish and English only
+const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
 const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? { zh: 'CN', sv: 'SE', en: 'US' }[lang], method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
@@ -104,13 +107,13 @@ async function loadWishes() {
 
 /* pages */
 const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 10 are on the server
-const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
-const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
+const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
+const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
 const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, otherwise only their titles and the price
   const bought = ordered();
   return (bought || !orders ? '' : `<p class="buy">${t('costs', { price: PRICE })}</p><p><a class="go" href="#order">${t('orderLink')}</a></p>`) +
-    `<ol class="chapters${bought ? '' : ' locked'}" start="2" lang="${l}">${c.chapters.map((name, i) => `<li>${bought ? `<a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a>` : `<span>${name}</span>`}</li>`).join('')}</ol><p class="err" id="err" role="alert"></p>` +
+    `<ol class="chapters${bought ? '' : ' locked'}" start="2" lang="${l}" dir="ltr">${c.chapters.map((name, i) => `<li>${bought ? `<a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a>` : `<span>${name}</span>`}</li>`).join('')}</ol><p class="err" id="err" role="alert"></p>` +
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
 const PAGES = {
@@ -120,7 +123,7 @@ const PAGES = {
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
     `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="#register">${t('register')}</a></p>`,
   code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
-    form(`<div class="field"><label for="code">${t('code')}</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
+    form(`<div class="field"><label for="code">${t('code')}</label><input id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
     `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
@@ -128,7 +131,7 @@ const PAGES = {
     return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${t('orderDrop')}</button></p>`
-    : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang])).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
+    : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
     + `<p class="also"><a href="#books">${t('back')}</a></p>`,
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
   request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p><ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
@@ -152,7 +155,7 @@ function allowed(v) { // which page a visitor may see right now
 }
 function draw() {
   const L = COURSES[course]?.from;
-  document.documentElement.lang = HTML_LANG[lang];
+  document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   document.body.dataset.view = view; document.body.dataset.course = course;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
   $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
@@ -161,8 +164,9 @@ function draw() {
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   drawMenus(); $('pair').hidden = view !== 'choose';
   $('footAbout').textContent = t('about');
-  for (const id in COURSES) $('cover-' + id).querySelector('.note').textContent = COURSES[id].note[lang];
+  for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); n.textContent = COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = document.documentElement.dir; }
   const p = $('panel'); p.hidden = view === 'choose';
+  const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
@@ -255,7 +259,7 @@ async function act(button, work) {
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
 $('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
 $('panel').addEventListener('change', e => { if (e.target.id === 'country') { paying.country = e.target.value; paying.method = ''; $('ways').innerHTML = drawMethods(); } else if (e.target.name === 'way') paying.method = e.target.value; });
-$('lang').addEventListener('change', e => { lang = e.target.value; store.set('lang', lang);
+$('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('lang', lang);
   const kept = [...$('panel').querySelectorAll('input:not([type=radio])')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
 addEventListener('hashchange', show);
@@ -264,7 +268,6 @@ await signedIn();
 show();
 
 /* a saved copy of the page can be ten minutes old: if a newer version is out, load it, at most once in ten minutes and only before anything is typed */
-const VERSION = '21'; // release.py writes the real one
 if (VERSION !== 'dev' && view === 'choose') fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSION).then(v => {
   if (!(Number(v) > Number(VERSION)) || view !== 'choose' || Date.now() - (sessionStorage.getItem('ll-reloaded') || 0) < 6e5) return;
   sessionStorage.setItem('ll-reloaded', Date.now()); location.reload();
