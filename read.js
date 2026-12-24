@@ -1,0 +1,26 @@
+// Opens one chapter for a signed-in reader: read.html?book=en&chapter=2
+// The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
+import { COURSES, T, HTML_LANG } from './text.js';
+import * as auth from './auth.js';
+
+const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
+let lang = c?.from ?? 'en';
+try { lang = localStorage.getItem('ll-lang') || lang; } catch { /* private window */ }
+const t = T[lang] ?? T.en, state = document.getElementById('state');
+document.documentElement.lang = HTML_LANG[lang] ?? 'en';
+
+async function open() {
+  state.textContent = t.wait;
+  try {
+    const html = await auth.chapter(book, n);
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+    document.open(); document.write(html); document.close();
+  } catch (x) {
+    state.textContent = (t.err[x.message] || t.err.other) + ' ';
+    const b = Object.assign(document.createElement('button'), { className: 'plain', type: 'button', textContent: t.again });
+    b.addEventListener('click', open); state.append(b);
+  }
+}
+if (!c?.chapters?.[n - 2]) location.replace('./#books');
+else if (!await auth.user()) location.replace('./#sign-in');
+else open();

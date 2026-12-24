@@ -49,6 +49,16 @@ export async function newPassword(password) {
 export const setCourse = course => preview ? pretend(() => { fake.course = course; })
   : run(() => client.updateUser({ data: { course } }));
 export const signOut = () => preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' });
+export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to signed-in readers
+  const { data } = await client.getSession();
+  let r;
+  try {
+    r = await fetch(`${SUPABASE_URL}/storage/v1/object/authenticated/chapters/${book}/${n}.html`,
+      { headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token } });
+    if (r.ok) return await r.text();
+  } catch { throw new Error('network'); }
+  throw new Error('other');
+}
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   const { data } = await client.getSession();

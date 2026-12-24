@@ -3,12 +3,14 @@ export const LANGS = { zh: '中文', sv: 'Svenska', en: 'English' };
 export const HTML_LANG = { zh: 'zh-CN', sv: 'sv', en: 'en' };
 
 // One entry per language a reader can learn. `from` is the language the book is written in.
+// `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).
 export const COURSES = {
   en: {
     from: 'zh', word: 'key', wordLang: 'en', art: 'phone', sound: 'sound/key.mp3',
     title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
     before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
     go: '开始学英语', book: '半夜的电话', chapter: 'https://ceyoualigator-debug.github.io/midnight-phone/',
+    chapters: ['湿脚印', '五分钟', '二十本日记', '陈静', '隔壁的男孩', '墙里的信', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
   },
   ja: {
@@ -24,7 +26,7 @@ export const T = {
   zh: {
     ask: '你想学哪种语言？', signIn: '登录', signOut: '退出登录', account: '账号', books: '我的书', menu: '网站语言', other: '换一种语言',
     preview: '这是预览版：不会真的注册账号，填写的内容不会发送，也不会保存。', previewCode: '预览版不发邮件，随便填六个数字就行。',
-    registerT: '注册', registerP: '有了账号，在你的每一部手机和电脑上，网站都记得你在读哪本书。', email: '邮箱', password: '密码', newPassword: '新密码', rule: '至少 8 个字符',
+    registerT: '注册', registerP: '有了账号，在你的每一部手机和电脑上，网站都记得你在读哪本书。', registerAll: '注册以后，可以读第二章到第十章。', again: '再试一次', email: '邮箱', password: '密码', newPassword: '新密码', rule: '至少 8 个字符',
     show: '显示', hide: '隐藏', agree: '我同意按照隐私说明，把我的邮箱保存在瑞典。', readPrivacy: '阅读隐私说明', register: '注册', have: '已经有账号了？', none: '还没有账号？',
     signInT: '登录', forgot: '忘记密码？',
     codeT: '输入验证码', codeP: '我们给 {email} 发了一封邮件，里面有六位数字的验证码。', code: '验证码', confirm: '确认', resend: '重新发送', resendIn: '{s} 秒后可以重新发送', resent: '新的验证码已发送。',
@@ -39,7 +41,7 @@ export const T = {
   sv: {
     ask: 'Vilket språk vill du lära dig?', signIn: 'Logga in', signOut: 'Logga ut', account: 'Konto', books: 'Min bok', menu: 'Sidans språk', other: 'Välj ett annat språk',
     preview: 'Det här är en förhandsvisning. Inget konto skapas, och det du skriver skickas eller sparas inte.', previewCode: 'Förhandsvisningen skickar ingen e-post. Skriv sex valfria siffror.',
-    registerT: 'Skapa konto', registerP: 'Med ett konto minns sidan vilken bok du läser, på alla dina telefoner och datorer.', email: 'E-post', password: 'Lösenord', newPassword: 'Nytt lösenord', rule: 'Minst 8 tecken',
+    registerT: 'Skapa konto', registerP: 'Med ett konto minns sidan vilken bok du läser, på alla dina telefoner och datorer.', registerAll: 'Med ett konto kan du läsa kapitel 2 till 10.', again: 'Försök igen', email: 'E-post', password: 'Lösenord', newPassword: 'Nytt lösenord', rule: 'Minst 8 tecken',
     show: 'Visa', hide: 'Dölj', agree: 'Jag godkänner att min e-postadress sparas i Sverige enligt integritetstexten.', readPrivacy: 'Läs integritetstexten', register: 'Skapa konto', have: 'Har du redan ett konto?', none: 'Har du inget konto?',
     signInT: 'Logga in', forgot: 'Glömt lösenordet?',
     codeT: 'Skriv in koden', codeP: 'Vi har skickat ett mejl till {email} med en kod på sex siffror.', code: 'Kod', confirm: 'Bekräfta', resend: 'Skicka en ny kod', resendIn: 'Du kan skicka en ny kod om {s} s', resent: 'En ny kod är skickad.',
@@ -54,7 +56,7 @@ export const T = {
   en: {
     ask: 'Which language do you want to learn?', signIn: 'Sign in', signOut: 'Sign out', account: 'Account', books: 'My book', menu: 'Site language', other: 'Choose another language',
     preview: 'This is a preview. No account is created, and what you type is not sent or saved.', previewCode: 'The preview sends no email. Type any six digits.',
-    registerT: 'Register', registerP: 'With an account the site remembers which book you are reading, on every phone and computer you use.', email: 'Email', password: 'Password', newPassword: 'New password', rule: 'At least 8 characters',
+    registerT: 'Register', registerP: 'With an account the site remembers which book you are reading, on every phone and computer you use.', registerAll: 'With an account you can read chapters 2 to 10.', again: 'Try again', email: 'Email', password: 'Password', newPassword: 'New password', rule: 'At least 8 characters',
     show: 'Show', hide: 'Hide', agree: 'I agree that my email address is kept in Sweden as the privacy text says.', readPrivacy: 'Read the privacy text', register: 'Register', have: 'Already have an account?', none: 'No account yet?',
     signInT: 'Sign in', forgot: 'Forgot your password?',
     codeT: 'Enter the code', codeP: 'We sent an email to {email} with a six-digit code.', code: 'Code', confirm: 'Confirm', resend: 'Send a new code', resendIn: 'You can send a new code in {s} s', resent: 'A new code is on its way.',

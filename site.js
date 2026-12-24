@@ -38,11 +38,12 @@ for (const [id, c] of Object.entries(COURSES)) {
 }
 
 /* pages */
+const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 10 are on the server
 const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${t('registerP')}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${t(isOpen(course) ? 'registerAll' : 'registerP')}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -53,7 +54,7 @@ const PAGES = {
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p><p class="small">${t('rest')}</p><p class="also"><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#">${t('other')}</a></p>`; },
   account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? esc(CONTACT) : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
