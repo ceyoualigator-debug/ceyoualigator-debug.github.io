@@ -1,7 +1,8 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=28';
-import * as auth from './auth.js?v=28';
+import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=29';
+import * as auth from './auth.js?v=29';
+import { withHome } from './home-link.js?v=29';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -15,6 +16,7 @@ async function open() {
   try {
     let html = await auth.chapter(book, n);
     if (!html.includes('@font-face')) html = html.replace('</head>', '<link rel="stylesheet" href="fonts/literata.css"></head>'); // some chapters bring no font of their own
+    html = withHome(html, './', c.home);
     await Promise.race([auth.setPlace(book, n).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // the place in this book; a slow answer must not hold up the reading
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     document.open(); document.write(html); document.close();

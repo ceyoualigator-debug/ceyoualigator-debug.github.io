@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '28'; // release.py writes the real one
+export const VERSION = '29'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -22,11 +22,11 @@ export function detect(wanted = navigator.languages ?? [navigator.language]) {
   return wanted.map(w => { const c = String(w).toLowerCase().split(/[-_]/)[0]; return old[c] ?? c; }).find(c => LANGUAGES.includes(c));
 }
 
-// One entry per book. `from` is the language the book is written in, `learns` the language it teaches (the entry's own name if left out).
+// One entry per book. `home` is the word on the link back to the front page. `from` is the language the book is written in, `learns` the language it teaches (the entry's own name if left out).
 // `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).
 export const COURSES = {
   en: {
-    from: 'zh', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    from: 'zh', home: '首页', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
     before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
     go: '开始学英语', book: '半夜的电话', chapter: 'https://ceyoualigator-debug.github.io/midnight-phone/',
@@ -34,7 +34,7 @@ export const COURSES = {
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
   },
   ja: {
-    from: 'sv', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
+    from: 'sv', home: 'Startsidan', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
     title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
     before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
     go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'https://ceyoualigator-debug.github.io/fem-minuter-hemifran/',
@@ -42,7 +42,7 @@ export const COURSES = {
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
   },
   zh: {
-    from: 'sv', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    from: 'sv', home: 'Startsidan', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
     title: 'Lär dig kinesiska', note: { zh: '中文，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Chinese, for Swedish speakers' },
     before: 'Under lyktorna stod ett ', after: ' som ingen hade rört på tjugo år.', meaning: 'piano', press: 'Tryck på gāngqín och lyssna',
     go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'https://ceyoualigator-debug.github.io/den-forsta-tonen/',
@@ -50,7 +50,7 @@ export const COURSES = {
     line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
   },
   'en-zh': {
-    from: 'en', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    from: 'en', home: 'Home', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
     title: 'Learn Chinese', note: { zh: '中文，写给说英语的人', sv: 'Kinesiska för dig som talar engelska', en: 'For English speakers' },
     before: 'Someone had tuned the ', after: ' that nobody ever played.', meaning: 'piano', press: 'Press gāngqín and listen',
     go: 'Start learning Chinese', book: 'The First Tone', chapter: 'https://ceyoualigator-debug.github.io/the-first-tone/',
@@ -58,7 +58,7 @@ export const COURSES = {
     line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
   },
   'en-ja': {
-    from: 'en', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
+    from: 'en', home: 'Home', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
     title: 'Learn Japanese', note: { zh: '日语，写给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'For English speakers' },
     before: 'Dad left his ', after: ' at home, twenty years ago.', meaning: 'key', press: 'Press kagi and listen',
     go: 'Start learning Japanese', book: 'Five Minutes from Home', chapter: 'https://ceyoualigator-debug.github.io/five-minutes-from-home/',
@@ -66,7 +66,7 @@ export const COURSES = {
     line: 'Dad has been missing for twenty years. Tonight at twelve, he rings.',
   },
   'es-en': {
-    from: 'es', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    from: 'es', home: 'Inicio', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: 'Aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
     before: 'Puso una ', after: ' delante de mí.', meaning: 'llave', press: 'Toca key y escucha',
     go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'https://ceyoualigator-debug.github.io/la-llamada-de-medianoche/',
