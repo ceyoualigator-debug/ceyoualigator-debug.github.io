@@ -17,7 +17,7 @@
  "signIn": "Bejelentkezés",
  "signOut": "Kijelentkezés",
  "account": "Fiók",
- "books": "Az én könyvem",
+ "books": "Könyveim",
  "menu": "Az oldal nyelve",
  "other": "Másik nyelv választása",
  "register": "Regisztráció",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Mit tárolunk",
-   "Az e-mail-címedet, a választott nyelveket, valamint a regisztráció és a bejelentkezések idejét. Ha kipróbálod a rendelést, a választott országot és fizetési módot is. A jelszavadat csak titkosítva tároljuk, így nem láthatjuk. A bejelentkezési szolgáltatás IP-címeket is tárol a fiókok védelmére."
+   "Az e-mail-címedet, a választott nyelveket, valamint a regisztráció és a bejelentkezések idejét. Ha kipróbálod a rendelést, a választott országot és fizetési módot is. A jelszavadat csak titkosítva tároljuk, így nem láthatjuk. A bejelentkezési szolgáltatás IP-címeket is tárol a fiókok védelmére. Azt is tároljuk, hogy az egyes könyvekben melyik fejezetet nyitottad meg utoljára."
   ],
   [
    "Mire használjuk",
@@ -104,5 +104,9 @@
    "A fiókodat bármikor törölheted a Fiók oldalon, és vele az adatok is törlődnek. Azt is kérheted, hogy megnézhesd vagy kijavíttathasd őket."
   ]
  ],
- "contact": "Kapcsolat"
+ "contact": "Kapcsolat",
+ "bought": "Megvéve",
+ "goOn": "Folytatás a(z) {n}. fejezettel",
+ "openBook": "A könyv megnyitása",
+ "shelfP": "Egyetlen fiók az összes nyelvedhez. Minden könyvet külön veszel meg, {price}."
 }

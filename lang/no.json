@@ -17,7 +17,7 @@
  "signIn": "Logg inn",
  "signOut": "Logg ut",
  "account": "Konto",
- "books": "Min bok",
+ "books": "Bøkene mine",
  "menu": "Språk på siden",
  "other": "Velg et annet språk",
  "register": "Registrer deg",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Hva vi lagrer",
-   "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer."
+   "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer. Vi lagrer også hvilket kapittel du sist åpnet i hver bok."
   ],
   [
    "Hva det brukes til",
@@ -104,5 +104,9 @@
    "Du kan når som helst slette kontoen under Konto, og da forsvinner opplysningene også. Du kan også be om å få se eller rette dem."
   ]
  ],
- "contact": "Kontakt"
+ "contact": "Kontakt",
+ "bought": "Kjøpt",
+ "goOn": "Fortsett med kapittel {n}",
+ "openBook": "Åpne boken",
+ "shelfP": "Én konto for alle språkene dine. Du kjøper hver bok for seg, {price}."
 }

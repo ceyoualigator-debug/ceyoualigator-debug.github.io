@@ -17,7 +17,7 @@
  "signIn": "Masuk",
  "signOut": "Keluar",
  "account": "Akun",
- "books": "Bukuku",
+ "books": "Buku-bukuku",
  "menu": "Bahasa situs",
  "other": "Pilih bahasa lain",
  "register": "Daftar",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Yang kami simpan",
-   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun."
+   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku."
   ],
   [
    "Untuk apa",
@@ -104,5 +104,9 @@
    "Kamu bisa menghapus akunmu kapan saja di bagian Akun, dan datanya ikut terhapus. Kamu juga bisa meminta untuk melihat atau memperbaikinya."
   ]
  ],
- "contact": "Kontak"
+ "contact": "Kontak",
+ "bought": "Sudah dibeli",
+ "goOn": "Lanjutkan ke bab {n}",
+ "openBook": "Buka buku",
+ "shelfP": "Satu akun untuk semua bahasamu. Setiap buku dibeli terpisah, {price}."
 }

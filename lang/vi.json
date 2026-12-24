@@ -85,7 +85,7 @@
  "policy": [
   [
    "Chúng tôi lưu gì",
-   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản."
+   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách."
   ],
   [
    "Dùng để làm gì",
@@ -104,5 +104,9 @@
    "Bạn có thể xóa tài khoản bất cứ lúc nào ở mục Tài khoản, và dữ liệu sẽ bị xóa theo. Bạn cũng có thể yêu cầu xem hoặc sửa dữ liệu."
   ]
  ],
- "contact": "Liên hệ"
+ "contact": "Liên hệ",
+ "bought": "Đã mua",
+ "goOn": "Đọc tiếp chương {n}",
+ "openBook": "Mở sách",
+ "shelfP": "Một tài khoản cho mọi ngôn ngữ của bạn. Mỗi cuốn sách mua riêng, giá {price}."
 }

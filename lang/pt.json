@@ -17,7 +17,7 @@
  "signIn": "Entrar",
  "signOut": "Sair",
  "account": "Conta",
- "books": "Meu livro",
+ "books": "Meus livros",
  "menu": "Idioma do site",
  "other": "Escolher outro idioma",
  "register": "Cadastrar-se",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "O que guardamos",
-   "Seu e-mail, os idiomas que você escolheu e quando você se cadastrou e entrou. Se você testar um pedido, também o país e a forma de pagamento escolhidos. Sua senha é guardada só de forma cifrada, então não podemos vê-la. O serviço de login também guarda endereços IP para proteger as contas."
+   "Seu e-mail, os idiomas que você escolheu e quando você se cadastrou e entrou. Se você testar um pedido, também o país e a forma de pagamento escolhidos. Sua senha é guardada só de forma cifrada, então não podemos vê-la. O serviço de login também guarda endereços IP para proteger as contas. Também guardamos qual capítulo você abriu por último em cada livro."
   ],
   [
    "Para que serve",
@@ -104,5 +104,9 @@
    "Você pode excluir sua conta a qualquer momento em Conta, e os dados vão junto. Também pode pedir para vê-los ou corrigi-los."
   ]
  ],
- "contact": "Contato"
+ "contact": "Contato",
+ "bought": "Comprado",
+ "goOn": "Continuar no capítulo {n}",
+ "openBook": "Abrir o livro",
+ "shelfP": "Uma só conta para todos os seus idiomas. Cada livro é comprado separadamente, {price}."
 }

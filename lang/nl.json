@@ -17,7 +17,7 @@
  "signIn": "Inloggen",
  "signOut": "Uitloggen",
  "account": "Account",
- "books": "Mijn boek",
+ "books": "Mijn boeken",
  "menu": "Taal van de site",
  "other": "Kies een andere taal",
  "register": "Registreren",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Wat we bewaren",
-   "Je e-mailadres, de talen die je koos en wanneer je je registreerde en inlogde. Als je een bestelling uitprobeert, ook het land en de betaalwijze die je koos. Je wachtwoord wordt alleen versleuteld bewaard, dus wij kunnen het niet zien. De inlogdienst bewaart ook IP-adressen om accounts te beschermen."
+   "Je e-mailadres, de talen die je koos en wanneer je je registreerde en inlogde. Als je een bestelling uitprobeert, ook het land en de betaalwijze die je koos. Je wachtwoord wordt alleen versleuteld bewaard, dus wij kunnen het niet zien. De inlogdienst bewaart ook IP-adressen om accounts te beschermen. We bewaren ook welk hoofdstuk je in elk boek het laatst hebt geopend."
   ],
   [
    "Waarvoor het is",
@@ -104,5 +104,9 @@
    "Je kunt je account altijd verwijderen onder Account, en de gegevens gaan mee. Je kunt ook vragen om ze in te zien of te verbeteren."
   ]
  ],
- "contact": "Contact"
+ "contact": "Contact",
+ "bought": "Gekocht",
+ "goOn": "Verder met hoofdstuk {n}",
+ "openBook": "Open het boek",
+ "shelfP": "Eén account voor al je talen. Je koopt elk boek apart, {price}."
 }

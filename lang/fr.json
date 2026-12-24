@@ -17,7 +17,7 @@
  "signIn": "Se connecter",
  "signOut": "Se déconnecter",
  "account": "Compte",
- "books": "Mon livre",
+ "books": "Mes livres",
  "menu": "Langue du site",
  "other": "Choisir une autre langue",
  "register": "S’inscrire",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Ce que nous conservons",
-   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes."
+   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre."
   ],
   [
    "À quoi cela sert",
@@ -104,5 +104,9 @@
    "Tu peux supprimer ton compte à tout moment sous Compte, et les données disparaissent avec lui. Tu peux aussi demander à les voir ou à les corriger."
   ]
  ],
- "contact": "Contact"
+ "contact": "Contact",
+ "bought": "Acheté",
+ "goOn": "Continuer au chapitre {n}",
+ "openBook": "Ouvrir le livre",
+ "shelfP": "Un seul compte pour toutes tes langues. Chaque livre s’achète séparément, {price}."
 }

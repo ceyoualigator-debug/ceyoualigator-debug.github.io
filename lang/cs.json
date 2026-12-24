@@ -17,7 +17,7 @@
  "signIn": "Přihlásit se",
  "signOut": "Odhlásit se",
  "account": "Účet",
- "books": "Moje kniha",
+ "books": "Moje knihy",
  "menu": "Jazyk stránky",
  "other": "Vybrat jiný jazyk",
  "register": "Registrovat se",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Co ukládáme",
-   "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty."
+   "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty. Ukládáme také, kterou kapitolu máš v každé knize otevřenou naposledy."
   ],
   [
    "K čemu to slouží",
@@ -104,5 +104,9 @@
    "Účet můžeš kdykoli smazat v části Účet a data zmizí s ním. Můžeš také požádat o jejich zobrazení nebo opravu."
   ]
  ],
- "contact": "Kontakt"
+ "contact": "Kontakt",
+ "bought": "Koupeno",
+ "goOn": "Pokračovat kapitolou {n}",
+ "openBook": "Otevřít knihu",
+ "shelfP": "Jeden účet pro všechny tvoje jazyky. Každá kniha se kupuje zvlášť za {price}."
 }

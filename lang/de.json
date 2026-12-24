@@ -17,7 +17,7 @@
  "signIn": "Anmelden",
  "signOut": "Abmelden",
  "account": "Konto",
- "books": "Mein Buch",
+ "books": "Meine Bücher",
  "menu": "Sprache der Website",
  "other": "Andere Sprache wählen",
  "register": "Registrieren",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Was wir speichern",
-   "Deine E-Mail-Adresse, die gewählten Sprachen und wann du dich registriert und angemeldet hast. Wenn du eine Bestellung ausprobierst, auch das gewählte Land und die Zahlungsart. Dein Passwort wird nur verschlüsselt gespeichert, wir können es nicht sehen. Der Anmeldedienst speichert auch IP-Adressen, um Konten zu schützen."
+   "Deine E-Mail-Adresse, die gewählten Sprachen und wann du dich registriert und angemeldet hast. Wenn du eine Bestellung ausprobierst, auch das gewählte Land und die Zahlungsart. Dein Passwort wird nur verschlüsselt gespeichert, wir können es nicht sehen. Der Anmeldedienst speichert auch IP-Adressen, um Konten zu schützen. Wir speichern auch, welches Kapitel du in jedem Buch zuletzt geöffnet hast."
   ],
   [
    "Wofür wir es brauchen",
@@ -104,5 +104,9 @@
    "Du kannst dein Konto jederzeit unter Konto löschen, und die Daten verschwinden mit ihm. Du kannst auch verlangen, sie zu sehen oder zu berichtigen."
   ]
  ],
- "contact": "Kontakt"
+ "contact": "Kontakt",
+ "bought": "Gekauft",
+ "goOn": "Weiter mit Kapitel {n}",
+ "openBook": "Buch öffnen",
+ "shelfP": "Ein Konto für alle deine Sprachen. Jedes Buch kaufst du einzeln für {price}."
 }

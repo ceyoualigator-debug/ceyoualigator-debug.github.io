@@ -17,7 +17,7 @@
  "signIn": "Iniciar sesión",
  "signOut": "Cerrar sesión",
  "account": "Cuenta",
- "books": "Mi libro",
+ "books": "Mis libros",
  "menu": "Idioma del sitio",
  "other": "Elegir otro idioma",
  "register": "Registrarse",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Qué guardamos",
-   "Tu correo electrónico, los idiomas que elegiste y cuándo te registraste e iniciaste sesión. Si pruebas a hacer un pedido, también el país y la forma de pago que elegiste. Tu contraseña se guarda solo cifrada, así que no podemos verla. El servicio de inicio de sesión también guarda direcciones IP para proteger las cuentas."
+   "Tu correo electrónico, los idiomas que elegiste y cuándo te registraste e iniciaste sesión. Si pruebas a hacer un pedido, también el país y la forma de pago que elegiste. Tu contraseña se guarda solo cifrada, así que no podemos verla. El servicio de inicio de sesión también guarda direcciones IP para proteger las cuentas. También guardamos qué capítulo abriste por última vez en cada libro."
   ],
   [
    "Para qué sirve",
@@ -104,5 +104,9 @@
    "Puedes eliminar tu cuenta en cualquier momento en Cuenta, y los datos desaparecen con ella. También puedes pedir verlos o corregirlos."
   ]
  ],
- "contact": "Contacto"
+ "contact": "Contacto",
+ "bought": "Comprado",
+ "goOn": "Seguir con el capítulo {n}",
+ "openBook": "Abrir el libro",
+ "shelfP": "Una sola cuenta para todos tus idiomas. Cada libro se compra por separado, {price}."
 }

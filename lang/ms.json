@@ -17,7 +17,7 @@
  "signIn": "Log masuk",
  "signOut": "Log keluar",
  "account": "Akaun",
- "books": "Buku saya",
+ "books": "Buku-buku saya",
  "menu": "Bahasa laman",
  "other": "Pilih bahasa lain",
  "register": "Daftar",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Apa yang kami simpan",
-   "Alamat e-mel anda, bahasa yang anda pilih, dan bila anda mendaftar serta log masuk. Jika anda mencuba tempahan, juga negara dan cara bayaran yang anda pilih. Kata laluan anda disimpan dalam bentuk tersulit sahaja, jadi kami tidak dapat melihatnya. Perkhidmatan log masuk juga menyimpan alamat IP untuk melindungi akaun."
+   "Alamat e-mel anda, bahasa yang anda pilih, dan bila anda mendaftar serta log masuk. Jika anda mencuba tempahan, juga negara dan cara bayaran yang anda pilih. Kata laluan anda disimpan dalam bentuk tersulit sahaja, jadi kami tidak dapat melihatnya. Perkhidmatan log masuk juga menyimpan alamat IP untuk melindungi akaun. Kami juga menyimpan bab terakhir yang anda buka dalam setiap buku."
   ],
   [
    "Untuk apa",
@@ -104,5 +104,9 @@
    "Anda boleh memadam akaun anda pada bila-bila masa di bahagian Akaun, dan datanya turut dipadam. Anda juga boleh meminta untuk melihat atau membetulkannya."
   ]
  ],
- "contact": "Hubungi"
+ "contact": "Hubungi",
+ "bought": "Sudah dibeli",
+ "goOn": "Teruskan dengan bab {n}",
+ "openBook": "Buka buku",
+ "shelfP": "Satu akaun untuk semua bahasa anda. Setiap buku dibeli berasingan, {price}."
 }

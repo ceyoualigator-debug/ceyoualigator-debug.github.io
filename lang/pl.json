@@ -17,7 +17,7 @@
  "signIn": "Zaloguj się",
  "signOut": "Wyloguj się",
  "account": "Konto",
- "books": "Moja książka",
+ "books": "Moje książki",
  "menu": "Język strony",
  "other": "Wybierz inny język",
  "register": "Załóż konto",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Co przechowujemy",
-   "Twój adres e-mail, wybrane języki oraz daty założenia konta i logowania. Jeśli wypróbujesz zamawianie, także wybrany kraj i sposób płatności. Hasło przechowujemy tylko w postaci zaszyfrowanej, więc go nie widzimy. Usługa logowania przechowuje też adresy IP, aby chronić konta."
+   "Twój adres e-mail, wybrane języki oraz daty założenia konta i logowania. Jeśli wypróbujesz zamawianie, także wybrany kraj i sposób płatności. Hasło przechowujemy tylko w postaci zaszyfrowanej, więc go nie widzimy. Usługa logowania przechowuje też adresy IP, aby chronić konta. Zapisujemy też, który rozdział był ostatnio otwarty w każdej książce."
   ],
   [
    "Do czego to służy",
@@ -104,5 +104,9 @@
    "Możesz w każdej chwili usunąć konto w sekcji Konto, a dane znikną razem z nim. Możesz też poprosić o wgląd w dane lub ich poprawienie."
   ]
  ],
- "contact": "Kontakt"
+ "contact": "Kontakt",
+ "bought": "Kupiona",
+ "goOn": "Czytaj dalej: rozdział {n}",
+ "openBook": "Otwórz książkę",
+ "shelfP": "Jedno konto dla wszystkich twoich języków. Każdą książkę kupujesz osobno, {price}."
 }

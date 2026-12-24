@@ -17,7 +17,7 @@
  "signIn": "Giriş yap",
  "signOut": "Çıkış yap",
  "account": "Hesap",
- "books": "Kitabım",
+ "books": "Kitaplarım",
  "menu": "Site dili",
  "other": "Başka bir dil seç",
  "register": "Kaydol",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Ne saklıyoruz",
-   "E-posta adresini, seçtiğin dilleri ve ne zaman kaydolup giriş yaptığını. Sipariş vermeyi denersen, seçtiğin ülke ve ödeme yolunu da. Şifren yalnızca şifrelenmiş biçimde saklanır, yani biz göremeyiz. Giriş hizmeti, hesapları korumak için IP adreslerini de saklar."
+   "E-posta adresini, seçtiğin dilleri ve ne zaman kaydolup giriş yaptığını. Sipariş vermeyi denersen, seçtiğin ülke ve ödeme yolunu da. Şifren yalnızca şifrelenmiş biçimde saklanır, yani biz göremeyiz. Giriş hizmeti, hesapları korumak için IP adreslerini de saklar. Her kitapta en son hangi bölümü açtığını da saklarız."
   ],
   [
    "Ne için kullanılıyor",
@@ -104,5 +104,9 @@
    "Hesabını istediğin zaman Hesap bölümünden silebilirsin; veriler de onunla birlikte silinir. Verilerini görmeyi veya düzeltilmesini de isteyebilirsin."
   ]
  ],
- "contact": "İletişim"
+ "contact": "İletişim",
+ "bought": "Satın alındı",
+ "goOn": "{n}. bölümle devam et",
+ "openBook": "Kitabı aç",
+ "shelfP": "Bütün dillerin için tek hesap. Her kitabı ayrı satın alırsın, {price}."
 }

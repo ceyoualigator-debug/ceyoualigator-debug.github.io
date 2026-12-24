@@ -17,7 +17,7 @@
  "signIn": "Kirjaudu sisään",
  "signOut": "Kirjaudu ulos",
  "account": "Tili",
- "books": "Minun kirjani",
+ "books": "Omat kirjani",
  "menu": "Sivuston kieli",
  "other": "Valitse toinen kieli",
  "register": "Rekisteröidy",
@@ -85,7 +85,7 @@
  "policy": [
   [
    "Mitä säilytämme",
-   "Sähköpostiosoitteesi, valitsemasi kielet sekä rekisteröitymisesi ja kirjautumistesi ajankohdat. Jos kokeilet tilaamista, myös valitsemasi maan ja maksutavan. Salasanasi säilytetään vain salattuna, joten emme näe sitä. Kirjautumispalvelu säilyttää myös IP-osoitteita tilien suojaamiseksi."
+   "Sähköpostiosoitteesi, valitsemasi kielet sekä rekisteröitymisesi ja kirjautumistesi ajankohdat. Jos kokeilet tilaamista, myös valitsemasi maan ja maksutavan. Salasanasi säilytetään vain salattuna, joten emme näe sitä. Kirjautumispalvelu säilyttää myös IP-osoitteita tilien suojaamiseksi. Säilytämme myös tiedon siitä, minkä luvun avasit viimeksi kussakin kirjassa."
   ],
   [
    "Mihin sitä käytetään",
@@ -104,5 +104,9 @@
    "Voit poistaa tilisi milloin tahansa kohdassa Tili, ja tiedot poistuvat samalla. Voit myös pyytää saada nähdä tai korjata ne."
   ]
  ],
- "contact": "Yhteystiedot"
+ "contact": "Yhteystiedot",
+ "bought": "Ostettu",
+ "goOn": "Jatka luvusta {n}",
+ "openBook": "Avaa kirja",
+ "shelfP": "Yksi tili kaikille kielillesi. Jokainen kirja ostetaan erikseen, {price}."
 }

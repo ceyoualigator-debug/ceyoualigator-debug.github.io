@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=23';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=23';
-import { CONTACT } from './config.js?v=23';
-import { VOICES, SPEECH } from './credits.js?v=23';
-import * as auth from './auth.js?v=23';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=24';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=24';
+import { CONTACT } from './config.js?v=24';
+import { VOICES, SPEECH } from './credits.js?v=24';
+import * as auth from './auth.js?v=24';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -11,7 +11,7 @@ const store = { // the choice of language and book is remembered on this device
   get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
   set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'shelf', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay'];
 
 let lang = 'en';
 async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; } // stays with the old language if the new one can't be fetched
@@ -35,11 +35,15 @@ for (const [id, c] of Object.entries(COURSES)) {
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
+function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
+  course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
+  auth.setCourse(id).catch(() => {});
+}
 async function start(id) { // a book that exists
   const c = COURSES[id]; wish(null);
-  course = id; store.set('course', id);
+  if (!me) { course = id; store.set('course', id); }
   if (!store.get('lang') && !detect()) await speak(c.from); // a browser language the site doesn't speak: use the book's
-  if (me) { me.course = id; auth.setCourse(id).catch(() => {}); }
+  if (me) turnTo(id);
   else store.set('picked', id);
   go(me ? 'books' : 'register');
 }
@@ -79,17 +83,16 @@ $('pair').addEventListener('submit', async e => {
 async function enter() { // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
   const picked = store.get('picked'), w = wished(); store.set('picked', '');
-  if (me && COURSES[picked] && picked !== me.course) { // the book chosen just before signing in wins over the one last read
-    course = me.course = picked; store.set('course', picked); auth.setCourse(picked).catch(() => {});
-  }
-  if (!w) return go(course ? 'books' : 'choose');
+  const chose = me && COURSES[picked];
+  if (chose) turnTo(picked); // the book chosen just before signing in wins over the one last read
+  if (!w) return go(!chose && me?.books.length > 1 ? 'shelf' : course ? 'books' : 'choose');
   try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
   wishes = await auth.myRequests().catch(() => null); go('request');
 }
 
 /* ordering a complete book: a rehearsal, no money moves */
 const pairOf = id => ({ reads: COURSES[id].from, learns: COURSES[id].learns ?? id });
-const ordered = () => { const b = pairOf(course); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
+const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
 const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
 const orderLang = () => COURSES.en.note[lang] ? HTML_LANG[lang] : 'en'; // the test order exists in Chinese, Swedish and English only
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
@@ -99,6 +102,13 @@ const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course]
 async function loadOrders() {
   try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
   if (view === 'order' || view === 'books') draw();
+}
+async function loadShelf() {
+  try {
+    const [o, w, u] = await Promise.all([auth.myOrders(), auth.myRequests(), auth.freshUser()]);
+    orders = o; wishes = w; if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])] };
+  } catch (x) { return fail(x.message); }
+  if (view === 'shelf') draw();
 }
 async function loadWishes() {
   try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
@@ -127,6 +137,16 @@ const PAGES = {
     `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
+  shelf: () => { // every book of this reader: chosen, bought or on its way
+    const mine = Object.keys(COURSES).filter(id => me.books.includes(id) || ordered(id));
+    const card = id => { const c = COURSES[id], l = HTML_LANG[c.from], bought = ordered(id), at = me.at[id];
+      const to = (href, label, cls = 'go') => `<a class="${cls}" href="${href}" data-do="book" data-book="${id}"${/^(http|read)/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+      return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="ltr">${c.book}</bdi>`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
+        (bought ? `<p class="state">${t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: at })) : to('#books', t('openBook'))}</p>`
+          : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(c.chapter, t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
+    return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf">${mine.map(card).join('')}</ul>`) +
+      (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
+      `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
     return `<h2 lang="${l}"><bdi dir="ltr">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="ltr">${c.line}</bdi></p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
@@ -145,22 +165,22 @@ const PAGES = {
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
-  if (['books', 'account', 'new-password', 'request', 'order', 'pay'].includes(v) && !me) return 'sign-in';
-  if (['register', 'sign-in'].includes(v) && me) return 'books';
+  if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay'].includes(v) && !me) return 'sign-in';
+  if (['register', 'sign-in'].includes(v) && me) return 'shelf';
+  if (v === 'books' && !course) return 'shelf';
   if (v === 'code' && !pending?.type) return 'sign-in';
   if (v === 'register' && wished()) return v;
   if (['register', 'books', 'order', 'pay'].includes(v) && !course) return 'choose';
   if (v === 'pay' && !paying?.method) return 'order';
   return v;
 }
-function draw() {
-  const L = COURSES[course]?.from;
+function draw(moved) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
-  document.body.dataset.view = view; document.body.dataset.course = course;
+  document.body.dataset.view = view; document.body.dataset.course = view === 'shelf' ? '' : course;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
   $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
-  $('navBook').textContent = t('books'); $('navBook').hidden = !me || !L || view === 'books';
+  $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   drawMenus(); $('pair').hidden = view !== 'choose';
   $('footAbout').textContent = t('about');
@@ -170,13 +190,14 @@ function draw() {
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
+  if (view === 'shelf' && moved) loadShelf();
   if ((view === 'order' || view === 'books') && !orders) loadOrders();
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
   toRegister = want === 'register' && v === 'choose'; // she must pick a language before the form can open
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
-  const change = () => { view = v; draw(); message = ''; if (moved) scrollTo(0, 0); };
+  const change = () => { view = v; draw(moved); message = ''; if (moved) scrollTo(0, 0); };
   if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const x = document.startViewTransition(change); x.ready.catch(() => {}); x.updateCallbackDone.then(focusPage); } // a quick second click skips the first animation
   else { change(); if (moved && !first) focusPage(); }
 }
@@ -236,6 +257,7 @@ const SUBMIT = {
   },
 };
 const DO = {
+  book(b) { turnTo(b.dataset.book); }, // the link itself then opens the page
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
   async out() { await auth.signOut(); me = null; wishes = orders = paying = null; go('choose'); },
@@ -257,7 +279,7 @@ async function act(button, work) {
   finally { clearTimeout(slow); busy = false; if (button.isConnected && button.disabled && button.id !== 'resend') { button.disabled = false; button.textContent = label; } else if (button.isConnected && button.id === 'resend' && pending) tick(); }
 }
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(book|show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
 $('panel').addEventListener('change', e => { if (e.target.id === 'country') { paying.country = e.target.value; paying.method = ''; $('ways').innerHTML = drawMethods(); } else if (e.target.name === 'way') paying.method = e.target.value; });
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('lang', lang);
   const kept = [...$('panel').querySelectorAll('input:not([type=radio])')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();

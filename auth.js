@@ -1,10 +1,10 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=23';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=24';
 
 export const preview = !SUPABASE_URL;
 let client, fake = null;
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=23');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=24');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: 'learnlanguage-account', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -27,27 +27,38 @@ const pretend = async change => { await new Promise(r => setTimeout(r, 300)); ch
 export async function user() {
   if (preview) return fake;
   const { data } = await client.getSession();
-  const u = data.session?.user;
-  return u ? { email: u.email, course: u.user_metadata?.course } : null;
+  return data.session ? reader(data.session.user) : null;
+}
+// In the account: course = the book last read, has_ID = a book the reader chose, at_ID = the chapter last opened in it.
+// One entry for each book, so that two devices never overwrite each other's books.
+function reader({ email, user_metadata: m = {} }) {
+  const ids = start => Object.keys(m).filter(k => k.startsWith(start) && m[k]).map(k => k.slice(start.length));
+  return { email, course: m.course, books: [...new Set([m.course, ...ids('has_')])].filter(Boolean), at: Object.fromEntries(ids('at_').map(id => [id, m['at_' + id]])) };
+}
+export async function freshUser() { // asks the server, because books may have been added on another device
+  if (preview) return fake;
+  const { user: u } = await run(() => client.getUser());
+  return reader(u);
 }
 let waiting = {};
 export const register = (email, password, course, lang) => preview ? pretend(() => { waiting = { email, course }; })
-  : run(() => client.signUp({ email, password, options: { data: { course, lang } } }));
-export const signIn = (email, password) => preview ? pretend(() => { fake = { email, course: waiting.course }; })
+  : run(() => client.signUp({ email, password, options: { data: { course, lang, ...(course && { ['has_' + course]: true }) } } }));
+export const signIn = (email, password) => preview ? pretend(() => { fake = { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
   : run(() => client.signInWithPassword({ email, password }));
 export const sendReset = email => preview ? pretend(() => { waiting = { ...waiting, email }; })
   : run(() => client.resetPasswordForEmail(email));
 export const resend = (email, type) => type === 'recovery' ? sendReset(email) : preview ? pretend()
   : run(() => client.resend({ type: 'signup', email }));
-export const confirmCode = (email, token, type) => preview ? pretend(() => { fake = { email, course: waiting.course }; })
+export const confirmCode = (email, token, type) => preview ? pretend(() => { fake = { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
   : run(() => client.verifyOtp({ email, token, type }));
 export async function newPassword(password) {
   if (preview) return pretend();
   await run(() => client.updateUser({ password }));
   await client.signOut({ scope: 'others' }); // a lost or stolen device is signed out too
 }
-export const setCourse = course => preview ? pretend(() => { fake.course = course; })
-  : run(() => client.updateUser({ data: { course } }));
+export const setCourse = course => preview ? pretend(() => { fake.course = course; fake.books = [...new Set([...fake.books, course])]; })
+  : run(() => client.updateUser({ data: { course, ['has_' + course]: true } }));
+export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
 export const signOut = () => preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' });
 async function rest(path, options) { // the data server, as the signed-in reader
   const { data } = await client.getSession();
