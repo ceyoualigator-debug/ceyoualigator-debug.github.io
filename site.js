@@ -48,10 +48,10 @@ const PAGES = {
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
     `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>`,
-  code: () => `<h2>${t('codeT')}</h2><p>${t('codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
+  code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
     form(`<div class="field"><label for="code">${t('code')}</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
-    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p><p><a href="#sign-in">${t('signIn')}</a></p>`,
-  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
+    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
+  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="${course ? '#register' : '#'}">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
     return `<h2 lang="${l}">${c.book}</h2><p class="bookline" lang="${l}">${c.line}</p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? `<ol class="chapters" start="2" lang="${l}">${c.chapters.map((name, i) => `<li><a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ol>` : `<p class="small">${t('rest')}</p>`}<p class="also"><a href="#">${t('other')}</a></p>`; },
