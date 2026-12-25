@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '57'; // release.py writes the real one
+export const VERSION = '58'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -134,6 +134,14 @@ export const COURSES = {
     chapters: ['湿脚印', '五分钟', '锁着的房间', '妈妈接电话', '隔壁的男孩', '墙里的铁盒子', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今夜十二点，他从一个早已拆掉的电话亭里打来了电话。',
   },
+  'zh-ko': {
+    from: 'zh', home: '首页', learns: 'ko', word: '나', wordLang: 'ko', icon: 'art/me.svg', sound: 'sound/na.mp3',
+    title: '学韩语', note: { zh: '韩语，写给说中文的人', sv: 'Koreanska för dig som talar kinesiska', en: 'Korean, for Chinese speakers' },
+    before: '韩剧里的女主角哭着说中文，那很可能就是', after: '。', meaning: '我', press: '按一下 나，听发音',
+    go: '开始学韩语', book: '晚安，少一个字', chapter: 'one-syllable-short/',
+    chapters: ['热的床', '没有人的频率', '最后一个学生', '萝卜印章', '十个字母', '没有声音的故事', '鱼饵', '第二个字', '少了的那个字'],
+    line: '江晚会说一句完美的韩语，却不知道是什么意思。电话那头的老人只听了一个字，就知道她在撒谎。',
+  },
   'zh-es': {
     from: 'zh', home: '首页', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
     title: '学西班牙语', note: { zh: '西班牙语，写给说中文的人', sv: 'Spanska för dig som talar kinesiska', en: 'Spanish, for Chinese speakers' },
@@ -150,6 +158,14 @@ export const COURSES = {
     chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
     line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
   },
+  'zh-de': {
+    from: 'zh', home: '首页', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
+    title: '学德语', note: { zh: '德语，写给说中文的人', sv: 'Tyska för dig som talar kinesiska', en: 'German, for Chinese speakers' },
+    before: '妈妈送过我一把 ', after: '，它什么锁也打不开。', meaning: '钥匙', press: '按一下 Schlüssel，听听发音',
+    go: '开始学德语', book: '最后一个词', chapter: 'zui-hou-yi-ge-ci/',
+    chapters: ['八十人的早饭', '不卖', '死了的电话', '布谷鸟', '大雪封山', '酸黄瓜后面', '开，还是关', '四分钟', '最后一个词'],
+    line: '十盘磁带，每句话都少了最后一个词。可是半夜，在锁着的房间里，有人把它说了出来。',
+  },
   'zh-pt': {
     from: 'zh', home: '首页', learns: 'pt', word: 'café', wordLang: 'pt-BR', icon: 'art/coffee.svg', sound: 'sound/cafe.mp3',
     title: '学葡萄牙语', note: { zh: '葡萄牙语，写给说中文的人', sv: 'Portugisiska för dig som talar kinesiska', en: 'Portuguese, for Chinese speakers' },
@@ -157,6 +173,14 @@ export const COURSES = {
     go: '开始学葡萄牙语', book: '第四十号咖啡', chapter: 'coffee-forty/',
     chapters: ['两个谢谢', '十二个名字', '第二天', '晚了一天', '她的名字', '杀', '袖子', '谁关了灯', '余味'],
     line: '一袋从巴西寄来的咖啡，煮法只有外婆知道。袋子里藏着一张四十年前的纸条：救命，我还活着。',
+  },
+  'zh-ru': {
+    from: 'zh', home: '首页', learns: 'ru', word: 'часы', wordLang: 'ru', icon: 'art/clock.svg', sound: 'sound/chasy.mp3',
+    title: '学俄语', note: { zh: '俄语，写给说中文的人', sv: 'Ryska för dig som talar kinesiska', en: 'Russian, for Chinese speakers' },
+    before: '我修', after: '。祖传的手艺，祖传的穷。', meaning: '钟表', press: '按一下 часы，听发音',
+    go: '开始学俄语', book: '慢五个小时', chapter: 'man-wu-ge-xiaoshi/',
+    chapters: ['隔壁的人', '墙上的旧钟', '两分钟', '甜的茶', '最后一节车厢', '红色的把手', '九百公里', '冰会唱歌', '刚刚好'],
+    line: '我妈的墙上挂着一块表，二十五年了，一直慢五个小时。那天，它停了。里面有一行俄文。',
   },
   'zh-sw': {
     from: 'zh', home: '首页', learns: 'sw', word: 'taa', wordLang: 'sw', icon: 'art/taa.svg', sound: 'sound/taa.mp3',
@@ -181,6 +205,14 @@ export const COURSES = {
     go: 'Anza kujifunza Kichina', book: 'Toni ya Kwanza', chapter: 'toni-ya-kwanza/',
     chapters: ['Taa Saba', 'Karakana ya Baba', 'Nota Ileile', 'Bwana Wu', 'Kibanda cha Bustani', 'Kaseti', 'Barua', 'Tarehe Kumi na Tatu', 'Washa Taa'],
     line: 'Hakuna aliyeigusa piano kwa miaka ishirini. Hata hivyo imetoka kurekebishwa. Ni nota nne tu zilizo na kosa.',
+  },
+  'it-zh': {
+    from: 'it', home: 'Home', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    title: 'Impara il cinese', note: { zh: '中文，写给说意大利语的人', sv: 'Kinesiska för dig som talar italienska', en: 'Chinese, for Italian speakers', it: 'Per chi parla italiano' },
+    before: 'Qualcuno aveva accordato il ', after: ' che nessuno suonava mai.', meaning: 'pianoforte', press: 'Premi gāngqín e ascolta',
+    go: 'Inizia a imparare il cinese', book: 'Il primo tono', chapter: 'il-primo-tono/',
+    chapters: ['Sette lanterne', 'Il laboratorio di papà', 'La stessa nota', 'Il signor Wu', 'La casetta nell’orto', 'Il nastro', 'Le lettere', 'Il tredici', 'Accendi la luce'],
+    line: 'Nessuno tocca il pianoforte da vent’anni. Eppure è appena stato accordato. Solo quattro note sono sbagliate.',
   },
 };
 
