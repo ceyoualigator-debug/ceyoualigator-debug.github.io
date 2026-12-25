@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '49'; // release.py writes the real one
+export const VERSION = '50'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -8,7 +8,7 @@ export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 
 export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh: 'zh-CN', no: 'nb' };
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
-export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarini', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
+export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
 // What a lang file lacks (the test order) is shown in English.
@@ -115,6 +115,22 @@ export const COURSES = {
     go: '开始学西班牙语', book: '另一层意思', chapter: 'ling-yi-ceng-yisi/',
     chapters: ['困了的姑娘', '第四个房间', '树会掉的东西', '坏天气', '油漆下面的名字', '请坐', '一个怕风，一个靠风', '两种等法', '再读一遍'],
     line: '一个陌生人留给谭思一座房子，一把钥匙，和十行空着的填字游戏。每个答案，都有两层意思。',
+  },
+  'sw-en': {
+    from: 'sw', home: 'Mwanzo', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    title: 'Jifunze Kiingereza', note: { zh: '英语，写给说斯瓦希里语的人', sv: 'Engelska för dig som talar swahili', en: 'English, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
+    before: 'Aliweka ', after: ' mbele yangu.', meaning: 'ufunguo', press: 'Bonyeza key usikilize',
+    go: 'Anza Kiingereza', book: 'Simu ya Usiku wa Manane', chapter: 'simu-ya-usiku-wa-manane/',
+    chapters: ['Nyayo zilizolowa', 'Dakika tano', 'Madaftari ishirini', 'Mama', 'Mvulana wa jirani', 'Barua ukutani', 'Gharama', 'Mtu wa nje', 'Fungua mlango'],
+    line: 'Baba yake alitoweka miaka ishirini iliyopita. Usiku huu, saa sita, anapiga simu.',
+  },
+  'sw-zh': {
+    from: 'sw', home: 'Mwanzo', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
+    title: 'Jifunze Kichina', note: { zh: '中文，写给说斯瓦希里语的人', sv: 'Kinesiska för dig som talar swahili', en: 'Chinese, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
+    before: 'Mtu fulani alirekebisha ', after: ' ambayo hakuna aliyeipiga.', meaning: 'piano', press: 'Bonyeza gāngqín usikilize',
+    go: 'Anza kujifunza Kichina', book: 'Toni ya Kwanza', chapter: 'toni-ya-kwanza/',
+    chapters: ['Taa Saba', 'Karakana ya Baba', 'Nota Ileile', 'Bwana Wu', 'Kibanda cha Bustani', 'Kaseti', 'Barua', 'Tarehe Kumi na Tatu', 'Washa Taa'],
+    line: 'Hakuna aliyeigusa piano kwa miaka ishirini. Hata hivyo imetoka kurekebishwa. Ni nota nne tu zilizo na kosa.',
   },
 };
 

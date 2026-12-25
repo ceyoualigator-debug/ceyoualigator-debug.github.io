@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=49';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=49';
-import { CONTACT } from './config.js?v=49';
-import { VOICES, SPEECH } from './credits.js?v=49';
-import * as auth from './auth.js?v=49';
+import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=50';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=50';
+import { CONTACT } from './config.js?v=50';
+import { VOICES, SPEECH } from './credits.js?v=50';
+import * as auth from './auth.js?v=50';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -107,7 +107,8 @@ const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o =
 const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
 const orderLang = () => T[lang].orderT !== T.en.orderT ? HTML_LANG[lang] : 'en'; // the test order exists only in the languages books are written in
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
-const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? { zh: 'CN', sv: 'SE', en: 'US' }[lang], method: '' };
+const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', sw: 'KE' }; // the first suggestion when the browser names no country
+const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? HOME_COUNTRY[lang] ?? 'US', method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="ltr">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
 async function loadOrders() {
