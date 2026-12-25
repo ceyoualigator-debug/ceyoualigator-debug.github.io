@@ -115,5 +115,21 @@
  "goOn": "Continuer au chapitre {n}",
  "openBook": "Ouvrir le livre",
  "shelfP": "Un seul compte pour toutes tes langues. Chaque livre s’achète séparément, {price}.",
- "elsewhere": "Livres dans d’autres langues"
+ "elsewhere": "Livres dans d’autres langues",
+ "orderMine": "Ton achat d’essai",
+ "orderT": "Acheter les chapitres 2 à 10",
+ "orderTest": "Ceci est un essai. Rien n’est débité, et tu ne dois saisir aucun numéro de carte. Quand tu auras simulé le paiement, les chapitres 2 à 10 s’ouvriront.",
+ "country": "De quel pays paies-tu ?",
+ "ways": "Comment veux-tu payer ?",
+ "card": "Carte bancaire",
+ "toPay": "Aller au paiement (essai)",
+ "payTest": "Ceci est un essai. Rien n’est débité.",
+ "payP": "Quand le livre sera vraiment en vente, tu paieras ici avec {way}. Pour l’instant, choisis ce qui se passe dans l’essai.",
+ "payCard": "Quand le livre sera vraiment en vente, tu paieras ici par carte. Pour l’instant, choisis ce qui se passe dans l’essai.",
+ "payYes": "Simuler un paiement réussi",
+ "payNo": "Simuler une annulation",
+ "payDone": "Ton achat d’essai est fait. Rien n’a été débité. Tu peux maintenant lire les chapitres 2 à 10.",
+ "payStopped": "L’achat a été annulé. Rien n’a été enregistré.",
+ "orderSaved": "Tu as acheté ce livre dans l’essai : {way}, {country}.",
+ "orderDrop": "Retirer l’achat d’essai et refermer les chapitres"
 }

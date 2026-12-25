@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '44'; // release.py writes the real one
+export const VERSION = '45'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -83,6 +83,14 @@ export const COURSES = {
     go: 'Start learning Spanish', book: 'The Second Meaning', chapter: 'the-second-meaning/',
     chapters: ['The Tired Girl', 'The Fourth Room', 'What the Tree Loses', 'Bad Weather', 'The Name Under the Paint', 'Please Take a Seat', 'It Burns or It Blows', 'Two Ways to Wait', 'Read It Again'],
     line: 'A crossword, an island and a word that means two things. Tess translates for a living, until one Spanish word sends her looking for the truth.',
+  },
+  'fr-en': {
+    from: 'fr', home: 'Accueil', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    title: 'Apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska för dig som talar franska', en: 'English, for French speakers', fr: 'Pour celles et ceux qui parlent français' },
+    before: 'Il posa une ', after: ' devant moi.', meaning: 'clé', press: 'Touche key et écoute',
+    go: 'Commencer l’anglais', book: 'L’Appel de minuit', chapter: 'l-appel-de-minuit/',
+    chapters: ['Des pas mouillés', 'Cinq minutes', 'Vingt cahiers', 'Maman', 'Le garçon d’à côté', 'La lettre dans le mur', 'Le prix', 'L’homme dehors', 'Ouvre la porte'],
+    line: 'Son père a disparu il y a vingt ans. Cette nuit, à minuit, il téléphone.',
   },
 };
 
