@@ -115,5 +115,22 @@
  "goOn": "Continua con il capitolo {n}",
  "openBook": "Apri il libro",
  "shelfP": "Un solo account per tutte le tue lingue. Ogni libro si compra a parte, {price}.",
- "elsewhere": "Libri in altre lingue"
+ "elsewhere": "Libri in altre lingue",
+ "coming": "In arrivo",
+ "orderMine": "Il tuo acquisto di prova",
+ "orderT": "Compra i capitoli da 2 a 10",
+ "orderTest": "Questa è una prova. Non viene addebitato nulla e non devi inserire i dati di nessuna carta. Quando avrai simulato il pagamento, i capitoli da 2 a 10 si apriranno.",
+ "country": "Da quale Paese paghi?",
+ "ways": "Come vuoi pagare",
+ "card": "Carta",
+ "toPay": "Vai al pagamento (prova)",
+ "payTest": "Questa è una prova. Non viene addebitato nulla.",
+ "payP": "Quando il libro sarà davvero in vendita, pagherai qui con {way}. Per ora, scegli che cosa succede nella prova.",
+ "payCard": "Quando il libro sarà davvero in vendita, pagherai qui con carta. Per ora, scegli che cosa succede nella prova.",
+ "payYes": "Simula un pagamento riuscito",
+ "payNo": "Simula un annullamento",
+ "payDone": "Il tuo acquisto di prova è fatto. Non è stato addebitato nulla. Ora puoi leggere i capitoli da 2 a 10.",
+ "payStopped": "L’acquisto è stato annullato. Non è stato salvato nulla.",
+ "orderSaved": "Hai comprato questo libro nella prova: {way}, {country}.",
+ "orderDrop": "Rimuovi l’acquisto di prova e chiudi di nuovo i capitoli"
 }

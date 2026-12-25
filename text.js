@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '55'; // release.py writes the real one
+export const VERSION = '56'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -9,7 +9,7 @@ export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
 // Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
-export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw'] };
+export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'] };
 export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
@@ -93,6 +93,14 @@ export const COURSES = {
     go: 'Start learning French', book: 'The Silent Letter', chapter: 'the-silent-letter/',
     chapters: ['The Ink', 'The Loaf and the Pine', 'Eleven Ghosts', 'The Seal', 'The Third Seat', 'The Whole Village', 'The Key Is Outside', 'White', 'Breakfast'],
     line: 'A drowned village, ten dictations and a letter that nobody can hear. Nell finds mistakes for a living, until she finds one that was put there on purpose.',
+  },
+  'en-de': {
+    from: 'en', home: 'Home', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
+    title: 'Learn German', note: { zh: '德语，写给说英语的人', sv: 'Tyska för dig som talar engelska', en: 'German, for English speakers' },
+    before: 'My mother gave me a ', after: ' that doesn’t fit anything.', meaning: 'key', press: 'Press Schlüssel and listen',
+    go: 'Start learning German', book: 'The Last Word', chapter: 'the-last-word/',
+    chapters: ['Breakfast for Eighty', 'Not for Sale', 'The Line Is Dead', 'The Cuckoo', 'Snowed In', 'Behind the Gherkins', 'Open or Shut', 'Four Minutes', 'The Last Word'],
+    line: 'Ten tapes, and the last word is missing from every one of them. Then, in the night, somebody says one.',
   },
   'en-sw': {
     from: 'en', home: 'Home', learns: 'sw', word: 'bado', wordLang: 'sw', icon: 'art/wait.svg', sound: 'sound/bado.mp3',
