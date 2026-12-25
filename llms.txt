@@ -1,6 +1,6 @@
-# Learnlanguage
+# Mipika
 
-> Learnlanguage (https://mipika.com/) teaches languages through suspense stories. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
+> Mipika (https://mipika.com/) teaches languages through suspense stories. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
 
 - Chapter 1 of every book is free to read, without an account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
