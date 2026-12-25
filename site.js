@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=58';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=58';
-import { CONTACT } from './config.js?v=58';
-import { VOICES, SPEECH } from './credits.js?v=58';
-import * as auth from './auth.js?v=58';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=59';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=59';
+import { CONTACT } from './config.js?v=59';
+import { VOICES, SPEECH } from './credits.js?v=59';
+import * as auth from './auth.js?v=59';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -110,10 +110,10 @@ async function enter() { // where a reader lands after signing in, or after a re
 /* ordering a complete book: a rehearsal, no money moves */
 const pairOf = id => ({ reads: COURSES[id].from, learns: COURSES[id].learns ?? id });
 const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
-const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
+const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || lang === 'ja' && m === 'konbini' && 'コンビニ' || METHODS[m];
 const orderLang = () => T[lang].orderT !== T.en.orderT ? HTML_LANG[lang] : 'en'; // the test order exists only in the languages books are written in
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
-const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', sw: 'KE', fa: 'SE' }; // the first suggestion when the browser names no country
+const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', sw: 'KE', fa: 'SE', ja: 'JP' }; // the first suggestion when the browser names no country
 const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? HOME_COUNTRY[lang] ?? 'US', method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="${dirOf(COURSES[course])}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;

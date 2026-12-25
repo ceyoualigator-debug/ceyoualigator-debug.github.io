@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '58'; // release.py writes the real one
+export const VERSION = '59'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -9,7 +9,7 @@ export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
 // Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
-export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'], fa: ['sv'] };
+export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'], fa: ['sv'], ja: ['en'] };
 export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
@@ -158,6 +158,14 @@ export const COURSES = {
     chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
     line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
   },
+  'zh-it': {
+    from: 'zh', home: '首页', learns: 'it', word: 'voce', wordLang: 'it', icon: 'art/voice.svg', sound: 'sound/voce.mp3',
+    title: '学意大利语', note: { zh: '意大利语，写给说中文的人', sv: 'Italienska för dig som talar kinesiska', en: 'Italian, for Chinese speakers' },
+    before: '磁带里有一个', after: '在唱歌。', meaning: '声音', press: '按一下 voce，听发音',
+    go: '开始学意大利语', book: '停半拍', chapter: 'ting-ban-pai/',
+    chapters: ['我是困', '一根头发', '晚上八点', '他不渴', '月亮一样大的球', '没有生过火的壁炉', '半拍', '外婆的桌子', '两个 m'],
+    line: '一盘没有寄件人的旧磁带。唱歌的女人说意大利语，笑着的小孩说温州话。她认得那个笑声，那是她自己。',
+  },
   'zh-de': {
     from: 'zh', home: '首页', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
     title: '学德语', note: { zh: '德语，写给说中文的人', sv: 'Tyska för dig som talar kinesiska', en: 'German, for Chinese speakers' },
@@ -213,6 +221,22 @@ export const COURSES = {
     go: 'Inizia a imparare il cinese', book: 'Il primo tono', chapter: 'il-primo-tono/',
     chapters: ['Sette lanterne', 'Il laboratorio di papà', 'La stessa nota', 'Il signor Wu', 'La casetta nell’orto', 'Il nastro', 'Le lettere', 'Il tredici', 'Accendi la luce'],
     line: 'Nessuno tocca il pianoforte da vent’anni. Eppure è appena stato accordato. Solo quattro note sono sbagliate.',
+  },
+  'ja-en': {
+    from: 'ja', home: 'ホーム', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    title: '英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
+    before: '彼は私の前に', after: 'をひとつ置いた。', meaning: '鍵', press: 'key を押して、聞いてみましょう',
+    go: '英語をはじめる', book: '真夜中の電話', chapter: 'mayonaka-no-denwa/',
+    chapters: ['ぬれた足跡', '五分間', '二十冊のノート', '母', '隣の男の子', '塀の中の手紙', '代償', '外にいる男', 'ドアを開けて'],
+    line: '父は二十年前に消えた。今夜十二時、その父から電話がかかってくる。',
+  },
+  'fa-sv': {
+    from: 'fa', home: 'خانه', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
+    title: 'سوئدی یاد بگیر', note: { zh: '瑞典语，写给说波斯语的人', sv: 'Svenska för dig som talar farsi', en: 'Swedish, for Farsi speakers', fa: 'سوئدی، برای فارسی‌زبانان' },
+    before: 'زنی توی ', after: ' رفت.', meaning: 'دیوار', press: 'برای شنیدن روی vägg بزن',
+    go: 'یادگیری سوئدی را شروع کن', book: 'راه یا دیوار', chapter: 'rah-ya-divar/',
+    chapters: ['ممنون', 'منفی بیست و دو، توت‌فرنگی', 'اردک', 'ساعت نوزده', 'یک تپه، دو تپه', 'بابانوئل به دکتر می‌رسد', 'لا، ساعت دو و ده دقیقه', 'نفس', 'راه'],
+    line: 'سی سال پیش زنی توی دیوار رفت و هیچ‌کس به دیوار نگاه نکرد. نوا که پیانو کوک می‌کند و سوئدی نمی‌داند، چیزی را می‌شنود که هیچ سوئدی‌ای نشنیده است.',
   },
 };
 

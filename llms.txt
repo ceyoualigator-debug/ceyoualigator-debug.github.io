@@ -26,6 +26,7 @@
 - [晚安，少一个字](https://mipika.com/one-syllable-short/): Korean for Chinese speakers, ten chapters
 - [另一层意思](https://mipika.com/ling-yi-ceng-yisi/): Spanish for Chinese speakers, ten chapters
 - [听不见的字母](https://mipika.com/ting-bu-jian-de-zi-mu/): French for Chinese speakers, ten chapters
+- [停半拍](https://mipika.com/ting-ban-pai/): Italian for Chinese speakers, ten chapters
 - [最后一个词](https://mipika.com/zui-hou-yi-ge-ci/): German for Chinese speakers, ten chapters
 - [第四十号咖啡](https://mipika.com/coffee-forty/): Portuguese for Chinese speakers, ten chapters
 - [慢五个小时](https://mipika.com/man-wu-ge-xiaoshi/): Russian for Chinese speakers, ten chapters
@@ -33,6 +34,8 @@
 - [Simu ya Usiku wa Manane](https://mipika.com/simu-ya-usiku-wa-manane/): English for Swahili speakers, ten chapters
 - [Toni ya Kwanza](https://mipika.com/toni-ya-kwanza/): Chinese (Mandarin) for Swahili speakers, ten chapters
 - [Il primo tono](https://mipika.com/il-primo-tono/): Chinese (Mandarin) for Italian speakers, ten chapters
+- [真夜中の電話](https://mipika.com/mayonaka-no-denwa/): English for Japanese speakers, ten chapters
+- [راه یا دیوار](https://mipika.com/rah-ya-divar/): Swedish for Persian speakers, ten chapters
 
 ## Languages to learn (pages in English)
 
