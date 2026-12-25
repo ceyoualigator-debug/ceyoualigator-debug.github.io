@@ -19,7 +19,7 @@
  "account": "Konto",
  "books": "Mine bøger",
  "menu": "Sidens sprog",
- "other": "Vælg et andet sprog",
+ "other": "Vælg et andet sprog at lære",
  "register": "Opret konto",
  "registerAll": "Med en konto læser du kapitel 1 gratis. Kapitel 2 til 10 koster {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Din øvelse i bøgerne, der lærer dig kinesisk",
-   "Når du er logget ind og læser bøgerne, der lærer dig kinesisk, gemmer vi på din konto, hvilke ord, lyde og sætninger du synes er svære, hvor ofte du svarer rigtigt, og hvornår du har lært dem. Du kan se og slette det i slutningen af hvert kapitel. Det forsvinder også, hvis du sletter din konto. Øvelser, du har lavet i denne browser, før du loggede ind, føjes til din konto."
+   "Når du er logget ind og læser bøgerne, der lærer dig kinesisk, gemmer vi på din konto, hvilke ord, lyde og sætninger du synes er svære, hvor ofte du svarer rigtigt, og hvornår du har lært dem. Du kan se og slette det i slutningen af hvert kapitel. Det forsvinder også, hvis du sletter din konto. Når du er logget ind, spørger vi, om tidligere øvelser i denne browser er dine. De føjes kun til din konto, hvis du svarer ja."
   ],
   [
    "Hvad det bruges til",

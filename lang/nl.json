@@ -19,7 +19,7 @@
  "account": "Account",
  "books": "Mijn boeken",
  "menu": "Taal van de site",
- "other": "Kies een andere taal",
+ "other": "Kies een andere taal om te leren",
  "register": "Registreren",
  "registerAll": "Met een account lees je hoofdstuk 1 gratis. Hoofdstuk 2 tot en met 10 kosten {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Je oefeningen in de boeken die Chinees leren",
-   "Als je bent ingelogd en de boeken leest die Chinees leren, bewaren we in je account welke woorden, klanken en zinnen je moeilijk vindt, hoe vaak je ze goed hebt en wanneer je ze beheerst. Aan het eind van elk hoofdstuk kun je dit bekijken en verwijderen. Het verdwijnt ook als je je account verwijdert. Wat je vóór het inloggen in deze browser hebt geoefend, wordt aan je account toegevoegd."
+   "Als je bent ingelogd en de boeken leest die Chinees leren, bewaren we in je account welke woorden, klanken en zinnen je moeilijk vindt, hoe vaak je ze goed hebt en wanneer je ze beheerst. Aan het eind van elk hoofdstuk kun je dit bekijken en verwijderen. Het verdwijnt ook als je je account verwijdert. Na het inloggen vragen we of eerdere oefeningen in deze browser van jou zijn. Ze worden alleen aan je account toegevoegd als je ja zegt."
   ],
   [
    "Waarvoor het is",

@@ -19,7 +19,7 @@
  "account": "Akun",
  "books": "Buku-bukuku",
  "menu": "Bahasa situs",
- "other": "Pilih bahasa lain",
+ "other": "Pilih bahasa lain untuk dipelajari",
  "register": "Daftar",
  "registerAll": "Dengan akun, kamu membaca bab 1 gratis. Bab 2 sampai 10 seharga {price}.",
  "email": "Email",
@@ -89,7 +89,7 @@
   ],
   [
    "Latihanmu di buku yang mengajarkan bahasa Mandarin",
-   "Saat kamu masuk dan membaca buku yang mengajarkan bahasa Mandarin, kami menyimpan di akunmu kata, bunyi, dan kalimat mana yang sulit bagimu, seberapa sering kamu benar, dan kapan kamu menguasainya. Kamu bisa melihat dan menghapusnya di akhir setiap bab. Data ini juga hilang jika kamu menghapus akunmu. Latihan yang kamu lakukan di browser ini sebelum masuk akan ditambahkan ke akunmu."
+   "Saat kamu masuk dan membaca buku yang mengajarkan bahasa Mandarin, kami menyimpan di akunmu kata, bunyi, dan kalimat mana yang sulit bagimu, seberapa sering kamu benar, dan kapan kamu menguasainya. Kamu bisa melihat dan menghapusnya di akhir setiap bab. Data ini juga hilang jika kamu menghapus akunmu. Setelah kamu masuk, kami bertanya apakah latihan sebelumnya di browser ini milikmu. Latihan itu hanya ditambahkan ke akunmu jika kamu menjawab ya."
   ],
   [
    "Untuk apa",

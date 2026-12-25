@@ -19,7 +19,7 @@
  "account": "Akaun",
  "books": "Buku-buku saya",
  "menu": "Bahasa laman",
- "other": "Pilih bahasa lain",
+ "other": "Pilih bahasa lain untuk dipelajari",
  "register": "Daftar",
  "registerAll": "Dengan akaun, anda membaca bab 1 secara percuma. Bab 2 hingga 10 berharga {price}.",
  "email": "E-mel",
@@ -89,7 +89,7 @@
   ],
   [
    "Latihan anda dalam buku yang mengajar bahasa Cina",
-   "Apabila anda log masuk dan membaca buku yang mengajar bahasa Cina, kami menyimpan dalam akaun anda perkataan, bunyi dan ayat yang sukar bagi anda, berapa kerap anda betul dan bila anda menguasainya. Anda boleh melihat dan memadamnya di akhir setiap bab. Ia juga hilang jika anda memadam akaun anda. Latihan yang anda buat dalam pelayar ini sebelum log masuk akan ditambahkan pada akaun anda."
+   "Apabila anda log masuk dan membaca buku yang mengajar bahasa Cina, kami menyimpan dalam akaun anda perkataan, bunyi dan ayat yang sukar bagi anda, berapa kerap anda betul dan bila anda menguasainya. Anda boleh melihat dan memadamnya di akhir setiap bab. Ia juga hilang jika anda memadam akaun anda. Selepas anda log masuk, kami bertanya sama ada latihan terdahulu dalam pelayar ini milik anda. Latihan itu hanya ditambahkan pada akaun anda jika anda menjawab ya."
   ],
   [
    "Untuk apa",

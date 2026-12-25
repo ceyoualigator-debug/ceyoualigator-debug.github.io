@@ -19,7 +19,7 @@
  "account": "Cont",
  "books": "Cărțile mele",
  "menu": "Limba site-ului",
- "other": "Alege altă limbă",
+ "other": "Alege altă limbă de învățat",
  "register": "Creează cont",
  "registerAll": "Cu un cont citești gratuit capitolul 1. Capitolele 2–10 costă {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Exercițiile tale în cărțile care predau chineza",
-   "Când ești conectat(ă) și citești cărțile care predau chineza, păstrăm în contul tău ce cuvinte, sunete și propoziții ți se par grele, cât de des răspunzi corect și când le-ai învățat. Le poți vedea și șterge la sfârșitul fiecărui capitol. Dispar și dacă îți ștergi contul. Exercițiile făcute în acest browser înainte de conectare se adaugă la contul tău."
+   "Când ești conectat(ă) și citești cărțile care predau chineza, păstrăm în contul tău ce cuvinte, sunete și propoziții ți se par grele, cât de des răspunzi corect și când le-ai învățat. Le poți vedea și șterge la sfârșitul fiecărui capitol. Dispar și dacă îți ștergi contul. După conectare te întrebăm dacă exercițiile făcute anterior în acest browser sunt ale tale. Se adaugă la contul tău numai dacă răspunzi da."
   ],
   [
    "La ce folosește",

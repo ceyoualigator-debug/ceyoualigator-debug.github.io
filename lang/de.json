@@ -19,7 +19,7 @@
  "account": "Konto",
  "books": "Meine Bücher",
  "menu": "Sprache der Website",
- "other": "Andere Sprache wählen",
+ "other": "Andere Sprache zum Lernen wählen",
  "register": "Registrieren",
  "registerAll": "Mit einem Konto liest du Kapitel 1 kostenlos. Kapitel 2 bis 10 kosten {price}.",
  "email": "E-Mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Deine Übungen in den Büchern für Chinesisch",
-   "Wenn du angemeldet bist und die Bücher liest, die Chinesisch lehren, speichern wir in deinem Konto, welche Wörter, Laute und Sätze dir schwerfallen, wie oft du sie richtig hast und wann du sie beherrschst. Am Ende jedes Kapitels kannst du das ansehen und löschen. Es verschwindet auch, wenn du dein Konto löschst. Übungen, die du vor dem Anmelden in diesem Browser gemacht hast, werden deinem Konto hinzugefügt."
+   "Wenn du angemeldet bist und die Bücher liest, die Chinesisch lehren, speichern wir in deinem Konto, welche Wörter, Laute und Sätze dir schwerfallen, wie oft du sie richtig hast und wann du sie beherrschst. Am Ende jedes Kapitels kannst du das ansehen und löschen. Es verschwindet auch, wenn du dein Konto löschst. Nach dem Anmelden fragen wir, ob frühere Übungen in diesem Browser von dir sind. Nur wenn du Ja sagst, werden sie deinem Konto hinzugefügt."
   ],
   [
    "Wofür wir es brauchen",

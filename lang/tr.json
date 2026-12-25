@@ -19,7 +19,7 @@
  "account": "Hesap",
  "books": "Kitaplarım",
  "menu": "Site dili",
- "other": "Başka bir dil seç",
+ "other": "Öğrenmek için başka bir dil seç",
  "register": "Kaydol",
  "registerAll": "Hesabınla 1. bölümü ücretsiz okursun. 2–10. bölümlerin fiyatı {price}.",
  "email": "E-posta",
@@ -89,7 +89,7 @@
   ],
   [
    "Çince öğreten kitaplardaki alıştırmaların",
-   "Giriş yapıp Çince öğreten kitapları okuduğunda, hangi kelimelerin, seslerin ve cümlelerin sana zor geldiğini, ne sıklıkla doğru yaptığını ve onları ne zaman öğrendiğini hesabında saklarız. Bunu her bölümün sonunda görebilir ve silebilirsin. Hesabını silersen bu da silinir. Giriş yapmadan önce bu tarayıcıda yaptığın alıştırmalar hesabına eklenir."
+   "Giriş yapıp Çince öğreten kitapları okuduğunda, hangi kelimelerin, seslerin ve cümlelerin sana zor geldiğini, ne sıklıkla doğru yaptığını ve onları ne zaman öğrendiğini hesabında saklarız. Bunu her bölümün sonunda görebilir ve silebilirsin. Hesabını silersen bu da silinir. Giriş yaptığında, bu tarayıcıda daha önce yapılan alıştırmaların sana ait olup olmadığını sorarız. Yalnızca evet dersen hesabına eklenir."
   ],
   [
    "Ne için kullanılıyor",

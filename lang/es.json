@@ -19,7 +19,7 @@
  "account": "Cuenta",
  "books": "Mis libros",
  "menu": "Idioma del sitio",
- "other": "Elegir otro idioma",
+ "other": "Elegir otro idioma para aprender",
  "register": "Registrarse",
  "registerAll": "Con una cuenta lees gratis el capítulo 1. Los capítulos 2 a 10 cuestan {price}.",
  "email": "Correo electrónico",
@@ -89,7 +89,7 @@
   ],
   [
    "Tu práctica en los libros que enseñan chino",
-   "Cuando has iniciado sesión y lees los libros que enseñan chino, guardamos en tu cuenta qué palabras, sonidos y frases te resultan difíciles, cuántas veces aciertas y cuándo los dominas. Puedes verlo y borrarlo al final de cada capítulo. También desaparece si borras tu cuenta. Lo que practicaste en este navegador antes de iniciar sesión se añade a tu cuenta."
+   "Cuando has iniciado sesión y lees los libros que enseñan chino, guardamos en tu cuenta qué palabras, sonidos y frases te resultan difíciles, cuántas veces aciertas y cuándo los dominas. Puedes verlo y borrarlo al final de cada capítulo. También desaparece si borras tu cuenta. Cuando inicias sesión, te preguntamos si la práctica anterior en este navegador es tuya. Solo se añade a tu cuenta si dices que sí."
   ],
   [
    "Para qué sirve",

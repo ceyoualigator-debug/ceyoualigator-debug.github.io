@@ -1,10 +1,10 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=33';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=35';
 
 export const preview = !SUPABASE_URL;
 let client, fake = null;
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=33');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=35');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: 'learnlanguage-account', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -59,8 +59,8 @@ export async function newPassword(password) {
 export const setCourse = course => preview ? pretend(() => { fake.course = course; fake.books = [...new Set([...fake.books, course])]; })
   : run(() => client.updateUser({ data: { course, ['has_' + course]: true } }));
 export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
-// The student record is also kept in the browser. It leaves together with the reader.
-const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (k.startsWith('ll-coach-')) localStorage.removeItem(k); } catch { /* private window */ } };
+// The student record is also kept in the browser. Hers leaves together with her; practice without an account (ll-coach-zh) stays.
+const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2}-/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
 export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
 async function rest(path, options) { // the data server, as the signed-in reader
   const { data } = await client.getSession();

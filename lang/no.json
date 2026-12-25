@@ -19,7 +19,7 @@
  "account": "Konto",
  "books": "Bøkene mine",
  "menu": "Språk på siden",
- "other": "Velg et annet språk",
+ "other": "Velg et annet språk å lære",
  "register": "Registrer deg",
  "registerAll": "Med en konto leser du kapittel 1 gratis. Kapittel 2 til 10 koster {price}.",
  "email": "E-post",
@@ -89,7 +89,7 @@
   ],
   [
    "Øvingen din i bøkene som lærer bort kinesisk",
-   "Når du er logget inn og leser bøkene som lærer bort kinesisk, lagrer vi på kontoen din hvilke ord, lyder og setninger du synes er vanskelige, hvor ofte du svarer riktig, og når du har lært dem. Du kan se og slette dette på slutten av hvert kapittel. Det forsvinner også hvis du sletter kontoen. Øvelser du gjorde i denne nettleseren før du logget inn, legges til i kontoen din."
+   "Når du er logget inn og leser bøkene som lærer bort kinesisk, lagrer vi på kontoen din hvilke ord, lyder og setninger du synes er vanskelige, hvor ofte du svarer riktig, og når du har lært dem. Du kan se og slette dette på slutten av hvert kapittel. Det forsvinner også hvis du sletter kontoen. Når du har logget inn, spør vi om tidligere øvelser i denne nettleseren er dine. De legges til i kontoen din bare hvis du svarer ja."
   ],
   [
    "Hva det brukes til",

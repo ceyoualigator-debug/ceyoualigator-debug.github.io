@@ -19,7 +19,7 @@
  "account": "Konto",
  "books": "Moje książki",
  "menu": "Język strony",
- "other": "Wybierz inny język",
+ "other": "Wybierz inny język do nauki",
  "register": "Załóż konto",
  "registerAll": "Z kontem czytasz rozdział 1 za darmo. Rozdziały 2–10 kosztują {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Twoje ćwiczenia w książkach uczących chińskiego",
-   "Gdy jesteś na swoim koncie i czytasz książki uczące chińskiego, zapisujemy na nim, które słowa, dźwięki i zdania są dla ciebie trudne, jak często odpowiadasz dobrze i kiedy udało ci się je opanować. Możesz to zobaczyć i usunąć na końcu każdego rozdziału. Znika to także, gdy usuniesz konto. Ćwiczenia wykonane w tej przeglądarce przed zalogowaniem zostają dodane do twojego konta."
+   "Gdy jesteś na swoim koncie i czytasz książki uczące chińskiego, zapisujemy na nim, które słowa, dźwięki i zdania są dla ciebie trudne, jak często odpowiadasz dobrze i kiedy udało ci się je opanować. Możesz to zobaczyć i usunąć na końcu każdego rozdziału. Znika to także, gdy usuniesz konto. Po zalogowaniu pytamy, czy wcześniejsze ćwiczenia w tej przeglądarce są twoje. Dodajemy je do twojego konta tylko wtedy, gdy odpowiesz „tak”."
   ],
   [
    "Do czego to służy",

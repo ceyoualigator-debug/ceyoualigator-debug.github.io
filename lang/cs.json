@@ -19,7 +19,7 @@
  "account": "Účet",
  "books": "Moje knihy",
  "menu": "Jazyk stránky",
- "other": "Vybrat jiný jazyk",
+ "other": "Vybrat jiný jazyk, který se chceš učit",
  "register": "Registrovat se",
  "registerAll": "S účtem čteš 1. kapitolu zdarma. Kapitoly 2 až 10 stojí {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "Tvoje procvičování v knihách, které učí čínštinu",
-   "Když se přihlásíš a čteš knihy, které učí čínštinu, ukládáme do tvého účtu, která slova, zvuky a věty jsou pro tebe těžké, jak často je máš správně a kdy ses je naučil/a. Na konci každé kapitoly si to můžeš prohlédnout a smazat. Zmizí to také, když smažeš účet. Procvičování, které jsi v tomto prohlížeči udělal(a) před přihlášením, se přidá k tvému účtu."
+   "Když se přihlásíš a čteš knihy, které učí čínštinu, ukládáme do tvého účtu, která slova, zvuky a věty jsou pro tebe těžké, jak často je máš správně a kdy ses je naučil/a. Na konci každé kapitoly si to můžeš prohlédnout a smazat. Zmizí to také, když smažeš účet. Po přihlášení se zeptáme, jestli je dřívější procvičování v tomto prohlížeči tvoje. K účtu se přidá jen tehdy, když odpovíš ano."
   ],
   [
    "K čemu to slouží",

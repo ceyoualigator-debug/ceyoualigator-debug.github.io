@@ -19,7 +19,7 @@
  "account": "Tili",
  "books": "Omat kirjani",
  "menu": "Sivuston kieli",
- "other": "Valitse toinen kieli",
+ "other": "Valitse toinen kieli opittavaksi",
  "register": "Rekisteröidy",
  "registerAll": "Tilillä luet luvun 1 ilmaiseksi. Luvut 2–10 maksavat {price}.",
  "email": "Sähköposti",
@@ -89,7 +89,7 @@
   ],
   [
    "Harjoittelusi kiinaa opettavissa kirjoissa",
-   "Kun olet kirjautunut ja luet kiinaa opettavia kirjoja, tallennamme tilillesi, mitkä sanat, äänteet ja lauseet ovat sinulle vaikeita, kuinka usein ne menevät oikein ja milloin olet oppinut ne. Voit katsoa ja poistaa tiedot jokaisen luvun lopussa. Ne katoavat myös, jos poistat tilisi. Harjoitukset, jotka teit tässä selaimessa ennen kirjautumista, lisätään tiliisi."
+   "Kun olet kirjautunut ja luet kiinaa opettavia kirjoja, tallennamme tilillesi, mitkä sanat, äänteet ja lauseet ovat sinulle vaikeita, kuinka usein ne menevät oikein ja milloin olet oppinut ne. Voit katsoa ja poistaa tiedot jokaisen luvun lopussa. Ne katoavat myös, jos poistat tilisi. Kun olet kirjautunut, kysymme, ovatko aiemmat harjoitukset tässä selaimessa sinun. Ne lisätään tiliisi vain, jos vastaat kyllä."
   ],
   [
    "Mihin sitä käytetään",

@@ -19,7 +19,7 @@
  "account": "Account",
  "books": "I miei libri",
  "menu": "Lingua del sito",
- "other": "Scegli un’altra lingua",
+ "other": "Scegli un’altra lingua da imparare",
  "register": "Registrati",
  "registerAll": "Con un account leggi gratis il capitolo 1. I capitoli da 2 a 10 costano {price}.",
  "email": "E-mail",
@@ -89,7 +89,7 @@
   ],
   [
    "I tuoi esercizi nei libri che insegnano il cinese",
-   "Quando hai effettuato l’accesso e leggi i libri che insegnano il cinese, salviamo nel tuo account quali parole, suoni e frasi trovi difficili, quante volte rispondi bene e quando li hai imparati. Puoi vedere e cancellare tutto alla fine di ogni capitolo. Sparisce anche se elimini il tuo account. Gli esercizi fatti in questo browser prima di accedere vengono aggiunti al tuo account."
+   "Quando hai effettuato l’accesso e leggi i libri che insegnano il cinese, salviamo nel tuo account quali parole, suoni e frasi trovi difficili, quante volte rispondi bene e quando li hai imparati. Puoi vedere e cancellare tutto alla fine di ogni capitolo. Sparisce anche se elimini il tuo account. Dopo l’accesso ti chiediamo se gli esercizi fatti prima in questo browser sono tuoi. Vengono aggiunti al tuo account solo se rispondi di sì."
   ],
   [
    "A che cosa serve",
