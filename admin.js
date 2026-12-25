@@ -1,7 +1,7 @@
 // The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
-import { T } from './text.js?v=54';
-import { METHODS } from './pay.js?v=54';
-import * as auth from './auth.js?v=54';
+import { T } from './text.js?v=55';
+import { METHODS } from './pay.js?v=55';
+import * as auth from './auth.js?v=55';
 
 const $ = id => document.getElementById(id);
 const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'zh-sw': 'Swahili from Chinese', 'en-sw': 'Swahili from English', 'zh-fr': 'French from Chinese', 'en-fr': 'French from English', 'sw-en': 'English from Swahili', 'sw-zh': 'Chinese from Swahili', 'zh-es': 'Spanish from Chinese', 'zh-ja': 'Japanese from Chinese', 'de-en': 'English from German', 'en-es': 'Spanish from English' };
