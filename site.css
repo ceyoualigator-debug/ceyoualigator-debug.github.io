@@ -18,7 +18,7 @@ main{flex:1;display:flex;flex-direction:column}
 h1{margin:0;padding:20px clamp(16px,3vw,40px) 24px;font-size:clamp(30px,4.6vw,52px);line-height:1.12;font-weight:700;text-wrap:balance}
 #covers{flex:1;display:flex;flex-wrap:wrap}/* three in a row, and the last row always fills the width */
 .cover{flex:1 1 30%;position:relative;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:#0e3a45;min-height:620px}
-#cover-ja{background:#7b2118}#cover-zh{background:#111b2e;view-transition-name:cover-zh}#cover-en-ja{background:#3a1b47;view-transition-name:cover-en-ja}#cover-en-zh{background:#4a280e;view-transition-name:cover-en-zh}#cover-en{view-transition-name:cover-en}#cover-es-en{view-transition-name:cover-es-en}#cover-ja{view-transition-name:cover-ja}
+#cover-ja{background:#7b2118}#cover-zh{background:#111b2e;view-transition-name:cover-zh}#cover-en-ja{background:#3a1b47;view-transition-name:cover-en-ja}#cover-en-zh{background:#4a280e;view-transition-name:cover-en-zh}#cover-en{view-transition-name:cover-en}#cover-es-en{view-transition-name:cover-es-en}#cover-en-es{background:#143a52;view-transition-name:cover-en-es}#cover-ja{view-transition-name:cover-ja}
 .cover>svg{order:2;flex:1 1 0;width:100%;min-height:240px;overflow:visible;margin-top:28px}
 .words{position:relative;z-index:1;padding:clamp(24px,3.4vw,48px) clamp(16px,3vw,40px) 0}
 .words h2{margin:0;font-size:clamp(30px,3.8vw,56px);line-height:1.1;font-weight:700}
@@ -35,7 +35,7 @@ body:not([data-view=choose]) :is(#ask,#pitch){display:none}
 body:not([data-view=choose]) main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 body:not([data-view=choose]) .cover{min-height:260px}
 body:not([data-view=choose]) .cover :is(.sample,.hint,.go){display:none}
-body[data-course=es-en]:not([data-view=choose]) .cover:not(#cover-es-en),body[data-course=en-ja]:not([data-view=choose]) .cover:not(#cover-en-ja),body[data-course=en-zh]:not([data-view=choose]) .cover:not(#cover-en-zh),body[data-course=en]:not([data-view=choose]) .cover:not(#cover-en),body[data-course=ja]:not([data-view=choose]) .cover:not(#cover-ja),body[data-course=zh]:not([data-view=choose]) .cover:not(#cover-zh){display:none}
+body[data-course=en-es]:not([data-view=choose]) .cover:not(#cover-en-es),body[data-course=es-en]:not([data-view=choose]) .cover:not(#cover-es-en),body[data-course=en-ja]:not([data-view=choose]) .cover:not(#cover-en-ja),body[data-course=en-zh]:not([data-view=choose]) .cover:not(#cover-en-zh),body[data-course=en]:not([data-view=choose]) .cover:not(#cover-en),body[data-course=ja]:not([data-view=choose]) .cover:not(#cover-ja),body[data-course=zh]:not([data-view=choose]) .cover:not(#cover-zh){display:none}
 #panel{padding:clamp(28px,6vw,88px) clamp(16px,6vw,88px) 48px}#panel>*{max-width:460px}
 #panel h2{margin:0 0 14px;font-size:clamp(32px,4vw,46px);line-height:1.12;font-weight:700}#panel p{margin:0 0 18px}
 #panel h3{margin:26px 0 4px;font-size:19px}#panel .prose{max-width:620px}#panel .prose p{margin:0}

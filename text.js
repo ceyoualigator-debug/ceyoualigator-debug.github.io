@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '35'; // release.py writes the real one
+export const VERSION = '36'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -72,6 +72,14 @@ export const COURSES = {
     go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'la-llamada-de-medianoche/',
     chapters: ['Huellas mojadas', 'Cinco minutos', 'Veinte diarios', 'Mamá', 'El niño de al lado', 'La carta en el muro', 'El precio', 'El hombre de afuera', 'Abre la puerta'],
     line: 'Su padre desapareció hace veinte años. Esta noche, a las doce, llama por teléfono.',
+  },
+  'en-es': {
+    from: 'en', home: 'Home', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
+    title: 'Learn Spanish', note: { zh: '西班牙语，写给说英语的人', sv: 'Spanska för dig som talar engelska', en: 'For English speakers' },
+    before: 'A stranger has left me her ', after: ' by the sea.', meaning: 'house', press: 'Press casa and listen',
+    go: 'Start learning Spanish', book: 'The Second Meaning', chapter: 'the-second-meaning/',
+    chapters: ['The Tired Girl', 'The Fourth Room', 'What the Tree Loses', 'Bad Weather', 'The Name Under the Paint', 'Please Take a Seat', 'It Burns or It Blows', 'Two Ways to Wait', 'Read It Again'],
+    line: 'A crossword, an island and a word that means two things. Tess translates for a living, until one Spanish word sends her looking for the truth.',
   },
 };
 

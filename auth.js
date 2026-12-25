@@ -1,10 +1,10 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=35';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=36';
 
 export const preview = !SUPABASE_URL;
 let client, fake = null;
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=35');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=36');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: 'learnlanguage-account', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
