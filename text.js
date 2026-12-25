@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '51'; // release.py writes the real one
+export const VERSION = '52'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -86,6 +86,14 @@ export const COURSES = {
     chapters: ['The Tired Girl', 'The Fourth Room', 'What the Tree Loses', 'Bad Weather', 'The Name Under the Paint', 'Please Take a Seat', 'It Burns or It Blows', 'Two Ways to Wait', 'Read It Again'],
     line: 'A crossword, an island and a word that means two things. Tess translates for a living, until one Spanish word sends her looking for the truth.',
   },
+  'en-fr': {
+    from: 'en', home: 'Home', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
+    title: 'Learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
+    before: 'My ', after: ' doesn’t speak French.', meaning: 'mother', press: 'Press mère and listen',
+    go: 'Start learning French', book: 'The Silent Letter', chapter: 'the-silent-letter/',
+    chapters: ['The Ink', 'The Loaf and the Pine', 'Eleven Ghosts', 'The Seal', 'The Third Seat', 'The Whole Village', 'The Key Is Outside', 'White', 'Breakfast'],
+    line: 'A drowned village, ten dictations and a letter that nobody can hear. Nell finds mistakes for a living, until she finds one that was put there on purpose.',
+  },
   'fr-en': {
     from: 'fr', home: 'Accueil', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: 'Apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska för dig som talar franska', en: 'English, for French speakers', fr: 'Pour celles et ceux qui parlent français' },
@@ -117,6 +125,14 @@ export const COURSES = {
     go: '开始学西班牙语', book: '另一层意思', chapter: 'ling-yi-ceng-yisi/',
     chapters: ['困了的姑娘', '第四个房间', '树会掉的东西', '坏天气', '油漆下面的名字', '请坐', '一个怕风，一个靠风', '两种等法', '再读一遍'],
     line: '一个陌生人留给谭思一座房子，一把钥匙，和十行空着的填字游戏。每个答案，都有两层意思。',
+  },
+  'zh-fr': {
+    from: 'zh', home: '首页', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
+    title: '学法语', note: { zh: '法语，写给说中文的人', sv: 'Franska för dig som talar kinesiska', en: 'French, for Chinese speakers' },
+    before: '我', after: '不会说法语。', meaning: '妈妈', press: '按一下 mère，听发音',
+    go: '开始学法语', book: '听不见的字母', chapter: 'ting-bu-jian-de-zi-mu/',
+    chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
+    line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
   },
   'sw-en': {
     from: 'sw', home: 'Mwanzo', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
