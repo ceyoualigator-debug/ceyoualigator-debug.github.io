@@ -88,8 +88,12 @@
    "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty. Ukládáme také, kterou kapitolu máš v každé knize otevřenou naposledy."
   ],
   [
+   "Tvoje procvičování v knihách, které učí čínštinu",
+   "Když se přihlásíš a čteš knihy, které učí čínštinu, ukládáme do tvého účtu, která slova, zvuky a věty jsou pro tebe těžké, jak často je máš správně a kdy ses je naučil/a. Na konci každé kapitoly si to můžeš prohlédnout a smazat. Zmizí to také, když smažeš účet."
+  ],
+  [
    "K čemu to slouží",
-   "Jen k přihlášení, změně hesla a k tomu, abychom ti napsali, až budou kapitoly ve tvých jazycích hotové. Neposíláme reklamu a neprodáváme data."
+   "Jen k přihlášení, změně hesla a k tomu, abychom ti napsali, až budou kapitoly ve tvých jazycích hotové. Neposíláme reklamu a neprodáváme data. To, co ukládáme o tvém procvičování, slouží jen k tomu, abychom ti dali správné cvičení."
   ],
   [
    "Kde to je",
@@ -97,7 +101,7 @@
   ],
   [
    "Co zůstává u tebe",
-   "Tvůj pokrok ve cvičení slov se ukládá jen ve tvém prohlížeči. Nahrávky tvého hlasu nikdy neopustí tvoje zařízení."
+   "Data opakování slov se ukládají jen ve tvém prohlížeči. Nahrávky tvého hlasu nikdy neopustí tvoje zařízení."
   ],
   [
    "Tvoje práva",

@@ -88,8 +88,12 @@
    "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer. Vi lagrer også hvilket kapittel du sist åpnet i hver bok."
   ],
   [
+   "Øvingen din i bøkene som lærer bort kinesisk",
+   "Når du er logget inn og leser bøkene som lærer bort kinesisk, lagrer vi på kontoen din hvilke ord, lyder og setninger du synes er vanskelige, hvor ofte du svarer riktig, og når du har lært dem. Du kan se og slette dette på slutten av hvert kapittel. Det forsvinner også hvis du sletter kontoen."
+  ],
+  [
    "Hva det brukes til",
-   "Bare til å logge deg inn, bytte passord og skrive til deg når kapitler på språkene dine er klare. Vi sender ikke reklame og selger ikke data."
+   "Bare til å logge deg inn, bytte passord og skrive til deg når kapitler på språkene dine er klare. Vi sender ikke reklame og selger ikke data. Det vi lagrer om øvingen din, brukes bare til å gi deg riktig øving."
   ],
   [
    "Hvor det ligger",
@@ -97,7 +101,7 @@
   ],
   [
    "Hva som blir hos deg",
-   "Fremgangen din i ordøvelsene lagres bare i din egen nettleser. Opptak av stemmen din forlater aldri enheten din."
+   "Datoene for når du skal repetere ordene, lagres bare i din egen nettleser. Opptak av stemmen din forlater aldri enheten din."
   ],
   [
    "Rettighetene dine",

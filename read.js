@@ -1,8 +1,8 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=29';
-import * as auth from './auth.js?v=29';
-import { withHome } from './home-link.js?v=29';
+import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=32';
+import * as auth from './auth.js?v=32';
+import { withHome } from './home-link.js?v=32';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -19,6 +19,7 @@ async function open() {
     html = withHome(html, './', c.home);
     await Promise.race([auth.setPlace(book, n).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // the place in this book; a slow answer must not hold up the reading
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+    window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
   } catch (x) {
     if (x.message === 'locked') { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet

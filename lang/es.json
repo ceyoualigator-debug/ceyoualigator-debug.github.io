@@ -88,8 +88,12 @@
    "Tu correo electrónico, los idiomas que elegiste y cuándo te registraste e iniciaste sesión. Si pruebas a hacer un pedido, también el país y la forma de pago que elegiste. Tu contraseña se guarda solo cifrada, así que no podemos verla. El servicio de inicio de sesión también guarda direcciones IP para proteger las cuentas. También guardamos qué capítulo abriste por última vez en cada libro."
   ],
   [
+   "Tu práctica en los libros que enseñan chino",
+   "Cuando has iniciado sesión y lees los libros que enseñan chino, guardamos en tu cuenta qué palabras, sonidos y frases te resultan difíciles, cuántas veces aciertas y cuándo los dominas. Puedes verlo y borrarlo al final de cada capítulo. También desaparece si borras tu cuenta."
+  ],
+  [
    "Para qué sirve",
-   "Solo para iniciar tu sesión, cambiar tu contraseña y escribirte cuando estén listos los capítulos en tus idiomas. No enviamos publicidad ni vendemos datos."
+   "Solo para iniciar tu sesión, cambiar tu contraseña y escribirte cuando estén listos los capítulos en tus idiomas. No enviamos publicidad ni vendemos datos. Lo que guardamos sobre tu práctica se usa solo para darte los ejercicios adecuados."
   ],
   [
    "Dónde está",
@@ -97,7 +101,7 @@
   ],
   [
    "Qué se queda contigo",
-   "Tu progreso en los ejercicios de palabras se guarda solo en tu navegador. Las grabaciones de tu voz nunca salen de tu dispositivo."
+   "Las fechas para repasar las palabras se guardan solo en tu navegador. Las grabaciones de tu voz nunca salen de tu dispositivo."
   ],
   [
    "Tus derechos",

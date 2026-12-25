@@ -88,8 +88,12 @@
    "Din e-mailadresse, de sprog, du valgte, og hvornår du oprettede kontoen og loggede ind. Hvis du prøver at bestille, også det land og den betalingsmåde, du valgte. Din adgangskode gemmes kun i krypteret form, så vi kan ikke se den. Login-tjenesten gemmer også IP-adresser for at beskytte konti. Vi gemmer også, hvilket kapitel du sidst åbnede i hver bog."
   ],
   [
+   "Din øvelse i bøgerne, der lærer dig kinesisk",
+   "Når du er logget ind og læser bøgerne, der lærer dig kinesisk, gemmer vi på din konto, hvilke ord, lyde og sætninger du synes er svære, hvor ofte du svarer rigtigt, og hvornår du har lært dem. Du kan se og slette det i slutningen af hvert kapitel. Det forsvinder også, hvis du sletter din konto."
+  ],
+  [
    "Hvad det bruges til",
-   "Kun til at logge dig ind, skifte din adgangskode og skrive til dig, når kapitler på dine sprog er klar. Vi sender ingen reklamer og sælger ingen data."
+   "Kun til at logge dig ind, skifte din adgangskode og skrive til dig, når kapitler på dine sprog er klar. Vi sender ingen reklamer og sælger ingen data. Det, vi gemmer om din øvelse, bruges kun til at give dig den rigtige øvelse."
   ],
   [
    "Hvor det ligger",
@@ -97,7 +101,7 @@
   ],
   [
    "Hvad der bliver hos dig",
-   "Dine fremskridt i ordøvelserne gemmes kun i din egen browser. Optagelser af din stemme forlader aldrig din enhed."
+   "Datoerne for, hvornår du skal gentage ordene, gemmes kun i din egen browser. Optagelser af din stemme forlader aldrig din enhed."
   ],
   [
    "Dine rettigheder",

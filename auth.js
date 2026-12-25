@@ -1,10 +1,10 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=29';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=32';
 
 export const preview = !SUPABASE_URL;
 let client, fake = null;
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=29');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=32');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: 'learnlanguage-account', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -59,7 +59,9 @@ export async function newPassword(password) {
 export const setCourse = course => preview ? pretend(() => { fake.course = course; fake.books = [...new Set([...fake.books, course])]; })
   : run(() => client.updateUser({ data: { course, ['has_' + course]: true } }));
 export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
-export const signOut = () => preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' });
+// The student record is also kept in the browser. It leaves together with the reader.
+const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (k.startsWith('ll-coach-')) localStorage.removeItem(k); } catch { /* private window */ } };
+export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
 async function rest(path, options) { // the data server, as the signed-in reader
   const { data } = await client.getSession();
   let r;
@@ -94,8 +96,14 @@ export async function chapter(book, n) { // the whole page of one chapter; the s
   } catch { throw new Error('network'); }
   throw new Error(r.status < 500 ? 'locked' : 'other');
 }
+// The student record ("Your practice"): what a reader finds hard in a language. The chapters use these three, through store.js in them.
+export const mySkills = async learns => preview ? [] : rest('student_skills?select=skill,sure,tries,missed,taken_for,seen_in,chapter,right_days,problem_since,achieved_on,came_back&learns=eq.' + learns);
+export const saveSkills = async (learns, rows) => preview ? 0 : rest('rpc/save_skills', { method: 'POST', body: JSON.stringify({ p_learns: learns, p_rows: rows }), keepalive: true });
+export const forgetSkills = async learns => preview ? null : rest('student_skills?learns=eq.' + learns, { method: 'DELETE' });
+
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   await call('delete_my_account');
+  dropRecord();
   await client.signOut({ scope: 'local' });
 }

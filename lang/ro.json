@@ -88,8 +88,12 @@
    "Adresa ta de e-mail, limbile alese și când ți-ai creat contul și te-ai conectat. Dacă încerci o comandă, și țara și modul de plată alese. Parola este păstrată doar criptat, așa că nu o putem vedea. Serviciul de conectare păstrează și adrese IP pentru a proteja conturile. Păstrăm și ultimul capitol deschis în fiecare carte."
   ],
   [
+   "Exercițiile tale în cărțile care predau chineza",
+   "Când ești conectat(ă) și citești cărțile care predau chineza, păstrăm în contul tău ce cuvinte, sunete și propoziții ți se par grele, cât de des răspunzi corect și când le-ai învățat. Le poți vedea și șterge la sfârșitul fiecărui capitol. Dispar și dacă îți ștergi contul."
+  ],
+  [
    "La ce folosește",
-   "Doar ca să te conectezi, să îți schimbi parola și să îți scriem când capitolele în limbile tale sunt gata. Nu trimitem reclame și nu vindem date."
+   "Doar ca să te conectezi, să îți schimbi parola și să îți scriem când capitolele în limbile tale sunt gata. Nu trimitem reclame și nu vindem date. Ce păstrăm despre exercițiile tale folosim doar ca să îți dăm exercițiile potrivite."
   ],
   [
    "Unde se află",
@@ -97,7 +101,7 @@
   ],
   [
    "Ce rămâne la tine",
-   "Progresul tău la exercițiile de cuvinte se păstrează doar în browserul tău. Înregistrările vocii tale nu părăsesc niciodată dispozitivul."
+   "Datele la care repeți cuvintele se păstrează doar în browserul tău. Înregistrările vocii tale nu părăsesc niciodată dispozitivul."
   ],
   [
    "Drepturile tale",

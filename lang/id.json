@@ -88,8 +88,12 @@
    "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku."
   ],
   [
+   "Latihanmu di buku yang mengajarkan bahasa Mandarin",
+   "Saat kamu masuk dan membaca buku yang mengajarkan bahasa Mandarin, kami menyimpan di akunmu kata, bunyi, dan kalimat mana yang sulit bagimu, seberapa sering kamu benar, dan kapan kamu menguasainya. Kamu bisa melihat dan menghapusnya di akhir setiap bab. Data ini juga hilang jika kamu menghapus akunmu."
+  ],
+  [
    "Untuk apa",
-   "Hanya untuk membantumu masuk, mengubah kata sandi, dan mengirim email saat bab dalam bahasa pilihanmu siap. Kami tidak mengirim iklan dan tidak menjual data."
+   "Hanya untuk membantumu masuk, mengubah kata sandi, dan mengirim email saat bab dalam bahasa pilihanmu siap. Kami tidak mengirim iklan dan tidak menjual data. Yang kami simpan tentang latihanmu hanya dipakai untuk memberimu latihan yang tepat."
   ],
   [
    "Di mana disimpan",
@@ -97,7 +101,7 @@
   ],
   [
    "Yang tetap padamu",
-   "Kemajuan latihan katamu hanya disimpan di browsermu sendiri. Rekaman suaramu tidak pernah keluar dari perangkatmu."
+   "Tanggal mengulang kata hanya disimpan di browsermu sendiri. Rekaman suaramu tidak pernah keluar dari perangkatmu."
   ],
   [
    "Hakmu",

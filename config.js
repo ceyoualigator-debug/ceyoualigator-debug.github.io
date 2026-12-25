@@ -5,4 +5,4 @@
 export const SUPABASE_URL = 'https://tfhjhhtrtxusyfegnzbe.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_YGxu0fttZYLy5PdMnXxuRQ_Y6PEUpRm';
 // Shown in the privacy text. Must be a name and an address that readers can write to.
-export const CONTACT = 'Jerry Pettersson, volome@gmail.com';
+export const CONTACT = 'Jerry Pettersson, hello@mipika.com';

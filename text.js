@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '29'; // release.py writes the real one
+export const VERSION = '32'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -29,7 +29,7 @@ export const COURSES = {
     from: 'zh', home: '首页', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
     before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
-    go: '开始学英语', book: '半夜的电话', chapter: 'https://ceyoualigator-debug.github.io/midnight-phone/',
+    go: '开始学英语', book: '半夜的电话', chapter: 'midnight-phone/',
     chapters: ['湿脚印', '五分钟', '二十本日记', '陈静', '隔壁的男孩', '墙里的信', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
   },
@@ -37,7 +37,7 @@ export const COURSES = {
     from: 'sv', home: 'Startsidan', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
     title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
     before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
-    go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'https://ceyoualigator-debug.github.io/fem-minuter-hemifran/',
+    go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'fem-minuter-hemifran/',
     chapters: ['Våta fotspår', 'Fem minuter', 'Pappas rum', 'Mamma i luren', 'Pojken bredvid', 'Asken i muren', 'Priset', 'Mannen där ute', 'Öppna'],
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
   },
@@ -45,7 +45,7 @@ export const COURSES = {
     from: 'sv', home: 'Startsidan', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
     title: 'Lär dig kinesiska', note: { zh: '中文，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Chinese, for Swedish speakers' },
     before: 'Under lyktorna stod ett ', after: ' som ingen hade rört på tjugo år.', meaning: 'piano', press: 'Tryck på gāngqín och lyssna',
-    go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'https://ceyoualigator-debug.github.io/den-forsta-tonen/',
+    go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'den-forsta-tonen/',
     chapters: ['Sju lyktor', 'Pappas verkstad', 'Samma ton', 'Herr Wu', 'Kolonistugan', 'Bandet', 'Breven', 'Den trettonde', 'Tänd'],
     line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
   },
@@ -53,7 +53,7 @@ export const COURSES = {
     from: 'en', home: 'Home', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
     title: 'Learn Chinese', note: { zh: '中文，写给说英语的人', sv: 'Kinesiska för dig som talar engelska', en: 'For English speakers' },
     before: 'Someone had tuned the ', after: ' that nobody ever played.', meaning: 'piano', press: 'Press gāngqín and listen',
-    go: 'Start learning Chinese', book: 'The First Tone', chapter: 'https://ceyoualigator-debug.github.io/the-first-tone/',
+    go: 'Start learning Chinese', book: 'The First Tone', chapter: 'the-first-tone/',
     chapters: ['Seven Lanterns', 'Dad’s Workshop', 'The Same Note', 'Mr Wu', 'The Garden Cottage', 'The Tape', 'The Letters', 'The Thirteenth', 'Light Up'],
     line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
   },
@@ -61,7 +61,7 @@ export const COURSES = {
     from: 'en', home: 'Home', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
     title: 'Learn Japanese', note: { zh: '日语，写给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'For English speakers' },
     before: 'Dad left his ', after: ' at home, twenty years ago.', meaning: 'key', press: 'Press kagi and listen',
-    go: 'Start learning Japanese', book: 'Five Minutes from Home', chapter: 'https://ceyoualigator-debug.github.io/five-minutes-from-home/',
+    go: 'Start learning Japanese', book: 'Five Minutes from Home', chapter: 'five-minutes-from-home/',
     chapters: ['Wet Footprints', 'Five Minutes', 'Dad’s Room', 'Mum on the Line', 'The Boy Next Door', 'The Tin in the Wall', 'The Price', 'The Man Outside', 'Open'],
     line: 'Dad has been missing for twenty years. Tonight at twelve, he rings.',
   },
@@ -69,7 +69,7 @@ export const COURSES = {
     from: 'es', home: 'Inicio', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: 'Aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
     before: 'Puso una ', after: ' delante de mí.', meaning: 'llave', press: 'Toca key y escucha',
-    go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'https://ceyoualigator-debug.github.io/la-llamada-de-medianoche/',
+    go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'la-llamada-de-medianoche/',
     chapters: ['Huellas mojadas', 'Cinco minutos', 'Veinte diarios', 'Mamá', 'El niño de al lado', 'La carta en el muro', 'El precio', 'El hombre de afuera', 'Abre la puerta'],
     line: 'Su padre desapareció hace veinte años. Esta noche, a las doce, llama por teléfono.',
   },
@@ -92,7 +92,7 @@ export const T = {
     accountP: '你用 {email} 登录。', changePw: '更改密码', del: '删除账号', delP: '账号和邮箱会被永久删除，无法恢复。', delYes: '永久删除账号', cancel: '取消', deleted: '账号已删除。',
     about: '关于', voices: '电脑语音', speech: '语音识别的训练数据', privacy: '隐私说明', back: '返回', wait: '请稍等…',
     err: { email: '请填写完整的邮箱，例如 name@example.com。', short: '密码至少要有 8 个字符。', agree: '请先勾选同意，才能注册。', code: '验证码是六位数字。', invalid_credentials: '邮箱或密码不对。', otp_expired: '验证码不对，或者已经过期。请重新发送一个。', weak_password: '这个密码太容易被猜到，请换一个更长的。', same_password: '新密码不能和旧密码一样。', too_many_requests: '我们最多同时为你写两章。请先取消一个，或者等写好以后再选。', limit: '尝试的次数太多了，请过几分钟再试。', network: '连不上服务器。请检查网络，再试一次。', other: '没有成功。请再试一次。' },
-    policy: [['我们保存什么', '你的邮箱、你选的语言，以及注册和登录的时间。如果你试用订购功能，还会保存你选的国家或地区和付款方式。密码经过加密处理，我们看不到。登录服务还会记录 IP 地址，用来防止盗用账号。我们也会保存你在每本书里最后打开的章节。'], ['用来做什么', '只用来让你登录、重设密码，以及在你选的语言有新章节时通知你。我们不发广告，也不出售你的资料。'], ['存在哪里', '资料保存在瑞典斯德哥尔摩的服务器上，由 Supabase 公司代为处理。如果你在中国，这意味着你的邮箱会传到境外。'], ['留在你手机里的', '单词复习的进度只保存在你自己的浏览器里。你说话的录音不会离开你的设备。'], ['你的权利', '你可以随时在“账号”里删除账号，资料也会一起删除。你也可以要求查看或更正自己的资料。']], contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
+    policy: [['我们保存什么', '你的邮箱、你选的语言，以及注册和登录的时间。如果你试用订购功能，还会保存你选的国家或地区和付款方式。密码经过加密处理，我们看不到。登录服务还会记录 IP 地址，用来防止盗用账号。我们也会保存你在每本书里最后打开的章节。'], ['你的学习记录（学中文的书）', '如果你登录后阅读学中文的书，我们会在你的账号里保存哪些词、发音和句子对你来说比较难、你答对的次数，以及你什么时候掌握了它们。你可以在每一章的最后查看并删除这份记录。删除账号时，它也会一起删除。'], ['用来做什么', '只用来让你登录、重设密码，以及在你选的语言有新章节时通知你。我们不发广告，也不出售你的资料。学习记录只用来给你安排合适的练习。'], ['存在哪里', '资料保存在瑞典斯德哥尔摩的服务器上，由 Supabase 公司代为处理。如果你在中国，这意味着你的邮箱会传到境外。'], ['留在你手机里的', '每个单词的复习日期只保存在你自己的浏览器里。你说话的录音不会离开你的设备。'], ['你的权利', '你可以随时在“账号”里删除账号，资料也会一起删除。你也可以要求查看或更正自己的资料。']], contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
     costs: 'Kapitel 2 till 10 kostar {price}.', orderMine: 'Ditt testköp', orderLink: 'Köp kapitel 2 till 10', orderT: 'Köp kapitel 2 till 10', orderTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. När du har låtsats betala öppnas kapitel 2 till 10.', country: 'Vilket land betalar du från?', ways: 'Så vill du betala', card: 'Kort', toPay: 'Till betalningen (test)', payTest: 'Det här är ett test. Inga pengar dras.', payP: 'När boken säljs på riktigt betalar du här med {way}. Välj nu vad som ska hända i testet.', payCard: 'När boken säljs på riktigt betalar du här med kort. Välj nu vad som ska hända i testet.', payYes: 'Låtsas att jag betalade', payNo: 'Låtsas att jag ångrade mig', payDone: 'Testköpet är klart. Inga pengar drogs. Nu är kapitel 2 till 10 öppna.', payStopped: 'Köpet avbröts. Inget sparades.', orderSaved: 'Du har köpt boken i testet: {way}, {country}.', orderDrop: 'Ta bort testköpet och lås kapitlen igen',
@@ -110,7 +110,7 @@ export const T = {
     accountP: 'Du är inloggad som {email}.', changePw: 'Byt lösenord', del: 'Ta bort kontot', delP: 'Kontot och e-postadressen tas bort för alltid och kan inte återställas.', delYes: 'Ta bort kontot för alltid', cancel: 'Avbryt', deleted: 'Kontot är borttaget.',
     about: 'Om sidan', voices: 'Datorröster', speech: 'Taligenkänningen är tränad på', privacy: 'Integritet', back: 'Tillbaka', wait: 'Vänta lite…',
     err: { email: 'Skriv hela e-postadressen, till exempel namn@example.com.', short: 'Lösenordet måste ha minst 8 tecken.', agree: 'Kryssa i rutan för att skapa ett konto.', code: 'Koden har sex siffror.', invalid_credentials: 'Fel e-post eller lösenord.', otp_expired: 'Koden är fel eller för gammal. Skicka en ny.', weak_password: 'Lösenordet är för lätt att gissa. Välj ett längre.', same_password: 'Det nya lösenordet måste skilja sig från det gamla.', too_many_requests: 'Vi skriver högst två kapitel åt dig samtidigt. Ta bort ett, eller vänta tills ett är klart.', limit: 'Det blev för många försök. Vänta några minuter och försök igen.', network: 'Det går inte att nå servern. Kontrollera nätet och försök igen.', other: 'Det gick inte. Försök igen.' },
-    policy: [['Det här sparar vi', 'Din e-postadress, språken du valt och när du skapade kontot och loggade in. Om du provar att beställa sparas också landet och betalsättet du valde. Lösenordet sparas bara i krypterad form, så vi kan inte se det. Inloggningstjänsten sparar också IP-adresser för att skydda kontona. Vi sparar också vilket kapitel du öppnade senast i varje bok.'], ['Vad det används till', 'Bara till att logga in dig, byta lösenord och mejla dig när kapitel på språk du valt är klara. Vi skickar ingen reklam och säljer inga uppgifter.'], ['Var det finns', 'På en server i Stockholm. Företaget Supabase sköter den åt oss.'], ['Det som stannar hos dig', 'Hur det går med ordövningarna sparas bara i din egen webbläsare. Inspelningar av din röst lämnar aldrig din telefon eller dator.'], ['Dina rättigheter', 'Du kan ta bort kontot när du vill under Konto, och då försvinner uppgifterna. Du kan också be att få se eller rätta dem, och klaga hos Integritetsskyddsmyndigheten.']], contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
+    policy: [['Det här sparar vi', 'Din e-postadress, språken du valt och när du skapade kontot och loggade in. Om du provar att beställa sparas också landet och betalsättet du valde. Lösenordet sparas bara i krypterad form, så vi kan inte se det. Inloggningstjänsten sparar också IP-adresser för att skydda kontona. Vi sparar också vilket kapitel du öppnade senast i varje bok.'], ['Din övning i böckerna om kinesiska', 'När du är inloggad och läser böckerna som lär ut kinesiska sparar vi i ditt konto vilka ord, ljud och meningar du tycker är svåra, hur ofta du får rätt och när du har lärt dig dem. Du kan se och radera det i slutet av varje kapitel. Det försvinner också om du raderar kontot.'], ['Vad det används till', 'Bara till att logga in dig, byta lösenord och mejla dig när kapitel på språk du valt är klara. Vi skickar ingen reklam och säljer inga uppgifter. Det vi sparar om din övning används bara till att ge dig rätt övning.'], ['Var det finns', 'På en server i Stockholm. Företaget Supabase sköter den åt oss.'], ['Det som stannar hos dig', 'Datumen för när du ska repetera orden sparas bara i din egen webbläsare. Inspelningar av din röst lämnar aldrig din telefon eller dator.'], ['Dina rättigheter', 'Du kan ta bort kontot när du vill under Konto, och då försvinner uppgifterna. Du kan också be att få se eller rätta dem, och klaga hos Integritetsskyddsmyndigheten.']], contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
     costs: 'Chapters 2 to 10 cost {price}.', orderMine: 'Your test purchase', orderLink: 'Buy chapters 2 to 10', orderT: 'Buy chapters 2 to 10', orderTest: 'This is a test. No money is taken, and you should not enter any card details. Once you have pretended to pay, chapters 2 to 10 open.', country: 'Which country do you pay from?', ways: 'How you want to pay', card: 'Card', toPay: 'Go to payment (test)', payTest: 'This is a test. No money is taken.', payP: 'When the book is really for sale, you will pay here with {way}. For now, choose what happens in the test.', payCard: 'When the book is really for sale, you will pay here by card. For now, choose what happens in the test.', payYes: 'Pretend I paid', payNo: 'Pretend I cancelled', payDone: 'Your test purchase is done. No money was taken. Chapters 2 to 10 are now open.', payStopped: 'The purchase was cancelled. Nothing was saved.', orderSaved: 'You bought this book in the test: {way}, {country}.', orderDrop: 'Remove the test purchase and lock the chapters again',
@@ -128,6 +128,6 @@ export const T = {
     accountP: 'You are signed in as {email}.', changePw: 'Change password', del: 'Delete account', delP: 'Your account and email address are deleted for good and cannot be brought back.', delYes: 'Delete account for good', cancel: 'Cancel', deleted: 'Your account is deleted.',
     about: 'About', voices: 'Computer voices', speech: 'The speech check was trained on', privacy: 'Privacy', back: 'Back', wait: 'One moment…',
     err: { email: 'Enter your whole email address, such as name@example.com.', short: 'The password needs at least 8 characters.', agree: 'Tick the box to register.', code: 'The code has six digits.', invalid_credentials: 'Wrong email or password.', otp_expired: 'That code is wrong or too old. Send a new one.', weak_password: 'That password is too easy to guess. Choose a longer one.', same_password: 'The new password must differ from the old one.', too_many_requests: 'We make at most two chapters for you at a time. Remove one, or wait until one is ready.', limit: 'Too many tries. Wait a few minutes and try again.', network: 'The server cannot be reached. Check your connection and try again.', other: 'That did not work. Try again.' },
-    policy: [['What we keep', 'Your email address, the languages you chose, and when you registered and signed in. If you try ordering, also the country and way to pay you chose. Your password is stored only in scrambled form, so we cannot see it. The sign-in service also keeps IP addresses to protect accounts. We also keep which chapter you opened last in each book.'], ['What it is for', 'Only to sign you in, change your password and email you when chapters in languages you chose are ready. We send no advertising and sell no data.'], ['Where it is', 'On a server in Stockholm, Sweden, run for us by the company Supabase. If you live in China, this means your email address leaves the country.'], ['What stays with you', 'Your progress in the word practice is kept only in your own browser. Recordings of your voice never leave your device.'], ['Your rights', 'You can delete your account at any time under Account, and the data goes with it. You can also ask to see or correct it.']], contact: 'Contact', noContact: 'Contact details will be added here before the site opens.',
+    policy: [['What we keep', 'Your email address, the languages you chose, and when you registered and signed in. If you try ordering, also the country and way to pay you chose. Your password is stored only in scrambled form, so we cannot see it. The sign-in service also keeps IP addresses to protect accounts. We also keep which chapter you opened last in each book.'], ['Your practice in the books that teach Chinese', 'When you are signed in and read the books that teach Chinese, we save in your account which words, sounds and sentences you find hard, how often you get them right and when you have mastered them. You can see and delete this at the end of every chapter. It also disappears if you delete your account.'], ['What it is for', 'Only to sign you in, change your password and email you when chapters in languages you chose are ready. We send no advertising and sell no data. What we save about your practice is used only to give you the right practice.'], ['Where it is', 'On a server in Stockholm, Sweden, run for us by the company Supabase. If you live in China, this means your email address leaves the country.'], ['What stays with you', 'The dates for reviewing your words are kept only in your own browser. Recordings of your voice never leave your device.'], ['Your rights', 'You can delete your account at any time under Account, and the data goes with it. You can also ask to see or correct it.']], contact: 'Contact', noContact: 'Contact details will be added here before the site opens.',
   },
 };
