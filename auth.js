@@ -1,13 +1,36 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=39';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=40';
 
 export const preview = !SUPABASE_URL;
+const KEY = 'learnlanguage-account';
 let client, fake = null;
+// From some countries (China) the server can be slow, or never answer at all. Without a limit the browser waits for minutes.
+const NO_ANSWER = 20000, WHOLE = 90000; // milliseconds without a sign of life, and until all of a short answer is here
+async function limited(url, options, whole = WHOLE) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), NO_ANSWER);
+  try {
+    const r = await fetch(url, { ...options, signal: stop.signal });
+    if (whole) setTimeout(() => stop.abort(), whole);
+    return r;
+  } finally { clearTimeout(timer); }
+}
+const within = (ms, work) => { let timer; return Promise.race([work, new Promise((_, no) => { timer = setTimeout(() => no(new Error('network')), ms); })]).finally(() => clearTimeout(timer)); };
+async function slowly(r) { // a chapter is several megabytes: it may take its time for as long as something keeps coming
+  const parts = [], from = r.body.getReader();
+  try {
+    for (;;) { const { done, value } = await within(NO_ANSWER, from.read()); if (done) return await new Blob(parts).text(); parts.push(value); }
+  } catch (x) { from.cancel().catch(() => {}); throw x; }
+}
+async function token() { // renews an old sign-in first, which needs the server
+  const { data } = await within(NO_ANSWER, client.getSession());
+  if (!data.session) throw new Error('network');
+  return data.session.access_token;
+}
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=39');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=40');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
-    storageKey: 'learnlanguage-account', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
+    storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
   });
 }
 
@@ -26,8 +49,11 @@ const pretend = async change => { await new Promise(r => setTimeout(r, 300)); ch
 
 export async function user() {
   if (preview) return fake;
-  const { data } = await client.getSession();
-  return data.session ? reader(data.session.user) : null;
+  // The page must never wait for the server: after three seconds it shows with what this browser remembers.
+  const s = await within(3000, client.getSession()).catch(() => null);
+  if (s?.data.session) return reader(s.data.session.user);
+  if (s && !s.error) return null;
+  try { const u = JSON.parse(localStorage.getItem(KEY))?.user; return u ? reader(u) : null; } catch { return null; } // still there when the server was only out of reach, gone when it refused
 }
 // In the account: course = the book last read, has_ID = a book the reader chose, at_ID = the chapter last opened in it.
 // One entry for each book, so that two devices never overwrite each other's books.
@@ -63,11 +89,11 @@ export const setPlace = (book, n) => preview ? pretend() : run(() => client.upda
 const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2}-/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
 export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
 async function rest(path, options) { // the data server, as the signed-in reader
-  const { data } = await client.getSession();
+  const bearer = await token();
   let r;
   try {
-    r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options,
-      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token, 'content-type': 'application/json' } });
+    r = await limited(SUPABASE_URL + '/rest/v1/' + path, { ...options,
+      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + bearer, 'content-type': 'application/json' } });
   } catch { throw new Error('network'); }
   const body = await r.json().catch(() => null); // empty when there is nothing to say
   if (!r.ok) throw new Error(body?.message ?? 'other');
@@ -87,12 +113,12 @@ export const dropTestOrder = (reads, learns) => preview ? pretend(() => { tried 
 export const adminOrders = () => call('admin_orders');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
 export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to readers who bought the book
-  const { data } = await client.getSession();
+  const bearer = await token();
   let r;
   try {
-    r = await fetch(`${SUPABASE_URL}/storage/v1/object/authenticated/chapters/${book}/${n}.html`,
-      { headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + data.session?.access_token } });
-    if (r.ok) return await r.text();
+    r = await limited(`${SUPABASE_URL}/storage/v1/object/authenticated/chapters/${book}/${n}.html`,
+      { headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + bearer } }, 0);
+    if (r.ok) return await slowly(r);
   } catch { throw new Error('network'); }
   throw new Error(r.status < 500 ? 'locked' : 'other');
 }
