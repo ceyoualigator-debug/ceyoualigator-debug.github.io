@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=50';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=50';
-import { CONTACT } from './config.js?v=50';
-import { VOICES, SPEECH } from './credits.js?v=50';
-import * as auth from './auth.js?v=50';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=51';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=51';
+import { CONTACT } from './config.js?v=51';
+import { VOICES, SPEECH } from './credits.js?v=51';
+import * as auth from './auth.js?v=51';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -43,7 +43,7 @@ function arrange() { // large covers for the books this visitor can read; the ot
   others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
   $('more').querySelector('ul').innerHTML = others.map(id => { const c = COURSES[id], l = HTML_LANG[c.from];
     return `<li data-course="${id}"><span><b>${capital(learn(pairOf(id).learns))}</b><bdi lang="${l}" dir="ltr">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
-  $('covers').classList.toggle('one', mine.length === 1); $('covers').classList.toggle('many', mine.length > 3); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
+  $('covers').classList.toggle('one', mine.length === 1); $('covers').classList.toggle('many', mine.length > 3); $('covers').classList.toggle('several', mine.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
@@ -74,6 +74,9 @@ function drawMenus() { // what the visitor speaks is also the language of the si
   $('learnsL').textContent = t('other'); $('learnsL').hidden = !Object.values(COURSES).some(c => c.from === lang); drawPair();
 }
 function drawPair() {
+  const soon = (COMING[lang] ?? []).filter(c => !bookFor(lang, c)), n = toLearn(); // books being made for this reader: a press chooses the language in the menu below
+  $('coming').hidden = view !== 'choose' || !soon.length; $('comingT').textContent = soon.length ? t('coming') : ''; // needs the word 'coming' in the texts of every language named in COMING
+  $('coming').querySelector('div').innerHTML = soon.map(c => `<button type="button" value="${c}" aria-pressed="${c === $('learns').value}">${capital(n(c))}</button>`).join('');
   const ready = !!$('learns').value;
   $('pairGo').hidden = !ready; $('pairGo').textContent = t('request'); $('pairNote').textContent = ready ? t('notYet') : '';
 }
@@ -84,6 +87,7 @@ $('shareGo').addEventListener('click', async () => { // the visitor's own share 
   if (navigator.share) try { return await navigator.share({ title: t('ask'), url }); } catch (x) { if (x.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); note.textContent = t('copied'); } catch { note.textContent = url; }
 });
+$('coming').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('learns').value = b.value; drawPair(); $('pair').scrollIntoView({ block: 'center' }); $('pairGo').focus({ preventScroll: true }); });
 $('more').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
 $('pair').addEventListener('submit', async e => {
   e.preventDefault(); if ($('pairGo').hidden || busy) return;

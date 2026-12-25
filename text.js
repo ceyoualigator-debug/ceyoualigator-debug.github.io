@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '50'; // release.py writes the real one
+export const VERSION = '51'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -8,6 +8,8 @@ export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 
 export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh: 'zh-CN', no: 'nb' };
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
+// Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
+export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw'] };
 export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
@@ -139,7 +141,7 @@ export const T = {
     share: '分享给朋友', copied: '链接已复制',
     costs: '第二章到第十章的价格是 {price}。', orderMine: '你的测试订单', orderLink: '购买第二章到第十章', orderT: '购买第二章到第十章', orderTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。假装付款以后，第二章到第十章就会打开。', country: '你从哪个国家或地区付款？', ways: '付款方式', card: '银行卡', toPay: '去付款（测试）', payTest: '这只是测试，不会收钱。', payP: '正式开放以后，你会在这里用{way}付款。现在请选一种结果。', payCard: '正式开放以后，你会在这里用银行卡付款。现在请选一种结果。', payYes: '假装付款成功', payNo: '假装取消付款', payDone: '测试付款成功，没有收钱。第二章到第十章已经打开。', payStopped: '付款已取消，没有保存订单。', orderSaved: '你用测试付款买了这本书：{way}，{country}。', orderDrop: '删除测试订单，重新锁上章节',
     ask: '像特工一样，快速学外语', pitch: '特工就是这样学外语的吗？他们不肯说。你只管读一个让人放不下的故事。新单词一个一个悄悄出现，不知不觉，你就学会了。就像特工一样。', first: '注册前，请先选好语言。',
-    speak: '我会说', learn: '我想学', pick: '请选择', same: '请选两种不同的语言。', request: '免费得到第一章', notYet: '这本书还没有。我们会为你写第一章，免费读。写好后，我们会发邮件告诉你。', pair: '{learns}（写给说{reads}的人）',
+    speak: '我会说', learn: '我想学', coming: '即将推出', pick: '请选择', same: '请选两种不同的语言。', request: '免费得到第一章', notYet: '这本书还没有。我们会为你写第一章，免费读。写好后，我们会发邮件告诉你。', pair: '{learns}（写给说{reads}的人）',
     registerWish: '注册以后，我们会为你写第一章：{pair}。免费读，写好后发邮件告诉你。', requestsT: '为你写的第一章', requestsP: '我们会为你写第一章，免费读。写好后，我们会发邮件告诉你。', noRequests: '现在没有正在为你写的章节。', takeBack: '取消', another: '选择语言', signIn: '登录', signOut: '退出登录', account: '账号', books: '我的书', bought: '已购买', goOn: '继续读第 {n} 章', openBook: '打开这本书', shelfP: '一个账号可以学所有语言。每本书单独购买，{price}。', menu: '网站语言', other: '选择另一种想学的语言', elsewhere: '用其他语言写的书',
     preview: '这是预览版：不会真的注册账号，填写的内容不会发送，也不会保存。', previewCode: '预览版不发邮件，随便填六个数字就行。',
     registerT: '注册', registerP: '有了账号，在你的每一部手机和电脑上，网站都记得你在读哪本书。', registerAll: '注册以后，第一章免费读。第二章到第十章的价格是 {price}。', again: '再试一次', email: '邮箱', password: '密码', newPassword: '新密码', rule: '至少 8 个字符',
@@ -177,7 +179,7 @@ export const T = {
     share: 'Share with a friend', copied: 'Link copied',
     costs: 'Chapters 2 to 10 cost {price}.', orderMine: 'Your test purchase', orderLink: 'Buy chapters 2 to 10', orderT: 'Buy chapters 2 to 10', orderTest: 'This is a test. No money is taken, and you should not enter any card details. Once you have pretended to pay, chapters 2 to 10 open.', country: 'Which country do you pay from?', ways: 'How you want to pay', card: 'Card', toPay: 'Go to payment (test)', payTest: 'This is a test. No money is taken.', payP: 'When the book is really for sale, you will pay here with {way}. For now, choose what happens in the test.', payCard: 'When the book is really for sale, you will pay here by card. For now, choose what happens in the test.', payYes: 'Pretend I paid', payNo: 'Pretend I cancelled', payDone: 'Your test purchase is done. No money was taken. Chapters 2 to 10 are now open.', payStopped: 'The purchase was cancelled. Nothing was saved.', orderSaved: 'You bought this book in the test: {way}, {country}.', orderDrop: 'Remove the test purchase and lock the chapters again',
     ask: 'Learn a language fast, like a spy', pitch: 'Is this how spies learn languages? They won’t say. You just read a story you can’t put down. New words slip in one at a time, and you learn them without noticing. Just like a spy.', first: 'Choose a language first. Then you can register.',
-    speak: 'I speak', learn: 'I want to learn', pick: 'Choose', same: 'Choose two different languages.', request: 'Get chapter one free', notYet: 'We do not have that book yet. We will make the first chapter for you, free, and email you when it is ready.', pair: '{learns} for {reads} speakers',
+    speak: 'I speak', learn: 'I want to learn', coming: 'Coming soon', pick: 'Choose', same: 'Choose two different languages.', request: 'Get chapter one free', notYet: 'We do not have that book yet. We will make the first chapter for you, free, and email you when it is ready.', pair: '{learns} for {reads} speakers',
     registerWish: 'Register, and we will make the first chapter for you: {pair}. It is free, and we will email you when it is ready.', requestsT: 'Chapters on the way', requestsP: 'We are making the first chapter for you, free, and will email you when it is ready.', noRequests: 'No chapter is on its way to you right now.', takeBack: 'Remove', another: 'Choose languages', signIn: 'Sign in', signOut: 'Sign out', account: 'Account', books: 'My books', bought: 'Bought', goOn: 'Continue with chapter {n}', openBook: 'Open the book', shelfP: 'One account for all your languages. You buy each book separately, {price}.', menu: 'Site language', other: 'Choose another language to learn', elsewhere: 'Books in other languages',
     preview: 'This is a preview. No account is created, and what you type is not sent or saved.', previewCode: 'The preview sends no email. Type any six digits.',
     registerT: 'Register', registerP: 'With an account the site remembers which book you are reading, on every phone and computer you use.', registerAll: 'With an account you read chapter 1 free. Chapters 2 to 10 cost {price}.', again: 'Try again', email: 'Email', password: 'Password', newPassword: 'New password', rule: 'At least 8 characters',
