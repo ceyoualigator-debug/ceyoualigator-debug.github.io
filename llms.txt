@@ -12,8 +12,8 @@
 
 - [半夜的电话](https://mipika.com/midnight-phone/): English for Chinese speakers, ten chapters
 - [Fem minuter hemifrån](https://mipika.com/fem-minuter-hemifran/): Japanese for Swedish speakers, ten chapters
-- [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese for Swedish speakers, ten chapters
-- [The First Tone](https://mipika.com/the-first-tone/): Chinese for English speakers, ten chapters
+- [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese (Mandarin) for Swedish speakers, ten chapters
+- [The First Tone](https://mipika.com/the-first-tone/): Chinese (Mandarin) for English speakers, ten chapters
 - [Five Minutes from Home](https://mipika.com/five-minutes-from-home/): Japanese for English speakers, ten chapters
 - [La llamada de medianoche](https://mipika.com/la-llamada-de-medianoche/): English for Spanish speakers, ten chapters
 - [The Second Meaning](https://mipika.com/the-second-meaning/): Spanish for English speakers, ten chapters
@@ -51,7 +51,7 @@
 - [Ukrainian](https://mipika.com/learn/ukrainian/)
 - [Urdu](https://mipika.com/learn/urdu/)
 - [Vietnamese](https://mipika.com/learn/vietnamese/)
-- [Chinese](https://mipika.com/learn/chinese/)
+- [Chinese (Mandarin)](https://mipika.com/learn/chinese/)
 
 ## The site in other languages
 

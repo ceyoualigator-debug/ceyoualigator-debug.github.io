@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=41';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=41';
-import { CONTACT } from './config.js?v=41';
-import { VOICES, SPEECH } from './credits.js?v=41';
-import * as auth from './auth.js?v=41';
+import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=42';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=42';
+import { CONTACT } from './config.js?v=42';
+import { VOICES, SPEECH } from './credits.js?v=42';
+import * as auth from './auth.js?v=42';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -38,11 +38,11 @@ for (const [id, c] of Object.entries(COURSES)) {
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
 function arrange() { // large covers for the books this visitor can read; the others in a list below, those in English first
-  const mine = [], others = [], n = names();
+  const mine = [], others = [], n = names(), learn = toLearn();
   for (const id in COURSES) { (COURSES[id].from === lang ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', COURSES[id].from !== lang); }
   others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
   $('more').querySelector('ul').innerHTML = others.map(id => { const c = COURSES[id], l = HTML_LANG[c.from];
-    return `<li data-course="${id}"><span><b>${capital(n(pairOf(id).learns))}</b><bdi lang="${l}" dir="ltr">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
+    return `<li data-course="${id}"><span><b>${capital(learn(pairOf(id).learns))}</b><bdi lang="${l}" dir="ltr">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   $('covers').classList.toggle('one', mine.length === 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
@@ -62,12 +62,13 @@ async function start(id) { // a book that exists
 function wish(pair) { store.set('wish', pair ? pair.join('-') : ''); } // kept while the reader registers
 function wished() { const [reads, learns] = (store.get('wish') || '').split('-'); return LANGUAGES.includes(reads) && LANGUAGES.includes(learns) && reads !== learns ? { reads, learns } : null; }
 const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => d.of(c); };
+const toLearn = () => { const n = names(); return c => c === 'zh' && MANDARIN[lang] ? `${n(c)} (${MANDARIN[lang]})` : n(c); }; // a language as something to learn: "Chinese (Mandarin)"
 const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
   return T[lang].pair ? capital(t('pair', { reads: n(reads), learns: n(learns) })) : `${t('speak')}: ${n(reads)}. ${t('learn')}: ${n(learns)}.`; };
 const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
 function drawMenus() { // what the visitor speaks is also the language of the site; languages without a book are in the second menu
-  const n = names(), s = $('learns'), kept = s.value, options = LANGUAGES.filter(c => c !== lang && !bookFor(lang, c)).map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
+  const n = toLearn(), s = $('learns'), kept = s.value, options = LANGUAGES.filter(c => c !== lang && !bookFor(lang, c)).map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
   s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = options.some(o => o[0] === kept) ? kept : '';
   $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('elsewhere'); $('shareGo').textContent = t('share'); $('shareNote').textContent = '';
   $('learnsL').textContent = t('other'); $('learnsL').hidden = !Object.values(COURSES).some(c => c.from === lang); drawPair();
@@ -196,7 +197,7 @@ function draw(moved) {
   $('footAbout').textContent = t('about');
   for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); const own = view === 'choose'; // on the front page the language is already chosen, so the book's name says more
     n.textContent = own ? COURSES[id].book : COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = own ? 'ltr' : document.documentElement.dir;
-    const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(names()(pairOf(id).learns)) : COURSES[id].title; }
+    const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(toLearn()(pairOf(id).learns)) : COURSES[id].title; }
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
