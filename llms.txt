@@ -1,0 +1,89 @@
+# Learnlanguage
+
+> Learnlanguage (https://mipika.com/) teaches languages through suspense stories. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
+
+- Chapter 1 of every book is free to read, without an account. Chapters 2 to 10 cost 19.99 USD per book.
+- Readers can press a word to hear it, and practise saying words and building sentences.
+- The site can be read in 32 languages, and readers can choose to learn any of the same 32.
+- For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
+- Contact: hello@mipika.com
+
+## Books that exist now
+
+- [半夜的电话](https://mipika.com/midnight-phone/): English for Chinese speakers, ten chapters
+- [Fem minuter hemifrån](https://mipika.com/fem-minuter-hemifran/): Japanese for Swedish speakers, ten chapters
+- [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese for Swedish speakers, ten chapters
+- [The First Tone](https://mipika.com/the-first-tone/): Chinese for English speakers, ten chapters
+- [Five Minutes from Home](https://mipika.com/five-minutes-from-home/): Japanese for English speakers, ten chapters
+- [La llamada de medianoche](https://mipika.com/la-llamada-de-medianoche/): English for Spanish speakers, ten chapters
+- [The Second Meaning](https://mipika.com/the-second-meaning/): Spanish for English speakers, ten chapters
+
+## Languages to learn (pages in English)
+
+- [Arabic](https://mipika.com/learn/arabic/)
+- [Bengali](https://mipika.com/learn/bengali/)
+- [Czech](https://mipika.com/learn/czech/)
+- [Danish](https://mipika.com/learn/danish/)
+- [German](https://mipika.com/learn/german/)
+- [Greek](https://mipika.com/learn/greek/)
+- [English](https://mipika.com/learn/english/)
+- [Spanish](https://mipika.com/learn/spanish/)
+- [Persian](https://mipika.com/learn/persian/)
+- [Finnish](https://mipika.com/learn/finnish/)
+- [French](https://mipika.com/learn/french/)
+- [Hebrew](https://mipika.com/learn/hebrew/)
+- [Hindi](https://mipika.com/learn/hindi/)
+- [Hungarian](https://mipika.com/learn/hungarian/)
+- [Indonesian](https://mipika.com/learn/indonesian/)
+- [Italian](https://mipika.com/learn/italian/)
+- [Japanese](https://mipika.com/learn/japanese/)
+- [Korean](https://mipika.com/learn/korean/)
+- [Malay](https://mipika.com/learn/malay/)
+- [Dutch](https://mipika.com/learn/dutch/)
+- [Norwegian](https://mipika.com/learn/norwegian/)
+- [Polish](https://mipika.com/learn/polish/)
+- [Portuguese](https://mipika.com/learn/portuguese/)
+- [Romanian](https://mipika.com/learn/romanian/)
+- [Russian](https://mipika.com/learn/russian/)
+- [Swedish](https://mipika.com/learn/swedish/)
+- [Thai](https://mipika.com/learn/thai/)
+- [Turkish](https://mipika.com/learn/turkish/)
+- [Ukrainian](https://mipika.com/learn/ukrainian/)
+- [Urdu](https://mipika.com/learn/urdu/)
+- [Vietnamese](https://mipika.com/learn/vietnamese/)
+- [Chinese](https://mipika.com/learn/chinese/)
+
+## The site in other languages
+
+- [العربية](https://mipika.com/ar/)
+- [বাংলা](https://mipika.com/bn/)
+- [Čeština](https://mipika.com/cs/)
+- [Dansk](https://mipika.com/da/)
+- [Deutsch](https://mipika.com/de/)
+- [Ελληνικά](https://mipika.com/el/)
+- [English](https://mipika.com/)
+- [Español](https://mipika.com/es/)
+- [فارسی](https://mipika.com/fa/)
+- [Suomi](https://mipika.com/fi/)
+- [Français](https://mipika.com/fr/)
+- [עברית](https://mipika.com/he/)
+- [हिन्दी](https://mipika.com/hi/)
+- [Magyar](https://mipika.com/hu/)
+- [Indonesia](https://mipika.com/id/)
+- [Italiano](https://mipika.com/it/)
+- [日本語](https://mipika.com/ja/)
+- [한국어](https://mipika.com/ko/)
+- [Melayu](https://mipika.com/ms/)
+- [Nederlands](https://mipika.com/nl/)
+- [Norsk](https://mipika.com/no/)
+- [Polski](https://mipika.com/pl/)
+- [Português](https://mipika.com/pt/)
+- [Română](https://mipika.com/ro/)
+- [Русский](https://mipika.com/ru/)
+- [Svenska](https://mipika.com/sv/)
+- [ไทย](https://mipika.com/th/)
+- [Türkçe](https://mipika.com/tr/)
+- [Українська](https://mipika.com/uk/)
+- [اردو](https://mipika.com/ur/)
+- [Tiếng Việt](https://mipika.com/vi/)
+- [中文](https://mipika.com/zh/)

@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=36';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=36';
-import { CONTACT } from './config.js?v=36';
-import { VOICES, SPEECH } from './credits.js?v=36';
-import * as auth from './auth.js?v=36';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=37';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=37';
+import { CONTACT } from './config.js?v=37';
+import { VOICES, SPEECH } from './credits.js?v=37';
+import * as auth from './auth.js?v=37';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -15,7 +15,9 @@ const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password'
 
 let lang = 'en';
 async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; } // stays with the old language if the new one can't be fetched
-await speak(store.get('lang') || detect());
+const asked = new URLSearchParams(location.search), askedLang = asked.get('lang'), askedLearn = asked.get('learn'); // links from the pages made by seo/build.py: ?lang=sv&learn=ko. For this visit only, not remembered
+if (asked.size) history.replaceState(null, '', location.pathname + location.hash);
+await speak(LANGUAGES.includes(askedLang) ? askedLang : store.get('lang') || detect());
 let course = COURSES[store.get('course')] ? store.get('course') : '';
 let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null, orders = null, paying = null;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
@@ -293,6 +295,12 @@ addEventListener('hashchange', show);
 
 await signedIn();
 show();
+document.body.dataset.ready = ''; // seo.css keeps the English text of the file hidden until now
+if (view === 'choose' && LANGUAGES.includes(askedLearn) && askedLearn !== lang) { // the language chosen on the page the visitor came from
+  const id = bookFor(lang, askedLearn);
+  if (!id) { $('learns').value = askedLearn; drawPair(); }
+  $(id ? 'cover-' + id : 'pair').scrollIntoView();
+}
 
 /* a saved copy of the page can be ten minutes old: if a newer version is out, load it, at most once in ten minutes and only before anything is typed */
 if (VERSION !== 'dev' && view === 'choose') fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSION).then(v => {

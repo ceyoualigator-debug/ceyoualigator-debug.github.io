@@ -1,0 +1,14 @@
+/* the pages made by seo/build.py, and the English text at the bottom of the front page */
+@media(scripting:enabled){body[data-app]:not([data-ready]) :is(main,#guide){visibility:hidden}}/* no flash of English before site.js has chosen the language */
+body:not([data-view=choose]) #guide,html:not([lang=en]) #guide{display:none}
+.text{padding:20px clamp(16px,3vw,40px) 44px}
+.text>*{max-width:720px}.text h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:40px 0 12px}.text p{margin:0 0 16px}
+.text ul{margin:0 0 16px;padding-inline-start:1.2em}.text li{margin:0 0 8px}
+.text ul.langs{max-width:1100px;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:0 24px}.langs li{margin:0}.langs a{display:flex;align-items:center;min-height:44px}
+.story{font-size:20px;line-height:2}.story b{font-weight:600;border-bottom:2px solid var(--line)}
+.text .go{margin:4px 0 8px}
+.tablebox{overflow-x:auto}.text table{border-collapse:collapse;width:100%}.text :is(th,td){text-align:start;padding:9px 20px 9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent);vertical-align:top}.text th{font-size:16px;color:var(--soft);font-weight:600}
+.page h1:has(+.lead){padding-bottom:12px}.page main>.lead{margin:0;padding:0 clamp(16px,3vw,40px) 12px;max-width:calc(720px + 2*clamp(16px,3vw,40px));font-size:19px}
+.page a.go{color:var(--on)}.page .cover a.go{color:#1d2224}.page .cover .w{padding:4px 3px}
+html[lang=ur] body{line-height:2}
+#guide{padding-top:0;padding-bottom:36px;margin-top:-24px}#guide summary{max-width:none}
