@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '56'; // release.py writes the real one
+export const VERSION = '57'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -9,7 +9,7 @@ export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
 // Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
-export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'] };
+export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'], fa: ['sv'] };
 export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
@@ -150,6 +150,14 @@ export const COURSES = {
     chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
     line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
   },
+  'zh-pt': {
+    from: 'zh', home: '首页', learns: 'pt', word: 'café', wordLang: 'pt-BR', icon: 'art/coffee.svg', sound: 'sound/cafe.mp3',
+    title: '学葡萄牙语', note: { zh: '葡萄牙语，写给说中文的人', sv: 'Portugisiska för dig som talar kinesiska', en: 'Portuguese, for Chinese speakers' },
+    before: '我的工作是喝', after: '。', meaning: '咖啡', press: '按一下 café，听发音',
+    go: '开始学葡萄牙语', book: '第四十号咖啡', chapter: 'coffee-forty/',
+    chapters: ['两个谢谢', '十二个名字', '第二天', '晚了一天', '她的名字', '杀', '袖子', '谁关了灯', '余味'],
+    line: '一袋从巴西寄来的咖啡，煮法只有外婆知道。袋子里藏着一张四十年前的纸条：救命，我还活着。',
+  },
   'zh-sw': {
     from: 'zh', home: '首页', learns: 'sw', word: 'taa', wordLang: 'sw', icon: 'art/taa.svg', sound: 'sound/taa.mp3',
     title: '学斯瓦希里语', note: { zh: '斯瓦希里语，写给说中文的人', sv: 'Swahili för dig som talar kinesiska', en: 'Swahili, for Chinese speakers' },
@@ -200,7 +208,7 @@ export const T = {
     share: 'Dela med en vän', copied: 'Länken är kopierad',
     costs: 'Kapitel 2 till 10 kostar {price}.', orderMine: 'Ditt testköp', orderLink: 'Köp kapitel 2 till 10', orderT: 'Köp kapitel 2 till 10', orderTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. När du har låtsats betala öppnas kapitel 2 till 10.', country: 'Vilket land betalar du från?', ways: 'Så vill du betala', card: 'Kort', toPay: 'Till betalningen (test)', payTest: 'Det här är ett test. Inga pengar dras.', payP: 'När boken säljs på riktigt betalar du här med {way}. Välj nu vad som ska hända i testet.', payCard: 'När boken säljs på riktigt betalar du här med kort. Välj nu vad som ska hända i testet.', payYes: 'Låtsas att jag betalade', payNo: 'Låtsas att jag ångrade mig', payDone: 'Testköpet är klart. Inga pengar drogs. Nu är kapitel 2 till 10 öppna.', payStopped: 'Köpet avbröts. Inget sparades.', orderSaved: 'Du har köpt boken i testet: {way}, {country}.', orderDrop: 'Ta bort testköpet och lås kapitlen igen',
     ask: 'Lär dig språk snabbt, som en spion', pitch: 'Är det så här spioner lär sig språk? Det vill de inte säga. Du bara läser en berättelse som du inte kan lägga ifrån dig. Nya ord smyger sig in, ett i taget, och du lär dig dem utan att märka det. Precis som en spion.', first: 'Välj språk först. Sedan skapar du kontot.',
-    speak: 'Jag talar', learn: 'Jag vill lära mig', pick: 'Välj språk', same: 'Välj två olika språk.', request: 'Få första kapitlet gratis', notYet: 'Den boken finns inte än. Vi skriver det första kapitlet åt dig, gratis, och mejlar dig när det är klart.', pair: '{learns} för dig som talar {reads}',
+    speak: 'Jag talar', learn: 'Jag vill lära mig', coming: 'Kommer snart', pick: 'Välj språk', same: 'Välj två olika språk.', request: 'Få första kapitlet gratis', notYet: 'Den boken finns inte än. Vi skriver det första kapitlet åt dig, gratis, och mejlar dig när det är klart.', pair: '{learns} för dig som talar {reads}',
     registerWish: 'Skapa ett konto, så skriver vi det första kapitlet åt dig: {pair}. Det är gratis, och vi mejlar dig när det är klart.', requestsT: 'Kapitel på gång', requestsP: 'Vi skriver det första kapitlet åt dig, gratis, och mejlar dig när det är klart.', noRequests: 'Inget kapitel är på gång åt dig just nu.', takeBack: 'Ta bort', another: 'Välj språk', signIn: 'Logga in', signOut: 'Logga ut', account: 'Konto', books: 'Mina böcker', bought: 'Köpt', goOn: 'Fortsätt med kapitel {n}', openBook: 'Öppna boken', shelfP: 'Ett konto för alla dina språk. Du köper varje bok för sig, {price}.', menu: 'Sidans språk', other: 'Välj ett annat språk att lära dig', elsewhere: 'Böcker på andra språk',
     preview: 'Det här är en förhandsvisning. Inget konto skapas, och det du skriver skickas eller sparas inte.', previewCode: 'Förhandsvisningen skickar ingen e-post. Skriv sex valfria siffror.',
     registerT: 'Skapa konto', registerP: 'Med ett konto minns sidan vilken bok du läser, på alla dina telefoner och datorer.', registerAll: 'Med ett konto läser du kapitel 1 gratis. Kapitel 2 till 10 kostar {price}.', again: 'Försök igen', email: 'E-post', password: 'Lösenord', newPassword: 'Nytt lösenord', rule: 'Minst 8 tecken',
