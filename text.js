@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '46'; // release.py writes the real one
+export const VERSION = '47'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -99,6 +99,22 @@ export const COURSES = {
     go: 'Englisch anfangen', book: 'Der Anruf um Mitternacht', chapter: 'der-anruf-um-mitternacht/',
     chapters: ['Nasse Fußspuren', 'Fünf Minuten', 'Zwanzig Hefte', 'Mama', 'Der Junge von nebenan', 'Der Brief in der Mauer', 'Der Preis', 'Der Mann draußen', 'Öffne die Tür'],
     line: 'Ihr Vater ist vor zwanzig Jahren verschwunden. Heute Nacht um zwölf ruft er an.',
+  },
+  'zh-ja': {
+    from: 'zh', home: '首页', learns: 'ja', word: 'かぎ', wordLang: 'ja', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
+    title: '学日语', note: { zh: '日语，写给说中文的人', sv: 'Japanska för dig som talar kinesiska', en: 'Japanese, for Chinese speakers' },
+    before: '他把一把 ', after: ' 放在桌子上。', meaning: '钥匙', press: '按一下 かぎ，听发音',
+    go: '开始学日语', book: '离家五分钟', chapter: 'li-jia-wu-fen-zhong/',
+    chapters: ['湿脚印', '五分钟', '锁着的房间', '妈妈接电话', '隔壁的男孩', '墙里的铁盒子', '代价', '门外的人', '开门'],
+    line: '爸爸失踪二十年了。今夜十二点，他从一个早已拆掉的电话亭里打来了电话。',
+  },
+  'zh-es': {
+    from: 'zh', home: '首页', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
+    title: '学西班牙语', note: { zh: '西班牙语，写给说中文的人', sv: 'Spanska för dig som talar kinesiska', en: 'Spanish, for Chinese speakers' },
+    before: '一个陌生人把海边的', after: '留给了我。', meaning: '房子', press: '按一下 casa，听发音',
+    go: '开始学西班牙语', book: '另一层意思', chapter: 'ling-yi-ceng-yisi/',
+    chapters: ['困了的姑娘', '第四个房间', '树会掉的东西', '坏天气', '油漆下面的名字', '请坐', '一个怕风，一个靠风', '两种等法', '再读一遍'],
+    line: '一个陌生人留给谭思一座房子，一把钥匙，和十行空着的填字游戏。每个答案，都有两层意思。',
   },
 };
 

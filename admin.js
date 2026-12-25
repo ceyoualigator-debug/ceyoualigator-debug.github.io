@@ -1,10 +1,10 @@
 // The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
-import { T } from './text.js?v=46';
-import { METHODS } from './pay.js?v=46';
-import * as auth from './auth.js?v=46';
+import { T } from './text.js?v=47';
+import { METHODS } from './pay.js?v=47';
+import * as auth from './auth.js?v=47';
 
 const $ = id => document.getElementById(id);
-const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'de-en': 'English from German', 'en-es': 'Spanish from English' };
+const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'zh-es': 'Spanish from Chinese', 'zh-ja': 'Japanese from Chinese', 'de-en': 'English from German', 'en-es': 'Spanish from English' };
 const names = new Intl.DisplayNames(['en'], { type: 'language' }), name = c => names.of(c);
 const course = c => COURSE[c] ?? 'Not chosen';
 const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never';

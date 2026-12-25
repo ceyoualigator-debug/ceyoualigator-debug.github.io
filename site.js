@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=46';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=46';
-import { CONTACT } from './config.js?v=46';
-import { VOICES, SPEECH } from './credits.js?v=46';
-import * as auth from './auth.js?v=46';
+import { COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=47';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=47';
+import { CONTACT } from './config.js?v=47';
+import { VOICES, SPEECH } from './credits.js?v=47';
+import * as auth from './auth.js?v=47';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -43,7 +43,7 @@ function arrange() { // large covers for the books this visitor can read; the ot
   others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
   $('more').querySelector('ul').innerHTML = others.map(id => { const c = COURSES[id], l = HTML_LANG[c.from];
     return `<li data-course="${id}"><span><b>${capital(learn(pairOf(id).learns))}</b><bdi lang="${l}" dir="ltr">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
-  $('covers').classList.toggle('one', mine.length === 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
+  $('covers').classList.toggle('one', mine.length === 1); $('covers').classList.toggle('many', mine.length > 3); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
