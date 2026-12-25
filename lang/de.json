@@ -115,5 +115,21 @@
  "goOn": "Weiter mit Kapitel {n}",
  "openBook": "Buch öffnen",
  "shelfP": "Ein Konto für alle deine Sprachen. Jedes Buch kaufst du einzeln für {price}.",
- "elsewhere": "Bücher in anderen Sprachen"
+ "elsewhere": "Bücher in anderen Sprachen",
+ "orderMine": "Dein Testkauf",
+ "orderT": "Kapitel 2 bis 10 kaufen",
+ "orderTest": "Das ist ein Test. Es wird nichts abgebucht, und du sollst keine Kartennummer eingeben. Wenn du die Zahlung simuliert hast, öffnen sich die Kapitel 2 bis 10.",
+ "country": "Aus welchem Land bezahlst du?",
+ "ways": "Wie möchtest du bezahlen?",
+ "card": "Bankkarte",
+ "toPay": "Weiter zur Zahlung (Test)",
+ "payTest": "Das ist ein Test. Es wird nichts abgebucht.",
+ "payP": "Wenn das Buch wirklich verkauft wird, bezahlst du hier mit {way}. Wähle jetzt, was im Test passieren soll.",
+ "payCard": "Wenn das Buch wirklich verkauft wird, bezahlst du hier mit Karte. Wähle jetzt, was im Test passieren soll.",
+ "payYes": "Erfolgreiche Zahlung simulieren",
+ "payNo": "Abbruch simulieren",
+ "payDone": "Dein Testkauf ist fertig. Es wurde nichts abgebucht. Du kannst jetzt die Kapitel 2 bis 10 lesen.",
+ "payStopped": "Der Kauf wurde abgebrochen. Es wurde nichts gespeichert.",
+ "orderSaved": "Du hast dieses Buch im Test gekauft: {way}, {country}.",
+ "orderDrop": "Testkauf entfernen und die Kapitel wieder sperren"
 }

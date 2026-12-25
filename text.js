@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '45'; // release.py writes the real one
+export const VERSION = '46'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -91,6 +91,14 @@ export const COURSES = {
     go: 'Commencer l’anglais', book: 'L’Appel de minuit', chapter: 'l-appel-de-minuit/',
     chapters: ['Des pas mouillés', 'Cinq minutes', 'Vingt cahiers', 'Maman', 'Le garçon d’à côté', 'La lettre dans le mur', 'Le prix', 'L’homme dehors', 'Ouvre la porte'],
     line: 'Son père a disparu il y a vingt ans. Cette nuit, à minuit, il téléphone.',
+  },
+  'de-en': {
+    from: 'de', home: 'Startseite', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
+    title: 'Lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
+    before: 'Er legte einen ', after: ' vor mich hin.', meaning: 'Schlüssel', press: 'Tippe auf key und hör zu',
+    go: 'Englisch anfangen', book: 'Der Anruf um Mitternacht', chapter: 'der-anruf-um-mitternacht/',
+    chapters: ['Nasse Fußspuren', 'Fünf Minuten', 'Zwanzig Hefte', 'Mama', 'Der Junge von nebenan', 'Der Brief in der Mauer', 'Der Preis', 'Der Mann draußen', 'Öffne die Tür'],
+    line: 'Ihr Vater ist vor zwanzig Jahren verschwunden. Heute Nacht um zwölf ruft er an.',
   },
 };
 
