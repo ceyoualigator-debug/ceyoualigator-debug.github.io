@@ -442,10 +442,12 @@ const LINE=(()=>{
   const lg=v=>Math.log(v+1e-8);
   const misfit=P=>{const top=P.map(p=>lg(Math.max(...p)));return like.map((l,i)=>Float64Array.from(P,(p,t)=>{let v=0;if(i)for(let k=1;k<K;k++)v+=l[k]*p[k];else v=p[0];return Math.max(0,top[t]-lg(v))}))};
   // Best path of a sentence through the recording: its cost in all and word by word.
-  const follow=(E,words)=>{const ph=[],of=[];words.forEach((w,i)=>w.forEach(p=>{const q=id[p];if(ph[ph.length-1]!==q){ph.push(q);of.push(i)}}));
+  // Where one word ends with the sound the next begins with (ima, akeru), it may be said as one sound or, with a pause, as two: the better of both counts.
+  const follow=(E,words)=>{const a=path(E,words,0),b=words.some((w,i)=>i&&words[i-1][words[i-1].length-1]===w[0])?path(E,words,1):null;return b&&(!a||b.sum<a.sum)?b:a};
+  const path=(E,words,apart)=>{const ph=[],of=[];words.forEach((w,i)=>w.forEach((p,j)=>{const q=id[p];if(ph[ph.length-1]!==q||apart&&!j){ph.push(q);of.push(i)}}));
     const N=ph.length,S=2*N+1,T=E[0].length;if(T<N)return null;const e=s=>E[s&1?ph[s>>1]:0];
     let d=new Float64Array(S).fill(1e9),n=new Float64Array(S);const back=new Int8Array(S*T);d[0]=E[0][0];d[1]=e(1)[0];
-    for(let t=1;t<T;t++){for(let s=0;s<S;s++){let v=d[s],k=0;if(s>0&&d[s-1]<v){v=d[s-1];k=1}if(s>1&&s&1&&d[s-2]<v){v=d[s-2];k=2}n[s]=v+e(s)[t];back[t*S+s]=k}[d,n]=[n,d]}
+    for(let t=1;t<T;t++){for(let s=0;s<S;s++){let v=d[s],k=0;if(s>0&&d[s-1]<v){v=d[s-1];k=1}if(s>1&&s&1&&d[s-2]<v&&ph[s>>1]!==ph[(s>>1)-1]){v=d[s-2];k=2}n[s]=v+e(s)[t];back[t*S+s]=k}[d,n]=[n,d]}
     let s=d[S-1]<d[S-2]?S-1:S-2;const sum=d[s],cost=words.map(()=>0),num=words.map((_,i)=>of.filter(x=>x===i).length);
     for(let t=T-1;t>=0;t--){cost[of[Math.min(N-1,s>>1)]]+=e(s)[t];s-=back[t*S+s]}
     return {sum,all:sum/N,word:cost.map((c,i)=>c/Math.max(num[i],2))}};
@@ -453,7 +455,7 @@ const LINE=(()=>{
   // The "su" of suki is only whispered, so "ki" always fits nearly as well: judged a little milder. The other sentences of the same chapter are the likeliest mistakes: judged harder.
   const tail=(w,o)=>w.length===o.length+2&&'s ts sh ch'.split(' ').includes(w[0])&&'iu'.includes(w[1])&&w.slice(2).join()===o.join()&&'k s t sh ts ch'.split(' ').includes(o[0]);
   const near=new Set(Object.values(M.lines).map(l=>l.join()));
-  const rival=(E,words,own)=>{let best=0,at=-1;words.forEach((w,i)=>{if(w.length<3)return;for(const o of M.rivals){if(o.join()===w.join())continue;const f=follow(E,words.map((x,j)=>j===i?o:x)),d=f?(own.sum-f.sum)*(tail(w,o)?.84:1):0;if(d>best){best=d;at=i}}});for(const o of M.others){if(o.join()===words.join())continue;const f=follow(E,o),d=f?(own.sum-f.sum)*(near.has(o.join())?3.2:2):0;if(d>best){best=d;at=-1}}return [best,at]};
+  const rival=(E,words,own)=>{let best=0,at=-1;words.forEach((w,i)=>{if(w.length<3)return;for(const o of M.rivals){if(o.join()===w.join())continue;const f=follow(E,words.map((x,j)=>j===i?o:x)),d=f?(own.sum-f.sum)*(tail(w,o)?.84:1):0;if(d>best){best=d;at=i}}});for(const o of M.others){if(o.join()===words.join())continue;const f=follow(E,o),d=f?(own.sum-f.sum)*(near.has(o.join())?2.5:2):0;if(d>best){best=d;at=-1}}return [best,at]};
   // A single word: does it fit well, and does no other word of the book fit clearly better?
   const sure=(x,word)=>{const y=EAR.speech(x),w=y&&M.rivals.find(r=>r.join('')===word);if(!w)return false;const E=misfit(sounds(y)),f=follow(E,[w]);return !!f&&f.all<=.8&&M.rivals.every(r=>{const g=r!==w&&follow(E,[r]);return !g||f.sum-g.sum<=2})};
   const judge=(x,k)=>{const y=EAR.speech(x);if(!y)return {r:'quiet'};const E=misfit(sounds(y)),W=M.lines[k],f=follow(E,W);if(!f)return {r:'no',weak:-1};

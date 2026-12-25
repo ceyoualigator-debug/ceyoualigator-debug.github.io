@@ -4,7 +4,7 @@
 
 - Chapter 1 of every book is free to read, without an account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
-- The site can be read in 32 languages, and readers can choose to learn any of the same 32.
+- The site can be read in 33 languages, and readers can choose to learn any of the same 33.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
 - Contact: hello@mipika.com
 
@@ -50,6 +50,7 @@
 - [Romanian](https://mipika.com/learn/romanian/)
 - [Russian](https://mipika.com/learn/russian/)
 - [Swedish](https://mipika.com/learn/swedish/)
+- [Swahili](https://mipika.com/learn/swahili/)
 - [Thai](https://mipika.com/learn/thai/)
 - [Turkish](https://mipika.com/learn/turkish/)
 - [Ukrainian](https://mipika.com/learn/ukrainian/)
@@ -85,6 +86,7 @@
 - [Română](https://mipika.com/ro/)
 - [Русский](https://mipika.com/ru/)
 - [Svenska](https://mipika.com/sv/)
+- [Kiswahili](https://mipika.com/sw/)
 - [ไทย](https://mipika.com/th/)
 - [Türkçe](https://mipika.com/tr/)
 - [Українська](https://mipika.com/uk/)
