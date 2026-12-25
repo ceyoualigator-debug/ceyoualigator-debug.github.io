@@ -411,7 +411,9 @@ const EAR=(()=>{
   const decode=async blob=>{const buf=await blob.arrayBuffer(),C=window.OfflineAudioContext||window.webkitOfflineAudioContext;
     const a=await new C(1,1,16000).decodeAudioData(buf);return a.getChannelData(0)};
   // 'yes' understood, 'no' not understood, 'quiet' too soft to judge, 'none' a word it has not learned.
-  const hear=(x,word)=>{if(!(word in M.pass))return 'none';const p=probs(x);if(!p)return 'quiet';return p[M.words.indexOf(word)]>=M.pass[word]?'yes':'no'};
+  const hear=(x,word)=>{if(!(word in M.pass))return 'none';const p=probs(x);if(!p)return 'quiet';return p[M.words.indexOf(word)]>=M.pass[word]||SECOND.includes(word)&&LINE.sure(x,word)?'yes':'no'};
+  // Words this small net often misses, even from the teacher: the sound recogniser below gives a second opinion.
+  const SECOND=['deru','kaze'];
   const like=(x,word)=>{const p=probs(x);if(!p)return '';let k=0;p.forEach((v,i)=>{if(v>p[k])k=i});return p[k]>.7&&M.words[k]!==word?M.words[k]:''};
   return {can:w=>w in M.pass,like,hear,probs,decode,bands,speech}})();
 
@@ -448,11 +450,16 @@ const LINE=(()=>{
     for(let t=T-1;t>=0;t--){cost[of[Math.min(N-1,s>>1)]]+=e(s)[t];s-=back[t*S+s]}
     return {sum,all:sum/N,word:cost.map((c,i)=>c/Math.max(num[i],2))}};
   // Would another word from the book fit clearly better in the same place, or another whole sentence?
-  const rival=(E,words,own)=>{let best=0,at=-1;words.forEach((w,i)=>{if(w.length<3)return;for(const o of M.rivals){if(o.join()===w.join())continue;const f=follow(E,words.map((x,j)=>j===i?o:x));if(f&&own.sum-f.sum>best){best=own.sum-f.sum;at=i}}});for(const o of M.others){if(o.join()===words.join())continue;const f=follow(E,o);if(f&&2*(own.sum-f.sum)>best){best=2*(own.sum-f.sum);at=-1}}return [best,at]};
+  // The "su" of suki is only whispered, so "ki" always fits nearly as well: judged a little milder. The other sentences of the same chapter are the likeliest mistakes: judged harder.
+  const tail=(w,o)=>w.length===o.length+2&&'s ts sh ch'.split(' ').includes(w[0])&&'iu'.includes(w[1])&&w.slice(2).join()===o.join()&&'k s t sh ts ch'.split(' ').includes(o[0]);
+  const near=new Set(Object.values(M.lines).map(l=>l.join()));
+  const rival=(E,words,own)=>{let best=0,at=-1;words.forEach((w,i)=>{if(w.length<3)return;for(const o of M.rivals){if(o.join()===w.join())continue;const f=follow(E,words.map((x,j)=>j===i?o:x)),d=f?(own.sum-f.sum)*(tail(w,o)?.84:1):0;if(d>best){best=d;at=i}}});for(const o of M.others){if(o.join()===words.join())continue;const f=follow(E,o),d=f?(own.sum-f.sum)*(near.has(o.join())?3.2:2):0;if(d>best){best=d;at=-1}}return [best,at]};
+  // A single word: does it fit well, and does no other word of the book fit clearly better?
+  const sure=(x,word)=>{const y=EAR.speech(x),w=y&&M.rivals.find(r=>r.join('')===word);if(!w)return false;const E=misfit(sounds(y)),f=follow(E,[w]);return !!f&&f.all<=.8&&M.rivals.every(r=>{const g=r!==w&&follow(E,[r]);return !g||f.sum-g.sum<=2})};
   const judge=(x,k)=>{const y=EAR.speech(x);if(!y)return {r:'quiet'};const E=misfit(sounds(y)),W=M.lines[k],f=follow(E,W);if(!f)return {r:'no',weak:-1};
     const w=f.word.indexOf(Math.max(...f.word));if(f.all>M.all||f.word[w]>M.word)return {r:'no',weak:f.word[w]>1.8*f.all?w:-1};
     const [b,at]=rival(E,W,f);return b>M.rival?{r:'no',weak:at}:{r:'yes'}};
-  return {can:k=>k in M.lines,judge,sounds,misfit,follow,rival}})();
+  return {can:k=>k in M.lines,judge,sure,sounds,misfit,follow,rival}})();
 
 // How "Your practice" uses a page that teaches Japanese. One check listens to single words, another one to sentences.
 const PG={lang:'ja-Latn',words:()=>words,near:w=>NEARBY[w]||[],sents:()=>SENT,name:w=>nm(w),head:w=>w,sub:w=>I[w][0],small:w=>`<small lang="ja">${I[w][0]}</small>`,stop:()=>halt(),
