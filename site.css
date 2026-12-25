@@ -98,3 +98,4 @@ body[data-view=shelf] #panel>*{max-width:900px}body[data-view=shelf] #panel>p{ma
 .mine .go{background:#fff;color:#1d2224}.mine .buyit{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
 .coming{margin:0 0 24px;padding-inline-start:1.2em}
 @media(max-width:420px){#speaks select{width:auto;max-width:60vw;padding:0 10px}}
+#share{margin:0;padding:0 clamp(16px,3vw,40px) 40px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}#share[hidden]{display:none}#share .go{min-height:46px;padding:6px 20px;font-size:17px;background:none;color:var(--ink);border:1.5px solid var(--line)}

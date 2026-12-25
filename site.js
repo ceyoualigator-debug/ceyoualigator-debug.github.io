@@ -1,8 +1,8 @@
-import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=38';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=38';
-import { CONTACT } from './config.js?v=38';
-import { VOICES, SPEECH } from './credits.js?v=38';
-import * as auth from './auth.js?v=38';
+import { COURSES, LANGUAGES, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=39';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=39';
+import { CONTACT } from './config.js?v=39';
+import { VOICES, SPEECH } from './credits.js?v=39';
+import * as auth from './auth.js?v=39';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -69,7 +69,7 @@ const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].f
 function drawMenus() { // what the visitor speaks is also the language of the site; languages without a book are in the second menu
   const n = names(), s = $('learns'), kept = s.value, options = LANGUAGES.filter(c => c !== lang && !bookFor(lang, c)).map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
   s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = options.some(o => o[0] === kept) ? kept : '';
-  $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('elsewhere');
+  $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('elsewhere'); $('shareGo').textContent = t('share'); $('shareNote').textContent = '';
   $('learnsL').textContent = t('other'); $('learnsL').hidden = !Object.values(COURSES).some(c => c.from === lang); drawPair();
 }
 function drawPair() {
@@ -78,6 +78,11 @@ function drawPair() {
 }
 for (const menu of ['lang', 'reads']) $(menu).replaceChildren(...LANGUAGES.map(c => new Option(capital(new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c)), c)).sort((a, b) => a.text.localeCompare(b.text)));
 $('pair').addEventListener('change', drawPair);
+$('shareGo').addEventListener('click', async () => { // the visitor's own share menu, or a copied address; nothing from any social network
+  const url = 'https://mipika.com/', note = $('shareNote'); note.textContent = '';
+  if (navigator.share) try { return await navigator.share({ title: t('ask'), url }); } catch (x) { if (x.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); note.textContent = t('copied'); } catch { note.textContent = url; }
+});
 $('more').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
 $('pair').addEventListener('submit', async e => {
   e.preventDefault(); if ($('pairGo').hidden || busy) return;
@@ -187,7 +192,7 @@ function draw(moved) {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
-  arrange(); drawMenus(); for (const id of ['speaks', 'learnH', 'pair', 'more']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
+  arrange(); drawMenus(); for (const id of ['speaks', 'learnH', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
   $('footAbout').textContent = t('about');
   for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); const own = view === 'choose'; // on the front page the language is already chosen, so the book's name says more
     n.textContent = own ? COURSES[id].book : COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = own ? 'ltr' : document.documentElement.dir;

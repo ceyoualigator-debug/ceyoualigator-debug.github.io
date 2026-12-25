@@ -9,7 +9,10 @@
 <meta property="og:title" content="Learn Japanese with a story: Five Minutes from Home, chapter 1">
 <meta property="og:description" content="Dad has been missing for twenty years. Tonight at twelve, he rings. A suspense story in English with Japanese words you can hear. Chapter 1 is free.">
 <meta property="og:url" content="https://mipika.com/five-minutes-from-home/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mipika.com/art/share/five-minutes-from-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Chapter","LearningResource"],"name":"Learn Japanese with a story: Five Minutes from Home, chapter 1","position":1,"description":"Dad has been missing for twenty years. Tonight at twelve, he rings. A suspense story in English with Japanese words you can hear. Chapter 1 is free.","url":"https://mipika.com/five-minutes-from-home/","inLanguage":"en","teaches":"Japanese","educationalLevel":"Beginner","isAccessibleForFree":true,"isPartOf":{"@type":"Book","name":"Five Minutes from Home","inLanguage":"en"},"publisher":{"@type":"Organization","@id":"https://mipika.com/#publisher","name":"Learnlanguage","url":"https://mipika.com/","email":"hello@mipika.com","logo":"https://mipika.com/art/icon.svg"}}</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../fonts/literata.css">
@@ -705,4 +708,4 @@ const mine=q('#coMine');if(STORE.asks()){mine.hidden=false;mine.innerHTML=`<h3>$
   mine.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;STORE.mine(!!b.dataset.m);COACH.reload();mine.hidden=true;if(room().hidden)draw()})}
 window.coachDraw=()=>{room().hidden=true;start();plan();draw()};draw();
 }
-}</script></body></html>
+}</script><style>#share{padding:8px 20px 56px;text-align:center}#share button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px;border:1.5px solid currentColor;border-radius:10px;background:none;color:inherit;font:inherit;font-size:17px;cursor:pointer}#share p{margin:10px 0 0;min-height:1.6em;font-size:16px;overflow-wrap:anywhere}@media print{#share{display:none}}</style><div id="share" data-url="https://mipika.com/five-minutes-from-home/" data-title="Learn Japanese with a story: Five Minutes from Home, chapter 1"><button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share this book</span></button><p role="status"></p></div><script>(()=>{const s=document.getElementById('share'),{url,title}=s.dataset,m=s.querySelector('p');s.querySelector('button').addEventListener('click',async()=>{m.textContent='';if(navigator.share)try{return await navigator.share({title,url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);m.textContent='Link copied'}catch{m.textContent=url}})})()</script></body></html>
