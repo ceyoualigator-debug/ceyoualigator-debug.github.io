@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=60';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=60';
-import { CONTACT } from './config.js?v=60';
-import { VOICES, SPEECH } from './credits.js?v=60';
-import * as auth from './auth.js?v=60';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=61';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=61';
+import { CONTACT } from './config.js?v=61';
+import { VOICES, SPEECH } from './credits.js?v=61';
+import * as auth from './auth.js?v=61';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -175,9 +175,10 @@ const PAGES = {
   request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p><ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
   account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
+    <p class="also"><button class="plain" type="button" data-do="data">${t('dl')}</button></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
-  privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? esc(CONTACT) : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
+  privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? `${esc(CONTACT)}<br>${t('who')}` : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
 };
 
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
@@ -283,6 +284,11 @@ const DO = {
   async out() { await auth.signOut(); me = null; wishes = orders = paying = null; go('choose'); },
   async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
+  async data() { // a file that people and other programs can read
+    const file = URL.createObjectURL(new Blob([JSON.stringify(await auth.myData(), null, 2)], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: file, download: 'mipika-my-data.json' }).click();
+    setTimeout(() => URL.revokeObjectURL(file), 60000);
+  },
   keep() { $('sure').hidden = true; },
   async delete() { await auth.deleteAccount(); me = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
   async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },

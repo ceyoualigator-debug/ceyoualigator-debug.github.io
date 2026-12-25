@@ -30,7 +30,7 @@
  "rule": "En az 8 karakter",
  "show": "Göster",
  "hide": "Gizle",
- "agree": "E-posta adresimin, gizlilik metninde yazdığı gibi İsveç’te saklanmasını kabul ediyorum.",
+ "agree": "Gizlilik metnini okudum ve en az 16 yaşındayım veya ebeveynimin izni var.",
  "readPrivacy": "Gizlilik metnini oku",
  "have": "Zaten hesabın var mı?",
  "none": "Henüz hesabın yok mu?",
@@ -98,16 +98,24 @@
    "Yalnızca giriş yapman, şifreni değiştirmen ve seçtiğin dillerdeki bölümler hazır olunca sana e-posta göndermemiz için. Reklam göndermeyiz ve veri satmayız. Alıştırmaların hakkında sakladıklarımızı yalnızca sana doğru alıştırmaları vermek için kullanırız."
   ],
   [
+   "Verilerini neden kullanabiliyoruz",
+   "E-posta adresine ve şifrene sana bir hesap vermek için, seçimlerine ve alıştırmalarına ise sana kitapları ve doğru alıştırmaları vermek için ihtiyacımız var. Bu, seninle olan sözleşmemizdir (GDPR, madde 6.1 b). E-posta adresi olmadan hesap açamayız. IP adreslerini, hesapları ve siteyi korumakta meşru menfaatimiz olduğu için saklarız (madde 6.1 f)."
+  ],
+  [
    "Nerede duruyor",
-   "Supabase şirketinin bizim için işlettiği, İsveç’in Stockholm kentindeki bir sunucuda. Başka bir ülkede yaşıyorsan e-posta adresin o ülkenin dışına çıkar."
+   "Supabase şirketinin bizim için işlettiği, İsveç’in Stockholm kentindeki bir sunucuda. Başka bir ülkede yaşıyorsan e-posta adresin o ülkenin dışına çıkar. Sayfalarımızı ve e-postalarımızı Hostinger şirketi (Kıbrıs, AB) gönderir ve her ziyaretçinin IP adresini görür. Ağının birçok ülkede sunucuları vardır. Eski adresimizden gelirsen ABD’deki GitHub da onu görür. Bu şirketler AB dışında veri işlerse AB’nin veri koruma standart sözleşmeleri geçerlidir."
   ],
   [
    "Sende kalanlar",
-   "Kelimeleri tekrar etme tarihlerin yalnızca kendi tarayıcında saklanır. Ses kayıtların cihazından asla çıkmaz."
+   "Kelimeleri tekrar etme tarihlerin yalnızca kendi tarayıcında saklanır. Ses kayıtların cihazından asla çıkmaz. Çerez, reklam veya ziyaretçi takibi kullanmıyoruz. Tarayıcın yalnızca sitenin ihtiyaç duyduğunu saklar: oturumunu, dilini, kitabını ve alıştırmalarını."
+  ],
+  [
+   "Ne kadar süre saklıyoruz",
+   "Hesabın ve alıştırmaların sen silene kadar kalır. E-postamızdaki kodu hiç girmezsen kaydı 30 gün sonra sileriz. Hesabını üç yıl kullanmazsan sana yazarız ve cevap vermezsen sileriz. Sunuculardaki teknik kayıtlar en fazla bir yıl saklanabilir."
   ],
   [
    "Hakların",
-   "Hesabını istediğin zaman Hesap bölümünden silebilirsin; veriler de onunla birlikte silinir. Verilerini görmeyi veya düzeltilmesini de isteyebilirsin."
+   "Hesabını istediğin zaman Hesap bölümünden silebilirsin; veriler de onunla birlikte silinir. Verilerini görmeyi veya düzeltilmesini de isteyebilirsin. Hesap sayfasında verilerini indiren bir düğme de vardır. Verilerinin kullanımını sınırlamamızı isteyebilir veya buna itiraz edebilirsin. Aşağıdaki adrese yaz, bir ay içinde cevap veririz. Yaşadığın ülkedeki veri koruma kurumuna her zaman şikâyette bulunabilirsin. İsveç’te bu kurum Integritetsskyddsmyndigheten’dir (IMY)."
   ]
  ],
  "contact": "İletişim",
@@ -115,5 +123,7 @@
  "goOn": "{n}. bölümle devam et",
  "openBook": "Kitabı aç",
  "shelfP": "Bütün dillerin için tek hesap. Her kitabı ayrı satın alırsın, {price}.",
- "elsewhere": "Başka dillerdeki kitaplar"
+ "elsewhere": "Başka dillerdeki kitaplar",
+ "who": "Mipika’yı bu kişi yönetir ve verilerinden o sorumludur.",
+ "dl": "Verilerimi indir"
 }

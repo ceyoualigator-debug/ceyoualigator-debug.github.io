@@ -30,7 +30,7 @@
  "rule": "Co najmniej 8 znaków",
  "show": "Pokaż",
  "hide": "Ukryj",
- "agree": "Zgadzam się, aby mój adres e-mail był przechowywany w Szwecji, zgodnie z tekstem o prywatności.",
+ "agree": "Znam treść tekstu o prywatności i mam co najmniej 16 lat lub zgodę rodzica.",
  "readPrivacy": "Przeczytaj tekst o prywatności",
  "have": "Masz już konto?",
  "none": "Nie masz jeszcze konta?",
@@ -98,16 +98,24 @@
    "Tylko do logowania, zmiany hasła i powiadamiania cię, gdy rozdziały w twoich językach są gotowe. Nie wysyłamy reklam i nie sprzedajemy danych. To, co zapisujemy o twoich ćwiczeniach, służy tylko do dobrania odpowiednich ćwiczeń."
   ],
   [
+   "Dlaczego możemy używać Twoich danych",
+   "Potrzebujemy Twojego adresu e-mail i hasła, aby dać Ci konto, oraz Twoich wyborów i ćwiczeń, aby dać Ci książki i odpowiednie zadania. To nasza umowa z Tobą (RODO, art. 6 ust. 1 lit. b). Bez adresu e-mail nie możemy założyć konta. Adresy IP przechowujemy, ponieważ mamy prawnie uzasadniony interes w ochronie kont i strony (art. 6 ust. 1 lit. f)."
+  ],
+  [
    "Gdzie to jest",
-   "Na serwerze w Sztokholmie w Szwecji, który prowadzi dla nas firma Supabase. Jeśli mieszkasz w innym kraju, twój adres e-mail opuszcza ten kraj."
+   "Na serwerze w Sztokholmie w Szwecji, który prowadzi dla nas firma Supabase. Jeśli mieszkasz w innym kraju, twój adres e-mail opuszcza ten kraj. Nasze strony i e-maile wysyła firma Hostinger (Cypr, UE), która widzi adres IP każdego odwiedzającego. Jej sieć ma serwery w wielu krajach. Jeśli wchodzisz przez nasz stary adres, widzi go też GitHub w USA. Jeśli te firmy przetwarzają dane poza UE, obowiązują standardowe umowy UE o ochronie danych."
   ],
   [
    "Co zostaje u ciebie",
-   "Daty powtórek słów są zapisywane tylko w twojej przeglądarce. Nagrania twojego głosu nigdy nie opuszczają twojego urządzenia."
+   "Daty powtórek słów są zapisywane tylko w twojej przeglądarce. Nagrania twojego głosu nigdy nie opuszczają twojego urządzenia. Nie używamy plików cookie, reklam ani śledzenia odwiedzających. Przeglądarka przechowuje tylko to, czego strona potrzebuje: Twoje logowanie, język, książkę i ćwiczenia."
+  ],
+  [
+   "Jak długo je przechowujemy",
+   "Twoje konto i ćwiczenia pozostają, dopóki ich nie usuniesz. Jeśli nigdy nie wpiszesz kodu z naszego e-maila, usuniemy rejestrację po 30 dniach. Jeśli nie używasz konta od trzech lat, napiszemy do Ciebie i usuniemy je, jeśli nie odpowiesz. Dzienniki techniczne na serwerach mogą być przechowywane do jednego roku."
   ],
   [
    "Twoje prawa",
-   "Możesz w każdej chwili usunąć konto w sekcji Konto, a dane znikną razem z nim. Możesz też poprosić o wgląd w dane lub ich poprawienie."
+   "Możesz w każdej chwili usunąć konto w sekcji Konto, a dane znikną razem z nim. Możesz też poprosić o wgląd w dane lub ich poprawienie. Na stronie konta jest też przycisk do pobrania Twoich danych. Możesz poprosić nas o ograniczenie używania Twoich danych lub sprzeciwić się mu. Napisz na adres poniżej, a odpowiemy w ciągu miesiąca. Zawsze możesz złożyć skargę do organu ochrony danych w kraju, w którym mieszkasz. W Szwecji jest to Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kontakt",
@@ -115,5 +123,7 @@
  "goOn": "Czytaj dalej: rozdział {n}",
  "openBook": "Otwórz książkę",
  "shelfP": "Jedno konto dla wszystkich twoich języków. Każdą książkę kupujesz osobno, {price}.",
- "elsewhere": "Książki w innych językach"
+ "elsewhere": "Książki w innych językach",
+ "who": "Ta osoba prowadzi Mipikę i odpowiada za Twoje dane.",
+ "dl": "Pobierz moje dane"
 }

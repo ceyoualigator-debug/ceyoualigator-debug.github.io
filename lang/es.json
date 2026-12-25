@@ -30,7 +30,7 @@
  "rule": "Al menos 8 caracteres",
  "show": "Mostrar",
  "hide": "Ocultar",
- "agree": "Acepto que mi correo electrónico se guarde en Suecia, como dice el texto de privacidad.",
+ "agree": "He leído el texto de privacidad y tengo al menos 16 años o el permiso de mi padre o mi madre.",
  "readPrivacy": "Leer el texto de privacidad",
  "have": "¿Ya tienes una cuenta?",
  "none": "¿Aún no tienes cuenta?",
@@ -98,16 +98,24 @@
    "Solo para iniciar tu sesión, cambiar tu contraseña y escribirte cuando estén listos los capítulos en tus idiomas. No enviamos publicidad ni vendemos datos. Lo que guardamos sobre tu práctica se usa solo para darte los ejercicios adecuados."
   ],
   [
+   "Por qué podemos usar tus datos",
+   "Necesitamos tu correo electrónico y tu contraseña para darte una cuenta, y tus elecciones y tu práctica para darte los libros y los ejercicios adecuados. Ese es nuestro contrato contigo (RGPD, artículo 6.1 b). Sin un correo electrónico no podemos crear una cuenta. Guardamos las direcciones IP porque tenemos un interés legítimo en proteger las cuentas y el sitio (artículo 6.1 f)."
+  ],
+  [
    "Dónde está",
-   "En un servidor en Estocolmo, Suecia, que la empresa Supabase gestiona para nosotros. Si vives en otro país, tu correo electrónico sale de ese país."
+   "En un servidor en Estocolmo, Suecia, que la empresa Supabase gestiona para nosotros. Si vives en otro país, tu correo electrónico sale de ese país. Nuestras páginas y correos los envía la empresa Hostinger (Chipre, UE), que ve la dirección IP de cada visitante. Su red tiene servidores en muchos países. Si llegas por nuestra dirección antigua, también la ve GitHub, en Estados Unidos. Si estas empresas tratan datos fuera de la UE, lo hacen según los contratos tipo de la UE sobre protección de datos."
   ],
   [
    "Qué se queda contigo",
-   "Las fechas para repasar las palabras se guardan solo en tu navegador. Las grabaciones de tu voz nunca salen de tu dispositivo."
+   "Las fechas para repasar las palabras se guardan solo en tu navegador. Las grabaciones de tu voz nunca salen de tu dispositivo. No usamos cookies, ni publicidad, ni seguimiento de visitantes. Tu navegador guarda solo lo que el sitio necesita: tu sesión, tu idioma, tu libro y tu práctica."
+  ],
+  [
+   "Cuánto tiempo los guardamos",
+   "Tu cuenta y tu práctica se quedan hasta que las borres. Si nunca escribes el código de nuestro correo, borramos el registro a los 30 días. Si no has usado tu cuenta en tres años, te escribimos, y la borramos si no respondes. Los registros técnicos de los servidores pueden guardarse hasta un año."
   ],
   [
    "Tus derechos",
-   "Puedes eliminar tu cuenta en cualquier momento en Cuenta, y los datos desaparecen con ella. También puedes pedir verlos o corregirlos."
+   "Puedes eliminar tu cuenta en cualquier momento en Cuenta, y los datos desaparecen con ella. También puedes pedir verlos o corregirlos. La página de la cuenta también tiene un botón para descargar tus datos. Puedes pedirnos que limitemos el uso de tus datos, u oponerte a él. Escribe a la dirección de abajo y respondemos en el plazo de un mes. Siempre puedes reclamar ante la autoridad de protección de datos de tu país. En Suecia es Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Contacto",
@@ -131,5 +139,7 @@
  "payDone": "Tu compra de prueba está hecha. No se cobró nada. Ya puedes leer los capítulos 2 a 10.",
  "payStopped": "La compra se canceló. No se guardó nada.",
  "orderSaved": "Compraste este libro en la prueba: {way}, {country}.",
- "orderDrop": "Quitar la compra de prueba y volver a cerrar los capítulos"
+ "orderDrop": "Quitar la compra de prueba y volver a cerrar los capítulos",
+ "who": "Esta persona lleva Mipika y es responsable de tus datos.",
+ "dl": "Descargar mis datos"
 }

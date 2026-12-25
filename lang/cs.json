@@ -30,7 +30,7 @@
  "rule": "Alespoň 8 znaků",
  "show": "Zobrazit",
  "hide": "Skrýt",
- "agree": "Souhlasím s tím, že moje e-mailová adresa bude uložena ve Švédsku, jak se píše v textu o soukromí.",
+ "agree": "Přečetl(a) jsem si text o soukromí a je mi alespoň 16 let nebo mám svolení rodiče.",
  "readPrivacy": "Přečíst text o soukromí",
  "have": "Už máš účet?",
  "none": "Ještě nemáš účet?",
@@ -98,16 +98,24 @@
    "Jen k přihlášení, změně hesla a k tomu, abychom ti napsali, až budou kapitoly ve tvých jazycích hotové. Neposíláme reklamu a neprodáváme data. To, co ukládáme o tvém procvičování, slouží jen k tomu, abychom ti dali správné cvičení."
   ],
   [
+   "Proč smíme tvoje údaje používat",
+   "Tvou e-mailovou adresu a heslo potřebujeme, abychom ti dali účet, a tvoje volby a procvičování, abychom ti dali knihy a správná cvičení. To je naše smlouva s tebou (GDPR, čl. 6 odst. 1 písm. b). Bez e-mailové adresy účet vytvořit nemůžeme. IP adresy ukládáme, protože máme oprávněný zájem chránit účty a web (čl. 6 odst. 1 písm. f)."
+  ],
+  [
    "Kde to je",
-   "Na serveru ve Stockholmu ve Švédsku, který pro nás provozuje firma Supabase. Pokud žiješ v jiné zemi, tvoje e-mailová adresa tu zemi opouští."
+   "Na serveru ve Stockholmu ve Švédsku, který pro nás provozuje firma Supabase. Pokud žiješ v jiné zemi, tvoje e-mailová adresa tu zemi opouští. Naše stránky a e-maily posílá firma Hostinger (Kypr, EU), která vidí IP adresu každého návštěvníka. Její síť má servery v mnoha zemích. Pokud přijdeš přes naši starou adresu, vidí ji i GitHub v USA. Pokud tyto firmy zpracovávají údaje mimo EU, řídí se to standardními smlouvami EU o ochraně údajů."
   ],
   [
    "Co zůstává u tebe",
-   "Data opakování slov se ukládají jen ve tvém prohlížeči. Nahrávky tvého hlasu nikdy neopustí tvoje zařízení."
+   "Data opakování slov se ukládají jen ve tvém prohlížeči. Nahrávky tvého hlasu nikdy neopustí tvoje zařízení. Nepoužíváme cookies, reklamu ani sledování návštěvníků. Tvůj prohlížeč ukládá jen to, co web potřebuje: tvoje přihlášení, jazyk, knihu a procvičování."
+  ],
+  [
+   "Jak dlouho je uchováváme",
+   "Tvůj účet a procvičování zůstávají, dokud je nesmažeš. Pokud nikdy nezadáš kód z našeho e-mailu, registraci po 30 dnech smažeme. Pokud účet tři roky nepoužiješ, napíšeme ti, a když neodpovíš, smažeme ho. Technické záznamy na serverech se mohou uchovávat až jeden rok."
   ],
   [
    "Tvoje práva",
-   "Účet můžeš kdykoli smazat v části Účet a data zmizí s ním. Můžeš také požádat o jejich zobrazení nebo opravu."
+   "Účet můžeš kdykoli smazat v části Účet a data zmizí s ním. Můžeš také požádat o jejich zobrazení nebo opravu. Na stránce účtu je také tlačítko ke stažení tvých údajů. Můžeš nás požádat, abychom používání tvých údajů omezili, nebo proti němu vznést námitku. Napiš na adresu níže a odpovíme do jednoho měsíce. Vždy si můžeš stěžovat u úřadu pro ochranu údajů v zemi, kde žiješ. Ve Švédsku je to Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kontakt",
@@ -115,5 +123,7 @@
  "goOn": "Pokračovat kapitolou {n}",
  "openBook": "Otevřít knihu",
  "shelfP": "Jeden účet pro všechny tvoje jazyky. Každá kniha se kupuje zvlášť za {price}.",
- "elsewhere": "Knihy v jiných jazycích"
+ "elsewhere": "Knihy v jiných jazycích",
+ "who": "Tato osoba provozuje Mipiku a odpovídá za tvoje údaje.",
+ "dl": "Stáhnout moje údaje"
 }

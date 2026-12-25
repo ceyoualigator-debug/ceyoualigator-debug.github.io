@@ -30,7 +30,7 @@
  "rule": "Legalább 8 karakter",
  "show": "Mutat",
  "hide": "Elrejt",
- "agree": "Elfogadom, hogy az e-mail-címemet Svédországban tárolják, ahogy az adatvédelmi szövegben áll.",
+ "agree": "Elolvastam az adatvédelmi szöveget, és legalább 16 éves vagyok, vagy van szülői engedélyem.",
  "readPrivacy": "Az adatvédelmi szöveg elolvasása",
  "have": "Már van fiókod?",
  "none": "Még nincs fiókod?",
@@ -98,16 +98,24 @@
    "Csak a bejelentkezéshez, a jelszó módosításához, és hogy írjunk, amikor a választott nyelveiden elkészülnek a fejezetek. Nem küldünk reklámot, és nem adunk el adatokat. Amit a gyakorlásodról tárolunk, azt csak arra használjuk, hogy a megfelelő gyakorlatokat adjuk."
   ],
   [
+   "Miért használhatjuk az adataidat",
+   "Az e-mail-címedre és a jelszavadra azért van szükségünk, hogy fiókot adjunk neked, a választásaidra és a gyakorlásodra pedig azért, hogy megkapd a könyveket és a megfelelő feladatokat. Ez a veled kötött szerződésünk (GDPR, 6. cikk (1) bekezdés b) pont). E-mail-cím nélkül nem tudunk fiókot létrehozni. Az IP-címeket azért őrizzük meg, mert jogos érdekünk a fiókok és az oldal védelme (6. cikk (1) bekezdés f) pont)."
+  ],
+  [
    "Hol van",
-   "Egy stockholmi szerveren, Svédországban, amelyet a Supabase cég üzemeltet nekünk. Ha más országban élsz, az e-mail-címed elhagyja azt az országot."
+   "Egy stockholmi szerveren, Svédországban, amelyet a Supabase cég üzemeltet nekünk. Ha más országban élsz, az e-mail-címed elhagyja azt az országot. Az oldalainkat és e-mailjeinket a Hostinger cég (Ciprus, EU) küldi, amely látja minden látogató IP-címét. Hálózatának sok országban vannak szerverei. Ha a régi címünkről érkezel, az USA-beli GitHub is látja. Ha ezek a cégek az EU-n kívül kezelnek adatokat, arra az EU általános adatvédelmi szerződési feltételei vonatkoznak."
   ],
   [
    "Mi marad nálad",
-   "A szavak ismétlésének dátumait csak a saját böngésződ tárolja. A hangfelvételeid soha nem hagyják el az eszközödet."
+   "A szavak ismétlésének dátumait csak a saját böngésződ tárolja. A hangfelvételeid soha nem hagyják el az eszközödet. Nem használunk sütiket, reklámot vagy látogatókövetést. A böngésződ csak azt tárolja, amire az oldalnak szüksége van: a bejelentkezésedet, a nyelvedet, a könyvedet és a gyakorlásodat."
+  ],
+  [
+   "Meddig őrizzük meg",
+   "A fiókod és a gyakorlásod megmarad, amíg nem törlöd. Ha soha nem írod be az e-mailünkben kapott kódot, 30 nap után töröljük a regisztrációt. Ha három évig nem használod a fiókodat, írunk neked, és ha nem válaszolsz, töröljük. A szerverek technikai naplói legfeljebb egy évig őrizhetők meg."
   ],
   [
    "A jogaid",
-   "A fiókodat bármikor törölheted a Fiók oldalon, és vele az adatok is törlődnek. Azt is kérheted, hogy megnézhesd vagy kijavíttathasd őket."
+   "A fiókodat bármikor törölheted a Fiók oldalon, és vele az adatok is törlődnek. Azt is kérheted, hogy megnézhesd vagy kijavíttathasd őket. A fiókoldalon van egy gomb is, amellyel letöltheted az adataidat. Kérheted, hogy korlátozzuk az adataid használatát, vagy tiltakozhatsz ellene. Írj az alábbi címre, és egy hónapon belül válaszolunk. Bármikor panaszt tehetsz a lakóhelyed szerinti ország adatvédelmi hatóságánál. Svédországban ez az Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kapcsolat",
@@ -115,5 +123,7 @@
  "goOn": "Folytatás a(z) {n}. fejezettel",
  "openBook": "A könyv megnyitása",
  "shelfP": "Egyetlen fiók az összes nyelvedhez. Minden könyvet külön veszel meg, {price}.",
- "elsewhere": "Könyvek más nyelveken"
+ "elsewhere": "Könyvek más nyelveken",
+ "who": "Ez a személy működteti a Mipikát, és ő felel az adataidért.",
+ "dl": "Adataim letöltése"
 }

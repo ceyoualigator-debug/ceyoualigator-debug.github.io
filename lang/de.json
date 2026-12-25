@@ -30,7 +30,7 @@
  "rule": "Mindestens 8 Zeichen",
  "show": "Anzeigen",
  "hide": "Verbergen",
- "agree": "Ich bin einverstanden, dass meine E-Mail-Adresse in Schweden gespeichert wird, wie im Datenschutztext beschrieben.",
+ "agree": "Ich habe den Datenschutztext gelesen und bin mindestens 16 Jahre alt oder habe die Erlaubnis meiner Eltern.",
  "readPrivacy": "Datenschutztext lesen",
  "have": "Hast du schon ein Konto?",
  "none": "Noch kein Konto?",
@@ -98,16 +98,24 @@
    "Nur um dich anzumelden, dein Passwort zu ändern und dir zu schreiben, wenn Kapitel in deinen gewählten Sprachen fertig sind. Wir schicken keine Werbung und verkaufen keine Daten. Was wir über deine Übungen speichern, nutzen wir nur, um dir die passenden Übungen zu geben."
   ],
   [
+   "Warum wir deine Daten nutzen dürfen",
+   "Wir brauchen deine E-Mail-Adresse und dein Passwort, um dir ein Konto zu geben, und deine Auswahl und deine Übungen, um dir die Bücher und die passenden Übungen zu geben. Das ist unser Vertrag mit dir (DSGVO, Artikel 6 Abs. 1 b). Ohne E-Mail-Adresse können wir kein Konto anlegen. IP-Adressen speichern wir, weil wir ein berechtigtes Interesse daran haben, die Konten und die Seite zu schützen (Artikel 6 Abs. 1 f)."
+  ],
+  [
    "Wo es liegt",
-   "Auf einem Server in Stockholm, Schweden, den die Firma Supabase für uns betreibt. Wenn du in einem anderen Land lebst, verlässt deine E-Mail-Adresse dieses Land."
+   "Auf einem Server in Stockholm, Schweden, den die Firma Supabase für uns betreibt. Wenn du in einem anderen Land lebst, verlässt deine E-Mail-Adresse dieses Land. Unsere Seiten und E-Mails verschickt die Firma Hostinger (Zypern, EU), die die IP-Adresse aller Besucher sieht. Ihr Netz hat Server in vielen Ländern. Kommst du über unsere alte Adresse, sieht sie auch GitHub in den USA. Wenn diese Firmen Daten außerhalb der EU verarbeiten, gelten dafür die Standardvertragsklauseln der EU zum Datenschutz."
   ],
   [
    "Was bei dir bleibt",
-   "Die Termine für das Wiederholen der Wörter werden nur in deinem Browser gespeichert. Aufnahmen deiner Stimme verlassen nie dein Gerät."
+   "Die Termine für das Wiederholen der Wörter werden nur in deinem Browser gespeichert. Aufnahmen deiner Stimme verlassen nie dein Gerät. Wir verwenden keine Cookies, keine Werbung und kein Tracking. Dein Browser speichert nur, was die Seite braucht: deine Anmeldung, deine Sprache, dein Buch und deine Übungen."
+  ],
+  [
+   "Wie lange wir es speichern",
+   "Dein Konto und deine Übungen bleiben, bis du sie löschst. Wenn du den Code aus unserer E-Mail nie eingibst, löschen wir die Registrierung nach 30 Tagen. Wenn du dein Konto drei Jahre lang nicht benutzt hast, schreiben wir dir und löschen es, falls du nicht antwortest. Technische Protokolle auf den Servern können bis zu einem Jahr gespeichert werden."
   ],
   [
    "Deine Rechte",
-   "Du kannst dein Konto jederzeit unter Konto löschen, und die Daten verschwinden mit ihm. Du kannst auch verlangen, sie zu sehen oder zu berichtigen."
+   "Du kannst dein Konto jederzeit unter Konto löschen, und die Daten verschwinden mit ihm. Du kannst auch verlangen, sie zu sehen oder zu berichtigen. Auf der Kontoseite gibt es auch einen Knopf, mit dem du deine Daten herunterladen kannst. Du kannst verlangen, dass wir die Nutzung deiner Daten einschränken, oder ihr widersprechen. Schreib an die Adresse unten, wir antworten innerhalb eines Monats. Du kannst dich jederzeit bei der Datenschutzbehörde deines Landes beschweren. In Schweden ist das Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kontakt",
@@ -131,5 +139,7 @@
  "payDone": "Dein Testkauf ist fertig. Es wurde nichts abgebucht. Du kannst jetzt die Kapitel 2 bis 10 lesen.",
  "payStopped": "Der Kauf wurde abgebrochen. Es wurde nichts gespeichert.",
  "orderSaved": "Du hast dieses Buch im Test gekauft: {way}, {country}.",
- "orderDrop": "Testkauf entfernen und die Kapitel wieder sperren"
+ "orderDrop": "Testkauf entfernen und die Kapitel wieder sperren",
+ "who": "Diese Person betreibt Mipika und ist für deine Daten verantwortlich.",
+ "dl": "Meine Daten herunterladen"
 }

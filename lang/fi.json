@@ -30,7 +30,7 @@
  "rule": "Vähintään 8 merkkiä",
  "show": "Näytä",
  "hide": "Piilota",
- "agree": "Hyväksyn, että sähköpostiosoitteeni säilytetään Ruotsissa tietosuojatekstin mukaisesti.",
+ "agree": "Olen lukenut tietosuojatekstin ja olen vähintään 16-vuotias tai minulla on vanhemman lupa.",
  "readPrivacy": "Lue tietosuojateksti",
  "have": "Onko sinulla jo tili?",
  "none": "Ei vielä tiliä?",
@@ -98,16 +98,24 @@
    "Vain kirjautumiseen, salasanan vaihtamiseen ja ilmoittamiseen, kun valitsemiesi kielten luvut ovat valmiita. Emme lähetä mainoksia emmekä myy tietoja. Harjoittelustasi tallennettuja tietoja käytetään vain sopivien harjoitusten antamiseen."
   ],
   [
+   "Miksi saamme käyttää tietojasi",
+   "Tarvitsemme sähköpostiosoitteesi ja salasanasi, jotta voimme antaa sinulle tilin, ja valintasi ja harjoittelusi, jotta voimme antaa sinulle kirjat ja sopivat harjoitukset. Se on sopimuksemme kanssasi (GDPR, 6 artiklan 1 kohdan b alakohta). Ilman sähköpostiosoitetta emme voi luoda tiliä. Säilytämme IP-osoitteita, koska meillä on oikeutettu etu suojata tilejä ja sivustoa (6 artiklan 1 kohdan f alakohta)."
+  ],
+  [
    "Missä se on",
-   "Palvelimella Tukholmassa Ruotsissa. Palvelinta ylläpitää puolestamme yritys Supabase. Jos asut muussa maassa, sähköpostiosoitteesi siirtyy pois siitä maasta."
+   "Palvelimella Tukholmassa Ruotsissa. Palvelinta ylläpitää puolestamme yritys Supabase. Jos asut muussa maassa, sähköpostiosoitteesi siirtyy pois siitä maasta. Sivumme ja sähköpostimme lähettää yritys Hostinger (Kypros, EU), joka näkee jokaisen kävijän IP-osoitteen. Sen verkossa on palvelimia monissa maissa. Jos tulet vanhan osoitteemme kautta, myös GitHub Yhdysvalloissa näkee sen. Jos yritykset käsittelevät tietoja EU:n ulkopuolella, siihen sovelletaan EU:n tietosuojan vakiosopimuksia."
   ],
   [
    "Mikä jää sinulle",
-   "Sanojen kertauspäivät tallennetaan vain omaan selaimeesi. Äänesi tallenteet eivät koskaan poistu laitteestasi."
+   "Sanojen kertauspäivät tallennetaan vain omaan selaimeesi. Äänesi tallenteet eivät koskaan poistu laitteestasi. Emme käytä evästeitä, mainoksia emmekä kävijöiden seurantaa. Selaimesi säilyttää vain sen, mitä sivusto tarvitsee: kirjautumisesi, kielesi, kirjasi ja harjoittelusi."
+  ],
+  [
+   "Kuinka kauan säilytämme tietoja",
+   "Tilisi ja harjoittelusi säilyvät, kunnes poistat ne. Jos et koskaan syötä sähköpostimme koodia, poistamme rekisteröinnin 30 päivän kuluttua. Jos et ole käyttänyt tiliäsi kolmeen vuoteen, lähetämme sinulle sähköpostia ja poistamme tilin, jos et vastaa. Palvelinten teknisiä lokeja voidaan säilyttää enintään vuoden."
   ],
   [
    "Oikeutesi",
-   "Voit poistaa tilisi milloin tahansa kohdassa Tili, ja tiedot poistuvat samalla. Voit myös pyytää saada nähdä tai korjata ne."
+   "Voit poistaa tilisi milloin tahansa kohdassa Tili, ja tiedot poistuvat samalla. Voit myös pyytää saada nähdä tai korjata ne. Tilisivulla on myös painike, jolla voit ladata tietosi. Voit pyytää meitä rajoittamaan tietojesi käyttöä tai vastustaa sitä. Kirjoita alla olevaan osoitteeseen, niin vastaamme kuukauden kuluessa. Voit aina valittaa asuinmaasi tietosuojaviranomaiselle. Ruotsissa se on Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Yhteystiedot",
@@ -115,5 +123,7 @@
  "goOn": "Jatka luvusta {n}",
  "openBook": "Avaa kirja",
  "shelfP": "Yksi tili kaikille kielillesi. Jokainen kirja ostetaan erikseen, {price}.",
- "elsewhere": "Kirjoja muilla kielillä"
+ "elsewhere": "Kirjoja muilla kielillä",
+ "who": "Tämä henkilö ylläpitää Mipikaa ja vastaa tiedoistasi.",
+ "dl": "Lataa tietoni"
 }

@@ -30,7 +30,7 @@
  "rule": "Angalau herufi 8",
  "show": "Onyesha",
  "hide": "Ficha",
- "agree": "Ninakubali anwani yangu ya barua pepe ihifadhiwe nchini Uswidi kama maelezo ya faragha yanavyosema.",
+ "agree": "Nimesoma maelezo ya faragha, na nina umri wa angalau miaka 16 au nina ruhusa ya mzazi.",
  "readPrivacy": "Soma maelezo ya faragha",
  "have": "Tayari una akaunti?",
  "none": "Bado huna akaunti?",
@@ -98,16 +98,24 @@
    "Kwa ajili ya kukuwezesha kuingia, kubadilisha nenosiri lako, na kukutumia barua pepe sura za lugha ulizochagua zinapokuwa tayari. Hatutumi matangazo wala hatuuzi data. Tunachohifadhi kuhusu mazoezi yako kinatumika tu kukupa mazoezi yanayokufaa."
   ],
   [
+   "Kwa nini tunaweza kutumia taarifa zako",
+   "Tunahitaji barua pepe na nenosiri lako ili kukupa akaunti, na chaguo zako na mazoezi yako ili kukupa vitabu na mazoezi yanayokufaa. Huo ndio mkataba wetu nawe (GDPR, Kifungu cha 6.1 b). Bila barua pepe hatuwezi kufungua akaunti. Tunahifadhi anwani za IP kwa sababu tuna maslahi halali ya kulinda akaunti na tovuti (Kifungu cha 6.1 f)."
+  ],
+  [
    "Yanahifadhiwa wapi",
-   "Kwenye seva iliyoko Stockholm, Uswidi, inayoendeshwa kwa niaba yetu na kampuni ya Supabase. Ikiwa unaishi katika nchi nyingine, hii ina maana kwamba anwani yako ya barua pepe inatoka nje ya nchi hiyo."
+   "Kwenye seva iliyoko Stockholm, Uswidi, inayoendeshwa kwa niaba yetu na kampuni ya Supabase. Ikiwa unaishi katika nchi nyingine, hii ina maana kwamba anwani yako ya barua pepe inatoka nje ya nchi hiyo. Kurasa na barua pepe zetu hutumwa na kampuni ya Hostinger (Saiprasi, EU), ambayo huona anwani ya IP ya kila mgeni. Mtandao wake una seva katika nchi nyingi. Ukija kupitia anwani yetu ya zamani, GitHub iliyoko Marekani pia huiona. Kampuni hizi zikishughulikia taarifa nje ya EU, mikataba ya kawaida ya EU ya ulinzi wa taarifa hutumika."
   ],
   [
    "Kinachobaki kwako",
-   "Tarehe za kurudia maneno yako zinahifadhiwa katika kivinjari chako tu. Rekodi za sauti yako haziondoki kamwe kwenye kifaa chako."
+   "Tarehe za kurudia maneno yako zinahifadhiwa katika kivinjari chako tu. Rekodi za sauti yako haziondoki kamwe kwenye kifaa chako. Hatutumii vidakuzi, matangazo wala ufuatiliaji wa wageni. Kivinjari chako huhifadhi tu kile tovuti inachohitaji: kuingia kwako, lugha yako, kitabu chako na mazoezi yako."
+  ],
+  [
+   "Tunazihifadhi kwa muda gani",
+   "Akaunti na mazoezi yako hubaki hadi uyafute. Usipoingiza kamwe msimbo ulio kwenye barua pepe yetu, tunafuta usajili baada ya siku 30. Usipotumia akaunti yako kwa miaka mitatu, tunakuandikia, na tunaifuta usipojibu. Kumbukumbu za kiufundi za seva zinaweza kuhifadhiwa hadi mwaka mmoja."
   ],
   [
    "Haki zako",
-   "Unaweza kufuta akaunti yako wakati wowote kwenye ukurasa wa Akaunti, na data itafutwa pamoja nayo. Pia unaweza kuomba kuiona au kuirekebisha."
+   "Unaweza kufuta akaunti yako wakati wowote kwenye ukurasa wa Akaunti, na data itafutwa pamoja nayo. Pia unaweza kuomba kuiona au kuirekebisha. Ukurasa wa akaunti pia una kitufe cha kupakua taarifa zako. Unaweza kutuomba tupunguze matumizi ya taarifa zako, au kuyapinga. Andika kwa anwani iliyo hapa chini, nasi tutajibu ndani ya mwezi mmoja. Unaweza kulalamika wakati wowote kwa mamlaka ya ulinzi wa taarifa ya nchi unayoishi. Nchini Uswidi ni Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Mawasiliano",
@@ -131,5 +139,7 @@
  "payDone": "Ununuzi wako wa majaribio umekamilika. Hakuna pesa iliyotozwa. Sasa unaweza kusoma sura ya 2 hadi 10.",
  "payStopped": "Ununuzi umeghairiwa. Hakuna kilichohifadhiwa.",
  "orderSaved": "Umenunua kitabu hiki katika jaribio: {way}, {country}.",
- "orderDrop": "Ondoa ununuzi wa majaribio na ufunge sura tena"
+ "orderDrop": "Ondoa ununuzi wa majaribio na ufunge sura tena",
+ "who": "Mtu huyu anaendesha Mipika na anawajibika kwa taarifa zako.",
+ "dl": "Pakua taarifa zangu"
 }

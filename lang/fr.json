@@ -30,7 +30,7 @@
  "rule": "Au moins 8 caractères",
  "show": "Afficher",
  "hide": "Masquer",
- "agree": "J’accepte que mon adresse e-mail soit conservée en Suède, comme l’explique le texte sur la confidentialité.",
+ "agree": "J’ai lu le texte sur la confidentialité, et j’ai au moins 16 ans ou l’accord d’un parent.",
  "readPrivacy": "Lire le texte sur la confidentialité",
  "have": "Tu as déjà un compte ?",
  "none": "Pas encore de compte ?",
@@ -98,16 +98,24 @@
    "Uniquement à te connecter, à changer ton mot de passe et à t’écrire quand des chapitres dans tes langues sont prêts. Nous n’envoyons pas de publicité et ne vendons aucune donnée. Ce que nous gardons sur tes exercices sert uniquement à te proposer les bons exercices."
   ],
   [
+   "Pourquoi nous pouvons utiliser tes données",
+   "Nous avons besoin de ton adresse e-mail et de ton mot de passe pour te donner un compte, et de tes choix et de tes exercices pour te donner les livres et l’entraînement qui te convient. C’est notre contrat avec toi (RGPD, article 6.1 b). Sans adresse e-mail, nous ne pouvons pas créer de compte. Nous gardons les adresses IP parce que nous avons un intérêt légitime à protéger les comptes et le site (article 6.1 f)."
+  ],
+  [
    "Où c’est conservé",
-   "Sur un serveur à Stockholm, en Suède, géré pour nous par l’entreprise Supabase. Si tu vis dans un autre pays, ton adresse e-mail quitte donc ce pays."
+   "Sur un serveur à Stockholm, en Suède, géré pour nous par l’entreprise Supabase. Si tu vis dans un autre pays, ton adresse e-mail quitte donc ce pays. Nos pages et nos e-mails sont envoyés par la société Hostinger (Chypre, UE), qui voit l’adresse IP de chaque visiteur. Son réseau a des serveurs dans de nombreux pays. Si tu passes par notre ancienne adresse, GitHub, aux États-Unis, la voit aussi. Si ces sociétés traitent des données hors de l’UE, elles le font selon les contrats types de l’UE sur la protection des données."
   ],
   [
    "Ce qui reste chez toi",
-   "Les dates de révision des mots ne sont gardées que dans ton navigateur. Les enregistrements de ta voix ne quittent jamais ton appareil."
+   "Les dates de révision des mots ne sont gardées que dans ton navigateur. Les enregistrements de ta voix ne quittent jamais ton appareil. Nous n’utilisons ni cookies, ni publicité, ni suivi des visiteurs. Ton navigateur garde seulement ce dont le site a besoin : ta connexion, ta langue, ton livre et tes exercices."
+  ],
+  [
+   "Combien de temps nous les gardons",
+   "Ton compte et tes exercices restent jusqu’à ce que tu les supprimes. Si tu n’entres jamais le code reçu par e-mail, nous supprimons l’inscription après 30 jours. Si tu n’as pas utilisé ton compte depuis trois ans, nous t’écrivons, et nous le supprimons si tu ne réponds pas. Les journaux techniques des serveurs peuvent être gardés jusqu’à un an."
   ],
   [
    "Tes droits",
-   "Tu peux supprimer ton compte à tout moment sous Compte, et les données disparaissent avec lui. Tu peux aussi demander à les voir ou à les corriger."
+   "Tu peux supprimer ton compte à tout moment sous Compte, et les données disparaissent avec lui. Tu peux aussi demander à les voir ou à les corriger. La page du compte a aussi un bouton pour télécharger tes données. Tu peux nous demander de limiter l’utilisation de tes données, ou t’y opposer. Écris à l’adresse ci-dessous, nous répondons dans un délai d’un mois. Tu peux toujours déposer une plainte auprès de l’autorité de protection des données de ton pays. En Suède, c’est Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Contact",
@@ -131,5 +139,7 @@
  "payDone": "Ton achat d’essai est fait. Rien n’a été débité. Tu peux maintenant lire les chapitres 2 à 10.",
  "payStopped": "L’achat a été annulé. Rien n’a été enregistré.",
  "orderSaved": "Tu as acheté ce livre dans l’essai : {way}, {country}.",
- "orderDrop": "Retirer l’achat d’essai et refermer les chapitres"
+ "orderDrop": "Retirer l’achat d’essai et refermer les chapitres",
+ "who": "Cette personne gère Mipika et est responsable de tes données.",
+ "dl": "Télécharger mes données"
 }

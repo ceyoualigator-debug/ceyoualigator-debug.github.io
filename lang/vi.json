@@ -30,7 +30,7 @@
  "rule": "Ít nhất 8 ký tự",
  "show": "Hiện",
  "hide": "Ẩn",
- "agree": "Tôi đồng ý để địa chỉ email của tôi được lưu tại Thụy Điển như nêu trong nội dung về quyền riêng tư.",
+ "agree": "Tôi đã đọc nội dung về quyền riêng tư, và tôi từ 16 tuổi trở lên hoặc được cha mẹ cho phép.",
  "readPrivacy": "Đọc nội dung về quyền riêng tư",
  "have": "Đã có tài khoản?",
  "none": "Chưa có tài khoản?",
@@ -98,16 +98,24 @@
    "Chỉ để bạn đăng nhập, đổi mật khẩu và để gửi email khi các chương bằng ngôn ngữ bạn chọn đã xong. Chúng tôi không gửi quảng cáo và không bán dữ liệu. Những gì chúng tôi lưu về việc luyện tập của bạn chỉ dùng để đưa ra bài luyện phù hợp."
   ],
   [
+   "Vì sao chúng tôi được dùng dữ liệu của bạn",
+   "Chúng tôi cần địa chỉ email và mật khẩu để tạo tài khoản cho bạn, và cần lựa chọn cùng phần luyện tập của bạn để đưa sách và bài tập phù hợp. Đó là thỏa thuận giữa chúng tôi và bạn (GDPR, Điều 6.1 b). Không có địa chỉ email thì chúng tôi không thể tạo tài khoản. Chúng tôi lưu địa chỉ IP vì có lợi ích chính đáng trong việc bảo vệ tài khoản và trang web (Điều 6.1 f)."
+  ],
+  [
    "Lưu ở đâu",
-   "Trên máy chủ tại Stockholm, Thụy Điển, do công ty Supabase vận hành cho chúng tôi. Nếu bạn sống ở nước khác, địa chỉ email của bạn sẽ rời khỏi nước đó."
+   "Trên máy chủ tại Stockholm, Thụy Điển, do công ty Supabase vận hành cho chúng tôi. Nếu bạn sống ở nước khác, địa chỉ email của bạn sẽ rời khỏi nước đó. Các trang và email của chúng tôi do công ty Hostinger (Síp, EU) gửi, và công ty này thấy địa chỉ IP của mọi khách truy cập. Mạng của họ có máy chủ ở nhiều nước. Nếu bạn vào bằng địa chỉ cũ của chúng tôi, GitHub ở Mỹ cũng thấy. Nếu các công ty này xử lý dữ liệu ngoài EU, họ phải theo hợp đồng mẫu của EU về bảo vệ dữ liệu."
   ],
   [
    "Những gì ở lại với bạn",
-   "Ngày ôn lại từ chỉ được lưu trong trình duyệt của bạn. Bản ghi giọng nói của bạn không bao giờ rời khỏi thiết bị."
+   "Ngày ôn lại từ chỉ được lưu trong trình duyệt của bạn. Bản ghi giọng nói của bạn không bao giờ rời khỏi thiết bị. Chúng tôi không dùng cookie, quảng cáo hay theo dõi khách truy cập. Trình duyệt của bạn chỉ lưu những gì trang web cần: đăng nhập, ngôn ngữ, sách và phần luyện tập của bạn."
+  ],
+  [
+   "Chúng tôi lưu trong bao lâu",
+   "Tài khoản và phần luyện tập của bạn được giữ cho đến khi bạn xóa. Nếu bạn không bao giờ nhập mã trong email của chúng tôi, chúng tôi xóa đăng ký sau 30 ngày. Nếu bạn không dùng tài khoản trong ba năm, chúng tôi gửi email cho bạn và xóa tài khoản nếu không có trả lời. Nhật ký kỹ thuật trên máy chủ có thể được lưu đến một năm."
   ],
   [
    "Quyền của bạn",
-   "Bạn có thể xóa tài khoản bất cứ lúc nào ở mục Tài khoản, và dữ liệu sẽ bị xóa theo. Bạn cũng có thể yêu cầu xem hoặc sửa dữ liệu."
+   "Bạn có thể xóa tài khoản bất cứ lúc nào ở mục Tài khoản, và dữ liệu sẽ bị xóa theo. Bạn cũng có thể yêu cầu xem hoặc sửa dữ liệu. Trang tài khoản cũng có nút tải dữ liệu của bạn về. Bạn có thể yêu cầu chúng tôi hạn chế việc dùng dữ liệu của bạn, hoặc phản đối việc đó. Hãy viết đến địa chỉ bên dưới, chúng tôi trả lời trong vòng một tháng. Bạn luôn có thể khiếu nại với cơ quan bảo vệ dữ liệu ở nước bạn sống. Ở Thụy Điển đó là Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Liên hệ",
@@ -115,5 +123,7 @@
  "goOn": "Đọc tiếp chương {n}",
  "openBook": "Mở sách",
  "shelfP": "Một tài khoản cho mọi ngôn ngữ của bạn. Mỗi cuốn sách mua riêng, giá {price}.",
- "elsewhere": "Sách bằng ngôn ngữ khác"
+ "elsewhere": "Sách bằng ngôn ngữ khác",
+ "who": "Người này điều hành Mipika và chịu trách nhiệm về dữ liệu của bạn.",
+ "dl": "Tải dữ liệu của tôi"
 }

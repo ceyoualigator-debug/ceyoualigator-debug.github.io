@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=60';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=61';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=60');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=61');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -127,6 +127,8 @@ export const mySkills = async learns => preview ? [] : rest('student_skills?sele
 export const saveSkills = async (learns, rows) => preview ? 0 : rest('rpc/save_skills', { method: 'POST', body: JSON.stringify({ p_learns: learns, p_rows: rows }), keepalive: true });
 export const forgetSkills = async learns => preview ? null : rest('student_skills?learns=eq.' + learns, { method: 'DELETE' });
 
+// Everything the server holds about this reader, for the button "Download my data" (supabase/privacy.sql).
+export const myData = async () => preview ? { email: fake.email } : call('export_my_data');
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   await call('delete_my_account');

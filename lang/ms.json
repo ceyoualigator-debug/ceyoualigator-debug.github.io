@@ -30,7 +30,7 @@
  "rule": "Sekurang-kurangnya 8 aksara",
  "show": "Tunjuk",
  "hide": "Sembunyi",
- "agree": "Saya bersetuju alamat e-mel saya disimpan di Sweden seperti yang dinyatakan dalam teks privasi.",
+ "agree": "Saya telah membaca teks privasi, dan saya berumur sekurang-kurangnya 16 tahun atau mendapat kebenaran ibu atau bapa.",
  "readPrivacy": "Baca teks privasi",
  "have": "Sudah ada akaun?",
  "none": "Belum ada akaun?",
@@ -98,16 +98,24 @@
    "Hanya untuk log masuk, menukar kata laluan dan menghantar e-mel apabila bab dalam bahasa pilihan anda siap. Kami tidak menghantar iklan dan tidak menjual data. Apa yang kami simpan tentang latihan anda hanya digunakan untuk memberi anda latihan yang sesuai."
   ],
   [
+   "Mengapa kami boleh menggunakan data anda",
+   "Kami memerlukan alamat e-mel dan kata laluan untuk memberi anda akaun, serta pilihan dan latihan anda untuk memberi buku dan latihan yang sesuai. Itulah perjanjian kami dengan anda (GDPR, Perkara 6.1 b). Tanpa alamat e-mel kami tidak dapat membuat akaun. Kami menyimpan alamat IP kerana kami mempunyai kepentingan sah untuk melindungi akaun dan laman ini (Perkara 6.1 f)."
+  ],
+  [
    "Di mana disimpan",
-   "Pada pelayan di Stockholm, Sweden, yang dikendalikan untuk kami oleh syarikat Supabase. Jika anda tinggal di negara lain, alamat e-mel anda keluar dari negara itu."
+   "Pada pelayan di Stockholm, Sweden, yang dikendalikan untuk kami oleh syarikat Supabase. Jika anda tinggal di negara lain, alamat e-mel anda keluar dari negara itu. Halaman dan e-mel kami dihantar oleh syarikat Hostinger (Cyprus, EU), yang melihat alamat IP setiap pelawat. Rangkaiannya mempunyai pelayan di banyak negara. Jika anda datang melalui alamat lama kami, GitHub di Amerika Syarikat juga melihatnya. Jika syarikat ini memproses data di luar EU, kontrak standard EU untuk perlindungan data terpakai."
   ],
   [
    "Apa yang kekal dengan anda",
-   "Tarikh untuk mengulang perkataan disimpan dalam pelayar anda sendiri sahaja. Rakaman suara anda tidak pernah keluar dari peranti anda."
+   "Tarikh untuk mengulang perkataan disimpan dalam pelayar anda sendiri sahaja. Rakaman suara anda tidak pernah keluar dari peranti anda. Kami tidak menggunakan kuki, iklan atau penjejakan pelawat. Pelayar anda hanya menyimpan apa yang diperlukan oleh laman ini: log masuk, bahasa, buku dan latihan anda."
+  ],
+  [
+   "Berapa lama kami menyimpannya",
+   "Akaun dan latihan anda kekal sehingga anda memadamkannya. Jika kod dalam e-mel kami tidak pernah dimasukkan, kami memadam pendaftaran selepas 30 hari. Jika akaun tidak digunakan selama tiga tahun, kami menghantar e-mel dan memadamkannya jika anda tidak menjawab. Log teknikal pada pelayan boleh disimpan sehingga satu tahun."
   ],
   [
    "Hak anda",
-   "Anda boleh memadam akaun anda pada bila-bila masa di bahagian Akaun, dan datanya turut dipadam. Anda juga boleh meminta untuk melihat atau membetulkannya."
+   "Anda boleh memadam akaun anda pada bila-bila masa di bahagian Akaun, dan datanya turut dipadam. Anda juga boleh meminta untuk melihat atau membetulkannya. Halaman akaun juga mempunyai butang untuk memuat turun data anda. Anda boleh meminta kami mengehadkan penggunaan data anda, atau membantahnya. Tulis ke alamat di bawah, dan kami menjawab dalam masa sebulan. Anda sentiasa boleh mengadu kepada pihak berkuasa perlindungan data di negara tempat anda tinggal. Di Sweden ia ialah Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Hubungi",
@@ -115,5 +123,7 @@
  "goOn": "Teruskan dengan bab {n}",
  "openBook": "Buka buku",
  "shelfP": "Satu akaun untuk semua bahasa anda. Setiap buku dibeli berasingan, {price}.",
- "elsewhere": "Buku dalam bahasa lain"
+ "elsewhere": "Buku dalam bahasa lain",
+ "who": "Orang ini mengendalikan Mipika dan bertanggungjawab atas data anda.",
+ "dl": "Muat turun data saya"
 }

@@ -30,7 +30,7 @@
  "rule": "Mindst 8 tegn",
  "show": "Vis",
  "hide": "Skjul",
- "agree": "Jeg accepterer, at min e-mailadresse gemmes i Sverige, som der står i privatlivsteksten.",
+ "agree": "Jeg har læst privatlivsteksten og er mindst 16 år eller har en forælders tilladelse.",
  "readPrivacy": "Læs privatlivsteksten",
  "have": "Har du allerede en konto?",
  "none": "Ingen konto endnu?",
@@ -98,16 +98,24 @@
    "Kun til at logge dig ind, skifte din adgangskode og skrive til dig, når kapitler på dine sprog er klar. Vi sender ingen reklamer og sælger ingen data. Det, vi gemmer om din øvelse, bruges kun til at give dig den rigtige øvelse."
   ],
   [
+   "Hvorfor vi må bruge dine data",
+   "Vi har brug for din e-mailadresse og adgangskode for at give dig en konto, og dine valg og din øvelse for at give dig bøgerne og de rigtige øvelser. Det er vores aftale med dig (GDPR, artikel 6.1 b). Uden en e-mailadresse kan vi ikke oprette en konto. Vi gemmer IP-adresser, fordi vi har en legitim interesse i at beskytte kontiene og siden (artikel 6.1 f)."
+  ],
+  [
    "Hvor det ligger",
-   "På en server i Stockholm i Sverige, som firmaet Supabase driver for os. Hvis du bor i et andet land, forlader din e-mailadresse det land."
+   "På en server i Stockholm i Sverige, som firmaet Supabase driver for os. Hvis du bor i et andet land, forlader din e-mailadresse det land. Vores sider og e-mails sendes af firmaet Hostinger (Cypern, EU), som ser hver besøgendes IP-adresse. Deres netværk har servere i mange lande. Kommer du via vores gamle adresse, ser GitHub i USA den også. Hvis firmaerne behandler data uden for EU, sker det efter EU’s standardkontrakter for databeskyttelse."
   ],
   [
    "Hvad der bliver hos dig",
-   "Datoerne for, hvornår du skal gentage ordene, gemmes kun i din egen browser. Optagelser af din stemme forlader aldrig din enhed."
+   "Datoerne for, hvornår du skal gentage ordene, gemmes kun i din egen browser. Optagelser af din stemme forlader aldrig din enhed. Vi bruger ingen cookies, ingen reklamer og ingen sporing af besøgende. Din browser gemmer kun det, siden har brug for: dit login, dit sprog, din bog og din øvelse."
+  ],
+  [
+   "Hvor længe vi gemmer det",
+   "Din konto og din øvelse bliver, indtil du sletter dem. Hvis du aldrig indtaster koden fra vores e-mail, sletter vi registreringen efter 30 dage. Hvis du ikke har brugt din konto i tre år, skriver vi til dig og sletter den, hvis du ikke svarer. Tekniske logfiler på serverne kan gemmes i op til et år."
   ],
   [
    "Dine rettigheder",
-   "Du kan når som helst slette din konto under Konto, og så forsvinder dataene også. Du kan også bede om at se eller rette dem."
+   "Du kan når som helst slette din konto under Konto, og så forsvinder dataene også. Du kan også bede om at se eller rette dem. På kontosiden er der også en knap, der henter dine data. Du kan bede os om at begrænse brugen af dine data eller gøre indsigelse mod den. Skriv til adressen nedenfor, så svarer vi inden for en måned. Du kan altid klage til databeskyttelsesmyndigheden i det land, hvor du bor. I Sverige er det Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kontakt",
@@ -115,5 +123,7 @@
  "goOn": "Fortsæt med kapitel {n}",
  "openBook": "Åbn bogen",
  "shelfP": "Én konto til alle dine sprog. Du køber hver bog for sig, {price}.",
- "elsewhere": "Bøger på andre sprog"
+ "elsewhere": "Bøger på andre sprog",
+ "who": "Denne person driver Mipika og er ansvarlig for dine data.",
+ "dl": "Hent mine data"
 }

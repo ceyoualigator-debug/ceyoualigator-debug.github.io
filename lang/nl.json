@@ -30,7 +30,7 @@
  "rule": "Minstens 8 tekens",
  "show": "Tonen",
  "hide": "Verbergen",
- "agree": "Ik ga ermee akkoord dat mijn e-mailadres in Zweden wordt bewaard, zoals in de privacytekst staat.",
+ "agree": "Ik heb de privacytekst gelezen en ben minstens 16 jaar of heb toestemming van een ouder.",
  "readPrivacy": "Lees de privacytekst",
  "have": "Heb je al een account?",
  "none": "Nog geen account?",
@@ -98,16 +98,24 @@
    "Alleen om je in te loggen, je wachtwoord te wijzigen en je te mailen als hoofdstukken in jouw talen klaar zijn. We sturen geen reclame en verkopen geen gegevens. Wat we over je oefeningen bewaren, gebruiken we alleen om je de juiste oefeningen te geven."
   ],
   [
+   "Waarom we je gegevens mogen gebruiken",
+   "We hebben je e-mailadres en wachtwoord nodig om je een account te geven, en je keuzes en je oefening om je de boeken en de juiste oefeningen te geven. Dat is onze overeenkomst met jou (AVG, artikel 6.1 b). Zonder e-mailadres kunnen we geen account maken. We bewaren IP-adressen omdat we een gerechtvaardigd belang hebben bij het beschermen van de accounts en de site (artikel 6.1 f)."
+  ],
+  [
    "Waar het staat",
-   "Op een server in Stockholm, Zweden, die het bedrijf Supabase voor ons beheert. Als je in een ander land woont, verlaat je e-mailadres dat land."
+   "Op een server in Stockholm, Zweden, die het bedrijf Supabase voor ons beheert. Als je in een ander land woont, verlaat je e-mailadres dat land. Onze pagina’s en e-mails worden verstuurd door het bedrijf Hostinger (Cyprus, EU), dat het IP-adres van elke bezoeker ziet. Het netwerk heeft servers in veel landen. Kom je via ons oude adres, dan ziet GitHub in de VS het ook. Als deze bedrijven gegevens buiten de EU verwerken, gelden de standaardcontracten van de EU voor gegevensbescherming."
   ],
   [
    "Wat bij jou blijft",
-   "De datums voor het herhalen van woorden worden alleen in je eigen browser bewaard. Opnamen van je stem verlaten nooit je apparaat."
+   "De datums voor het herhalen van woorden worden alleen in je eigen browser bewaard. Opnamen van je stem verlaten nooit je apparaat. We gebruiken geen cookies, geen reclame en geen tracking. Je browser bewaart alleen wat de site nodig heeft: je aanmelding, je taal, je boek en je oefening."
+  ],
+  [
+   "Hoe lang we het bewaren",
+   "Je account en je oefening blijven tot je ze verwijdert. Als je de code uit onze e-mail nooit invoert, verwijderen we de registratie na 30 dagen. Als je je account drie jaar niet hebt gebruikt, mailen we je en verwijderen we het als je niet antwoordt. Technische logboeken op de servers kunnen tot een jaar worden bewaard."
   ],
   [
    "Je rechten",
-   "Je kunt je account altijd verwijderen onder Account, en de gegevens gaan mee. Je kunt ook vragen om ze in te zien of te verbeteren."
+   "Je kunt je account altijd verwijderen onder Account, en de gegevens gaan mee. Je kunt ook vragen om ze in te zien of te verbeteren. Op de accountpagina staat ook een knop om je gegevens te downloaden. Je kunt ons vragen het gebruik van je gegevens te beperken, of er bezwaar tegen maken. Schrijf naar het adres hieronder, dan antwoorden we binnen een maand. Je kunt altijd een klacht indienen bij de privacytoezichthouder in je land. In Zweden is dat Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Contact",
@@ -115,5 +123,7 @@
  "goOn": "Verder met hoofdstuk {n}",
  "openBook": "Open het boek",
  "shelfP": "Eén account voor al je talen. Je koopt elk boek apart, {price}.",
- "elsewhere": "Boeken in andere talen"
+ "elsewhere": "Boeken in andere talen",
+ "who": "Deze persoon runt Mipika en is verantwoordelijk voor je gegevens.",
+ "dl": "Mijn gegevens downloaden"
 }

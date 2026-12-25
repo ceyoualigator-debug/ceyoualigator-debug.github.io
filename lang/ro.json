@@ -30,7 +30,7 @@
  "rule": "Cel puțin 8 caractere",
  "show": "Arată",
  "hide": "Ascunde",
- "agree": "Sunt de acord ca adresa mea de e-mail să fie păstrată în Suedia, așa cum spune textul despre confidențialitate.",
+ "agree": "Am citit textul despre confidențialitate și am cel puțin 16 ani sau permisiunea unui părinte.",
  "readPrivacy": "Citește textul despre confidențialitate",
  "have": "Ai deja un cont?",
  "none": "Nu ai încă un cont?",
@@ -98,16 +98,24 @@
    "Doar ca să te conectezi, să îți schimbi parola și să îți scriem când capitolele în limbile tale sunt gata. Nu trimitem reclame și nu vindem date. Ce păstrăm despre exercițiile tale folosim doar ca să îți dăm exercițiile potrivite."
   ],
   [
+   "De ce putem folosi datele tale",
+   "Avem nevoie de adresa ta de e-mail și de parolă ca să îți dăm un cont, iar de alegerile și exersarea ta ca să îți dăm cărțile și exercițiile potrivite. Acesta este contractul nostru cu tine (GDPR, articolul 6 alineatul 1 litera b). Fără o adresă de e-mail nu putem crea un cont. Păstrăm adresele IP pentru că avem un interes legitim să protejăm conturile și site-ul (articolul 6 alineatul 1 litera f)."
+  ],
+  [
    "Unde se află",
-   "Pe un server din Stockholm, Suedia, administrat pentru noi de compania Supabase. Dacă locuiești în altă țară, adresa ta de e-mail părăsește acea țară."
+   "Pe un server din Stockholm, Suedia, administrat pentru noi de compania Supabase. Dacă locuiești în altă țară, adresa ta de e-mail părăsește acea țară. Paginile și e-mailurile noastre sunt trimise de firma Hostinger (Cipru, UE), care vede adresa IP a fiecărui vizitator. Rețeaua ei are servere în multe țări. Dacă vii prin vechea noastră adresă, o vede și GitHub din SUA. Dacă aceste firme prelucrează date în afara UE, se aplică contractele standard ale UE privind protecția datelor."
   ],
   [
    "Ce rămâne la tine",
-   "Datele la care repeți cuvintele se păstrează doar în browserul tău. Înregistrările vocii tale nu părăsesc niciodată dispozitivul."
+   "Datele la care repeți cuvintele se păstrează doar în browserul tău. Înregistrările vocii tale nu părăsesc niciodată dispozitivul. Nu folosim cookie-uri, reclame sau urmărirea vizitatorilor. Browserul tău păstrează doar ce are nevoie site-ul: conectarea, limba, cartea și exersarea ta."
+  ],
+  [
+   "Cât timp le păstrăm",
+   "Contul și exersarea ta rămân până când le ștergi. Dacă nu introduci niciodată codul din e-mailul nostru, ștergem înregistrarea după 30 de zile. Dacă nu ți-ai folosit contul timp de trei ani, îți scriem și îl ștergem dacă nu răspunzi. Jurnalele tehnice de pe servere pot fi păstrate până la un an."
   ],
   [
    "Drepturile tale",
-   "Îți poți șterge oricând contul la Cont, iar datele dispar odată cu el. Poți cere și să le vezi sau să le corectezi."
+   "Îți poți șterge oricând contul la Cont, iar datele dispar odată cu el. Poți cere și să le vezi sau să le corectezi. Pagina contului are și un buton care descarcă datele tale. Poți să ne ceri să limităm folosirea datelor tale sau te poți opune. Scrie la adresa de mai jos și răspundem în cel mult o lună. Poți oricând să depui o plângere la autoritatea pentru protecția datelor din țara în care locuiești. În Suedia este Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Contact",
@@ -115,5 +123,7 @@
  "goOn": "Continuă cu capitolul {n}",
  "openBook": "Deschide cartea",
  "shelfP": "Un singur cont pentru toate limbile tale. Fiecare carte se cumpără separat, {price}.",
- "elsewhere": "Cărți în alte limbi"
+ "elsewhere": "Cărți în alte limbi",
+ "who": "Această persoană administrează Mipika și răspunde de datele tale.",
+ "dl": "Descarcă datele mele"
 }

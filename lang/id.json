@@ -30,7 +30,7 @@
  "rule": "Minimal 8 karakter",
  "show": "Tampilkan",
  "hide": "Sembunyikan",
- "agree": "Saya setuju alamat email saya disimpan di Swedia seperti yang tertulis dalam teks privasi.",
+ "agree": "Saya sudah membaca teks privasi, dan saya berusia minimal 16 tahun atau punya izin orang tua.",
  "readPrivacy": "Baca teks privasi",
  "have": "Sudah punya akun?",
  "none": "Belum punya akun?",
@@ -98,16 +98,24 @@
    "Hanya untuk membantumu masuk, mengubah kata sandi, dan mengirim email saat bab dalam bahasa pilihanmu siap. Kami tidak mengirim iklan dan tidak menjual data. Yang kami simpan tentang latihanmu hanya dipakai untuk memberimu latihan yang tepat."
   ],
   [
+   "Mengapa kami boleh memakai data Anda",
+   "Kami memerlukan alamat email dan kata sandi untuk memberi Anda akun, serta pilihan dan latihan Anda untuk memberi buku dan latihan yang tepat. Itulah perjanjian kami dengan Anda (GDPR, Pasal 6.1 b). Tanpa alamat email kami tidak bisa membuat akun. Kami menyimpan alamat IP karena kami punya kepentingan sah untuk melindungi akun dan situs (Pasal 6.1 f)."
+  ],
+  [
    "Di mana disimpan",
-   "Di server di Stockholm, Swedia, yang dijalankan untuk kami oleh perusahaan Supabase. Jika kamu tinggal di negara lain, alamat emailmu keluar dari negara itu."
+   "Di server di Stockholm, Swedia, yang dijalankan untuk kami oleh perusahaan Supabase. Jika kamu tinggal di negara lain, alamat emailmu keluar dari negara itu. Halaman dan email kami dikirim oleh perusahaan Hostinger (Siprus, UE), yang melihat alamat IP setiap pengunjung. Jaringannya punya server di banyak negara. Jika Anda datang lewat alamat lama kami, GitHub di AS juga melihatnya. Jika perusahaan ini mengolah data di luar UE, berlaku kontrak standar UE untuk perlindungan data."
   ],
   [
    "Yang tetap padamu",
-   "Tanggal mengulang kata hanya disimpan di browsermu sendiri. Rekaman suaramu tidak pernah keluar dari perangkatmu."
+   "Tanggal mengulang kata hanya disimpan di browsermu sendiri. Rekaman suaramu tidak pernah keluar dari perangkatmu. Kami tidak memakai cookie, iklan, atau pelacakan pengunjung. Browser Anda hanya menyimpan yang diperlukan situs: login, bahasa, buku, dan latihan Anda."
+  ],
+  [
+   "Berapa lama kami menyimpannya",
+   "Akun dan latihan Anda tetap ada sampai Anda menghapusnya. Jika kode dari email kami tidak pernah dimasukkan, kami menghapus pendaftaran setelah 30 hari. Jika akun tidak dipakai selama tiga tahun, kami mengirim email dan menghapusnya jika Anda tidak menjawab. Catatan teknis di server dapat disimpan hingga satu tahun."
   ],
   [
    "Hakmu",
-   "Kamu bisa menghapus akunmu kapan saja di bagian Akun, dan datanya ikut terhapus. Kamu juga bisa meminta untuk melihat atau memperbaikinya."
+   "Kamu bisa menghapus akunmu kapan saja di bagian Akun, dan datanya ikut terhapus. Kamu juga bisa meminta untuk melihat atau memperbaikinya. Halaman akun juga punya tombol untuk mengunduh data Anda. Anda bisa meminta kami membatasi pemakaian data Anda, atau menolaknya. Tulis ke alamat di bawah, dan kami menjawab dalam satu bulan. Anda selalu bisa mengadu ke otoritas perlindungan data di negara tempat Anda tinggal. Di Swedia itu adalah Integritetsskyddsmyndigheten (IMY)."
   ]
  ],
  "contact": "Kontak",
@@ -115,5 +123,7 @@
  "goOn": "Lanjutkan ke bab {n}",
  "openBook": "Buka buku",
  "shelfP": "Satu akun untuk semua bahasamu. Setiap buku dibeli terpisah, {price}.",
- "elsewhere": "Buku dalam bahasa lain"
+ "elsewhere": "Buku dalam bahasa lain",
+ "who": "Orang ini mengelola Mipika dan bertanggung jawab atas data Anda.",
+ "dl": "Unduh data saya"
 }
