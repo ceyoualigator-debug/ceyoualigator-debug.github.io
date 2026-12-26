@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '62'; // release.py writes the real one
+export const VERSION = '63'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -165,6 +165,13 @@ export const COURSES = {
     go: '开始学意大利语', book: '停半拍', chapter: 'ting-ban-pai/',
     chapters: ['我是困', '一根头发', '晚上八点', '他不渴', '月亮一样大的球', '没有生过火的壁炉', '半拍', '外婆的桌子', '两个 m'],
     line: '一盘没有寄件人的旧磁带。唱歌的女人说意大利语，笑着的小孩说温州话。她认得那个笑声，那是她自己。',
+  },
+  'zh-sv': {
+    from: 'zh', home: '首页', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
+    title: '学瑞典语', note: { zh: '瑞典语，写给说中文的人', sv: 'Svenska för dig som talar kinesiska', en: 'Swedish, for Chinese speakers' },
+    before: '有个女人走进了 ', after: ' 里。', meaning: '墙', press: '按一下 vägg，听听发音',
+    go: '开始学瑞典语', book: '她走进了墙里', chapter: 'ta-zou-jin-le-qiang-li/',
+    line: '三十年前，一个女人走进了墙里，没有一个人去看一眼那面墙。直到来了一位不会说瑞典语的广州调音师。',
   },
   'zh-de': {
     from: 'zh', home: '首页', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',

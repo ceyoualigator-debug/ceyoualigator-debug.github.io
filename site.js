@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=62';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=62';
-import { CONTACT } from './config.js?v=62';
-import { VOICES, SPEECH } from './credits.js?v=62';
-import * as auth from './auth.js?v=62';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=63';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=63';
+import { CONTACT } from './config.js?v=63';
+import { VOICES, SPEECH } from './credits.js?v=63';
+import * as auth from './auth.js?v=63';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -190,6 +190,7 @@ function allowed(v) { // which page a visitor may see right now
   if (v === 'books' && !course) return 'shelf';
   if (v === 'code' && !pending?.type) return 'sign-in';
   if (['books', 'order', 'pay'].includes(v) && !course) return 'choose';
+  if (['order', 'pay'].includes(v) && !COURSES[course].chapters) return 'books'; // only the free first chapter exists: nothing to buy
   if (v === 'pay' && !paying?.method) return 'order';
   return v;
 }

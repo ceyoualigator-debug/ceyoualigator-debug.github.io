@@ -27,6 +27,7 @@
 - [另一层意思](https://mipika.com/ling-yi-ceng-yisi/): Spanish for Chinese speakers, ten chapters
 - [听不见的字母](https://mipika.com/ting-bu-jian-de-zi-mu/): French for Chinese speakers, ten chapters
 - [停半拍](https://mipika.com/ting-ban-pai/): Italian for Chinese speakers, ten chapters
+- [她走进了墙里](https://mipika.com/ta-zou-jin-le-qiang-li/): Swedish for Chinese speakers, only the free first chapter so far
 - [最后一个词](https://mipika.com/zui-hou-yi-ge-ci/): German for Chinese speakers, ten chapters
 - [第四十号咖啡](https://mipika.com/coffee-forty/): Portuguese for Chinese speakers, ten chapters
 - [慢五个小时](https://mipika.com/man-wu-ge-xiaoshi/): Russian for Chinese speakers, ten chapters
@@ -72,6 +73,10 @@
 - [Urdu](https://mipika.com/learn/urdu/)
 - [Vietnamese](https://mipika.com/learn/vietnamese/)
 - [Chinese (Mandarin)](https://mipika.com/learn/chinese/)
+
+## Pages for one language learned from another
+
+Written in the language the reader speaks, at https://mipika.com/READER/LANGUAGE/, with a short scene, sixteen words with their meaning, and what is easy or new for that reader. Example: https://mipika.com/sv/danish/ is Danish for Swedish speakers. READER is one of: sv (Swedish), de (German), fr (French), es (Spanish), it (Italian), sw (Swahili), ja (Japanese), zh (Chinese), fa (Persian). For English speakers: the pages above.
 
 ## The site in other languages
 
