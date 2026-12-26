@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '65'; // release.py writes the real one
+export const VERSION = '66'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -9,7 +9,7 @@ export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh
 
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
 // Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
-export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ko', 'fr', 'de', 'ru', 'pt', 'sw', 'it'], it: ['zh'], fa: ['sv'], ja: ['en'] };
+export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ar', 'vi', 'th', 'id', 'hi'], it: ['zh'], fa: ['sv'], ja: ['en'] };
 export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
