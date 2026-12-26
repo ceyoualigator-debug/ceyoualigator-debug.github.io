@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=61';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=61';
-import { CONTACT } from './config.js?v=61';
-import { VOICES, SPEECH } from './credits.js?v=61';
-import * as auth from './auth.js?v=61';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=62';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=62';
+import { CONTACT } from './config.js?v=62';
+import { VOICES, SPEECH } from './credits.js?v=62';
+import * as auth from './auth.js?v=62';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -19,7 +19,7 @@ const asked = new URLSearchParams(location.search), askedLang = asked.get('lang'
 if (asked.size) history.replaceState(null, '', location.pathname + location.hash);
 await speak(LANGUAGES.includes(askedLang) ? askedLang : store.get('lang') || detect());
 let course = COURSES[store.get('course')] ? store.get('course') : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '', toRegister = false, wishes = null, orders = null, paying = null;
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
 
 const dirOf = c => RTL.includes(c.from) ? 'rtl' : 'ltr'; // a book's own direction
@@ -102,6 +102,7 @@ async function enter() { // where a reader lands after signing in, or after a re
   const picked = store.get('picked'), w = wished(); store.set('picked', '');
   const chose = me && COURSES[picked];
   if (chose) turnTo(picked); // the book chosen just before signing in wins over the one last read
+  if (!w && me && !course) message = T[lang].accountP.replace('{email}', me.email); // registered before choosing a book: the front page says that it worked
   if (!w) return go(!chose && me?.books.length > 1 ? 'shelf' : course ? 'books' : 'choose');
   try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
   wishes = await auth.myRequests().catch(() => null); go('request');
@@ -145,7 +146,7 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(isOpen(course) ? 'registerAll' : 'registerP', { price: PRICE })}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(!course || isOpen(course) ? 'registerAll' : 'registerP', { price: PRICE })}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -188,8 +189,7 @@ function allowed(v) { // which page a visitor may see right now
   if (['register', 'sign-in'].includes(v) && me) return 'shelf';
   if (v === 'books' && !course) return 'shelf';
   if (v === 'code' && !pending?.type) return 'sign-in';
-  if (v === 'register' && wished()) return v;
-  if (['register', 'books', 'order', 'pay'].includes(v) && !course) return 'choose';
+  if (['books', 'order', 'pay'].includes(v) && !course) return 'choose';
   if (v === 'pay' && !paying?.method) return 'order';
   return v;
 }
@@ -197,7 +197,7 @@ function draw(moved) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   document.body.dataset.view = view; document.body.dataset.course = view === 'shelf' ? '' : course;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
-  $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = t('first'); $('first').hidden = !toRegister; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
+  $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = view === 'choose' ? message : ''; $('first').hidden = !$('first').textContent; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
@@ -216,7 +216,6 @@ function draw(moved) {
 }
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
-  toRegister = want === 'register' && v === 'choose'; // she must pick a language before the form can open
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
   const change = () => { view = v; draw(moved); message = ''; if (moved) scrollTo(0, 0); };
   if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const x = document.startViewTransition(change); x.ready.catch(() => {}); x.updateCallbackDone.then(focusPage); } // a quick second click skips the first animation
