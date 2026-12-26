@@ -1,4 +1,8 @@
 {
+ "whole": "Commander le livre complet",
+ "wholeP": "Les neuf autres chapitres ne sont pas encore écrits. Passe une commande pour nous dire que tu veux le livre complet. Il coûte {price}.",
+ "wholeSaved": "Tu as passé une commande d’essai pour le livre complet. Rien n’a été débité. Les autres chapitres ne sont pas encore écrits.",
+ "wholeTest": "Ceci est un essai. Rien n’est débité, et tu ne dois saisir aucun numéro de carte. Ta commande nous dit que tu veux le livre complet. Elle n’ouvre pas encore de nouveaux chapitres.",
  "share": "Partager avec un ami",
  "copied": "Lien copié",
  "ask": "Apprends une langue vite, comme un espion",

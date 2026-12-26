@@ -1,4 +1,8 @@
 {
+ "whole": "Agiza kitabu kizima",
+ "wholeP": "Sura nyingine tisa bado hazijaandikwa. Agiza ili utuambie kwamba unataka kitabu kizima. Bei yake ni {price}.",
+ "wholeSaved": "Umeagiza kitabu kizima kwa jaribio. Hakuna pesa iliyotozwa. Sura nyingine bado hazijaandikwa.",
+ "wholeTest": "Hili ni jaribio. Hakuna pesa inayotozwa, na usiweke nambari ya kadi. Agizo lako linatuambia kwamba unataka kitabu kizima. Bado halifungui sura mpya.",
  "share": "Mshirikishe rafiki",
  "copied": "Kiungo kimenakiliwa",
  "ask": "Jifunze lugha haraka, kama jasusi",

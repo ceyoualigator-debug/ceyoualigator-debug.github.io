@@ -1,4 +1,8 @@
 {
+ "whole": "Das ganze Buch bestellen",
+ "wholeP": "Die anderen neun Kapitel sind noch nicht geschrieben. Zeig uns mit einer Bestellung, dass du das ganze Buch möchtest. Es kostet {price}.",
+ "wholeSaved": "Du hast das ganze Buch zum Test bestellt. Es wurde nichts abgebucht. Die anderen Kapitel sind noch nicht geschrieben.",
+ "wholeTest": "Das ist ein Test. Es wird nichts abgebucht, und du sollst keine Kartennummer eingeben. Deine Bestellung zeigt uns, dass du das ganze Buch möchtest. Sie öffnet noch keine neuen Kapitel.",
  "share": "Mit Freunden teilen",
  "copied": "Link kopiert",
  "ask": "Lern Sprachen schnell, wie ein Spion",

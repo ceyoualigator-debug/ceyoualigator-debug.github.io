@@ -1,4 +1,7 @@
 {
+ "whole": "Bestil hele bogen",
+ "wholeP": "De andre ni kapitler er ikke skrevet endnu. Læg en bestilling for at vise, at du vil have hele bogen. Den koster {price}.",
+ "wholeSaved": "Du har lavet en testbestilling af hele bogen. Der blev ikke trukket penge. De andre kapitler er ikke skrevet endnu.",
  "share": "Del med en ven",
  "copied": "Linket er kopieret",
  "ask": "Lær sprog hurtigt, som en spion",

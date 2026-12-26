@@ -1,4 +1,7 @@
 {
+ "whole": "Tilaa koko kirja",
+ "wholeP": "Muita yhdeksää lukua ei ole vielä kirjoitettu. Kerro tilauksella, että haluat koko kirjan. Se maksaa {price}.",
+ "wholeSaved": "Olet tehnyt koko kirjasta testitilauksen. Rahaa ei veloitettu. Muita lukuja ei ole vielä kirjoitettu.",
  "share": "Jaa ystävälle",
  "copied": "Linkki kopioitu",
  "ask": "Opi kieli nopeasti, kuin vakooja",

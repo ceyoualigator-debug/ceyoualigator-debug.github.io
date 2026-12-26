@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '63'; // release.py writes the real one
+export const VERSION = '64'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -250,6 +250,7 @@ export const COURSES = {
 export const T = {
   zh: {
     share: '分享给朋友', copied: '链接已复制',
+    whole: '订购整本书', wholeP: '后面的九章还没有写。想读整本书，就下单告诉我们。价格是 {price}。', wholeSaved: '你已经用测试付款订购了整本书，没有收钱。后面的章节还没有写。', wholeTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。你的订单会告诉我们，你想读整本书。现在还不会打开新的章节。',
     costs: '第二章到第十章的价格是 {price}。', orderMine: '你的测试订单', orderLink: '购买第二章到第十章', orderT: '购买第二章到第十章', orderTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。假装付款以后，第二章到第十章就会打开。', country: '你从哪个国家或地区付款？', ways: '付款方式', card: '银行卡', toPay: '去付款（测试）', payTest: '这只是测试，不会收钱。', payP: '正式开放以后，你会在这里用{way}付款。现在请选一种结果。', payCard: '正式开放以后，你会在这里用银行卡付款。现在请选一种结果。', payYes: '假装付款成功', payNo: '假装取消付款', payDone: '测试付款成功，没有收钱。第二章到第十章已经打开。', payStopped: '付款已取消，没有保存订单。', orderSaved: '你用测试付款买了这本书：{way}，{country}。', orderDrop: '删除测试订单，重新锁上章节',
     ask: '像特工一样，快速学外语', pitch: '特工就是这样学外语的吗？他们不肯说。你只管读一个让人放不下的故事。新单词一个一个悄悄出现，不知不觉，你就学会了。就像特工一样。',
     speak: '我会说', learn: '我想学', coming: '即将推出', pick: '请选择', same: '请选两种不同的语言。', request: '免费得到第一章', notYet: '这本书还没有。我们会为你写第一章，免费读。写好后，我们会发邮件告诉你。', pair: '{learns}（写给说{reads}的人）',
@@ -277,6 +278,7 @@ export const T = {
   },
   sv: {
     share: 'Dela med en vän', copied: 'Länken är kopierad',
+    whole: 'Beställ hela boken', wholeP: 'De nio andra kapitlen är inte skrivna än. Lägg en beställning för att visa att du vill ha hela boken. Den kostar {price}.', wholeSaved: 'Du har gjort en testbeställning av hela boken. Inga pengar drogs. De andra kapitlen är inte skrivna än.', wholeTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. Beställningen visar att du vill ha hela boken. Den öppnar inga nya kapitel än.',
     costs: 'Kapitel 2 till 10 kostar {price}.', orderMine: 'Ditt testköp', orderLink: 'Köp kapitel 2 till 10', orderT: 'Köp kapitel 2 till 10', orderTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. När du har låtsats betala öppnas kapitel 2 till 10.', country: 'Vilket land betalar du från?', ways: 'Så vill du betala', card: 'Kort', toPay: 'Till betalningen (test)', payTest: 'Det här är ett test. Inga pengar dras.', payP: 'När boken säljs på riktigt betalar du här med {way}. Välj nu vad som ska hända i testet.', payCard: 'När boken säljs på riktigt betalar du här med kort. Välj nu vad som ska hända i testet.', payYes: 'Låtsas att jag betalade', payNo: 'Låtsas att jag ångrade mig', payDone: 'Testköpet är klart. Inga pengar drogs. Nu är kapitel 2 till 10 öppna.', payStopped: 'Köpet avbröts. Inget sparades.', orderSaved: 'Du har köpt boken i testet: {way}, {country}.', orderDrop: 'Ta bort testköpet och lås kapitlen igen',
     ask: 'Lär dig språk snabbt, som en spion', pitch: 'Är det så här spioner lär sig språk? Det vill de inte säga. Du bara läser en berättelse som du inte kan lägga ifrån dig. Nya ord smyger sig in, ett i taget, och du lär dig dem utan att märka det. Precis som en spion.',
     speak: 'Jag talar', learn: 'Jag vill lära mig', coming: 'Kommer snart', pick: 'Välj språk', same: 'Välj två olika språk.', request: 'Få första kapitlet gratis', notYet: 'Den boken finns inte än. Vi skriver det första kapitlet åt dig, gratis, och mejlar dig när det är klart.', pair: '{learns} för dig som talar {reads}',
@@ -304,6 +306,7 @@ export const T = {
   },
   en: {
     share: 'Share with a friend', copied: 'Link copied',
+    whole: 'Order the complete book', wholeP: 'The other nine chapters are not written yet. Place an order to tell us that you want the complete book. It costs {price}.', wholeSaved: 'You have placed a test order for the complete book. No money was taken. The other chapters are not written yet.', wholeTest: 'This is a test. No money is taken, and you should not enter any card details. Your order tells us that you want the complete book. It does not open any new chapters yet.',
     costs: 'Chapters 2 to 10 cost {price}.', orderMine: 'Your test purchase', orderLink: 'Buy chapters 2 to 10', orderT: 'Buy chapters 2 to 10', orderTest: 'This is a test. No money is taken, and you should not enter any card details. Once you have pretended to pay, chapters 2 to 10 open.', country: 'Which country do you pay from?', ways: 'How you want to pay', card: 'Card', toPay: 'Go to payment (test)', payTest: 'This is a test. No money is taken.', payP: 'When the book is really for sale, you will pay here with {way}. For now, choose what happens in the test.', payCard: 'When the book is really for sale, you will pay here by card. For now, choose what happens in the test.', payYes: 'Pretend I paid', payNo: 'Pretend I cancelled', payDone: 'Your test purchase is done. No money was taken. Chapters 2 to 10 are now open.', payStopped: 'The purchase was cancelled. Nothing was saved.', orderSaved: 'You bought this book in the test: {way}, {country}.', orderDrop: 'Remove the test purchase and lock the chapters again',
     ask: 'Learn a language fast, like a spy', pitch: 'Is this how spies learn languages? They won’t say. You just read a story you can’t put down. New words slip in one at a time, and you learn them without noticing. Just like a spy.',
     speak: 'I speak', learn: 'I want to learn', coming: 'Coming soon', pick: 'Choose', same: 'Choose two different languages.', request: 'Get chapter one free', notYet: 'We do not have that book yet. We will make the first chapter for you, free, and email you when it is ready.', pair: '{learns} for {reads} speakers',

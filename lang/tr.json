@@ -1,4 +1,7 @@
 {
+ "whole": "Kitabın tamamını sipariş et",
+ "wholeP": "Diğer dokuz bölüm henüz yazılmadı. Kitabın tamamını istediğini bize bir siparişle bildir. Fiyatı {price}.",
+ "wholeSaved": "Kitabın tamamı için bir deneme siparişi verdin. Para alınmadı. Diğer bölümler henüz yazılmadı.",
  "share": "Bir arkadaşınla paylaş",
  "copied": "Bağlantı kopyalandı",
  "ask": "Bir dili hızlı öğren, tıpkı bir casus gibi",

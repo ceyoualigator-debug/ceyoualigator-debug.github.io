@@ -1,4 +1,7 @@
 {
+ "whole": "Objednat celou knihu",
+ "wholeP": "Dalších devět kapitol ještě není napsaných. Objednávkou nám dáš vědět, že chceš celou knihu. Stojí {price}.",
+ "wholeSaved": "Celá kniha je zkušebně objednaná. Žádné peníze se nestrhly. Další kapitoly ještě nejsou napsané.",
  "share": "Sdílet s přáteli",
  "copied": "Odkaz je zkopírovaný",
  "ask": "Nauč se jazyk rychle, jako špion",

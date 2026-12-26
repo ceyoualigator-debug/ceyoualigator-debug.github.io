@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=63';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=63';
-import { CONTACT } from './config.js?v=63';
-import { VOICES, SPEECH } from './credits.js?v=63';
-import * as auth from './auth.js?v=63';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=64';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=64';
+import { CONTACT } from './config.js?v=64';
+import { VOICES, SPEECH } from './credits.js?v=64';
+import * as auth from './auth.js?v=64';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -139,6 +139,10 @@ const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 1
 const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
+const onlyFirst = id => !COURSES[id].chapters; // the other nine are written when somebody has ordered the complete book; until then an order opens nothing
+const orderText = k => (orderLang() === 'en' ? T.en : T[lang])[k]; // for pages that are in English where the test order is not translated
+const whole = () => { const o = ordered();
+  return (!orders ? '' : o ? `<p class="buy">${t('wholeSaved')}</p>` : `<p class="buy">${t('wholeP', { price: PRICE })}</p><p><a class="go" href="#order">${t('whole')}</a></p>`) + `<p class="err" id="err" role="alert"></p>` + (o ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : ''); };
 const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, otherwise only their titles and the price
   const bought = ordered();
   return (bought || !orders ? '' : `<p class="buy">${t('costs', { price: PRICE })}</p><p><a class="go" href="#order">${t('orderLink')}</a></p>`) +
@@ -146,7 +150,7 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(!course || isOpen(course) ? 'registerAll' : 'registerP', { price: PRICE })}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(auth.preview ? 'registerP' : 'registerAll', { price: PRICE })}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -161,15 +165,16 @@ const PAGES = {
     const card = id => { const c = COURSES[id], l = HTML_LANG[c.from], bought = ordered(id), at = me.at[id];
       const to = (href, label, cls = 'go') => `<a class="${cls}" href="${href}" data-do="book" data-book="${id}"${/^(http|read)/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
       return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="${dirOf(c)}">${c.book}</bdi>`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
-        (bought ? `<p class="state">${t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: lang === 'fa' ? at.toLocaleString('fa') : at })) : to('#books', t('openBook'))}</p>`
+        (onlyFirst(id) ? `<p class="state">${bought ? t('wholeSaved') : ''}</p><p class="row">${to(c.chapter, t('chapter1'))}${bought || auth.preview ? '' : to('#order', t('whole'), 'buyit')}</p>`
+          : bought ? `<p class="state">${t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: lang === 'fa' ? at.toLocaleString('fa') : at })) : to('#books', t('openBook'))}</p>`
           : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(c.chapter, t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
     return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf">${mine.map(card).join('')}</ul>`) +
       (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : `<p class="small">${t('rest')}</p>`}<p><a href="#">${t('other')}</a></p>`; },
-  order: () => `<h2>${t('orderT')}</h2><p class="test">${t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
-    `<p>${t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${t('orderDrop')}</button></p>`
+    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
+  order: () => `<h2>${onlyFirst(course) ? orderText('whole') : t('orderT')}</h2><p class="test">${onlyFirst(course) ? t('wholeTest') : t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
+    `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
     + `<p class="also"><a href="#books">${t('back')}</a></p>`,
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
@@ -190,7 +195,6 @@ function allowed(v) { // which page a visitor may see right now
   if (v === 'books' && !course) return 'shelf';
   if (v === 'code' && !pending?.type) return 'sign-in';
   if (['books', 'order', 'pay'].includes(v) && !course) return 'choose';
-  if (['order', 'pay'].includes(v) && !COURSES[course].chapters) return 'books'; // only the free first chapter exists: nothing to buy
   if (v === 'pay' && !paying?.method) return 'order';
   return v;
 }
@@ -270,7 +274,7 @@ const SUBMIT = {
   async pay() {
     const { reads, learns } = pairOf(course);
     await auth.testOrder(reads, learns, paying.country, paying.method);
-    orders = await auth.myOrders(); paying = null; message = t('payDone'); go('books');
+    orders = await auth.myOrders(); paying = null; message = onlyFirst(course) ? '' : t('payDone'); go('books'); // the page of a book with one chapter says it itself
   },
   async 'new-password'() {
     const p = $('password').value; if (p.length < 8) return fail('short', 'password');

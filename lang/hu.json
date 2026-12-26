@@ -1,4 +1,7 @@
 {
+ "whole": "A teljes könyv megrendelése",
+ "wholeP": "A többi kilenc fejezet még nincs megírva. Rendeléssel jelezheted, hogy a teljes könyvet szeretnéd. Ára {price}.",
+ "wholeSaved": "Próbarendelést adtál le a teljes könyvre. Nem vontunk le pénzt. A többi fejezet még nincs megírva.",
  "share": "Megosztás egy baráttal",
  "copied": "A link kimásolva",
  "ask": "Tanulj nyelvet gyorsan, mint egy kém",

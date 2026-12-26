@@ -1,4 +1,7 @@
 {
+ "whole": "Encomendar o livro completo",
+ "wholeP": "Os outros nove capítulos ainda não foram escritos. Faça um pedido para nos dizer que você quer o livro completo. Ele custa {price}.",
+ "wholeSaved": "Você fez um pedido de teste do livro completo. Nada foi cobrado. Os outros capítulos ainda não foram escritos.",
  "share": "Compartilhar com um amigo",
  "copied": "Link copiado",
  "ask": "Aprenda um idioma rápido, como um espião",

@@ -1,4 +1,7 @@
 {
+ "whole": "Comandă cartea completă",
+ "wholeP": "Celelalte nouă capitole nu sunt scrise încă. Plasează o comandă ca să ne spui că vrei cartea completă. Costă {price}.",
+ "wholeSaved": "Ai plasat o comandă de probă pentru cartea completă. Nu s-au luat bani. Celelalte capitole nu sunt scrise încă.",
  "share": "Trimite unui prieten",
  "copied": "Link copiat",
  "ask": "Învață o limbă repede, ca un spion",

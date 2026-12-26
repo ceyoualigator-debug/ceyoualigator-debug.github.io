@@ -1,4 +1,7 @@
 {
+ "whole": "Bestel het hele boek",
+ "wholeP": "De andere negen hoofdstukken zijn nog niet geschreven. Plaats een bestelling om te laten weten dat je het hele boek wilt. Het kost {price}.",
+ "wholeSaved": "Je hebt een testbestelling voor het hele boek geplaatst. Er is geen geld afgeschreven. De andere hoofdstukken zijn nog niet geschreven.",
  "share": "Deel met een vriend",
  "copied": "Link gekopieerd",
  "ask": "Leer snel een taal, als een spion",

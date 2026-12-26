@@ -1,4 +1,7 @@
 {
+ "whole": "Zamów całą książkę",
+ "wholeP": "Pozostałe dziewięć rozdziałów nie jest jeszcze napisanych. Złóż zamówienie, aby dać nam znać, że chcesz całą książkę. Kosztuje {price}.",
+ "wholeSaved": "Zamówienie testowe na całą książkę zostało złożone. Nie pobrano pieniędzy. Pozostałe rozdziały nie są jeszcze napisane.",
  "share": "Udostępnij znajomym",
  "copied": "Link skopiowany",
  "ask": "Ucz się języka szybko, jak szpieg",

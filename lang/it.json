@@ -1,4 +1,8 @@
 {
+ "whole": "Ordina il libro completo",
+ "wholeP": "Gli altri nove capitoli non sono ancora scritti. Fai un ordine per dirci che vuoi il libro completo. Costa {price}.",
+ "wholeSaved": "Hai fatto un ordine di prova per il libro completo. Non è stato addebitato nulla. Gli altri capitoli non sono ancora scritti.",
+ "wholeTest": "Questa è una prova. Non viene addebitato nulla e non devi inserire i dati di nessuna carta. Il tuo ordine ci dice che vuoi il libro completo. Per ora non apre nuovi capitoli.",
  "share": "Condividi con un amico",
  "copied": "Link copiato",
  "ask": "Impara una lingua in fretta, come una spia",

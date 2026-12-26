@@ -1,4 +1,7 @@
 {
+ "whole": "Pesan buku lengkap",
+ "wholeP": "Sembilan bab lainnya belum ditulis. Buat pesanan untuk memberi tahu kami bahwa kamu ingin buku lengkapnya. Harganya {price}.",
+ "wholeSaved": "Kamu sudah membuat pesanan uji coba untuk buku lengkap. Tidak ada uang yang ditarik. Bab lainnya belum ditulis.",
  "share": "Bagikan ke teman",
  "copied": "Tautan disalin",
  "ask": "Belajar bahasa dengan cepat, seperti mata-mata",
