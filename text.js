@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '68'; // release.py writes the real one
+export const VERSION = '69'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -181,6 +181,30 @@ export const COURSES = {
     go: '开始学印尼语', book: '说两遍', chapter: 'shuo-liang-bian/',
     chapters: ['两颗心', '两个天空', '灰，再说一遍', '两遍利润', '中间空着的地方', '不会跑的马', '随便走走', '火，到了两遍', '第二遍'],
     line: '一块从印尼寄来的布，两只蝴蝶，一个小小的 2。她飞到爪哇，在海边的蜡烛中间，看见了自己的脸。',
+  },
+  'zh-hi': {
+    from: 'zh', home: '首页', learns: 'hi', word: 'दीदी', wordLang: 'hi', icon: 'art/sister.svg', sound: 'sound/didi.mp3',
+    title: '学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
+    before: '我', after: '死了一年以后，给我寄来了一块布。', meaning: '姐姐', press: '按一下 दीदी，听发音',
+    go: '开始学印地语', book: '昨天也是明天', chapter: 'zuo-tian-ye-shi-ming-tian/',
+    chapters: ['糖', '猴子经理', '睡觉', '抽屉里的文件', '昨天', '姐姐', '金子', '四点', '两个明天'],
+    line: '我姐姐死了一年以后，给我寄来了一块布。布角上织着两个字，像一排衣服，挂在一根绳子上。',
+  },
+  'zh-th': {
+    from: 'zh', home: '首页', learns: 'th', word: 'หมา', wordLang: 'th', icon: 'art/dog.svg', sound: 'sound/maa.mp3',
+    title: '学泰语', note: { zh: '泰语，写给说中文的人', sv: 'Thailändska för dig som talar kinesiska', en: 'Thai, for Chinese speakers' },
+    before: '半夜的电话里只有一个字。字典说，那是', after: '。', meaning: '狗', press: '按一下 หมา，听发音',
+    go: '开始学泰语', book: '第五个声调', chapter: 'di-wu-ge-shengdiao/',
+    chapters: ['新房子', '写错的鬼', '一只红色的老虎', '外婆的豆子', '两个 klong', '森林里没有人', '好了，还是不见了', '四座房子', '第五个声调'],
+    line: '半夜两点，有人从泰国打来电话，只说了一个字。苏问听成了“狗”。其实，她只听错了一个声调。',
+  },
+  'zh-ar': {
+    from: 'zh', home: '首页', learns: 'ar', word: 'نُقْطة', wordLang: 'ar', icon: 'art/dot.svg', sound: 'sound/nuqta.mp3',
+    title: '学阿拉伯语', note: { zh: '阿拉伯语，写给说中文的人', sv: 'Arabiska för dig som talar kinesiska', en: 'Arabic, for Chinese speakers' },
+    before: '明信片上只有一个词，一个', after: '也没有加。', meaning: '点', press: '按一下 نُقْطة，听发音',
+    go: '开始学阿拉伯语', book: '差一点', chapter: 'cha-yi-dian/',
+    chapters: ['第九块面包', '山和绳子', '井', '三个小牙齿', '屋顶', '厨房里的信', '第五盏灯', '把灯关掉', '两个都对'],
+    line: '师父失踪三年，寄来一张明信片。上面只有一个阿拉伯词，一个点也没有加。点放在哪里，意思就完全不一样。',
   },
   'zh-sv': {
     from: 'zh', home: '首页', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
