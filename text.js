@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '66'; // release.py writes the real one
+export const VERSION = '67'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -165,6 +165,22 @@ export const COURSES = {
     go: '开始学意大利语', book: '停半拍', chapter: 'ting-ban-pai/',
     chapters: ['我是困', '一根头发', '晚上八点', '他不渴', '月亮一样大的球', '没有生过火的壁炉', '半拍', '外婆的桌子', '两个 m'],
     line: '一盘没有寄件人的旧磁带。唱歌的女人说意大利语，笑着的小孩说温州话。她认得那个笑声，那是她自己。',
+  },
+  'zh-vi': {
+    from: 'zh', home: '首页', learns: 'vi', word: 'ma', wordLang: 'vi', icon: 'art/message.svg', sound: 'sound/ma.mp3',
+    title: '学越南语', note: { zh: '越南语，写给说中文的人', sv: 'Vietnamesiska för dig som talar kinesiska', en: 'Vietnamese, for Chinese speakers' },
+    before: '夜里十一点零四分，', after: '回来了。', meaning: '鬼', press: '按一下 ma，听发音',
+    go: '开始学越南语', book: '没有声调的短信', chapter: 'mei-you-shengdiao/',
+    chapters: ['吃饭了没有', '在你下面', '卖房子', '妈', '现在，还是七点', '桌子底下', '别去那里', '妈不在了', '红玫瑰'],
+    line: '鬼月的第一天，她刚换了新的手机号。夜里，一条没有声调的短信：鬼回来了。第二天晚上，它问她，吃饭了没有。',
+  },
+  'zh-id': {
+    from: 'zh', home: '首页', learns: 'id', word: 'mata', wordLang: 'id', icon: 'art/eye.svg', sound: 'sound/mata.mp3',
+    title: '学印尼语', note: { zh: '印尼语，写给说中文的人', sv: 'Indonesiska för dig som talar kinesiska', en: 'Indonesian, for Chinese speakers' },
+    before: '左边的蝴蝶睁着', after: '，右边的闭着。', meaning: '眼睛', press: '按一下 mata，听发音',
+    go: '开始学印尼语', book: '说两遍', chapter: 'shuo-liang-bian/',
+    chapters: ['两颗心', '两个天空', '灰，再说一遍', '两遍利润', '中间空着的地方', '不会跑的马', '随便走走', '火，到了两遍', '第二遍'],
+    line: '一块从印尼寄来的布，两只蝴蝶，一个小小的 2。她飞到爪哇，在海边的蜡烛中间，看见了自己的脸。',
   },
   'zh-sv': {
     from: 'zh', home: '首页', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',

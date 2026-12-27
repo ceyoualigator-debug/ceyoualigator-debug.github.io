@@ -1,10 +1,10 @@
 // The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
-import { T } from './text.js?v=66';
-import { METHODS } from './pay.js?v=66';
-import * as auth from './auth.js?v=66';
+import { T } from './text.js?v=67';
+import { METHODS } from './pay.js?v=67';
+import * as auth from './auth.js?v=67';
 
 const $ = id => document.getElementById(id);
-const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'zh-sv': 'Swedish from Chinese', 'zh-it': 'Italian from Chinese', 'fa-sv': 'Swedish from Farsi', 'ja-en': 'English from Japanese', 'it-zh': 'Chinese from Italian', 'zh-ru': 'Russian from Chinese', 'zh-ko': 'Korean from Chinese', 'zh-pt': 'Portuguese from Chinese', 'zh-de': 'German from Chinese', 'en-de': 'German from English', 'zh-sw': 'Swahili from Chinese', 'en-sw': 'Swahili from English', 'zh-fr': 'French from Chinese', 'en-fr': 'French from English', 'sw-en': 'English from Swahili', 'sw-zh': 'Chinese from Swahili', 'zh-es': 'Spanish from Chinese', 'zh-ja': 'Japanese from Chinese', 'de-en': 'English from German', 'en-es': 'Spanish from English' };
+const COURSE = { en: 'English from Chinese', ja: 'Japanese from Swedish', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'zh-id': 'Indonesian from Chinese', 'zh-vi': 'Vietnamese from Chinese', 'zh-sv': 'Swedish from Chinese', 'zh-it': 'Italian from Chinese', 'fa-sv': 'Swedish from Farsi', 'ja-en': 'English from Japanese', 'it-zh': 'Chinese from Italian', 'zh-ru': 'Russian from Chinese', 'zh-ko': 'Korean from Chinese', 'zh-pt': 'Portuguese from Chinese', 'zh-de': 'German from Chinese', 'en-de': 'German from English', 'zh-sw': 'Swahili from Chinese', 'en-sw': 'Swahili from English', 'zh-fr': 'French from Chinese', 'en-fr': 'French from English', 'sw-en': 'English from Swahili', 'sw-zh': 'Chinese from Swahili', 'zh-es': 'Spanish from Chinese', 'zh-ja': 'Japanese from Chinese', 'de-en': 'English from German', 'en-es': 'Spanish from English' };
 const names = new Intl.DisplayNames(['en'], { type: 'language' }), name = c => names.of(c);
 const course = c => COURSE[c] ?? 'Not chosen';
 const day = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Never';
