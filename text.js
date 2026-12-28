@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '77'; // release.py writes the real one
+export const VERSION = '78'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -112,6 +112,14 @@ export const COURSES = {
     chapters: ['The Tired Girl', 'The Fourth Room', 'What the Tree Loses', 'Bad Weather', 'The Name Under the Paint', 'Please Take a Seat', 'It Burns or It Blows', 'Two Ways to Wait', 'Read It Again'],
     line: 'A crossword, an island and a word that means two things. Tess translates for a living, until one Spanish word sends her looking for the truth.',
   },
+  'en-es-pride': {
+    from: 'en', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Read a classic, learn Spanish', note: { zh: '用英语学西班牙语', sv: 'Spanska för dig som talar engelska', en: 'Spanish, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press hombre to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgullo y prejuicio', chapter: 'pride-and-prejudice-learn-spanish/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
   'en-fr': {
     from: 'en', home: 'Home', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
     title: 'Learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
@@ -120,6 +128,14 @@ export const COURSES = {
     chapters: ['The Ink', 'The Loaf and the Pine', 'Eleven Ghosts', 'The Seal', 'The Third Seat', 'The Whole Village', 'The Key Is Outside', 'White', 'Breakfast'],
     line: 'A drowned village, ten dictations and a letter that nobody can hear. Nell finds mistakes for a living, until she finds one that was put there on purpose.',
   },
+  'en-fr-pride': {
+    from: 'en', home: 'Home', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
+    title: 'Read a classic, learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press homme and listen',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgueil et préjugés', chapter: 'pride-and-prejudice-learn-french/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
   'en-de': {
     from: 'en', home: 'Home', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
     title: 'Learn German', note: { zh: '德语，写给说英语的人', sv: 'Tyska för dig som talar engelska', en: 'German, for English speakers' },
@@ -127,6 +143,14 @@ export const COURSES = {
     go: 'Start learning German', book: 'The Last Word', chapter: 'the-last-word/',
     chapters: ['Breakfast for Eighty', 'Not for Sale', 'The Line Is Dead', 'The Cuckoo', 'Snowed In', 'Behind the Gherkins', 'Open or Shut', 'Four Minutes', 'The Last Word'],
     line: 'Ten tapes, and the last word is missing from every one of them. Then, in the night, somebody says one.',
+  },
+  'en-de-pride': {
+    from: 'en', home: 'Home', learns: 'de', second: true, story: 'pride', word: 'Mann', wordLang: 'de', icon: 'art/mann.svg', sound: 'sound/mann.mp3',
+    title: 'Read a classic, learn German', note: { zh: '德语，给说英语的人', sv: 'Tyska för dig som talar engelska', en: 'German, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press Mann and listen',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Stolz und Vorurteil', chapter: 'pride-and-prejudice-learn-german/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
   'en-sw': {
     from: 'en', home: 'Home', learns: 'sw', word: 'bado', wordLang: 'sw', icon: 'art/wait.svg', sound: 'sound/bado.mp3',
@@ -152,6 +176,14 @@ export const COURSES = {
     chapters: ['Des pas mouillés', 'Cinq minutes', 'Vingt cahiers', 'Maman', 'Le garçon d’à côté', 'La lettre dans le mur', 'Le prix', 'L’homme dehors', 'Ouvre la porte'],
     line: 'Son père a disparu il y a vingt ans. Cette nuit, à minuit, il téléphone.',
   },
+  'fr-en-pride': {
+    from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: 'Lis un classique, apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska, för dig som talar franska', en: 'English, for French speakers' },
+    before: 'Tout le monde est d’accord là-dessus : un ', after: ' riche et célibataire est forcément à la recherche d’une épouse.', meaning: 'homme', press: 'Touche man et écoute',
+    go: 'Commencer le livre', book: 'Orgueil et préjugés', original: 'Pride and Prejudice', chapter: 'orgueil-et-prejuges/',
+    chapters: ['De la boue sur la jupe', 'Un charmant officier', 'C’est non', 'Le dernier homme au monde', 'Deux feuilles de papier', 'Pemberley', 'Lydia a disparu', 'Le secret de Lydia', 'Une deuxième demande'],
+    line: '« Pas vilaine, sans plus », dit-il d’elle. Elle éclata de rire, et le raconta à tout le monde.',
+  },
   'de-en': {
     from: 'de', home: 'Startseite', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: 'Lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
@@ -159,6 +191,14 @@ export const COURSES = {
     go: 'Englisch anfangen', book: 'Der Anruf um Mitternacht', chapter: 'der-anruf-um-mitternacht/',
     chapters: ['Nasse Fußspuren', 'Fünf Minuten', 'Zwanzig Hefte', 'Mama', 'Der Junge von nebenan', 'Der Brief in der Mauer', 'Der Preis', 'Der Mann draußen', 'Öffne die Tür'],
     line: 'Ihr Vater ist vor zwanzig Jahren verschwunden. Heute Nacht um zwölf ruft er an.',
+  },
+  'de-en-pride': {
+    from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: 'Lies einen Klassiker, lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
+    before: 'In einem sind sich alle einig: Ein reicher ', after: ' ohne Frau braucht dringend eine.', meaning: 'Mann', press: 'Tippe auf man und hör zu',
+    go: 'Buch anfangen', book: 'Stolz und Vorurteil', original: 'Pride and Prejudice', chapter: 'stolz-und-vorurteil/',
+    chapters: ['Schlamm am Kleid', 'Männer in Rot', 'Nein, danke', 'Der schlimmste Antrag', 'Ein Brief', 'Pemberley', 'Lydia ist fort', 'Was er verschwieg', 'Noch einmal gefragt'],
+    line: '„Passabel“, sagt er über sie. Sie lacht und erzählt es allen.',
   },
   'zh-ja': {
     from: 'zh', home: '首页', learns: 'ja', word: 'かぎ', wordLang: 'ja', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
@@ -407,6 +447,14 @@ export const COURSES = {
     chapters: ['Nyayo zilizolowa', 'Dakika tano', 'Madaftari ishirini', 'Mama', 'Mvulana wa jirani', 'Barua ukutani', 'Gharama', 'Mtu wa nje', 'Fungua mlango'],
     line: 'Baba yake alitoweka miaka ishirini iliyopita. Usiku huu, saa sita, anapiga simu.',
   },
+  'sw-en-pride': {
+    from: 'sw', home: 'Mwanzo', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: 'Jifunze Kiingereza kwa riwaya maarufu', note: { zh: '英语，写给说斯瓦希里语的人', sv: 'Engelska för dig som talar swahili', en: 'English, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
+    before: 'Watu wote wanaamini jambo moja: ', after: ' tajiri ambaye hajaoa, bila shaka anatafuta mke.', meaning: 'mwanamume', press: 'Bonyeza man usikilize',
+    go: 'Anza kusoma kitabu hiki', book: 'Pride and Prejudice', chapter: 'pride-and-prejudice-kwa-kiswahili/',
+    chapters: ['Matope kwenye gauni', 'Mtu mwenye koti jekundu', 'Hapana, ahsante', 'Posa mbaya kuliko zote', 'Barua', 'Pemberley', 'Lydia ametoweka', 'Jambo ambalo hakukuambia', 'Kuuliza mara nyingine'],
+    line: 'Alimwita “anayevumilika”. Elizabeth alicheka, akamsimulia kila mtu.',
+  },
   'sw-zh': {
     from: 'sw', home: 'Mwanzo', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
     title: 'Jifunze Kichina', note: { zh: '中文，写给说斯瓦希里语的人', sv: 'Kinesiska för dig som talar swahili', en: 'Chinese, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
@@ -446,6 +494,14 @@ export const COURSES = {
     go: 'یادگیری سوئدی را شروع کن', book: 'راه یا دیوار', chapter: 'rah-ya-divar/',
     chapters: ['ممنون', 'منفی بیست و دو، توت‌فرنگی', 'اردک', 'ساعت نوزده', 'یک تپه، دو تپه', 'بابانوئل به دکتر می‌رسد', 'لا، ساعت دو و ده دقیقه', 'نفس', 'راه'],
     line: 'سی سال پیش زنی توی دیوار رفت و هیچ‌کس به دیوار نگاه نکرد. نوا که پیانو کوک می‌کند و سوئدی نمی‌داند، چیزی را می‌شنود که هیچ سوئدی‌ای نشنیده است.',
+  },
+  'fa-sv-pride': {
+    from: 'fa', home: 'خانه', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-fa-sv.svg', sound: 'sound/man-fa-sv.mp3',
+    title: 'یک شاهکار بخوان، سوئدی یاد بگیر', note: { fa: 'سوئدی، برای فارسی‌زبانان', en: 'Swedish, for Farsi speakers', sv: 'Svenska för dig som talar farsi', zh: '瑞典语，写给说波斯语的人' },
+    before: 'همه یک چیز را باور دارند: یک ', after: ' مجرد پولدار حتماً دنبال زن می‌گردد.', meaning: 'مرد', press: 'برای شنیدن روی man بزن',
+    go: 'این کتاب را شروع کن', book: 'غرور و تعصب', original: 'Stolthet och fördom', chapter: 'pride-and-prejudice-farsi-swedish/',
+    chapters: ['دامنِ پر از گِل', 'کت‌قرمزها', 'نه، ممنون', 'بدترین خواستگاری', 'یک نامه', 'پمبرلی', 'لیدیا نیست', 'چیزی که به تو نگفت', 'یک بار دیگر می‌پرسد'],
+    line: 'گفت «قابل تحمل است». الیزابت خندید و این را برای همه تعریف کرد.',
   },
 };
 
