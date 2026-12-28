@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=75';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=75';
-import { CONTACT } from './config.js?v=75';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=75';
-import * as auth from './auth.js?v=75';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=76';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=76';
+import { CONTACT } from './config.js?v=76';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=76';
+import * as auth from './auth.js?v=76';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -51,7 +51,7 @@ function drawTry(mine) { // a few lines from one of this reader's painted books.
   const c = COURSES[trying];
   box.innerHTML = `<img class="paint" src="${$('cover-' + trying).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152">` +
     (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${COURSES[id].second ? `<bdi>${COURSES[id].book}</bdi>` : capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
-    `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
+    `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book} ${original(c)}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
   wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
 }
 const editions = mine => mine.filter(id => COURSES[id].story && mine.filter(x => COURSES[x].story === COURSES[id].story).length > 1); // one story in several languages: one card with a button for each language, so the page stays short
@@ -59,7 +59,7 @@ function drawClassic(ids) {
   const box = $('classic'), learn = toLearn(), c = COURSES[ids[0]]; box.hidden = view !== 'choose' || !ids.length; if (box.hidden) return;
   const focused = box.contains(document.activeElement) && document.activeElement.dataset.book;
   box.innerHTML = `<img class="paint" src="${$('cover-' + ids[0]).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><h2>${c.book}</h2><p class="line">${c.line}</p>
-    <div class="choices">${ids.map(id => `<button class="go" type="button" data-book="${id}">${capital(learn(pairOf(id).learns))}</button>`).join('')}</div></div>`;
+    <div class="choices">${ids.map(id => `<button class="go" type="button" data-book="${id}"><span>${capital(learn(pairOf(id).learns))}</span>${original(COURSES[id])}</button>`).join('')}</div></div>`;
   if (focused) box.querySelector(`[data-book="${focused}"]`)?.focus({ preventScroll: true });
 }
 $('classic').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
@@ -78,7 +78,7 @@ function arrange() { // large covers for the books this visitor can read; below,
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
   $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
     const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}`).join(' '); // the search also finds a language by its own name and its English one
-    return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
+    return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const same = editions(mine), single = mine.filter(id => !same.includes(id));
   for (const id in COURSES) { $('cover-' + id).classList.toggle('grouped', same.includes(id)); $('cover-' + id).classList.toggle('now', id === course); }
   search(); drawTry(single); drawClassic(same);
@@ -165,7 +165,7 @@ const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }
 const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', sw: 'KE', fa: 'SE', ja: 'JP' }; // the first suggestion when the browser names no country
 const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? HOME_COUNTRY[lang] ?? 'US', method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
-const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="${dirOf(COURSES[course])}">${COURSES[course].book}</span><b>${PRICE}</b></p>`;
+const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="${dirOf(COURSES[course])}">${COURSES[course].book} ${original(COURSES[course])}</span><b>${PRICE}</b></p>`;
 async function loadOrders() {
   try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
   if (view === 'order' || view === 'books') draw();
@@ -213,7 +213,7 @@ const PAGES = {
     const mine = Object.keys(COURSES).filter(id => me.books.includes(id) || ordered(id));
     const card = id => { const c = COURSES[id], l = HTML_LANG[c.from], bought = ordered(id), at = me.at[id];
       const to = (href, label, cls = 'go') => `<a class="${cls}" href="${href}" data-do="book" data-book="${id}"${/^(http|read)/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
-      return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="${dirOf(c)}">${c.book}</bdi>`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
+      return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
         (onlyFirst(id) ? `<p class="state">${bought ? t('wholeSaved') : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${bought || auth.preview ? '' : to('#order', t('whole'), 'buyit')}</p>`
           : bought ? `<p class="state">${t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: lang === 'fa' ? at.toLocaleString('fa') : at })) : to('#books', t('openBook'))}</p>`
           : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
@@ -221,7 +221,7 @@ const PAGES = {
       (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${onlyFirst(course) ? orderText('whole') : t('orderT')}</h2><p class="test">${onlyFirst(course) ? t('wholeTest') : t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
@@ -261,7 +261,7 @@ function draw(moved) {
   $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
   $('priceT').textContent = t('priceT'); $('priceP').textContent = T[lang].costs.replace('{price}', PRICE); $('privT').textContent = t('privT'); $('privGo').textContent = t('readPrivacy');
   for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); const own = view === 'choose'; // on the front page the language is already chosen, so the book's name says more
-    n.textContent = own ? COURSES[id].book : COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = own ? dirOf(COURSES[id]) : document.documentElement.dir;
+    n.innerHTML = own ? `${COURSES[id].book} ${original(COURSES[id])}` : esc(COURSES[id].note[lang] ?? pairName(pairOf(id))); n.dir = own ? dirOf(COURSES[id]) : document.documentElement.dir;
     const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(toLearn()(pairOf(id).learns)) : COURSES[id].title; }
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
