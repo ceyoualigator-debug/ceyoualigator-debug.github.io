@@ -1,8 +1,8 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=83';
-import * as auth from './auth.js?v=83';
-import { withHome, withShare } from './home-link.js?v=83';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=84';
+import * as auth from './auth.js?v=84';
+import { withHome, withShare } from './home-link.js?v=84';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -30,8 +30,8 @@ async function open() {
   }
 }
 if (GONE[book]) { // an old link: to the page of the new edition, with a line about it. Early.js has already sent visitors without an account to register
-  const id = current(book), known = await auth.user(); if (known) await Promise.race([auth.setCourse(id).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
-  try { localStorage.setItem('ll-course', id); localStorage.setItem('ll-picked', known ? '' : id); localStorage.setItem('ll-gone', '1'); } catch { /* private window */ }
+  const id = current(book), known = await auth.user();
+  try { localStorage.setItem('ll-course', id); localStorage.setItem('ll-picked', id); localStorage.setItem('ll-gone', '1'); } catch { /* private window */ }
   location.replace(known ? './#books' : n === 1 ? './#register' : './#sign-in');
 } else if (!c || n !== 1 && !c.chapters?.[n - 2]) location.replace('./#books');
 else if (!await auth.user()) { // chapter 1 is free, but needs an account

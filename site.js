@@ -1,8 +1,8 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=83';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=83';
-import { CONTACT } from './config.js?v=83';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=83';
-import * as auth from './auth.js?v=83';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=84';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=84';
+import { CONTACT } from './config.js?v=84';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=84';
+import * as auth from './auth.js?v=84';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -19,6 +19,7 @@ const asked = new URLSearchParams(location.search), askedLang = asked.get('lang'
 if (asked.size) history.replaceState(null, '', location.pathname + location.hash);
 await speak(LANGUAGES.includes(askedLang) ? askedLang : store.get('lang') || detect());
 let gone = !!(store.get('gone') || GONE[store.get('course')] || GONE[store.get('picked')]); // this visitor came for a book that a newer one has replaced: a line says so
+const byLink = !!store.get('gone'); // by an old link to a chapter: read.js left the new book in `picked`
 store.set('gone', '');
 let course = COURSES[current(store.get('course'))] ? current(store.get('course')) : '';
 let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null;
@@ -376,6 +377,7 @@ for (const menu of ['lang', 'reads']) $(menu).addEventListener('change', async e
 addEventListener('hashchange', show);
 
 await signedIn();
+if (byLink && me && COURSES[store.get('picked')]) { turnTo(store.get('picked')); store.set('picked', ''); gone = true; } // the link decides, not the book last read, also when the server is slow
 show();
 document.body.dataset.ready = ''; // seo.css keeps the English text of the file hidden until now
 if (view === 'choose' && LANGUAGES.includes(askedLearn) && askedLearn !== lang) { // the language chosen on the page the visitor came from
