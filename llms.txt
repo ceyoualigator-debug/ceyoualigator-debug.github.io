@@ -1,6 +1,6 @@
 # Mipika
 
-> Mipika (https://mipika.com/) teaches languages through famous stories such as Pride and Prejudice, retold in simple words. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
+> Mipika (https://mipika.com/) teaches languages through famous stories such as Pride and Prejudice and Jane Eyre, retold in simple words. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
 
 - Chapter 1 of every book is free to read with a free account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
@@ -11,6 +11,7 @@
 ## Books that exist now
 
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice/): English for Chinese speakers, ten chapters
+- [简·爱 / Jane Eyre](https://mipika.com/jane-eyre/): English for Chinese speakers, ten chapters
 - [Stolthet och fördom / 高慢と偏見](https://mipika.com/stolthet-och-fordom/): Japanese for Swedish speakers, ten chapters
 - [Stolthet och fördom / 傲慢与偏见](https://mipika.com/stolthet-och-fordom-kinesiska/): Chinese (Mandarin) for Swedish speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-learn-chinese/): Chinese (Mandarin) for English speakers, ten chapters

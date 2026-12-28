@@ -1,8 +1,8 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=84';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=84';
-import { CONTACT } from './config.js?v=84';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=84';
-import * as auth from './auth.js?v=84';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=85';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=85';
+import { CONTACT } from './config.js?v=85';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=85';
+import * as auth from './auth.js?v=85';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -53,7 +53,7 @@ function drawTry(mine) { // a few lines from one of this reader's painted books.
   if (!ids.includes(trying)) trying = ids[0];
   const c = COURSES[trying];
   box.innerHTML = `<img class="paint" src="${$('cover-' + trying).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152">` +
-    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${ids.some(x => x !== id && pairOf(x).learns === pairOf(id).learns) ? `<bdi>${COURSES[id].book}</bdi>` : capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
+    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${capital(learn(pairOf(id).learns))}${ids.some(x => x !== id && pairOf(x).learns === pairOf(id).learns) ? ` · <bdi>${COURSES[id].book}</bdi>` : ''}</button>`).join('')}</div>` : '') +
     `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book} ${original(c)}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
   wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
 }
@@ -84,7 +84,7 @@ function arrange() { // large covers for the books this visitor can read; below,
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const same = editions(mine), single = mine.filter(id => !same.includes(id));
   for (const id in COURSES) { $('cover-' + id).classList.toggle('grouped', same.includes(id)); $('cover-' + id).classList.toggle('now', id === course); }
-  search(); drawTry(single.length ? single : mine); drawClassic(same);
+  search(); drawTry(mine); drawClassic(same);
   for (const [name, on] of [['one', single.length === 1], ['two', single.length === 2], ['three', [3, 5, 6, 9].includes(single.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', single.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
