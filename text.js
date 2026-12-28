@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '79'; // release.py writes the real one
+export const VERSION = '80'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -103,6 +103,14 @@ export const COURSES = {
     go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'la-llamada-de-medianoche/',
     chapters: ['Huellas mojadas', 'Cinco minutos', 'Veinte diarios', 'Mamá', 'El niño de al lado', 'La carta en el muro', 'El precio', 'El hombre de afuera', 'Abre la puerta'],
     line: 'Su padre desapareció hace veinte años. Esta noche, a las doce, llama por teléfono.',
+  },
+  'es-en-pride': {
+    from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: 'Lee un clásico, aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
+    before: 'Todo el mundo está de acuerdo: un ', after: ' soltero y con dinero tiene que estar buscando esposa.', meaning: 'hombre', press: 'Toca man y escucha',
+    go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Pride and Prejudice', chapter: 'orgullo-y-prejuicio/',
+    chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
+    line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
   },
   'en-es': {
     from: 'en', home: 'Home', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
