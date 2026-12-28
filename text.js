@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '74'; // release.py writes the real one
+export const VERSION = '75'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -277,6 +277,14 @@ export const COURSES = {
     go: '开始学泰语', book: '第五个声调', chapter: 'di-wu-ge-shengdiao/',
     chapters: ['新房子', '写错的鬼', '一只红色的老虎', '外婆的豆子', '两个 klong', '森林里没有人', '好了，还是不见了', '四座房子', '第五个声调'],
     line: '半夜两点，有人从泰国打来电话，只说了一个字。苏问听成了“狗”。其实，她只听错了一个声调。',
+  },
+  'zh-th-pride': {
+    from: 'zh', home: '首页', learns: 'th', second: true, story: 'pride', word: 'ผู้ชาย', above: 'phuu chaai', aboveLang: 'th-Latn', wordLang: 'th', icon: 'art/phuuchaai.svg', sound: 'sound/phuuchaai.mp3',
+    title: '读名著，学泰语', note: { zh: '泰语，写给说中文的人', sv: 'Thailändska för dig som talar kinesiska', en: 'Thai, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 ผู้ชาย，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-thai/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-ar': {
     from: 'zh', home: '首页', learns: 'ar', word: 'نُقْطة', wordLang: 'ar', icon: 'art/dot.svg', sound: 'sound/nuqta.mp3',
