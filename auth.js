@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=70';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=71';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -29,7 +29,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=70');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=71');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -108,10 +108,11 @@ export const myRequests = async () => preview ? wished : rest('language_requests
 export const dropRequest = (reads, learns) => preview ? pretend(() => { wished = wished.filter(w => w.reads !== reads || w.learns !== learns); })
   : rest(`language_requests?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
 let tried = [];
-export const testOrder = (reads, learns, country, method) => preview ? pretend(() => { tried.push({ reads, learns, country, method }); }) : rest('test_orders', { method: 'POST', body: JSON.stringify({ reads, learns, country, method }) });
-export const myOrders = async () => preview ? tried : rest('test_orders?select=reads,learns,country,method');
-export const dropTestOrder = (reads, learns) => preview ? pretend(() => { tried = tried.filter(o => o.reads !== reads || o.learns !== learns); })
-  : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
+// `book` is empty for the first book of two languages, and the book's own code for every further one (supabase/more-books.sql)
+export const testOrder = (reads, learns, book, country, method) => preview ? pretend(() => { tried.push({ reads, learns, book, country, method }); }) : rest('test_orders', { method: 'POST', body: JSON.stringify({ reads, learns, book, country, method }) });
+export const myOrders = async () => preview ? tried : rest('test_orders?select=reads,learns,book,country,method');
+export const dropTestOrder = (reads, learns, book) => preview ? pretend(() => { tried = tried.filter(o => o.reads !== reads || o.learns !== learns || o.book !== book); })
+  : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}&book=eq.${book}`, { method: 'DELETE' });
 export const adminOrders = () => call('admin_orders');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
 export async function chapter(book, n) { // the whole page of one chapter; the server gives chapter 1 to every signed-in reader, the others to those who bought the book

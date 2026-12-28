@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '70'; // release.py writes the real one
+export const VERSION = '71'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -37,6 +37,14 @@ export const COURSES = {
     go: '开始学英语', book: '半夜的电话', chapter: 'midnight-phone/',
     chapters: ['湿脚印', '五分钟', '二十本日记', '陈静', '隔壁的男孩', '墙里的信', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
+  },
+  'en-pride': { // `second`: a further book for the same two languages, ordered under its own code (supabase/more-books.sql)
+    from: 'zh', home: '首页', learns: 'en', second: true, word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: '读名著，学英语', note: { zh: '英语，写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 man，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   ja: {
     from: 'sv', home: 'Startsidan', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',

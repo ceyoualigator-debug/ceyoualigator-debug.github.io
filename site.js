@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=70';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=70';
-import { CONTACT } from './config.js?v=70';
-import { VOICES, SPEECH } from './credits.js?v=70';
-import * as auth from './auth.js?v=70';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=71';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=71';
+import { CONTACT } from './config.js?v=71';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=71';
+import * as auth from './auth.js?v=71';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -50,7 +50,7 @@ function drawTry(mine) { // a few lines from one of this reader's painted books.
   if (!ids.includes(trying)) trying = ids[0];
   const c = COURSES[trying];
   box.innerHTML = `<img class="paint" src="${$('cover-' + trying).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152">` +
-    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
+    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${COURSES[id].second ? `<bdi>${COURSES[id].book}</bdi>` : capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
     `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
   wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
 }
@@ -146,7 +146,8 @@ async function enter() { // where a reader lands after signing in, or after a re
 
 /* ordering a complete book: a rehearsal, no money moves */
 const pairOf = id => ({ reads: COURSES[id].from, learns: COURSES[id].learns ?? id });
-const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o => o.reads === b.reads && o.learns === b.learns); };
+const codeOf = id => COURSES[id].second ? id : ''; // a further book for the same two languages is ordered under its own code
+const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o => o.reads === b.reads && o.learns === b.learns && o.book === codeOf(id)); };
 const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || lang === 'ja' && m === 'konbini' && 'コンビニ' || METHODS[m];
 const orderLang = () => T[lang].orderT !== T.en.orderT ? HTML_LANG[lang] : 'en'; // the test order exists only in the languages books are written in
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
@@ -220,7 +221,7 @@ const PAGES = {
   account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="data">${t('dl')}</button></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
-  about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
+  about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p><p lang="en">${STORIES}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
   privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? `${esc(CONTACT)}<br>${t('who')}` : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
 };
 
@@ -313,7 +314,7 @@ const SUBMIT = {
   async order() { paying.method = document.querySelector('[name=way]:checked').value; go('pay'); },
   async pay() {
     const { reads, learns } = pairOf(course);
-    await auth.testOrder(reads, learns, paying.country, paying.method);
+    await auth.testOrder(reads, learns, codeOf(course), paying.country, paying.method);
     orders = await auth.myOrders(); paying = null; message = onlyFirst(course) ? '' : t('payDone'); go('books'); // the page of a book with one chapter says it itself
   },
   async 'new-password'() {
@@ -336,7 +337,7 @@ const DO = {
   keep() { $('sure').hidden = true; },
   async delete() { await auth.deleteAccount(); me = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
   async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },
-  async unorder() { const { reads, learns } = pairOf(course); await auth.dropTestOrder(reads, learns); orders = null; draw(); },
+  async unorder() { const { reads, learns } = pairOf(course); await auth.dropTestOrder(reads, learns, codeOf(course)); orders = null; draw(); },
   unpaid() { paying.method = ''; message = t('payStopped'); go('order'); },
   back() { history.length > 1 ? history.back() : go('choose'); },
 };
