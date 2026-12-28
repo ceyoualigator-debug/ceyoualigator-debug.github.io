@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '85'; // release.py writes the real one
+export const VERSION = '86'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -55,6 +55,14 @@ export const COURSES = {
     go: 'Börja läsa boken', book: 'Stolthet och fördom', original: '高慢と偏見', chapter: 'stolthet-och-fordom/',
     chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
     line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
+  'ja-eyre': {
+    from: 'sv', home: 'Startsidan', learns: 'ja', second: true, story: 'eyre', word: 'aruku', above: 'あるく', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/aruku.svg', sound: 'sound/aruku.mp3',
+    title: 'Bok två: läs Jane Eyre, lär dig mer japanska', note: { zh: '日语第二本，写给说瑞典语的人', sv: 'Bok två, för dig som talar svenska', en: 'Japanese, book two, for Swedish speakers' },
+    before: 'Det gick inte att ', after: ' den dagen.', meaning: 'promenera', press: 'Tryck på aruku och lyssna',
+    go: 'Börja läsa boken', book: 'Jane Eyre', original: 'ジェーン・エア', chapter: 'jane-eyre-japanska/',
+    chapters: ['Vännen', 'Skrattet där uppe', 'Eld', 'Gästerna', 'Under kastanjen', 'Bröllopet', 'Heden', 'Rösten', 'Läsare, jag gifte mig med honom'],
+    line: 'En flicka utan pengar, en låst dörr och ett löfte som någon har brutit.',
   },
   'sv-zh-pride': {
     from: 'sv', home: 'Startsidan', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-sv-zh.svg', sound: 'sound/nanren-sv-zh.mp3',
