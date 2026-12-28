@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=81';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=81';
-import { CONTACT } from './config.js?v=81';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=81';
-import * as auth from './auth.js?v=81';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=82';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=82';
+import { CONTACT } from './config.js?v=82';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=82';
+import * as auth from './auth.js?v=82';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -18,7 +18,9 @@ async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; 
 const asked = new URLSearchParams(location.search), askedLang = asked.get('lang'), askedLearn = asked.get('learn'); // links from the pages made by seo/build.py: ?lang=sv&learn=ko. For this visit only, not remembered
 if (asked.size) history.replaceState(null, '', location.pathname + location.hash);
 await speak(LANGUAGES.includes(askedLang) ? askedLang : store.get('lang') || detect());
-let course = COURSES[store.get('course')] ? store.get('course') : '';
+let gone = !!(store.get('gone') || GONE[store.get('course')] || GONE[store.get('picked')]); // this visitor came for a book that a newer one has replaced: a line says so
+store.set('gone', '');
+let course = COURSES[current(store.get('course'))] ? current(store.get('course')) : '';
 let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null;
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
 
@@ -50,7 +52,7 @@ function drawTry(mine) { // a few lines from one of this reader's painted books.
   if (!ids.includes(trying)) trying = ids[0];
   const c = COURSES[trying];
   box.innerHTML = `<img class="paint" src="${$('cover-' + trying).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152">` +
-    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${COURSES[id].second ? `<bdi>${COURSES[id].book}</bdi>` : capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
+    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${ids.some(x => x !== id && pairOf(x).learns === pairOf(id).learns) ? `<bdi>${COURSES[id].book}</bdi>` : capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
     `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book} ${original(c)}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
   wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
 }
@@ -81,15 +83,15 @@ function arrange() { // large covers for the books this visitor can read; below,
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const same = editions(mine), single = mine.filter(id => !same.includes(id));
   for (const id in COURSES) { $('cover-' + id).classList.toggle('grouped', same.includes(id)); $('cover-' + id).classList.toggle('now', id === course); }
-  search(); drawTry(single); drawClassic(same);
+  search(); drawTry(single.length ? single : mine); drawClassic(same);
   for (const [name, on] of [['one', single.length === 1], ['two', single.length === 2], ['three', [3, 5, 6, 9].includes(single.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', single.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
-  course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
+  gone = false; course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
   auth.setCourse(id).catch(() => {});
 }
 async function start(id) { // a book that exists
-  const c = COURSES[id]; wish(null);
+  const c = COURSES[id]; wish(null); gone = false;
   if (!me) { course = id; store.set('course', id); }
   if (!store.get('lang') && !detect()) await speak(c.from); // a browser language the site doesn't speak: use the book's
   if (me) turnTo(id);
@@ -146,7 +148,7 @@ $('pair').addEventListener('submit', async e => {
 });
 async function enter() { // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
-  const picked = store.get('picked'), w = wished(); store.set('picked', '');
+  const picked = current(store.get('picked')), w = wished(); store.set('picked', '');
   const chose = me && COURSES[picked];
   if (chose) turnTo(picked); // the book chosen just before signing in wins over the one last read
   if (!w && me && !course) message = T[lang].accountP.replace('{email}', me.email); // registered before choosing a book: the front page says that it worked
@@ -172,8 +174,8 @@ async function loadOrders() {
 }
 async function loadShelf() {
   try {
-    const [o, w, u] = await Promise.all([auth.myOrders(), auth.myRequests(), auth.freshUser()]);
-    orders = o; wishes = w; if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])] };
+    let [o, w, u] = await Promise.all([auth.myOrders(), auth.myRequests(), auth.freshUser()]);
+    orders = o; wishes = w; u = renewed(u); if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])] };
   } catch (x) { return fail(x.message); }
   if (view === 'shelf') draw();
 }
@@ -265,7 +267,7 @@ function draw(moved) {
     const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(toLearn()(pairOf(id).learns)) : COURSES[id].title; }
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
-  p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + PAGES[view]();
+  p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + (gone && ['shelf', 'books', 'register', 'sign-in'].includes(view) ? `<p class="ok" id="gone">${t('gone')}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'request' && !wishes) loadWishes();
   if (view === 'shelf' && moved) loadShelf();
@@ -288,7 +290,12 @@ function tick() {
 
 /* what the forms and buttons do */
 const fail = (code, field) => { const e = $('err'); if (e) e.textContent = T[lang].err[code] || T[lang].err.other; if (field) { $(field).setAttribute('aria-invalid', 'true'); $(field).focus(); } };
-const signedIn = async () => { me = await auth.user(); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
+function renewed(u) { // a reader of a book that has been replaced sees the new one, and a line about it until they have opened the new one
+  if (!u) return u;
+  gone ||= u.books.some(id => GONE[id] && !u.books.includes(current(id)));
+  return { ...u, course: current(u.course), books: [...new Set(u.books.map(current))] };
+}
+const signedIn = async () => { me = renewed(await auth.user()); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
 const SUBMIT = {
   async register() {
     const e = $('email').value.trim(), p = $('password').value;
@@ -337,7 +344,7 @@ const DO = {
   book(b) { turnTo(b.dataset.book); }, // the link itself then opens the page
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
-  async out() { await auth.signOut(); me = null; wishes = orders = paying = null; go('choose'); },
+  async out() { await auth.signOut(); me = null; gone = false; wishes = orders = paying = null; go('choose'); },
   async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
   async data() { // a file that people and other programs can read
@@ -374,7 +381,7 @@ document.body.dataset.ready = ''; // seo.css keeps the English text of the file 
 if (view === 'choose' && LANGUAGES.includes(askedLearn) && askedLearn !== lang) { // the language chosen on the page the visitor came from
   const id = bookFor(lang, askedLearn);
   if (!id) { $('learns').value = askedLearn; drawPair(); }
-  $(id ? 'cover-' + id : 'pair').scrollIntoView();
+  $(!id ? 'pair' : $('cover-' + id).classList.contains('grouped') ? 'classic' : 'cover-' + id).scrollIntoView();
 }
 
 /* a saved copy of the page can be ten minutes old: if a newer version is out, load it, at most once in ten minutes and only before anything is typed */

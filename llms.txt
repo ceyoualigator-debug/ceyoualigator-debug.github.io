@@ -1,6 +1,6 @@
 # Mipika
 
-> Mipika (https://mipika.com/) teaches languages through suspense stories. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
+> Mipika (https://mipika.com/) teaches languages through famous stories such as Pride and Prejudice, retold in simple words. The reader reads a story in a language they know, and words of the new language are woven in one at a time, where the story makes their meaning clear.
 
 - Chapter 1 of every book is free to read with a free account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
@@ -10,66 +10,37 @@
 
 ## Books that exist now
 
-- [半夜的电话](https://mipika.com/midnight-phone/): English for Chinese speakers, ten chapters
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice/): English for Chinese speakers, ten chapters
-- [Fem minuter hemifrån](https://mipika.com/fem-minuter-hemifran/): Japanese for Swedish speakers, ten chapters
 - [Stolthet och fördom / 高慢と偏見](https://mipika.com/stolthet-och-fordom/): Japanese for Swedish speakers, ten chapters
 - [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese (Mandarin) for Swedish speakers, ten chapters
-- [The First Tone](https://mipika.com/the-first-tone/): Chinese (Mandarin) for English speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-learn-chinese/): Chinese (Mandarin) for English speakers, ten chapters
-- [Five Minutes from Home](https://mipika.com/five-minutes-from-home/): Japanese for English speakers, ten chapters
 - [Pride and Prejudice / 高慢と偏見](https://mipika.com/pride-and-prejudice-learn-japanese/): Japanese for English speakers, ten chapters
-- [La llamada de medianoche](https://mipika.com/la-llamada-de-medianoche/): English for Spanish speakers, ten chapters
 - [Orgullo y prejuicio / Pride and Prejudice](https://mipika.com/orgullo-y-prejuicio/): English for Spanish speakers, ten chapters
-- [The Second Meaning](https://mipika.com/the-second-meaning/): Spanish for English speakers, ten chapters
 - [Pride and Prejudice / Orgullo y prejuicio](https://mipika.com/pride-and-prejudice-learn-spanish/): Spanish for English speakers, ten chapters
-- [The Silent Letter](https://mipika.com/the-silent-letter/): French for English speakers, ten chapters
 - [Pride and Prejudice / Orgueil et préjugés](https://mipika.com/pride-and-prejudice-learn-french/): French for English speakers, ten chapters
-- [The Last Word](https://mipika.com/the-last-word/): German for English speakers, ten chapters
 - [Pride and Prejudice / Stolz und Vorurteil](https://mipika.com/pride-and-prejudice-learn-german/): German for English speakers, ten chapters
-- [Not Yet](https://mipika.com/not-yet/): Swahili for English speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-learn-swahili/): Swahili for English speakers, ten chapters
-- [L’Appel de minuit](https://mipika.com/l-appel-de-minuit/): English for French speakers, ten chapters
 - [Orgueil et préjugés / Pride and Prejudice](https://mipika.com/orgueil-et-prejuges/): English for French speakers, ten chapters
-- [Der Anruf um Mitternacht](https://mipika.com/der-anruf-um-mitternacht/): English for German speakers, ten chapters
 - [Stolz und Vorurteil / Pride and Prejudice](https://mipika.com/stolz-und-vorurteil/): English for German speakers, ten chapters
-- [离家五分钟](https://mipika.com/li-jia-wu-fen-zhong/): Japanese for Chinese speakers, ten chapters
 - [傲慢与偏见 / 高慢と偏見](https://mipika.com/pride-and-prejudice-japanese/): Japanese for Chinese speakers, ten chapters
-- [晚安，少一个字](https://mipika.com/one-syllable-short/): Korean for Chinese speakers, ten chapters
 - [傲慢与偏见 / 오만과 편견](https://mipika.com/pride-and-prejudice-korean/): Korean for Chinese speakers, ten chapters
-- [另一层意思](https://mipika.com/ling-yi-ceng-yisi/): Spanish for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgullo y prejuicio](https://mipika.com/pride-and-prejudice-spanish/): Spanish for Chinese speakers, ten chapters
-- [听不见的字母](https://mipika.com/ting-bu-jian-de-zi-mu/): French for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgueil et préjugés](https://mipika.com/pride-and-prejudice-french/): French for Chinese speakers, ten chapters
-- [停半拍](https://mipika.com/ting-ban-pai/): Italian for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgoglio e pregiudizio](https://mipika.com/pride-and-prejudice-italian/): Italian for Chinese speakers, ten chapters
-- [没有声调的短信](https://mipika.com/mei-you-shengdiao/): Vietnamese for Chinese speakers, ten chapters
 - [傲慢与偏见 / Kiêu hãnh và định kiến](https://mipika.com/pride-and-prejudice-vietnamese/): Vietnamese for Chinese speakers, ten chapters
-- [说两遍](https://mipika.com/shuo-liang-bian/): Indonesian for Chinese speakers, ten chapters
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice-indonesian/): Indonesian for Chinese speakers, ten chapters
-- [昨天也是明天](https://mipika.com/zuo-tian-ye-shi-ming-tian/): Hindi for Chinese speakers, ten chapters
 - [傲慢与偏见 / प्राइड एंड प्रेजुडिस](https://mipika.com/pride-and-prejudice-hindi/): Hindi for Chinese speakers, ten chapters
-- [第五个声调](https://mipika.com/di-wu-ge-shengdiao/): Thai for Chinese speakers, ten chapters
 - [傲慢与偏见 / สาวทรงเสน่ห์](https://mipika.com/pride-and-prejudice-thai/): Thai for Chinese speakers, ten chapters
-- [差一点](https://mipika.com/cha-yi-dian/): Arabic for Chinese speakers, ten chapters
 - [傲慢与偏见 / كبرياء وهوى](https://mipika.com/pride-and-prejudice-arabic/): Arabic for Chinese speakers, ten chapters
-- [她走进了墙里](https://mipika.com/ta-zou-jin-le-qiang-li/): Swedish for Chinese speakers, only the free first chapter so far
 - [傲慢与偏见 / Stolthet och fördom](https://mipika.com/pride-and-prejudice-swedish/): Swedish for Chinese speakers, ten chapters
-- [最后一个词](https://mipika.com/zui-hou-yi-ge-ci/): German for Chinese speakers, ten chapters
 - [傲慢与偏见 / Stolz und Vorurteil](https://mipika.com/pride-and-prejudice-german/): German for Chinese speakers, ten chapters
-- [第四十号咖啡](https://mipika.com/coffee-forty/): Portuguese for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgulho e Preconceito](https://mipika.com/pride-and-prejudice-portuguese/): Portuguese for Chinese speakers, ten chapters
-- [慢五个小时](https://mipika.com/man-wu-ge-xiaoshi/): Russian for Chinese speakers, ten chapters
 - [傲慢与偏见 / Гордость и предубеждение](https://mipika.com/pride-and-prejudice-russian/): Russian for Chinese speakers, ten chapters
-- [还没有](https://mipika.com/hai-mei-you/): Swahili for Chinese speakers, ten chapters
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-swahili/): Swahili for Chinese speakers, ten chapters
-- [Simu ya Usiku wa Manane](https://mipika.com/simu-ya-usiku-wa-manane/): English for Swahili speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Toni ya Kwanza](https://mipika.com/toni-ya-kwanza/): Chinese (Mandarin) for Swahili speakers, ten chapters
 - [Il primo tono](https://mipika.com/il-primo-tono/): Chinese (Mandarin) for Italian speakers, ten chapters
-- [真夜中の電話](https://mipika.com/mayonaka-no-denwa/): English for Japanese speakers, ten chapters
 - [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
-- [راه یا دیوار](https://mipika.com/rah-ya-divar/): Swedish for Persian speakers, ten chapters
 - [غرور و تعصب / Stolthet och fördom](https://mipika.com/pride-and-prejudice-farsi-swedish/): Swedish for Persian speakers, ten chapters
 
 ## Languages to learn (pages in English)

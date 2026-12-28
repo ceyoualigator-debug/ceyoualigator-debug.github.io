@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '81'; // release.py writes the real one
+export const VERSION = '82'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -32,14 +32,6 @@ export function detect(wanted = navigator.languages ?? [navigator.language]) {
 // One entry per book. `home` is the word on the link back to the front page. `from` is the language the book is written in, `learns` the language it teaches (the entry's own name if left out).
 // `chapters` are the titles of chapters 2 to 10. Add them only when the chapters are on the server (see README.md).
 export const COURSES = {
-  en: {
-    from: 'zh', home: '首页', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: '学英语', note: { zh: '写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
-    before: '他把一把', after: '放在我面前。', meaning: '钥匙', press: '按一下 key，听一听',
-    go: '开始学英语', book: '半夜的电话', chapter: 'midnight-phone/',
-    chapters: ['湿脚印', '五分钟', '二十本日记', '陈静', '隔壁的男孩', '墙里的信', '代价', '门外的人', '开门'],
-    line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
-  },
   'en-pride': { // `second`: a further book for the same two languages, ordered under its own code (supabase/more-books.sql). `story`: the same story in other languages; the front page shows them as one card. add-edition.py puts them here
     from: 'zh', home: '首页', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: '读名著，学英语', note: { zh: '英语，写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
@@ -47,14 +39,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Pride and Prejudice', chapter: 'pride-and-prejudice/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  ja: {
-    from: 'sv', home: 'Startsidan', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
-    title: 'Lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
-    before: 'Han la en ', after: ' på bordet mellan oss.', meaning: 'nyckel', press: 'Tryck på kagi och lyssna',
-    go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'fem-minuter-hemifran/',
-    chapters: ['Våta fotspår', 'Fem minuter', 'Pappas rum', 'Mamma i luren', 'Pojken bredvid', 'Asken i muren', 'Priset', 'Mannen där ute', 'Öppna'],
-    line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
   },
   'ja-pride': {
     from: 'sv', home: 'Startsidan', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
@@ -72,14 +56,6 @@ export const COURSES = {
     chapters: ['Sju lyktor', 'Pappas verkstad', 'Samma ton', 'Herr Wu', 'Kolonistugan', 'Bandet', 'Breven', 'Den trettonde', 'Tänd'],
     line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
   },
-  'en-zh': {
-    from: 'en', home: 'Home', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
-    title: 'Learn Chinese', note: { zh: '中文，写给说英语的人', sv: 'Kinesiska för dig som talar engelska', en: 'For English speakers' },
-    before: 'Someone had tuned the ', after: ' that nobody ever played.', meaning: 'piano', press: 'Press gāngqín and listen',
-    go: 'Start learning Chinese', book: 'The First Tone', chapter: 'the-first-tone/',
-    chapters: ['Seven Lanterns', 'Dad’s Workshop', 'The Same Note', 'Mr Wu', 'The Garden Cottage', 'The Tape', 'The Letters', 'The Thirteenth', 'Light Up'],
-    line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
-  },
   'en-zh-pride': {
     from: 'en', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren.svg', sound: 'sound/nanren.mp3',
     title: 'Read a classic, learn Chinese', note: { zh: '给说英语的人学的中文', sv: 'Kinesiska för dig som talar engelska', en: 'Chinese, for English speakers' },
@@ -87,14 +63,6 @@ export const COURSES = {
     go: 'Start reading', book: 'Pride and Prejudice', original: '傲慢与偏见', chapter: 'pride-and-prejudice-learn-chinese/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
-  },
-  'en-ja': {
-    from: 'en', home: 'Home', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
-    title: 'Learn Japanese', note: { zh: '日语，写给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'For English speakers' },
-    before: 'Dad left his ', after: ' at home, twenty years ago.', meaning: 'key', press: 'Press kagi and listen',
-    go: 'Start learning Japanese', book: 'Five Minutes from Home', chapter: 'five-minutes-from-home/',
-    chapters: ['Wet Footprints', 'Five Minutes', 'Dad’s Room', 'Mum on the Line', 'The Boy Next Door', 'The Tin in the Wall', 'The Price', 'The Man Outside', 'Open'],
-    line: 'Dad has been missing for twenty years. Tonight at twelve, he rings.',
   },
   'en-ja-pride': {
     from: 'en', home: 'Home', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko-en-ja.svg', sound: 'sound/otoko.mp3',
@@ -104,14 +72,6 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
-  'es-en': {
-    from: 'es', home: 'Inicio', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: 'Aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
-    before: 'Puso una ', after: ' delante de mí.', meaning: 'llave', press: 'Toca key y escucha',
-    go: 'Empezar con el inglés', book: 'La llamada de medianoche', chapter: 'la-llamada-de-medianoche/',
-    chapters: ['Huellas mojadas', 'Cinco minutos', 'Veinte diarios', 'Mamá', 'El niño de al lado', 'La carta en el muro', 'El precio', 'El hombre de afuera', 'Abre la puerta'],
-    line: 'Su padre desapareció hace veinte años. Esta noche, a las doce, llama por teléfono.',
-  },
   'es-en-pride': {
     from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: 'Lee un clásico, aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
@@ -119,14 +79,6 @@ export const COURSES = {
     go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Pride and Prejudice', chapter: 'orgullo-y-prejuicio/',
     chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
     line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
-  },
-  'en-es': {
-    from: 'en', home: 'Home', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
-    title: 'Learn Spanish', note: { zh: '西班牙语，写给说英语的人', sv: 'Spanska för dig som talar engelska', en: 'For English speakers' },
-    before: 'A stranger has left me her ', after: ' by the sea.', meaning: 'house', press: 'Press casa and listen',
-    go: 'Start learning Spanish', book: 'The Second Meaning', chapter: 'the-second-meaning/',
-    chapters: ['The Tired Girl', 'The Fourth Room', 'What the Tree Loses', 'Bad Weather', 'The Name Under the Paint', 'Please Take a Seat', 'It Burns or It Blows', 'Two Ways to Wait', 'Read It Again'],
-    line: 'A crossword, an island and a word that means two things. Tess translates for a living, until one Spanish word sends her looking for the truth.',
   },
   'en-es-pride': {
     from: 'en', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
@@ -136,14 +88,6 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
-  'en-fr': {
-    from: 'en', home: 'Home', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
-    title: 'Learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
-    before: 'My ', after: ' doesn’t speak French.', meaning: 'mother', press: 'Press mère and listen',
-    go: 'Start learning French', book: 'The Silent Letter', chapter: 'the-silent-letter/',
-    chapters: ['The Ink', 'The Loaf and the Pine', 'Eleven Ghosts', 'The Seal', 'The Third Seat', 'The Whole Village', 'The Key Is Outside', 'White', 'Breakfast'],
-    line: 'A drowned village, ten dictations and a letter that nobody can hear. Nell finds mistakes for a living, until she finds one that was put there on purpose.',
-  },
   'en-fr-pride': {
     from: 'en', home: 'Home', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
     title: 'Read a classic, learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
@@ -151,14 +95,6 @@ export const COURSES = {
     go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgueil et préjugés', chapter: 'pride-and-prejudice-learn-french/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
-  },
-  'en-de': {
-    from: 'en', home: 'Home', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
-    title: 'Learn German', note: { zh: '德语，写给说英语的人', sv: 'Tyska för dig som talar engelska', en: 'German, for English speakers' },
-    before: 'My mother gave me a ', after: ' that doesn’t fit anything.', meaning: 'key', press: 'Press Schlüssel and listen',
-    go: 'Start learning German', book: 'The Last Word', chapter: 'the-last-word/',
-    chapters: ['Breakfast for Eighty', 'Not for Sale', 'The Line Is Dead', 'The Cuckoo', 'Snowed In', 'Behind the Gherkins', 'Open or Shut', 'Four Minutes', 'The Last Word'],
-    line: 'Ten tapes, and the last word is missing from every one of them. Then, in the night, somebody says one.',
   },
   'en-de-pride': {
     from: 'en', home: 'Home', learns: 'de', second: true, story: 'pride', word: 'Mann', wordLang: 'de', icon: 'art/mann.svg', sound: 'sound/mann.mp3',
@@ -168,14 +104,6 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
-  'en-sw': {
-    from: 'en', home: 'Home', learns: 'sw', word: 'bado', wordLang: 'sw', icon: 'art/wait.svg', sound: 'sound/bado.mp3',
-    title: 'Learn Swahili', note: { zh: '斯瓦希里语，写给说英语的人', sv: 'Swahili för dig som talar engelska', en: 'Swahili, for English speakers' },
-    before: '“Is he dead?” “', after: '.”', meaning: 'not yet', press: 'Press bado to hear it',
-    go: 'Start learning Swahili', book: 'Not Yet', chapter: 'not-yet/',
-    chapters: ['Six Hours Off', 'Marmalade', 'Hot and Cold', 'The Bird with Wheels', 'Inside the River', 'Bado Nipo', 'The Crab', 'Hour Ten', 'Still'],
-    line: 'Is he dead, asks Josie. The old man on the jetty says one word: bado. The captain translates it as yes. That is not what it means.',
-  },
   'en-sw-pride': {
     from: 'en', home: 'Home', learns: 'sw', second: true, story: 'pride', word: 'mwanamume', wordLang: 'sw', icon: 'art/mwanamume-en-sw.svg', sound: 'sound/mwanamume.mp3',
     title: 'Read a classic, learn Swahili', note: { zh: '斯瓦希里语，写给说英语的人', sv: 'Swahili för dig som talar engelska', en: 'Swahili, for English speakers' },
@@ -183,14 +111,6 @@ export const COURSES = {
     go: 'Start reading', book: 'Pride and Prejudice', chapter: 'pride-and-prejudice-learn-swahili/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
-  },
-  'fr-en': {
-    from: 'fr', home: 'Accueil', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: 'Apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska för dig som talar franska', en: 'English, for French speakers', fr: 'Pour celles et ceux qui parlent français' },
-    before: 'Il posa une ', after: ' devant moi.', meaning: 'clé', press: 'Touche key et écoute',
-    go: 'Commencer l’anglais', book: 'L’Appel de minuit', chapter: 'l-appel-de-minuit/',
-    chapters: ['Des pas mouillés', 'Cinq minutes', 'Vingt cahiers', 'Maman', 'Le garçon d’à côté', 'La lettre dans le mur', 'Le prix', 'L’homme dehors', 'Ouvre la porte'],
-    line: 'Son père a disparu il y a vingt ans. Cette nuit, à minuit, il téléphone.',
   },
   'fr-en-pride': {
     from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
@@ -200,14 +120,6 @@ export const COURSES = {
     chapters: ['De la boue sur la jupe', 'Un charmant officier', 'C’est non', 'Le dernier homme au monde', 'Deux feuilles de papier', 'Pemberley', 'Lydia a disparu', 'Le secret de Lydia', 'Une deuxième demande'],
     line: '« Pas vilaine, sans plus », dit-il d’elle. Elle éclata de rire, et le raconta à tout le monde.',
   },
-  'de-en': {
-    from: 'de', home: 'Startseite', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: 'Lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
-    before: 'Er legte einen ', after: ' vor mich hin.', meaning: 'Schlüssel', press: 'Tippe auf key und hör zu',
-    go: 'Englisch anfangen', book: 'Der Anruf um Mitternacht', chapter: 'der-anruf-um-mitternacht/',
-    chapters: ['Nasse Fußspuren', 'Fünf Minuten', 'Zwanzig Hefte', 'Mama', 'Der Junge von nebenan', 'Der Brief in der Mauer', 'Der Preis', 'Der Mann draußen', 'Öffne die Tür'],
-    line: 'Ihr Vater ist vor zwanzig Jahren verschwunden. Heute Nacht um zwölf ruft er an.',
-  },
   'de-en-pride': {
     from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: 'Lies einen Klassiker, lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
@@ -215,14 +127,6 @@ export const COURSES = {
     go: 'Buch anfangen', book: 'Stolz und Vorurteil', original: 'Pride and Prejudice', chapter: 'stolz-und-vorurteil/',
     chapters: ['Schlamm am Kleid', 'Männer in Rot', 'Nein, danke', 'Der schlimmste Antrag', 'Ein Brief', 'Pemberley', 'Lydia ist fort', 'Was er verschwieg', 'Noch einmal gefragt'],
     line: '„Passabel“, sagt er über sie. Sie lacht und erzählt es allen.',
-  },
-  'zh-ja': {
-    from: 'zh', home: '首页', learns: 'ja', word: 'かぎ', wordLang: 'ja', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
-    title: '学日语', note: { zh: '日语，写给说中文的人', sv: 'Japanska för dig som talar kinesiska', en: 'Japanese, for Chinese speakers' },
-    before: '他把一把 ', after: ' 放在桌子上。', meaning: '钥匙', press: '按一下 かぎ，听发音',
-    go: '开始学日语', book: '离家五分钟', chapter: 'li-jia-wu-fen-zhong/',
-    chapters: ['湿脚印', '五分钟', '锁着的房间', '妈妈接电话', '隔壁的男孩', '墙里的铁盒子', '代价', '门外的人', '开门'],
-    line: '爸爸失踪二十年了。今夜十二点，他从一个早已拆掉的电话亭里打来了电话。',
   },
   'zh-ja-pride': {
     from: 'zh', home: '首页', learns: 'ja', second: true, story: 'pride', word: 'おとこ', above: 'otoko', aboveLang: 'ja-Latn', wordLang: 'ja', icon: 'art/otoko-zh-ja.svg', sound: 'sound/otoko.mp3',
@@ -232,14 +136,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-ko': {
-    from: 'zh', home: '首页', learns: 'ko', word: '나', wordLang: 'ko', icon: 'art/me.svg', sound: 'sound/na.mp3',
-    title: '学韩语', note: { zh: '韩语，写给说中文的人', sv: 'Koreanska för dig som talar kinesiska', en: 'Korean, for Chinese speakers' },
-    before: '韩剧里的女主角哭着说中文，那很可能就是', after: '。', meaning: '我', press: '按一下 나，听发音',
-    go: '开始学韩语', book: '晚安，少一个字', chapter: 'one-syllable-short/',
-    chapters: ['热的床', '没有人的频率', '最后一个学生', '萝卜印章', '十个字母', '没有声音的故事', '鱼饵', '第二个字', '少了的那个字'],
-    line: '江晚会说一句完美的韩语，却不知道是什么意思。电话那头的老人只听了一个字，就知道她在撒谎。',
-  },
   'zh-ko-pride': {
     from: 'zh', home: '首页', learns: 'ko', second: true, story: 'pride', word: '남자', above: 'namja', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/namja.svg', sound: 'sound/namja.mp3',
     title: '读名著，学韩语', note: { zh: '韩语，写给说中文的人', sv: 'Koreanska för dig som talar kinesiska', en: 'Korean, for Chinese speakers' },
@@ -247,14 +143,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: '오만과 편견', chapter: 'pride-and-prejudice-korean/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-es': {
-    from: 'zh', home: '首页', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
-    title: '学西班牙语', note: { zh: '西班牙语，写给说中文的人', sv: 'Spanska för dig som talar kinesiska', en: 'Spanish, for Chinese speakers' },
-    before: '一个陌生人把海边的', after: '留给了我。', meaning: '房子', press: '按一下 casa，听发音',
-    go: '开始学西班牙语', book: '另一层意思', chapter: 'ling-yi-ceng-yisi/',
-    chapters: ['困了的姑娘', '第四个房间', '树会掉的东西', '坏天气', '油漆下面的名字', '请坐', '一个怕风，一个靠风', '两种等法', '再读一遍'],
-    line: '一个陌生人留给谭思一座房子，一把钥匙，和十行空着的填字游戏。每个答案，都有两层意思。',
   },
   'zh-es-pride': {
     from: 'zh', home: '首页', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
@@ -264,14 +152,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-fr': {
-    from: 'zh', home: '首页', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
-    title: '学法语', note: { zh: '法语，写给说中文的人', sv: 'Franska för dig som talar kinesiska', en: 'French, for Chinese speakers' },
-    before: '我', after: '不会说法语。', meaning: '妈妈', press: '按一下 mère，听发音',
-    go: '开始学法语', book: '听不见的字母', chapter: 'ting-bu-jian-de-zi-mu/',
-    chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
-    line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
-  },
   'zh-fr-pride': {
     from: 'zh', home: '首页', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
     title: '读名著，学法语', note: { zh: '法语，写给说中文的人', sv: 'Franska för dig som talar kinesiska', en: 'French, for Chinese speakers' },
@@ -279,14 +159,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Orgueil et préjugés', chapter: 'pride-and-prejudice-french/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-it': {
-    from: 'zh', home: '首页', learns: 'it', word: 'voce', wordLang: 'it', icon: 'art/voice.svg', sound: 'sound/voce.mp3',
-    title: '学意大利语', note: { zh: '意大利语，写给说中文的人', sv: 'Italienska för dig som talar kinesiska', en: 'Italian, for Chinese speakers' },
-    before: '磁带里有一个', after: '在唱歌。', meaning: '声音', press: '按一下 voce，听发音',
-    go: '开始学意大利语', book: '停半拍', chapter: 'ting-ban-pai/',
-    chapters: ['我是困', '一根头发', '晚上八点', '他不渴', '月亮一样大的球', '没有生过火的壁炉', '半拍', '外婆的桌子', '两个 m'],
-    line: '一盘没有寄件人的旧磁带。唱歌的女人说意大利语，笑着的小孩说温州话。她认得那个笑声，那是她自己。',
   },
   'zh-it-pride': {
     from: 'zh', home: '首页', learns: 'it', second: true, story: 'pride', word: 'uomo', wordLang: 'it', icon: 'art/uomo.svg', sound: 'sound/uomo.mp3',
@@ -296,14 +168,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-vi': {
-    from: 'zh', home: '首页', learns: 'vi', word: 'ma', wordLang: 'vi', icon: 'art/message.svg', sound: 'sound/ma.mp3',
-    title: '学越南语', note: { zh: '越南语，写给说中文的人', sv: 'Vietnamesiska för dig som talar kinesiska', en: 'Vietnamese, for Chinese speakers' },
-    before: '夜里十一点零四分，', after: '回来了。', meaning: '鬼', press: '按一下 ma，听发音',
-    go: '开始学越南语', book: '没有声调的短信', chapter: 'mei-you-shengdiao/',
-    chapters: ['吃饭了没有', '在你下面', '卖房子', '妈', '现在，还是七点', '桌子底下', '别去那里', '妈不在了', '红玫瑰'],
-    line: '鬼月的第一天，她刚换了新的手机号。夜里，一条没有声调的短信：鬼回来了。第二天晚上，它问她，吃饭了没有。',
-  },
   'zh-vi-pride': {
     from: 'zh', home: '首页', learns: 'vi', second: true, story: 'pride', word: 'đàn ông', wordLang: 'vi', icon: 'art/danong.svg', sound: 'sound/danong.mp3',
     title: '读名著，学越南语', note: { zh: '越南语，写给说中文的人', sv: 'Vietnamesiska för dig som talar kinesiska', en: 'Vietnamese, for Chinese speakers' },
@@ -311,14 +175,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Kiêu hãnh và định kiến', chapter: 'pride-and-prejudice-vietnamese/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-id': {
-    from: 'zh', home: '首页', learns: 'id', word: 'mata', wordLang: 'id', icon: 'art/eye.svg', sound: 'sound/mata.mp3',
-    title: '学印尼语', note: { zh: '印尼语，写给说中文的人', sv: 'Indonesiska för dig som talar kinesiska', en: 'Indonesian, for Chinese speakers' },
-    before: '左边的蝴蝶睁着', after: '，右边的闭着。', meaning: '眼睛', press: '按一下 mata，听发音',
-    go: '开始学印尼语', book: '说两遍', chapter: 'shuo-liang-bian/',
-    chapters: ['两颗心', '两个天空', '灰，再说一遍', '两遍利润', '中间空着的地方', '不会跑的马', '随便走走', '火，到了两遍', '第二遍'],
-    line: '一块从印尼寄来的布，两只蝴蝶，一个小小的 2。她飞到爪哇，在海边的蜡烛中间，看见了自己的脸。',
   },
   'zh-id-pride': {
     from: 'zh', home: '首页', learns: 'id', second: true, story: 'pride', word: 'laki-laki', wordLang: 'id', icon: 'art/laki-laki.svg', sound: 'sound/laki-laki.mp3',
@@ -328,14 +184,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-hi': {
-    from: 'zh', home: '首页', learns: 'hi', word: 'दीदी', wordLang: 'hi', icon: 'art/sister.svg', sound: 'sound/didi.mp3',
-    title: '学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
-    before: '我', after: '死了一年以后，给我寄来了一块布。', meaning: '姐姐', press: '按一下 दीदी，听发音',
-    go: '开始学印地语', book: '昨天也是明天', chapter: 'zuo-tian-ye-shi-ming-tian/',
-    chapters: ['糖', '猴子经理', '睡觉', '抽屉里的文件', '昨天', '姐姐', '金子', '四点', '两个明天'],
-    line: '我姐姐死了一年以后，给我寄来了一块布。布角上织着两个字，像一排衣服，挂在一根绳子上。',
-  },
   'zh-hi-pride': {
     from: 'zh', home: '首页', learns: 'hi', second: true, story: 'pride', word: 'आदमी', wordLang: 'hi', icon: 'art/aadmi.svg', sound: 'sound/aadmi.mp3',
     title: '读名著，学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
@@ -343,14 +191,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'प्राइड एंड प्रेजुडिस', chapter: 'pride-and-prejudice-hindi/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-th': {
-    from: 'zh', home: '首页', learns: 'th', word: 'หมา', wordLang: 'th', icon: 'art/dog.svg', sound: 'sound/maa.mp3',
-    title: '学泰语', note: { zh: '泰语，写给说中文的人', sv: 'Thailändska för dig som talar kinesiska', en: 'Thai, for Chinese speakers' },
-    before: '半夜的电话里只有一个字。字典说，那是', after: '。', meaning: '狗', press: '按一下 หมา，听发音',
-    go: '开始学泰语', book: '第五个声调', chapter: 'di-wu-ge-shengdiao/',
-    chapters: ['新房子', '写错的鬼', '一只红色的老虎', '外婆的豆子', '两个 klong', '森林里没有人', '好了，还是不见了', '四座房子', '第五个声调'],
-    line: '半夜两点，有人从泰国打来电话，只说了一个字。苏问听成了“狗”。其实，她只听错了一个声调。',
   },
   'zh-th-pride': {
     from: 'zh', home: '首页', learns: 'th', second: true, story: 'pride', word: 'ผู้ชาย', above: 'phuu chaai', aboveLang: 'th-Latn', wordLang: 'th', icon: 'art/phuuchaai.svg', sound: 'sound/phuuchaai.mp3',
@@ -360,14 +200,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-ar': {
-    from: 'zh', home: '首页', learns: 'ar', word: 'نُقْطة', wordLang: 'ar', icon: 'art/dot.svg', sound: 'sound/nuqta.mp3',
-    title: '学阿拉伯语', note: { zh: '阿拉伯语，写给说中文的人', sv: 'Arabiska för dig som talar kinesiska', en: 'Arabic, for Chinese speakers' },
-    before: '明信片上只有一个词，一个', after: '也没有加。', meaning: '点', press: '按一下 نُقْطة，听发音',
-    go: '开始学阿拉伯语', book: '差一点', chapter: 'cha-yi-dian/',
-    chapters: ['第九块面包', '山和绳子', '井', '三个小牙齿', '屋顶', '厨房里的信', '第五盏灯', '把灯关掉', '两个都对'],
-    line: '师父失踪三年，寄来一张明信片。上面只有一个阿拉伯词，一个点也没有加。点放在哪里，意思就完全不一样。',
-  },
   'zh-ar-pride': {
     from: 'zh', home: '首页', learns: 'ar', second: true, story: 'pride', word: 'رَجُل', above: 'rajul', aboveLang: 'ar-Latn', wordLang: 'ar', icon: 'art/rajul.svg', sound: 'sound/rajul.mp3',
     title: '读名著，学阿拉伯语', note: { zh: '阿拉伯语，写给说中文的人', sv: 'Arabiska för dig som talar kinesiska', en: 'Arabic, for Chinese speakers' },
@@ -375,13 +207,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'كبرياء وهوى', chapter: 'pride-and-prejudice-arabic/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-sv': {
-    from: 'zh', home: '首页', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
-    title: '学瑞典语', note: { zh: '瑞典语，写给说中文的人', sv: 'Svenska för dig som talar kinesiska', en: 'Swedish, for Chinese speakers' },
-    before: '有个女人走进了 ', after: ' 里。', meaning: '墙', press: '按一下 vägg，听听发音',
-    go: '开始学瑞典语', book: '她走进了墙里', chapter: 'ta-zou-jin-le-qiang-li/',
-    line: '三十年前，一个女人走进了墙里，没有一个人去看一眼那面墙。直到来了一位不会说瑞典语的广州调音师。',
   },
   'zh-sv-pride': {
     from: 'zh', home: '首页', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-zh-sv.svg', sound: 'sound/man-zh-sv.mp3',
@@ -391,14 +216,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-de': {
-    from: 'zh', home: '首页', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
-    title: '学德语', note: { zh: '德语，写给说中文的人', sv: 'Tyska för dig som talar kinesiska', en: 'German, for Chinese speakers' },
-    before: '妈妈送过我一把 ', after: '，它什么锁也打不开。', meaning: '钥匙', press: '按一下 Schlüssel，听听发音',
-    go: '开始学德语', book: '最后一个词', chapter: 'zui-hou-yi-ge-ci/',
-    chapters: ['八十人的早饭', '不卖', '死了的电话', '布谷鸟', '大雪封山', '酸黄瓜后面', '开，还是关', '四分钟', '最后一个词'],
-    line: '十盘磁带，每句话都少了最后一个词。可是半夜，在锁着的房间里，有人把它说了出来。',
-  },
   'zh-de-pride': {
     from: 'zh', home: '首页', learns: 'de', second: true, story: 'pride', word: 'Mann', wordLang: 'de', icon: 'art/mann.svg', sound: 'sound/mann.mp3',
     title: '读名著，学德语', note: { zh: '德语，写给说中文的人', sv: 'Tyska för dig som talar kinesiska', en: 'German, for Chinese speakers' },
@@ -406,14 +223,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Stolz und Vorurteil', chapter: 'pride-and-prejudice-german/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'zh-pt': {
-    from: 'zh', home: '首页', learns: 'pt', word: 'café', wordLang: 'pt-BR', icon: 'art/coffee.svg', sound: 'sound/cafe.mp3',
-    title: '学葡萄牙语', note: { zh: '葡萄牙语，写给说中文的人', sv: 'Portugisiska för dig som talar kinesiska', en: 'Portuguese, for Chinese speakers' },
-    before: '我的工作是喝', after: '。', meaning: '咖啡', press: '按一下 café，听发音',
-    go: '开始学葡萄牙语', book: '第四十号咖啡', chapter: 'coffee-forty/',
-    chapters: ['两个谢谢', '十二个名字', '第二天', '晚了一天', '她的名字', '杀', '袖子', '谁关了灯', '余味'],
-    line: '一袋从巴西寄来的咖啡，煮法只有外婆知道。袋子里藏着一张四十年前的纸条：救命，我还活着。',
   },
   'zh-pt-pride': {
     from: 'zh', home: '首页', learns: 'pt', second: true, story: 'pride', word: 'homem', wordLang: 'pt-BR', icon: 'art/homem.svg', sound: 'sound/homem.mp3',
@@ -423,14 +232,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-ru': {
-    from: 'zh', home: '首页', learns: 'ru', word: 'часы', wordLang: 'ru', icon: 'art/clock.svg', sound: 'sound/chasy.mp3',
-    title: '学俄语', note: { zh: '俄语，写给说中文的人', sv: 'Ryska för dig som talar kinesiska', en: 'Russian, for Chinese speakers' },
-    before: '我修', after: '。祖传的手艺，祖传的穷。', meaning: '钟表', press: '按一下 часы，听发音',
-    go: '开始学俄语', book: '慢五个小时', chapter: 'man-wu-ge-xiaoshi/',
-    chapters: ['隔壁的人', '墙上的旧钟', '两分钟', '甜的茶', '最后一节车厢', '红色的把手', '九百公里', '冰会唱歌', '刚刚好'],
-    line: '我妈的墙上挂着一块表，二十五年了，一直慢五个小时。那天，它停了。里面有一行俄文。',
-  },
   'zh-ru-pride': {
     from: 'zh', home: '首页', learns: 'ru', second: true, story: 'pride', word: 'мужчина', above: 'muzhchína', aboveLang: 'ru-Latn', wordLang: 'ru', icon: 'art/muzhchina.svg', sound: 'sound/muzhchina.mp3',
     title: '读名著，学俄语', note: { zh: '俄语，写给说中文的人', sv: 'Ryska för dig som talar kinesiska', en: 'Russian, for Chinese speakers' },
@@ -439,14 +240,6 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
-  'zh-sw': {
-    from: 'zh', home: '首页', learns: 'sw', word: 'taa', wordLang: 'sw', icon: 'art/taa.svg', sound: 'sound/taa.mp3',
-    title: '学斯瓦希里语', note: { zh: '斯瓦希里语，写给说中文的人', sv: 'Swahili för dig som talar kinesiska', en: 'Swahili, for Chinese speakers' },
-    before: '客店门前挂着一盏绿色的大 ', after: '，没有亮。', meaning: '灯', press: '按一下 taa，听听发音',
-    go: '开始学斯瓦希里语', book: '还没有', chapter: 'hai-mei-you/',
-    chapters: ['差六个钟头', '橘子酱', '冷了，热了', '有轮子的鸟', '河里面', '我还在', '螃蟹', '第十个钟头', '还'],
-    line: '她去非洲的一座小岛上签一张死亡证明。人死了吗？岛上的人只回答她一个词：还没有。',
-  },
   'zh-sw-pride': {
     from: 'zh', home: '首页', learns: 'sw', second: true, story: 'pride', word: 'mwanamume', wordLang: 'sw', icon: 'art/mwanamume.svg', sound: 'sound/mwanamume.mp3',
     title: '读名著，学斯瓦希里语', note: { zh: '斯瓦希里语，写给说中文的人', sv: 'Swahili för dig som talar kinesiska', en: 'Swahili, for Chinese speakers' },
@@ -454,14 +247,6 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-swahili/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
-  },
-  'sw-en': {
-    from: 'sw', home: 'Mwanzo', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: 'Jifunze Kiingereza', note: { zh: '英语，写给说斯瓦希里语的人', sv: 'Engelska för dig som talar swahili', en: 'English, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
-    before: 'Aliweka ', after: ' mbele yangu.', meaning: 'ufunguo', press: 'Bonyeza key usikilize',
-    go: 'Anza Kiingereza', book: 'Simu ya Usiku wa Manane', chapter: 'simu-ya-usiku-wa-manane/',
-    chapters: ['Nyayo zilizolowa', 'Dakika tano', 'Madaftari ishirini', 'Mama', 'Mvulana wa jirani', 'Barua ukutani', 'Gharama', 'Mtu wa nje', 'Fungua mlango'],
-    line: 'Baba yake alitoweka miaka ishirini iliyopita. Usiku huu, saa sita, anapiga simu.',
   },
   'sw-en-pride': {
     from: 'sw', home: 'Mwanzo', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
@@ -487,14 +272,6 @@ export const COURSES = {
     chapters: ['Sette lanterne', 'Il laboratorio di papà', 'La stessa nota', 'Il signor Wu', 'La casetta nell’orto', 'Il nastro', 'Le lettere', 'Il tredici', 'Accendi la luce'],
     line: 'Nessuno tocca il pianoforte da vent’anni. Eppure è appena stato accordato. Solo quattro note sono sbagliate.',
   },
-  'ja-en': {
-    from: 'ja', home: 'ホーム', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
-    title: '英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
-    before: '彼は私の前に', after: 'をひとつ置いた。', meaning: '鍵', press: 'key を押して、聞いてみましょう',
-    go: '英語をはじめる', book: '真夜中の電話', chapter: 'mayonaka-no-denwa/',
-    chapters: ['ぬれた足跡', '五分間', '二十冊のノート', '母', '隣の男の子', '塀の中の手紙', '代償', '外にいる男', 'ドアを開けて'],
-    line: '父は二十年前に消えた。今夜十二時、その父から電話がかかってくる。',
-  },
   'ja-en-pride': {
     from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: '名作で英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
@@ -502,14 +279,6 @@ export const COURSES = {
     go: 'この本を読みはじめる', book: '高慢と偏見', original: 'Pride and Prejudice', chapter: 'koman-to-henken/',
     chapters: ['スカートの泥', '赤いコートの男', 'いいえ、けっこうです', '最悪のプロポーズ', '一通の手紙', 'ペンバリー', 'リディアが消えた', '彼が言わなかったこと', 'もう一度だけ'],
     line: '「まあまあだね」と、彼は彼女のことを言った。彼女は笑って、それをみんなに話してしまった。',
-  },
-  'fa-sv': {
-    from: 'fa', home: 'خانه', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
-    title: 'سوئدی یاد بگیر', note: { zh: '瑞典语，写给说波斯语的人', sv: 'Svenska för dig som talar farsi', en: 'Swedish, for Farsi speakers', fa: 'سوئدی، برای فارسی‌زبانان' },
-    before: 'زنی توی ', after: ' رفت.', meaning: 'دیوار', press: 'برای شنیدن روی vägg بزن',
-    go: 'یادگیری سوئدی را شروع کن', book: 'راه یا دیوار', chapter: 'rah-ya-divar/',
-    chapters: ['ممنون', 'منفی بیست و دو، توت‌فرنگی', 'اردک', 'ساعت نوزده', 'یک تپه، دو تپه', 'بابانوئل به دکتر می‌رسد', 'لا، ساعت دو و ده دقیقه', 'نفس', 'راه'],
-    line: 'سی سال پیش زنی توی دیوار رفت و هیچ‌کس به دیوار نگاه نکرد. نوا که پیانو کوک می‌کند و سوئدی نمی‌داند، چیزی را می‌شنود که هیچ سوئدی‌ای نشنیده است.',
   },
   'fa-sv-pride': {
     from: 'fa', home: 'خانه', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-fa-sv.svg', sound: 'sound/man-fa-sv.mp3',
@@ -521,8 +290,43 @@ export const COURSES = {
   },
 };
 
+// Older books that a newer edition for the same two languages has replaced (retire-book.py). Their addresses, and readers who had chosen them, are led to the new one.
+export const GONE = {
+  'en': { to: 'en-pride', was: 'midnight-phone/' },
+  'ja': { to: 'ja-pride', was: 'fem-minuter-hemifran/' },
+  'en-zh': { to: 'en-zh-pride', was: 'the-first-tone/' },
+  'en-ja': { to: 'en-ja-pride', was: 'five-minutes-from-home/' },
+  'es-en': { to: 'es-en-pride', was: 'la-llamada-de-medianoche/' },
+  'en-es': { to: 'en-es-pride', was: 'the-second-meaning/' },
+  'en-fr': { to: 'en-fr-pride', was: 'the-silent-letter/' },
+  'en-de': { to: 'en-de-pride', was: 'the-last-word/' },
+  'en-sw': { to: 'en-sw-pride', was: 'not-yet/' },
+  'fr-en': { to: 'fr-en-pride', was: 'l-appel-de-minuit/' },
+  'de-en': { to: 'de-en-pride', was: 'der-anruf-um-mitternacht/' },
+  'zh-ja': { to: 'zh-ja-pride', was: 'li-jia-wu-fen-zhong/' },
+  'zh-ko': { to: 'zh-ko-pride', was: 'one-syllable-short/' },
+  'zh-es': { to: 'zh-es-pride', was: 'ling-yi-ceng-yisi/' },
+  'zh-fr': { to: 'zh-fr-pride', was: 'ting-bu-jian-de-zi-mu/' },
+  'zh-it': { to: 'zh-it-pride', was: 'ting-ban-pai/' },
+  'zh-vi': { to: 'zh-vi-pride', was: 'mei-you-shengdiao/' },
+  'zh-id': { to: 'zh-id-pride', was: 'shuo-liang-bian/' },
+  'zh-hi': { to: 'zh-hi-pride', was: 'zuo-tian-ye-shi-ming-tian/' },
+  'zh-th': { to: 'zh-th-pride', was: 'di-wu-ge-shengdiao/' },
+  'zh-ar': { to: 'zh-ar-pride', was: 'cha-yi-dian/' },
+  'zh-sv': { to: 'zh-sv-pride', was: 'ta-zou-jin-le-qiang-li/' },
+  'zh-de': { to: 'zh-de-pride', was: 'zui-hou-yi-ge-ci/' },
+  'zh-pt': { to: 'zh-pt-pride', was: 'coffee-forty/' },
+  'zh-ru': { to: 'zh-ru-pride', was: 'man-wu-ge-xiaoshi/' },
+  'zh-sw': { to: 'zh-sw-pride', was: 'hai-mei-you/' },
+  'sw-en': { to: 'sw-en-pride', was: 'simu-ya-usiku-wa-manane/' },
+  'ja-en': { to: 'ja-en-pride', was: 'mayonaka-no-denwa/' },
+  'fa-sv': { to: 'fa-sv-pride', was: 'rah-ya-divar/' },
+};
+export const current = id => GONE[id]?.to ?? id;
+
 export const T = {
   zh: {
+    gone: '我们以前的一本书已经下架了。这里有一本学同一种语言的新书。',
     allBooks: '所有的书', price: '价格', priceT: '一次买断，不用订阅。', privT: '没有 Cookie，没有广告，没有跟踪', find: '搜索语言或书名', noFind: '没有找到这样的书。', theme: '浅色或深色',
     share: '分享给朋友', copied: '链接已复制',
     whole: '订购整本书', wholeP: '后面的九章还没有写。想读整本书，就下单告诉我们。价格是 {price}。', wholeSaved: '你已经用测试付款订购了整本书，没有收钱。后面的章节还没有写。', wholeTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。你的订单会告诉我们，你想读整本书。现在还不会打开新的章节。',
@@ -552,6 +356,7 @@ export const T = {
     who: 'Mipika 由此人运营，并由其对你的个人资料负责。', dl: '下载我的资料', contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
+    gone: 'En av våra tidigare böcker finns inte kvar. Här är en ny bok för samma språk i stället.',
     allBooks: 'Alla böcker', price: 'Pris', priceT: 'Köp boken en gång. Ingen prenumeration.', privT: 'Inga kakor, ingen reklam, ingen spårning', find: 'Sök efter ett språk eller en bok', noFind: 'Ingen bok passar.', theme: 'Ljust eller mörkt',
     share: 'Dela med en vän', copied: 'Länken är kopierad',
     whole: 'Beställ hela boken', wholeP: 'De nio andra kapitlen är inte skrivna än. Lägg en beställning för att visa att du vill ha hela boken. Den kostar {price}.', wholeSaved: 'Du har gjort en testbeställning av hela boken. Inga pengar drogs. De andra kapitlen är inte skrivna än.', wholeTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. Beställningen visar att du vill ha hela boken. Den öppnar inga nya kapitel än.',
@@ -581,6 +386,7 @@ export const T = {
     who: 'Den här personen driver Mipika och är ansvarig för dina uppgifter.', dl: 'Ladda ner mina uppgifter', contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
+    gone: 'One of our earlier books is no longer offered. Here is a new book for the same language instead.',
     allBooks: 'All books', price: 'Price', priceT: 'Buy the book once. No subscription.', privT: 'No cookies, no ads, no tracking', find: 'Search for a language or a book', noFind: 'No book matches.', theme: 'Light or dark',
     share: 'Share with a friend', copied: 'Link copied',
     whole: 'Order the complete book', wholeP: 'The other nine chapters are not written yet. Place an order to tell us that you want the complete book. It costs {price}.', wholeSaved: 'You have placed a test order for the complete book. No money was taken. The other chapters are not written yet.', wholeTest: 'This is a test. No money is taken, and you should not enter any card details. Your order tells us that you want the complete book. It does not open any new chapters yet.',
