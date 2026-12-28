@@ -11,7 +11,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}#panel:focus{outline:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:0 16px;padding:10px var(--gut);font-family:var(--sans)}
-.name{font-weight:700;font-size:20px;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px}.name img{border-radius:8px}
+.name{font-weight:700;font-size:20px;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px}.name img{border-radius:8px;flex:none}
 nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 8px;font-size:16px;font-weight:500}nav a,.to,#theme{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:0;border-radius:22px;background:none;text-decoration:none}:is(nav a,.to,#theme):hover{background:var(--tint)}#theme{padding:0}#navSign{background:var(--c);color:var(--on);padding:0 18px}#navSign:hover{background:var(--c);text-decoration:underline}
 select{min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;font-family:var(--sans)}
 #preview{margin:0;padding:10px var(--gut);background:#ffd267;color:#2a1c00;font-size:16px}
@@ -104,7 +104,7 @@ body[data-view=choose] .foreign{display:none}body[data-course=""]:not([data-view
 .wishes{list-style:none;padding:0}.wishes li{padding-left:0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}.wishes li span{flex:1 1 0}.wishes li button{flex:none}
 #requests,#orders{border-collapse:collapse;width:100%;max-width:1000px;font-size:16px}:is(#requests,#orders) :is(th,td){text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 @media(max-width:760px){#pairGo,#more .go{width:100%}#pair select{width:100%}}
-.test{padding:12px 16px;border-radius:14px;background:#ffd267;color:#2a1c00}.total{display:flex;justify-content:space-between;gap:16px;font-size:20px;padding:0 0 12px;border-bottom:1px solid var(--line)}.total b{white-space:nowrap}
+.test{padding:12px 16px;border-radius:14px;background:#ffd267;color:#2a1c00}.total{display:flex;justify-content:space-between;gap:16px;font-size:20px;padding:0 0 12px;border-bottom:1px solid var(--line)}.total span{min-width:0}.total b{white-space:nowrap;flex:none}
 #country{width:100%;min-height:52px;font-size:18px;padding:0 10px;border-width:1.5px;border-radius:14px}fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:600;padding:0;margin-bottom:4px}
 .way{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.way input{width:22px;height:22px;margin:0;accent-color:var(--c)}
 .locked span{display:block;padding:9px 0;min-height:44px;font-size:19px;color:var(--soft)}#panel .buy{margin:26px 0 10px;font-size:20px;font-weight:600}

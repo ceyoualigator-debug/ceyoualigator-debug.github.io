@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '80'; // release.py writes the real one
+export const VERSION = '81'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -79,6 +79,14 @@ export const COURSES = {
     go: 'Start learning Chinese', book: 'The First Tone', chapter: 'the-first-tone/',
     chapters: ['Seven Lanterns', 'Dad’s Workshop', 'The Same Note', 'Mr Wu', 'The Garden Cottage', 'The Tape', 'The Letters', 'The Thirteenth', 'Light Up'],
     line: 'Nobody has touched the piano for twenty years. Yet it has just been tuned. Only four notes are wrong.',
+  },
+  'en-zh-pride': {
+    from: 'en', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren.svg', sound: 'sound/nanren.mp3',
+    title: 'Read a classic, learn Chinese', note: { zh: '给说英语的人学的中文', sv: 'Kinesiska för dig som talar engelska', en: 'Chinese, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press nánrén to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: '傲慢与偏见', chapter: 'pride-and-prejudice-learn-chinese/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
   'en-ja': {
     from: 'en', home: 'Home', learns: 'ja', word: 'kagi', above: 'かぎ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/icon.svg', sound: 'sound/kagi.mp3',
