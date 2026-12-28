@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '86'; // release.py writes the real one
+export const VERSION = '87'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -144,6 +144,14 @@ export const COURSES = {
     chapters: ['Schlamm am Kleid', 'Männer in Rot', 'Nein, danke', 'Der schlimmste Antrag', 'Ein Brief', 'Pemberley', 'Lydia ist fort', 'Was er verschwieg', 'Noch einmal gefragt'],
     line: '„Passabel“, sagt er über sie. Sie lacht und erzählt es allen.',
   },
+  'de-en-eyre': {
+    from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'eyre', word: 'book', wordLang: 'en', icon: 'art/book.svg', sound: 'sound/book.mp3',
+    title: 'Lies einen Klassiker, lerne Englisch', note: { zh: '英语，写给说德语的人', sv: 'Engelska för dig som talar tyska', en: 'English, for German speakers', de: 'Für alle, die Deutsch sprechen' },
+    before: 'Hinter dem roten Vorhang sitzt Jane mit einem ', after: ', und niemand findet sie.', meaning: 'Buch', press: 'Tippe auf book und hör zu',
+    go: 'Buch anfangen', book: 'Jane Eyre', chapter: 'jane-eyre-englisch/',
+    chapters: ['Helen', 'Das Lachen da oben', 'Feuer', 'Die Gäste', 'Unter der Kastanie', 'Die Hochzeit', 'Das Moor', 'Drei Rufe', 'Leser, ich habe ihn geheiratet'],
+    line: 'Kein Geld, kein Zuhause, nicht einmal hübsch. Aber den Kopf senkt sie vor niemandem.',
+  },
   'zh-ja-pride': {
     from: 'zh', home: '首页', learns: 'ja', second: true, story: 'pride', word: 'おとこ', above: 'otoko', aboveLang: 'ja-Latn', wordLang: 'ja', icon: 'art/otoko-zh-ja.svg', sound: 'sound/otoko.mp3',
     title: '读名著，学日语', note: { zh: '日语，写给说中文的人', sv: 'Japanska för dig som talar kinesiska', en: 'Japanese, for Chinese speakers' },
@@ -151,6 +159,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: '高慢と偏見', chapter: 'pride-and-prejudice-japanese/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-ja-eyre': {
+    from: 'zh', home: '首页', learns: 'ja', second: true, story: 'eyre', word: 'かぎ', above: 'kagi', aboveLang: 'ja-Latn', wordLang: 'ja', icon: 'art/kagi.svg', sound: 'sound/kagi.mp3',
+    title: '第二本书：读名著，学日语', note: { zh: '日语第二本，写给说中文的人', sv: 'Japanska, bok två, för dig som talar kinesiska', en: 'Japanese, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 かぎ，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'ジェーン・エア', chapter: 'jane-eyre-japanese/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'zh-ko-pride': {
     from: 'zh', home: '首页', learns: 'ko', second: true, story: 'pride', word: '남자', above: 'namja', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/namja.svg', sound: 'sound/namja.mp3',
@@ -272,6 +288,14 @@ export const COURSES = {
     chapters: ['Matope kwenye gauni', 'Mtu mwenye koti jekundu', 'Hapana, ahsante', 'Posa mbaya kuliko zote', 'Barua', 'Pemberley', 'Lydia ametoweka', 'Jambo ambalo hakukuambia', 'Kuuliza mara nyingine'],
     line: 'Alimwita “anayevumilika”. Elizabeth alicheka, akamsimulia kila mtu.',
   },
+  'sw-en-eyre': {
+    from: 'sw', home: 'Mwanzo', learns: 'en', second: true, story: 'eyre', word: 'book', wordLang: 'en', icon: 'art/book.svg', sound: 'sound/book.mp3',
+    title: 'Jifunze Kiingereza kwa riwaya maarufu', note: { zh: '英语，写给说斯瓦希里语的人', sv: 'Engelska för dig som talar swahili', en: 'English, for Swahili speakers', sw: 'Kiingereza kwa wasemaji wa Kiswahili' },
+    before: 'Nilijificha nyuma ya pazia jekundu, nikafungua ', after: ' chenye picha za ndege.', meaning: 'kitabu', press: 'Bonyeza book usikilize',
+    go: 'Anza kusoma kitabu hiki', book: 'Jane Eyre', chapter: 'jane-eyre-kwa-kiswahili/',
+    chapters: ['Helen', 'Kicheko ghorofani', 'Moto', 'Wageni', 'Chini ya mti wa zamani', 'Harusi', 'Nyikani', 'Sauti mara tatu', 'Msomaji, niliolewa naye'],
+    line: 'Hana pesa, hana nyumbani, na si mrembo. Lakini hatainamisha kichwa.',
+  },
   'sw-zh-pride': {
     from: 'sw', home: 'Mwanzo', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-sw-zh.svg', sound: 'sound/nanren-sw-zh.mp3',
     title: 'Jifunze Kichina kwa riwaya maarufu', note: { zh: '给说斯瓦希里语的人学的中文', sv: 'Kinesiska för dig som talar swahili', en: 'Chinese, for Swahili speakers', sw: 'Kichina (Mandarin), kwa wanaozungumza Kiswahili' },
@@ -295,6 +319,14 @@ export const COURSES = {
     go: 'この本を読みはじめる', book: '高慢と偏見', original: 'Pride and Prejudice', chapter: 'koman-to-henken/',
     chapters: ['スカートの泥', '赤いコートの男', 'いいえ、けっこうです', '最悪のプロポーズ', '一通の手紙', 'ペンバリー', 'リディアが消えた', '彼が言わなかったこと', 'もう一度だけ'],
     line: '「まあまあだね」と、彼は彼女のことを言った。彼女は笑って、それをみんなに話してしまった。',
+  },
+  'ja-en-eyre': {
+    from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'eyre', word: 'book', wordLang: 'en', icon: 'art/book.svg', sound: 'sound/book.mp3',
+    title: '名作で英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
+    before: '赤いカーテンの陰で、私は一冊の', after: 'を読んでいた。ここにいることを、誰も知らない。', meaning: '本、ノート', press: 'book を押して、聞いてみましょう',
+    go: 'この本を読みはじめる', book: 'ジェイン・エア', original: 'Jane Eyre', chapter: 'jein-ea/',
+    chapters: ['ヘレン', '上の階の笑い声', '火', 'お客たち', 'とちの木の下で', '結婚式', '荒れ野', '三度の声', '読者よ、私は彼と結婚した'],
+    line: '十歳の女の子が、鍵のかかった部屋に入れられた。そして、本当のことを言った。',
   },
   'fa-sv-pride': {
     from: 'fa', home: 'خانه', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-fa-sv.svg', sound: 'sound/man-fa-sv.mp3',
