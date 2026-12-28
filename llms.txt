@@ -17,11 +17,13 @@
 - [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese (Mandarin) for Swedish speakers, ten chapters
 - [The First Tone](https://mipika.com/the-first-tone/): Chinese (Mandarin) for English speakers, ten chapters
 - [Five Minutes from Home](https://mipika.com/five-minutes-from-home/): Japanese for English speakers, ten chapters
+- [Pride and Prejudice / 高慢と偏見](https://mipika.com/pride-and-prejudice-learn-japanese/): Japanese for English speakers, ten chapters
 - [La llamada de medianoche](https://mipika.com/la-llamada-de-medianoche/): English for Spanish speakers, ten chapters
 - [The Second Meaning](https://mipika.com/the-second-meaning/): Spanish for English speakers, ten chapters
 - [The Silent Letter](https://mipika.com/the-silent-letter/): French for English speakers, ten chapters
 - [The Last Word](https://mipika.com/the-last-word/): German for English speakers, ten chapters
 - [Not Yet](https://mipika.com/not-yet/): Swahili for English speakers, ten chapters
+- [Pride and Prejudice](https://mipika.com/pride-and-prejudice-learn-swahili/): Swahili for English speakers, ten chapters
 - [L’Appel de minuit](https://mipika.com/l-appel-de-minuit/): English for French speakers, ten chapters
 - [Der Anruf um Mitternacht](https://mipika.com/der-anruf-um-mitternacht/): English for German speakers, ten chapters
 - [离家五分钟](https://mipika.com/li-jia-wu-fen-zhong/): Japanese for Chinese speakers, ten chapters
@@ -58,6 +60,7 @@
 - [Toni ya Kwanza](https://mipika.com/toni-ya-kwanza/): Chinese (Mandarin) for Swahili speakers, ten chapters
 - [Il primo tono](https://mipika.com/il-primo-tono/): Chinese (Mandarin) for Italian speakers, ten chapters
 - [真夜中の電話](https://mipika.com/mayonaka-no-denwa/): English for Japanese speakers, ten chapters
+- [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
 - [راه یا دیوار](https://mipika.com/rah-ya-divar/): Swedish for Persian speakers, ten chapters
 
 ## Languages to learn (pages in English)

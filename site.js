@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=76';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=76';
-import { CONTACT } from './config.js?v=76';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=76';
-import * as auth from './auth.js?v=76';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=77';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=77';
+import { CONTACT } from './config.js?v=77';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=77';
+import * as auth from './auth.js?v=77';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);

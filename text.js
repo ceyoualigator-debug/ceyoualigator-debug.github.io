@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '76'; // release.py writes the real one
+export const VERSION = '77'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -88,6 +88,14 @@ export const COURSES = {
     chapters: ['Wet Footprints', 'Five Minutes', 'Dad’s Room', 'Mum on the Line', 'The Boy Next Door', 'The Tin in the Wall', 'The Price', 'The Man Outside', 'Open'],
     line: 'Dad has been missing for twenty years. Tonight at twelve, he rings.',
   },
+  'en-ja-pride': {
+    from: 'en', home: 'Home', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko-en-ja.svg', sound: 'sound/otoko.mp3',
+    title: 'Read a classic, learn Japanese', note: { zh: '日语，给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'Japanese, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press otoko and listen',
+    go: 'Start reading', book: 'Pride and Prejudice', original: '高慢と偏見', chapter: 'pride-and-prejudice-learn-japanese/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
   'es-en': {
     from: 'es', home: 'Inicio', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
     title: 'Aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
@@ -127,6 +135,14 @@ export const COURSES = {
     go: 'Start learning Swahili', book: 'Not Yet', chapter: 'not-yet/',
     chapters: ['Six Hours Off', 'Marmalade', 'Hot and Cold', 'The Bird with Wheels', 'Inside the River', 'Bado Nipo', 'The Crab', 'Hour Ten', 'Still'],
     line: 'Is he dead, asks Josie. The old man on the jetty says one word: bado. The captain translates it as yes. That is not what it means.',
+  },
+  'en-sw-pride': {
+    from: 'en', home: 'Home', learns: 'sw', second: true, story: 'pride', word: 'mwanamume', wordLang: 'sw', icon: 'art/mwanamume-en-sw.svg', sound: 'sound/mwanamume.mp3',
+    title: 'Read a classic, learn Swahili', note: { zh: '斯瓦希里语，写给说英语的人', sv: 'Swahili för dig som talar engelska', en: 'Swahili, for English speakers' },
+    before: 'People believe one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press mwanamume to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', chapter: 'pride-and-prejudice-learn-swahili/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
   'fr-en': {
     from: 'fr', home: 'Accueil', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',
@@ -414,6 +430,14 @@ export const COURSES = {
     go: '英語をはじめる', book: '真夜中の電話', chapter: 'mayonaka-no-denwa/',
     chapters: ['ぬれた足跡', '五分間', '二十冊のノート', '母', '隣の男の子', '塀の中の手紙', '代償', '外にいる男', 'ドアを開けて'],
     line: '父は二十年前に消えた。今夜十二時、その父から電話がかかってくる。',
+  },
+  'ja-en-pride': {
+    from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: '名作で英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
+    before: 'お金持ちで独身の', after: 'は、妻を探しているにちがいない。', meaning: '男', press: 'man を押して、聞いてみましょう',
+    go: 'この本を読みはじめる', book: '高慢と偏見', original: 'Pride and Prejudice', chapter: 'koman-to-henken/',
+    chapters: ['スカートの泥', '赤いコートの男', 'いいえ、けっこうです', '最悪のプロポーズ', '一通の手紙', 'ペンバリー', 'リディアが消えた', '彼が言わなかったこと', 'もう一度だけ'],
+    line: '「まあまあだね」と、彼は彼女のことを言った。彼女は笑って、それをみんなに話してしまった。',
   },
   'fa-sv': {
     from: 'fa', home: 'خانه', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
