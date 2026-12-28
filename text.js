@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '69'; // release.py writes the real one
+export const VERSION = '70'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -289,6 +289,7 @@ export const COURSES = {
 
 export const T = {
   zh: {
+    allBooks: '所有的书', price: '价格', priceT: '一次买断，不用订阅。', privT: '没有 Cookie，没有广告，没有跟踪', find: '搜索语言或书名', noFind: '没有找到这样的书。', theme: '浅色或深色',
     share: '分享给朋友', copied: '链接已复制',
     whole: '订购整本书', wholeP: '后面的九章还没有写。想读整本书，就下单告诉我们。价格是 {price}。', wholeSaved: '你已经用测试付款订购了整本书，没有收钱。后面的章节还没有写。', wholeTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。你的订单会告诉我们，你想读整本书。现在还不会打开新的章节。',
     costs: '第二章到第十章的价格是 {price}。', orderMine: '你的测试订单', orderLink: '购买第二章到第十章', orderT: '购买第二章到第十章', orderTest: '这只是测试：不会收钱，也请不要填写任何银行卡信息。假装付款以后，第二章到第十章就会打开。', country: '你从哪个国家或地区付款？', ways: '付款方式', card: '银行卡', toPay: '去付款（测试）', payTest: '这只是测试，不会收钱。', payP: '正式开放以后，你会在这里用{way}付款。现在请选一种结果。', payCard: '正式开放以后，你会在这里用银行卡付款。现在请选一种结果。', payYes: '假装付款成功', payNo: '假装取消付款', payDone: '测试付款成功，没有收钱。第二章到第十章已经打开。', payStopped: '付款已取消，没有保存订单。', orderSaved: '你用测试付款买了这本书：{way}，{country}。', orderDrop: '删除测试订单，重新锁上章节',
@@ -317,6 +318,7 @@ export const T = {
     who: 'Mipika 由此人运营，并由其对你的个人资料负责。', dl: '下载我的资料', contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
+    allBooks: 'Alla böcker', price: 'Pris', priceT: 'Köp boken en gång. Ingen prenumeration.', privT: 'Inga kakor, ingen reklam, ingen spårning', find: 'Sök efter ett språk eller en bok', noFind: 'Ingen bok passar.', theme: 'Ljust eller mörkt',
     share: 'Dela med en vän', copied: 'Länken är kopierad',
     whole: 'Beställ hela boken', wholeP: 'De nio andra kapitlen är inte skrivna än. Lägg en beställning för att visa att du vill ha hela boken. Den kostar {price}.', wholeSaved: 'Du har gjort en testbeställning av hela boken. Inga pengar drogs. De andra kapitlen är inte skrivna än.', wholeTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. Beställningen visar att du vill ha hela boken. Den öppnar inga nya kapitel än.',
     costs: 'Kapitel 2 till 10 kostar {price}.', orderMine: 'Ditt testköp', orderLink: 'Köp kapitel 2 till 10', orderT: 'Köp kapitel 2 till 10', orderTest: 'Det här är ett test. Inga pengar dras, och du ska inte skriva in några kortuppgifter. När du har låtsats betala öppnas kapitel 2 till 10.', country: 'Vilket land betalar du från?', ways: 'Så vill du betala', card: 'Kort', toPay: 'Till betalningen (test)', payTest: 'Det här är ett test. Inga pengar dras.', payP: 'När boken säljs på riktigt betalar du här med {way}. Välj nu vad som ska hända i testet.', payCard: 'När boken säljs på riktigt betalar du här med kort. Välj nu vad som ska hända i testet.', payYes: 'Låtsas att jag betalade', payNo: 'Låtsas att jag ångrade mig', payDone: 'Testköpet är klart. Inga pengar drogs. Nu är kapitel 2 till 10 öppna.', payStopped: 'Köpet avbröts. Inget sparades.', orderSaved: 'Du har köpt boken i testet: {way}, {country}.', orderDrop: 'Ta bort testköpet och lås kapitlen igen',
@@ -345,6 +347,7 @@ export const T = {
     who: 'Den här personen driver Mipika och är ansvarig för dina uppgifter.', dl: 'Ladda ner mina uppgifter', contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
+    allBooks: 'All books', price: 'Price', priceT: 'Buy the book once. No subscription.', privT: 'No cookies, no ads, no tracking', find: 'Search for a language or a book', noFind: 'No book matches.', theme: 'Light or dark',
     share: 'Share with a friend', copied: 'Link copied',
     whole: 'Order the complete book', wholeP: 'The other nine chapters are not written yet. Place an order to tell us that you want the complete book. It costs {price}.', wholeSaved: 'You have placed a test order for the complete book. No money was taken. The other chapters are not written yet.', wholeTest: 'This is a test. No money is taken, and you should not enter any card details. Your order tells us that you want the complete book. It does not open any new chapters yet.',
     costs: 'Chapters 2 to 10 cost {price}.', orderMine: 'Your test purchase', orderLink: 'Buy chapters 2 to 10', orderT: 'Buy chapters 2 to 10', orderTest: 'This is a test. No money is taken, and you should not enter any card details. Once you have pretended to pay, chapters 2 to 10 open.', country: 'Which country do you pay from?', ways: 'How you want to pay', card: 'Card', toPay: 'Go to payment (test)', payTest: 'This is a test. No money is taken.', payP: 'When the book is really for sale, you will pay here with {way}. For now, choose what happens in the test.', payCard: 'When the book is really for sale, you will pay here by card. For now, choose what happens in the test.', payYes: 'Pretend I paid', payNo: 'Pretend I cancelled', payDone: 'Your test purchase is done. No money was taken. Chapters 2 to 10 are now open.', payStopped: 'The purchase was cancelled. Nothing was saved.', orderSaved: 'You bought this book in the test: {way}, {country}.', orderDrop: 'Remove the test purchase and lock the chapters again',

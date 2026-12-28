@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=69';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=69';
-import { CONTACT } from './config.js?v=69';
-import { VOICES, SPEECH } from './credits.js?v=69';
-import * as auth from './auth.js?v=69';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=70';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=70';
+import { CONTACT } from './config.js?v=70';
+import { VOICES, SPEECH } from './credits.js?v=70';
+import * as auth from './auth.js?v=70';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -25,12 +25,10 @@ const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes
 const dirOf = c => RTL.includes(c.from) ? 'rtl' : 'ltr'; // a book's own direction
 
 /* covers */
-for (const [id, c] of Object.entries(COURSES)) {
-  const word = c.above ? `<ruby>${c.word}<rt lang="${c.aboveLang}">${c.above}</rt></ruby>` : c.word;
-  $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words" dir="${dirOf(c)}"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
-    <div lang="${HTML_LANG[c.from]}"><p class="sample">${c.before}<button class="w" type="button" lang="${c.wordLang}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${word}</button>${c.after}</p>
-    <p class="hint" aria-live="polite">${c.press}</p><button class="go" type="button">${c.go}</button></div></div>`);
-  const box = $('cover-' + id), w = box.querySelector('.w'), sound = new Audio();
+const sample = c => `<p class="sample">${c.before}<button class="w" type="button" lang="${c.wordLang}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${c.above ? `<ruby>${c.word}<rt lang="${c.aboveLang}">${c.above}</rt></ruby>` : c.word}</button>${c.after}</p>
+    <p class="hint" aria-live="polite">${c.press}</p><button class="go" type="button">${c.go}</button>`;
+function wire(box, id) { // the sample word can be heard, and the button starts the book
+  const c = COURSES[id], w = box.querySelector('.w'), sound = new Audio();
   sound.preload = 'none'; sound.src = c.sound;
   w.addEventListener('click', () => {
     w.classList.add('on');
@@ -39,13 +37,41 @@ for (const [id, c] of Object.entries(COURSES)) {
   });
   box.querySelector('.go').addEventListener('click', () => start(id));
 }
-function arrange() { // large covers for the books this visitor can read; the others in a list below, those in English first
+for (const [id, c] of Object.entries(COURSES)) {
+  $('cover-' + id).insertAdjacentHTML('afterbegin', `<div class="words" dir="${dirOf(c)}"><div lang="${HTML_LANG[c.from]}"><h2>${c.title}</h2></div><p class="note"></p>
+    <div class="rest" lang="${HTML_LANG[c.from]}"><p class="line">${c.line}</p>${sample(c)}</div></div>`);
+  wire($('cover-' + id), id);
+}
+let trying = ''; // the book shown in the story sample at the top
+function drawTry(mine) { // a few lines from one of this reader's painted books. With a single book its large cover already shows them
+  const box = $('try'), ids = mine.filter(id => $('cover-' + id).classList.contains('painted')).slice(0, 6), learn = toLearn();
+  box.hidden = view !== 'choose' || mine.length < 2 || !ids.length; if (box.hidden) { trying = ''; return; }
+  const focused = box.contains(document.activeElement) && document.activeElement.dataset.try;
+  if (!ids.includes(trying)) trying = ids[0];
+  const c = COURSES[trying];
+  box.innerHTML = `<img class="paint" src="${$('cover-' + trying).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152">` +
+    (ids.length > 1 ? `<div class="tabs" role="group" aria-label="${t('learn')}">${ids.map(id => `<button type="button" data-try="${id}" aria-pressed="${id === trying}">${capital(learn(pairOf(id).learns))}</button>`).join('')}</div>` : '') +
+    `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
+  wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
+}
+$('try').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (b) { trying = b.dataset.try; arrange(); } });
+const plain = s => s.normalize('NFD').replace(/\p{Mn}/gu, '').toLocaleLowerCase(); // so that "espanol" finds "español"
+function search() { // all books, or those that hold every word typed
+  const words = plain($('find').value).split(/\s+/).filter(Boolean); let found = 0;
+  for (const li of $('more').querySelectorAll('li')) { li.hidden = !words.every(w => li.dataset.find.includes(w)); found += !li.hidden; }
+  $('noFind').textContent = found ? '' : t('noFind'); $('noFind').hidden = !!found;
+}
+$('find').addEventListener('input', search);
+function arrange() { // large covers for the books this visitor can read; below, a list of all books, the visitor's own first, then those in English
   const mine = [], others = [], n = names(), learn = toLearn();
   for (const id in COURSES) { (COURSES[id].from === lang ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', COURSES[id].from !== lang); }
   others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
-  $('more').querySelector('ul').innerHTML = others.map(id => { const c = COURSES[id], l = HTML_LANG[c.from];
-    return `<li data-course="${id}"><span><b>${capital(learn(pairOf(id).learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
-  $('covers').classList.toggle('one', mine.length === 1); $('covers').classList.toggle('many', mine.length > 3); $('covers').classList.toggle('three', mine.length > 3 && (mine.length % 3 === 0 || mine.length % 4 === 1)); /* three in a row, so that no book stands alone in the last row */ $('covers').classList.toggle('several', mine.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
+  const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
+  $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
+    const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}`).join(' '); // the search also finds a language by its own name and its English one
+    return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
+  search(); drawTry(mine);
+  for (const [name, on] of [['one', mine.length === 1], ['two', mine.length === 2], ['three', [3, 5, 6, 9].includes(mine.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', mine.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
@@ -72,7 +98,7 @@ const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].f
 function drawMenus() { // what the visitor speaks is also the language of the site; languages without a book are in the second menu
   const n = toLearn(), s = $('learns'), kept = s.value, options = LANGUAGES.filter(c => c !== lang && !bookFor(lang, c)).map(c => [c, capital(n(c))]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang]));
   s.replaceChildren(new Option(t('pick'), ''), ...options.map(([c, name]) => new Option(name, c))); s.value = options.some(o => o[0] === kept) ? kept : '';
-  $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('elsewhere'); $('shareGo').textContent = t('share'); $('shareNote').textContent = '';
+  $('reads').value = lang; $('readsL').textContent = t('speak'); $('learnH').textContent = t('learn'); $('moreS').textContent = t('allBooks'); $('find').placeholder = t('find'); $('find').setAttribute('aria-label', t('find')); $('shareGo').textContent = t('share'); $('shareNote').textContent = '';
   $('learnsL').textContent = t('other'); $('learnsL').hidden = !Object.values(COURSES).some(c => c.from === lang); drawPair();
 }
 function drawPair() {
@@ -90,6 +116,16 @@ $('shareGo').addEventListener('click', async () => { // the visitor's own share 
   try { await navigator.clipboard.writeText(url); note.textContent = t('copied'); } catch { note.textContent = url; }
 });
 $('coming').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('learns').value = b.value; drawPair(); $('pair').scrollIntoView({ block: 'center' }); $('pairGo').focus({ preventScroll: true }); });
+for (const b of document.querySelectorAll('header .to')) b.addEventListener('click', () => { // the menu leads to a part of the front page
+  const there = () => { const x = $(b.dataset.to); if (x.id === 'more') x.open = true; x.scrollIntoView({ block: 'start' }); if (x.id === 'more') $('moreS').focus({ preventScroll: true }); };
+  if (view === 'choose') return there();
+  addEventListener('hashchange', () => setTimeout(there, 60), { once: true }); go('choose');
+});
+if (!CSS.supports('color', 'light-dark(#000,#fff)')) $('theme').hidden = true; // older browsers follow the phone's own setting
+$('theme').addEventListener('click', () => {
+  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme); // early.js sets it again on the next visit
+});
 $('more').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
 $('pair').addEventListener('submit', async e => {
   e.preventDefault(); if ($('pairGo').hidden || busy) return;
@@ -135,6 +171,7 @@ async function loadWishes() {
 }
 
 /* pages */
+const firstOf = id => `read.html?book=${id}&amp;chapter=1`; // free, but only for a reader with an account. c.chapter is the open page about the book
 const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 10 are on the server
 const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
@@ -150,7 +187,7 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t(auth.preview ? 'registerP' : 'registerAll', { price: PRICE })}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
@@ -165,14 +202,14 @@ const PAGES = {
     const card = id => { const c = COURSES[id], l = HTML_LANG[c.from], bought = ordered(id), at = me.at[id];
       const to = (href, label, cls = 'go') => `<a class="${cls}" href="${href}" data-do="book" data-book="${id}"${/^(http|read)/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
       return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="${dirOf(c)}">${c.book}</bdi>`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
-        (onlyFirst(id) ? `<p class="state">${bought ? t('wholeSaved') : ''}</p><p class="row">${to(c.chapter, t('chapter1'))}${bought || auth.preview ? '' : to('#order', t('whole'), 'buyit')}</p>`
+        (onlyFirst(id) ? `<p class="state">${bought ? t('wholeSaved') : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${bought || auth.preview ? '' : to('#order', t('whole'), 'buyit')}</p>`
           : bought ? `<p class="state">${t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: lang === 'fa' ? at.toLocaleString('fa') : at })) : to('#books', t('openBook'))}</p>`
-          : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(c.chapter, t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
+          : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
     return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf">${mine.map(card).join('')}</ul>`) +
       (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${c.chapter}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
+    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi></h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${onlyFirst(course) ? orderText('whole') : t('orderT')}</h2><p class="test">${onlyFirst(course) ? t('wholeTest') : t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
@@ -206,8 +243,11 @@ function draw(moved) {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
-  arrange(); drawMenus(); for (const id of ['speaks', 'learnH', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
+  arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
   $('footAbout').textContent = t('about');
+  const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
+  $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
+  $('priceT').textContent = t('priceT'); $('priceP').textContent = T[lang].costs.replace('{price}', PRICE); $('privT').textContent = t('privT'); $('privGo').textContent = t('readPrivacy');
   for (const id in COURSES) { const n = $('cover-' + id).querySelector('.note'); const own = view === 'choose'; // on the front page the language is already chosen, so the book's name says more
     n.textContent = own ? COURSES[id].book : COURSES[id].note[lang] ?? pairName(pairOf(id)); n.dir = own ? dirOf(COURSES[id]) : document.documentElement.dir;
     const h = $('cover-' + id).querySelector('h2'); h.textContent = own ? capital(toLearn()(pairOf(id).learns)) : COURSES[id].title; }

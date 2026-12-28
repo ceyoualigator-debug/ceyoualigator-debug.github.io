@@ -1,4 +1,11 @@
 {
+ "allBooks": "Kaikki kirjat",
+ "price": "Hinta",
+ "priceT": "Osta kirja kerran. Ei tilausta.",
+ "privT": "Ei evästeitä, ei mainoksia, ei seurantaa",
+ "find": "Hae kieltä tai kirjaa",
+ "noFind": "Sopivaa kirjaa ei löytynyt.",
+ "theme": "Vaalea tai tumma",
  "whole": "Tilaa koko kirja",
  "wholeP": "Muita yhdeksää lukua ei ole vielä kirjoitettu. Kerro tilauksella, että haluat koko kirjan. Se maksaa {price}.",
  "wholeSaved": "Olet tehnyt koko kirjasta testitilauksen. Rahaa ei veloitettu. Muita lukuja ei ole vielä kirjoitettu.",

@@ -1,4 +1,11 @@
 {
+ "allBooks": "Minden könyv",
+ "price": "Ár",
+ "priceT": "A könyvet egyszer veszed meg. Nincs előfizetés.",
+ "privT": "Nincs süti, nincs reklám, nincs követés",
+ "find": "Keress nyelvet vagy könyvet",
+ "noFind": "Nincs ilyen könyv.",
+ "theme": "Világos vagy sötét",
  "whole": "A teljes könyv megrendelése",
  "wholeP": "A többi kilenc fejezet még nincs megírva. Rendeléssel jelezheted, hogy a teljes könyvet szeretnéd. Ára {price}.",
  "wholeSaved": "Próbarendelést adtál le a teljes könyvre. Nem vontunk le pénzt. A többi fejezet még nincs megírva.",

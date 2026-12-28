@@ -1,4 +1,11 @@
 {
+ "allBooks": "Alle boeken",
+ "price": "Prijs",
+ "priceT": "Koop het boek één keer. Geen abonnement.",
+ "privT": "Geen cookies, geen reclame, geen tracking",
+ "find": "Zoek een taal of een boek",
+ "noFind": "Geen boek gevonden.",
+ "theme": "Licht of donker",
  "whole": "Bestel het hele boek",
  "wholeP": "De andere negen hoofdstukken zijn nog niet geschreven. Plaats een bestelling om te laten weten dat je het hele boek wilt. Het kost {price}.",
  "wholeSaved": "Je hebt een testbestelling voor het hele boek geplaatst. Er is geen geld afgeschreven. De andere hoofdstukken zijn nog niet geschreven.",

@@ -1,4 +1,11 @@
 {
+ "allBooks": "Všechny knihy",
+ "price": "Cena",
+ "priceT": "Knihu koupíš jednou. Žádné předplatné.",
+ "privT": "Žádné cookies, žádné reklamy, žádné sledování",
+ "find": "Hledej jazyk nebo knihu",
+ "noFind": "Žádná kniha neodpovídá.",
+ "theme": "Světlý nebo tmavý vzhled",
  "whole": "Objednat celou knihu",
  "wholeP": "Dalších devět kapitol ještě není napsaných. Objednávkou nám dáš vědět, že chceš celou knihu. Stojí {price}.",
  "wholeSaved": "Celá kniha je zkušebně objednaná. Žádné peníze se nestrhly. Další kapitoly ještě nejsou napsané.",

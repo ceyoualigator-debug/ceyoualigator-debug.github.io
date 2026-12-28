@@ -1,4 +1,11 @@
 {
+ "allBooks": "Vitabu vyote",
+ "price": "Bei",
+ "priceT": "Nunua kitabu mara moja. Hakuna usajili wa malipo.",
+ "privT": "Hakuna vidakuzi, hakuna matangazo, hakuna ufuatiliaji",
+ "find": "Tafuta lugha au kitabu",
+ "noFind": "Hakuna kitabu kinacholingana.",
+ "theme": "Mwanga au giza",
  "whole": "Agiza kitabu kizima",
  "wholeP": "Sura nyingine tisa bado hazijaandikwa. Agiza ili utuambie kwamba unataka kitabu kizima. Bei yake ni {price}.",
  "wholeSaved": "Umeagiza kitabu kizima kwa jaribio. Hakuna pesa iliyotozwa. Sura nyingine bado hazijaandikwa.",

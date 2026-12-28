@@ -1,4 +1,11 @@
 {
+ "allBooks": "Tutti i libri",
+ "price": "Prezzo",
+ "priceT": "Compri il libro una volta. Nessun abbonamento.",
+ "privT": "Niente cookie, niente pubblicità, nessun tracciamento",
+ "find": "Cerca una lingua o un libro",
+ "noFind": "Nessun libro corrisponde.",
+ "theme": "Chiaro o scuro",
  "whole": "Ordina il libro completo",
  "wholeP": "Gli altri nove capitoli non sono ancora scritti. Fai un ordine per dirci che vuoi il libro completo. Costa {price}.",
  "wholeSaved": "Hai fatto un ordine di prova per il libro completo. Non è stato addebitato nulla. Gli altri capitoli non sono ancora scritti.",

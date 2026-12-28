@@ -1,4 +1,11 @@
 {
+ "allBooks": "Tüm kitaplar",
+ "price": "Fiyat",
+ "priceT": "Kitabı bir kez satın al. Abonelik yok.",
+ "privT": "Çerez yok, reklam yok, takip yok",
+ "find": "Dil veya kitap ara",
+ "noFind": "Eşleşen kitap yok.",
+ "theme": "Açık veya koyu",
  "whole": "Kitabın tamamını sipariş et",
  "wholeP": "Diğer dokuz bölüm henüz yazılmadı. Kitabın tamamını istediğini bize bir siparişle bildir. Fiyatı {price}.",
  "wholeSaved": "Kitabın tamamı için bir deneme siparişi verdin. Para alınmadı. Diğer bölümler henüz yazılmadı.",

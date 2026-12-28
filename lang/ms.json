@@ -1,4 +1,11 @@
 {
+ "allBooks": "Semua buku",
+ "price": "Harga",
+ "priceT": "Beli buku sekali sahaja. Tiada langganan.",
+ "privT": "Tiada kuki, tiada iklan, tiada penjejakan",
+ "find": "Cari bahasa atau buku",
+ "noFind": "Tiada buku yang sepadan.",
+ "theme": "Cerah atau gelap",
  "whole": "Pesan buku lengkap",
  "wholeP": "Sembilan bab lagi belum ditulis. Buat pesanan untuk memberitahu kami bahawa anda mahu buku lengkap. Harganya {price}.",
  "wholeSaved": "Anda telah membuat pesanan ujian untuk buku lengkap. Tiada wang ditolak. Bab lain belum ditulis.",

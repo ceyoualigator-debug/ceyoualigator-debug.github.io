@@ -1,4 +1,11 @@
 {
+ "allBooks": "Alle bøker",
+ "price": "Pris",
+ "priceT": "Kjøp boka én gang. Ikke noe abonnement.",
+ "privT": "Ingen informasjonskapsler, ingen reklame, ingen sporing",
+ "find": "Søk etter et språk eller en bok",
+ "noFind": "Ingen bok passer.",
+ "theme": "Lyst eller mørkt",
  "whole": "Bestill hele boken",
  "wholeP": "De andre ni kapitlene er ikke skrevet ennå. Legg inn en bestilling for å vise at du vil ha hele boken. Den koster {price}.",
  "wholeSaved": "Du har lagt inn en testbestilling på hele boken. Ingen penger ble trukket. De andre kapitlene er ikke skrevet ennå.",

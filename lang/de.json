@@ -1,4 +1,11 @@
 {
+ "allBooks": "Alle Bücher",
+ "price": "Preis",
+ "priceT": "Einmal kaufen. Kein Abo.",
+ "privT": "Keine Cookies, keine Werbung, kein Tracking",
+ "find": "Sprache oder Buch suchen",
+ "noFind": "Kein passendes Buch gefunden.",
+ "theme": "Hell oder dunkel",
  "whole": "Das ganze Buch bestellen",
  "wholeP": "Die anderen neun Kapitel sind noch nicht geschrieben. Zeig uns mit einer Bestellung, dass du das ganze Buch möchtest. Es kostet {price}.",
  "wholeSaved": "Du hast das ganze Buch zum Test bestellt. Es wurde nichts abgebucht. Die anderen Kapitel sind noch nicht geschrieben.",

@@ -1,8 +1,8 @@
-// Opens one chapter for a signed-in reader: read.html?book=en&chapter=2
+// Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=69';
-import * as auth from './auth.js?v=69';
-import { withHome, withShare } from './home-link.js?v=69';
+import { COURSES, T, HTML_LANG, RTL, load, detect } from './text.js?v=70';
+import * as auth from './auth.js?v=70';
+import { withHome, withShare } from './home-link.js?v=70';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -16,20 +16,20 @@ async function open() {
   try {
     let html = await auth.chapter(book, n);
     if (!html.includes('@font-face')) html = html.replace('</head>', '<link rel="stylesheet" href="fonts/literata.css"></head>'); // some chapters bring no font of their own
-    html = withShare(withHome(html, './', c.home), 'https://mipika.com/' + c.chapter, c.book, c.from);
+    html = withShare(withHome(html, './', c.home, c.from), 'https://mipika.com/' + c.chapter, c.book, c.from);
     await Promise.race([auth.setPlace(book, n).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // the place in this book; a slow answer must not hold up the reading
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
     window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
   } catch (x) {
-    if (x.message === 'locked') { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
+    if (x.message === 'locked' && n > 1) { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';
     const b = Object.assign(document.createElement('button'), { className: 'plain', type: 'button', textContent: t.again });
     b.addEventListener('click', open); state.append(b);
   }
 }
-if (!c?.chapters?.[n - 2]) location.replace('./#books');
-else if (!await auth.user()) {
+if (!c || n !== 1 && !c.chapters?.[n - 2]) location.replace('./#books');
+else if (!await auth.user()) { // chapter 1 is free, but needs an account
   try { localStorage.setItem('ll-course', book); localStorage.setItem('ll-picked', book); } catch { /* private window */ } // the welcome page then knows which book this visitor wants
-  location.replace('./#sign-in');
+  location.replace(n === 1 ? './#register' : './#sign-in');
 } else open();

@@ -1,4 +1,11 @@
 {
+ "allBooks": "Wszystkie książki",
+ "price": "Cena",
+ "priceT": "Książkę kupujesz raz. Bez abonamentu.",
+ "privT": "Bez ciasteczek, bez reklam, bez śledzenia",
+ "find": "Szukaj języka lub książki",
+ "noFind": "Nie ma takiej książki.",
+ "theme": "Jasny lub ciemny",
  "whole": "Zamów całą książkę",
  "wholeP": "Pozostałe dziewięć rozdziałów nie jest jeszcze napisanych. Złóż zamówienie, aby dać nam znać, że chcesz całą książkę. Kosztuje {price}.",
  "wholeSaved": "Zamówienie testowe na całą książkę zostało złożone. Nie pobrano pieniędzy. Pozostałe rozdziały nie są jeszcze napisane.",

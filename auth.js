@@ -1,9 +1,11 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=69';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=70';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
 let client, fake = null;
+if (preview) try { fake = JSON.parse(localStorage.getItem('ll-preview')); } catch { /* private window */ } // the pretended reader, without the email typed, so that chapters open in their own tab
+const pretended = () => { try { fake ? localStorage.setItem('ll-preview', JSON.stringify({ ...fake, email: 'reader@example.com' })) : localStorage.removeItem('ll-preview'); } catch { /* private window */ } };
 // From some countries (China) the server can be slow, or never answer at all. Without a limit the browser waits for minutes.
 const NO_ANSWER = 20000, WHOLE = 90000; // milliseconds without a sign of life, and until all of a short answer is here
 async function limited(url, options, whole = WHOLE) {
@@ -27,7 +29,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=69');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=70');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -45,7 +47,7 @@ async function run(call) {
   if (code === 'email_address_invalid' || code === 'validation_failed') throw new Error('email');
   throw new Error(name === 'AuthWeakPasswordError' ? 'weak_password' : code || 'other');
 }
-const pretend = async change => { await new Promise(r => setTimeout(r, 300)); change?.(); };
+const pretend = async change => { await new Promise(r => setTimeout(r, 300)); change?.(); pretended(); };
 
 export async function user() {
   if (preview) return fake;
@@ -112,7 +114,8 @@ export const dropTestOrder = (reads, learns) => preview ? pretend(() => { tried 
   : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}`, { method: 'DELETE' });
 export const adminOrders = () => call('admin_orders');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
-export async function chapter(book, n) { // the whole page of one chapter; the server only gives it to readers who bought the book
+export async function chapter(book, n) { // the whole page of one chapter; the server gives chapter 1 to every signed-in reader, the others to those who bought the book
+  if (preview) { const r = await fetch(`preview/${book}-${n}.html`).catch(() => null); if (r?.ok) return r.text(); throw new Error('locked'); } // a private test version can bring chapters along
   const bearer = await token();
   let r;
   try {
