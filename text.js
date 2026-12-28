@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '73'; // release.py writes the real one
+export const VERSION = '74'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -38,8 +38,8 @@ export const COURSES = {
     chapters: ['湿脚印', '五分钟', '二十本日记', '陈静', '隔壁的男孩', '墙里的信', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今晚十二点，他打来了一个电话。',
   },
-  'en-pride': { // `second`: a further book for the same two languages, ordered under its own code (supabase/more-books.sql)
-    from: 'zh', home: '首页', learns: 'en', second: true, word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+  'en-pride': { // `second`: a further book for the same two languages, ordered under its own code (supabase/more-books.sql). `story`: the same story in other languages; the front page shows them as one card. add-edition.py puts them here
+    from: 'zh', home: '首页', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: '读名著，学英语', note: { zh: '英语，写给说中文的人', sv: 'Engelska för dig som talar kinesiska', en: 'English, for Chinese speakers' },
     before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 man，听一听',
     go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice/',
@@ -55,7 +55,7 @@ export const COURSES = {
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
   },
   'ja-pride': {
-    from: 'sv', home: 'Startsidan', learns: 'ja', second: true, word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
+    from: 'sv', home: 'Startsidan', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
     title: 'Läs en klassiker, lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
     before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på otoko och lyssna',
     go: 'Börja läsa boken', book: 'Stolthet och fördom', chapter: 'stolthet-och-fordom/',
@@ -150,6 +150,14 @@ export const COURSES = {
     chapters: ['湿脚印', '五分钟', '锁着的房间', '妈妈接电话', '隔壁的男孩', '墙里的铁盒子', '代价', '门外的人', '开门'],
     line: '爸爸失踪二十年了。今夜十二点，他从一个早已拆掉的电话亭里打来了电话。',
   },
+  'zh-ja-pride': {
+    from: 'zh', home: '首页', learns: 'ja', second: true, story: 'pride', word: 'おとこ', above: 'otoko', aboveLang: 'ja-Latn', wordLang: 'ja', icon: 'art/otoko-zh-ja.svg', sound: 'sound/otoko.mp3',
+    title: '读名著，学日语', note: { zh: '日语，写给说中文的人', sv: 'Japanska för dig som talar kinesiska', en: 'Japanese, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 おとこ，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-japanese/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-ko': {
     from: 'zh', home: '首页', learns: 'ko', word: '나', wordLang: 'ko', icon: 'art/me.svg', sound: 'sound/na.mp3',
     title: '学韩语', note: { zh: '韩语，写给说中文的人', sv: 'Koreanska för dig som talar kinesiska', en: 'Korean, for Chinese speakers' },
@@ -157,6 +165,14 @@ export const COURSES = {
     go: '开始学韩语', book: '晚安，少一个字', chapter: 'one-syllable-short/',
     chapters: ['热的床', '没有人的频率', '最后一个学生', '萝卜印章', '十个字母', '没有声音的故事', '鱼饵', '第二个字', '少了的那个字'],
     line: '江晚会说一句完美的韩语，却不知道是什么意思。电话那头的老人只听了一个字，就知道她在撒谎。',
+  },
+  'zh-ko-pride': {
+    from: 'zh', home: '首页', learns: 'ko', second: true, story: 'pride', word: '남자', above: 'namja', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/namja.svg', sound: 'sound/namja.mp3',
+    title: '读名著，学韩语', note: { zh: '韩语，写给说中文的人', sv: 'Koreanska för dig som talar kinesiska', en: 'Korean, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 남자，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-korean/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-es': {
     from: 'zh', home: '首页', learns: 'es', word: 'casa', wordLang: 'es', icon: 'art/house.svg', sound: 'sound/casa.mp3',
@@ -166,6 +182,14 @@ export const COURSES = {
     chapters: ['困了的姑娘', '第四个房间', '树会掉的东西', '坏天气', '油漆下面的名字', '请坐', '一个怕风，一个靠风', '两种等法', '再读一遍'],
     line: '一个陌生人留给谭思一座房子，一把钥匙，和十行空着的填字游戏。每个答案，都有两层意思。',
   },
+  'zh-es-pride': {
+    from: 'zh', home: '首页', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: '读名著，学西班牙语', note: { zh: '西班牙语，写给说中文的人', sv: 'Spanska för dig som talar kinesiska', en: 'Spanish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 hombre，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-spanish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-fr': {
     from: 'zh', home: '首页', learns: 'fr', word: 'mère', wordLang: 'fr', icon: 'art/mother.svg', sound: 'sound/mere.mp3',
     title: '学法语', note: { zh: '法语，写给说中文的人', sv: 'Franska för dig som talar kinesiska', en: 'French, for Chinese speakers' },
@@ -173,6 +197,14 @@ export const COURSES = {
     go: '开始学法语', book: '听不见的字母', chapter: 'ting-bu-jian-de-zi-mu/',
     chapters: ['墨水', '面包和松树', '十一个幽灵', '印章', '第三个座位', '全村的人', '钥匙在外面', '白', '早饭'],
     line: '一座沉在湖底的村子，十份听写，一个谁也听不见的字母。内尔的工作是挑错，直到她发现一个有人故意写下的错。',
+  },
+  'zh-fr-pride': {
+    from: 'zh', home: '首页', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
+    title: '读名著，学法语', note: { zh: '法语，写给说中文的人', sv: 'Franska för dig som talar kinesiska', en: 'French, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 homme，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-french/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-it': {
     from: 'zh', home: '首页', learns: 'it', word: 'voce', wordLang: 'it', icon: 'art/voice.svg', sound: 'sound/voce.mp3',
@@ -182,6 +214,14 @@ export const COURSES = {
     chapters: ['我是困', '一根头发', '晚上八点', '他不渴', '月亮一样大的球', '没有生过火的壁炉', '半拍', '外婆的桌子', '两个 m'],
     line: '一盘没有寄件人的旧磁带。唱歌的女人说意大利语，笑着的小孩说温州话。她认得那个笑声，那是她自己。',
   },
+  'zh-it-pride': {
+    from: 'zh', home: '首页', learns: 'it', second: true, story: 'pride', word: 'uomo', wordLang: 'it', icon: 'art/uomo.svg', sound: 'sound/uomo.mp3',
+    title: '读名著，学意大利语', note: { zh: '意大利语，写给说中文的人', sv: 'Italienska för dig som talar kinesiska', en: 'Italian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 uomo，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-italian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-vi': {
     from: 'zh', home: '首页', learns: 'vi', word: 'ma', wordLang: 'vi', icon: 'art/message.svg', sound: 'sound/ma.mp3',
     title: '学越南语', note: { zh: '越南语，写给说中文的人', sv: 'Vietnamesiska för dig som talar kinesiska', en: 'Vietnamese, for Chinese speakers' },
@@ -189,6 +229,14 @@ export const COURSES = {
     go: '开始学越南语', book: '没有声调的短信', chapter: 'mei-you-shengdiao/',
     chapters: ['吃饭了没有', '在你下面', '卖房子', '妈', '现在，还是七点', '桌子底下', '别去那里', '妈不在了', '红玫瑰'],
     line: '鬼月的第一天，她刚换了新的手机号。夜里，一条没有声调的短信：鬼回来了。第二天晚上，它问她，吃饭了没有。',
+  },
+  'zh-vi-pride': {
+    from: 'zh', home: '首页', learns: 'vi', second: true, story: 'pride', word: 'đàn ông', wordLang: 'vi', icon: 'art/danong.svg', sound: 'sound/danong.mp3',
+    title: '读名著，学越南语', note: { zh: '越南语，写给说中文的人', sv: 'Vietnamesiska för dig som talar kinesiska', en: 'Vietnamese, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 đàn ông，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-vietnamese/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-id': {
     from: 'zh', home: '首页', learns: 'id', word: 'mata', wordLang: 'id', icon: 'art/eye.svg', sound: 'sound/mata.mp3',
@@ -198,6 +246,14 @@ export const COURSES = {
     chapters: ['两颗心', '两个天空', '灰，再说一遍', '两遍利润', '中间空着的地方', '不会跑的马', '随便走走', '火，到了两遍', '第二遍'],
     line: '一块从印尼寄来的布，两只蝴蝶，一个小小的 2。她飞到爪哇，在海边的蜡烛中间，看见了自己的脸。',
   },
+  'zh-id-pride': {
+    from: 'zh', home: '首页', learns: 'id', second: true, story: 'pride', word: 'laki-laki', wordLang: 'id', icon: 'art/laki-laki.svg', sound: 'sound/laki-laki.mp3',
+    title: '读名著，学印尼语', note: { zh: '印尼语，写给说中文的人', sv: 'Indonesiska för dig som talar kinesiska', en: 'Indonesian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 laki-laki，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-indonesian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-hi': {
     from: 'zh', home: '首页', learns: 'hi', word: 'दीदी', wordLang: 'hi', icon: 'art/sister.svg', sound: 'sound/didi.mp3',
     title: '学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
@@ -205,6 +261,14 @@ export const COURSES = {
     go: '开始学印地语', book: '昨天也是明天', chapter: 'zuo-tian-ye-shi-ming-tian/',
     chapters: ['糖', '猴子经理', '睡觉', '抽屉里的文件', '昨天', '姐姐', '金子', '四点', '两个明天'],
     line: '我姐姐死了一年以后，给我寄来了一块布。布角上织着两个字，像一排衣服，挂在一根绳子上。',
+  },
+  'zh-hi-pride': {
+    from: 'zh', home: '首页', learns: 'hi', second: true, story: 'pride', word: 'आदमी', wordLang: 'hi', icon: 'art/aadmi.svg', sound: 'sound/aadmi.mp3',
+    title: '读名著，学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 आदमी，听发音',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-hindi/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-th': {
     from: 'zh', home: '首页', learns: 'th', word: 'หมา', wordLang: 'th', icon: 'art/dog.svg', sound: 'sound/maa.mp3',
@@ -222,12 +286,28 @@ export const COURSES = {
     chapters: ['第九块面包', '山和绳子', '井', '三个小牙齿', '屋顶', '厨房里的信', '第五盏灯', '把灯关掉', '两个都对'],
     line: '师父失踪三年，寄来一张明信片。上面只有一个阿拉伯词，一个点也没有加。点放在哪里，意思就完全不一样。',
   },
+  'zh-ar-pride': {
+    from: 'zh', home: '首页', learns: 'ar', second: true, story: 'pride', word: 'رَجُل', above: 'rajul', aboveLang: 'ar-Latn', wordLang: 'ar', icon: 'art/rajul.svg', sound: 'sound/rajul.mp3',
+    title: '读名著，学阿拉伯语', note: { zh: '阿拉伯语，写给说中文的人', sv: 'Arabiska för dig som talar kinesiska', en: 'Arabic, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 رَجُل，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-arabic/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-sv': {
     from: 'zh', home: '首页', learns: 'sv', word: 'vägg', wordLang: 'sv', icon: 'art/wall.svg', sound: 'sound/vagg.mp3',
     title: '学瑞典语', note: { zh: '瑞典语，写给说中文的人', sv: 'Svenska för dig som talar kinesiska', en: 'Swedish, for Chinese speakers' },
     before: '有个女人走进了 ', after: ' 里。', meaning: '墙', press: '按一下 vägg，听听发音',
     go: '开始学瑞典语', book: '她走进了墙里', chapter: 'ta-zou-jin-le-qiang-li/',
     line: '三十年前，一个女人走进了墙里，没有一个人去看一眼那面墙。直到来了一位不会说瑞典语的广州调音师。',
+  },
+  'zh-sv-pride': {
+    from: 'zh', home: '首页', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-zh-sv.svg', sound: 'sound/man-zh-sv.mp3',
+    title: '读名著，学瑞典语', note: { zh: '瑞典语，写给说中文的人', sv: 'Svenska för dig som talar kinesiska', en: 'Swedish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 man，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-swedish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-de': {
     from: 'zh', home: '首页', learns: 'de', word: 'Schlüssel', wordLang: 'de', icon: 'art/icon.svg', sound: 'sound/schluessel.mp3',
@@ -237,6 +317,14 @@ export const COURSES = {
     chapters: ['八十人的早饭', '不卖', '死了的电话', '布谷鸟', '大雪封山', '酸黄瓜后面', '开，还是关', '四分钟', '最后一个词'],
     line: '十盘磁带，每句话都少了最后一个词。可是半夜，在锁着的房间里，有人把它说了出来。',
   },
+  'zh-de-pride': {
+    from: 'zh', home: '首页', learns: 'de', second: true, story: 'pride', word: 'Mann', wordLang: 'de', icon: 'art/mann.svg', sound: 'sound/mann.mp3',
+    title: '读名著，学德语', note: { zh: '德语，写给说中文的人', sv: 'Tyska för dig som talar kinesiska', en: 'German, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 Mann，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-german/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-pt': {
     from: 'zh', home: '首页', learns: 'pt', word: 'café', wordLang: 'pt-BR', icon: 'art/coffee.svg', sound: 'sound/cafe.mp3',
     title: '学葡萄牙语', note: { zh: '葡萄牙语，写给说中文的人', sv: 'Portugisiska för dig som talar kinesiska', en: 'Portuguese, for Chinese speakers' },
@@ -244,6 +332,14 @@ export const COURSES = {
     go: '开始学葡萄牙语', book: '第四十号咖啡', chapter: 'coffee-forty/',
     chapters: ['两个谢谢', '十二个名字', '第二天', '晚了一天', '她的名字', '杀', '袖子', '谁关了灯', '余味'],
     line: '一袋从巴西寄来的咖啡，煮法只有外婆知道。袋子里藏着一张四十年前的纸条：救命，我还活着。',
+  },
+  'zh-pt-pride': {
+    from: 'zh', home: '首页', learns: 'pt', second: true, story: 'pride', word: 'homem', wordLang: 'pt-BR', icon: 'art/homem.svg', sound: 'sound/homem.mp3',
+    title: '读名著，学葡萄牙语', note: { zh: '葡萄牙语，写给说中文的人', sv: 'Portugisiska för dig som talar kinesiska', en: 'Portuguese, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 homem，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-portuguese/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'zh-ru': {
     from: 'zh', home: '首页', learns: 'ru', word: 'часы', wordLang: 'ru', icon: 'art/clock.svg', sound: 'sound/chasy.mp3',
@@ -253,6 +349,14 @@ export const COURSES = {
     chapters: ['隔壁的人', '墙上的旧钟', '两分钟', '甜的茶', '最后一节车厢', '红色的把手', '九百公里', '冰会唱歌', '刚刚好'],
     line: '我妈的墙上挂着一块表，二十五年了，一直慢五个小时。那天，它停了。里面有一行俄文。',
   },
+  'zh-ru-pride': {
+    from: 'zh', home: '首页', learns: 'ru', second: true, story: 'pride', word: 'мужчина', above: 'muzhchína', aboveLang: 'ru-Latn', wordLang: 'ru', icon: 'art/muzhchina.svg', sound: 'sound/muzhchina.mp3',
+    title: '读名著，学俄语', note: { zh: '俄语，写给说中文的人', sv: 'Ryska för dig som talar kinesiska', en: 'Russian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 мужчина，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-russian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
   'zh-sw': {
     from: 'zh', home: '首页', learns: 'sw', word: 'taa', wordLang: 'sw', icon: 'art/taa.svg', sound: 'sound/taa.mp3',
     title: '学斯瓦希里语', note: { zh: '斯瓦希里语，写给说中文的人', sv: 'Swahili för dig som talar kinesiska', en: 'Swahili, for Chinese speakers' },
@@ -260,6 +364,14 @@ export const COURSES = {
     go: '开始学斯瓦希里语', book: '还没有', chapter: 'hai-mei-you/',
     chapters: ['差六个钟头', '橘子酱', '冷了，热了', '有轮子的鸟', '河里面', '我还在', '螃蟹', '第十个钟头', '还'],
     line: '她去非洲的一座小岛上签一张死亡证明。人死了吗？岛上的人只回答她一个词：还没有。',
+  },
+  'zh-sw-pride': {
+    from: 'zh', home: '首页', learns: 'sw', second: true, story: 'pride', word: 'mwanamume', wordLang: 'sw', icon: 'art/mwanamume.svg', sound: 'sound/mwanamume.mp3',
+    title: '读名著，学斯瓦希里语', note: { zh: '斯瓦希里语，写给说中文的人', sv: 'Swahili för dig som talar kinesiska', en: 'Swahili, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mwanamume，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-swahili/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'sw-en': {
     from: 'sw', home: 'Mwanzo', learns: 'en', word: 'key', wordLang: 'en', icon: 'art/icon.svg', sound: 'sound/key.mp3',

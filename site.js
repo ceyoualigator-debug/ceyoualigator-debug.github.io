@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=73';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=73';
-import { CONTACT } from './config.js?v=73';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=73';
-import * as auth from './auth.js?v=73';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=74';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=74';
+import { CONTACT } from './config.js?v=74';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=74';
+import * as auth from './auth.js?v=74';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -54,6 +54,15 @@ function drawTry(mine) { // a few lines from one of this reader's painted books.
     `<div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><p class="title">${c.book}</p><p class="line">${c.line}</p>${sample(c)}</div>`;
   wire(box, trying); if (focused) box.querySelector(`[data-try="${trying}"]`).focus({ preventScroll: true });
 }
+const editions = mine => mine.filter(id => COURSES[id].story && mine.filter(x => COURSES[x].story === COURSES[id].story).length > 1); // one story in several languages: one card with a button for each language, so the page stays short
+function drawClassic(ids) {
+  const box = $('classic'), learn = toLearn(), c = COURSES[ids[0]]; box.hidden = view !== 'choose' || !ids.length; if (box.hidden) return;
+  const focused = box.contains(document.activeElement) && document.activeElement.dataset.book;
+  box.innerHTML = `<img class="paint" src="${$('cover-' + ids[0]).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><div class="words" lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}"><h2>${c.book}</h2><p class="line">${c.line}</p>
+    <div class="choices">${ids.map(id => `<button class="go" type="button" data-book="${id}">${capital(learn(pairOf(id).learns))}</button>`).join('')}</div></div>`;
+  if (focused) box.querySelector(`[data-book="${focused}"]`)?.focus({ preventScroll: true });
+}
+$('classic').addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) start(b.dataset.book); });
 $('try').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (b) { trying = b.dataset.try; arrange(); } });
 const plain = s => s.normalize('NFD').replace(/\p{Mn}/gu, '').toLocaleLowerCase(); // so that "espanol" finds "español"
 function search() { // all books, or those that hold every word typed
@@ -70,8 +79,10 @@ function arrange() { // large covers for the books this visitor can read; below,
   $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
     const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}`).join(' '); // the search also finds a language by its own name and its English one
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
-  search(); drawTry(mine);
-  for (const [name, on] of [['one', mine.length === 1], ['two', mine.length === 2], ['three', [3, 5, 6, 9].includes(mine.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', mine.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
+  const same = editions(mine), single = mine.filter(id => !same.includes(id));
+  for (const id in COURSES) { $('cover-' + id).classList.toggle('grouped', same.includes(id)); $('cover-' + id).classList.toggle('now', id === course); }
+  search(); drawTry(single); drawClassic(same);
+  for (const [name, on] of [['one', single.length === 1], ['two', single.length === 2], ['three', [3, 5, 6, 9].includes(single.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', single.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
   course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
