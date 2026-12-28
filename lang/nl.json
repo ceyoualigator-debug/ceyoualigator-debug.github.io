@@ -51,6 +51,7 @@
  "resend": "Stuur een nieuwe code",
  "resendIn": "Nieuwe code mogelijk over {s} s",
  "resent": "Er is een nieuwe code onderweg.",
+ "taken": "Er lijkt al een account te zijn voor {email}, dus we hebben geen code gestuurd. Log hier in. Ben je je wachtwoord vergeten, dan kun je een nieuw kiezen via de link onder de knop.",
  "codeHelp": "Niets ontvangen? Kijk in je spammap. Als dit adres al een account heeft, wordt er geen code gestuurd. Log dan in.",
  "codePReset": "Als {email} een account heeft, krijg je een e-mail met een code van zes cijfers.",
  "codeHelpReset": "Niets ontvangen? Kijk in je spammap en controleer het adres. Een adres zonder account krijgt geen code.",

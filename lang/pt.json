@@ -51,6 +51,7 @@
  "resend": "Enviar um novo código",
  "resendIn": "Você pode enviar outro código em {s} s",
  "resent": "Um novo código está a caminho.",
+ "taken": "Parece que já existe uma conta para {email}, por isso não enviamos nenhum código. Entre aqui. Se você esqueceu a senha, pode escolher uma nova no link abaixo do botão.",
  "codeHelp": "Não chegou nada? Veja na pasta de spam. Se este endereço já tem uma conta, nenhum código é enviado. Nesse caso, entre na conta.",
  "codePReset": "Se {email} tiver uma conta, você receberá um e-mail com um código de seis dígitos.",
  "codeHelpReset": "Não chegou nada? Veja na pasta de spam e confira o endereço. Um endereço sem conta não recebe código.",

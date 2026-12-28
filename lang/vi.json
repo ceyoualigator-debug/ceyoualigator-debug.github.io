@@ -51,6 +51,7 @@
  "resend": "Gửi mã mới",
  "resendIn": "Có thể gửi mã mới sau {s} giây",
  "resent": "Mã mới đang được gửi.",
+ "taken": "Có vẻ {email} đã có tài khoản, nên chúng tôi không gửi mã. Hãy đăng nhập ở đây. Nếu quên mật khẩu, bạn có thể chọn mật khẩu mới bằng liên kết bên dưới nút.",
  "codeHelp": "Không nhận được gì? Hãy xem thư mục thư rác. Nếu địa chỉ này đã có tài khoản thì mã sẽ không được gửi. Khi đó hãy đăng nhập.",
  "codePReset": "Nếu {email} có tài khoản, bạn sẽ nhận được email có mã sáu chữ số.",
  "codeHelpReset": "Không nhận được gì? Hãy xem thư mục thư rác và kiểm tra địa chỉ. Địa chỉ không có tài khoản sẽ không nhận được mã.",

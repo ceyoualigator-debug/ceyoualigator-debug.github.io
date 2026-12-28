@@ -51,6 +51,7 @@
  "resend": "Hantar kod baharu",
  "resendIn": "Kod baharu boleh dihantar dalam {s} s",
  "resent": "Kod baharu sedang dihantar.",
+ "taken": "Nampaknya {email} sudah ada akaun, jadi kami tidak menghantar kod. Log masuk di sini. Jika anda lupa kata laluan, anda boleh memilih yang baharu melalui pautan di bawah butang.",
  "codeHelp": "Tiada apa-apa diterima? Lihat dalam folder spam. Jika alamat ini sudah ada akaun, tiada kod dihantar. Sila log masuk.",
  "codePReset": "Jika {email} mempunyai akaun, anda akan menerima e-mel dengan kod enam digit.",
  "codeHelpReset": "Tiada apa-apa diterima? Lihat dalam folder spam dan semak alamat itu. Alamat tanpa akaun tidak menerima kod.",

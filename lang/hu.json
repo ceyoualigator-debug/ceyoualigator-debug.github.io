@@ -51,6 +51,7 @@
  "resend": "Új kód küldése",
  "resendIn": "Új kód {s} mp múlva kérhető",
  "resent": "Az új kód úton van.",
+ "taken": "Úgy tűnik, ehhez a címhez már tartozik fiók: {email}. Ezért nem küldtünk kódot. Jelentkezz be itt. Ha elfelejtetted a jelszavadat, a gomb alatti linkkel újat választhatsz.",
  "codeHelp": "Nem jött semmi? Nézd meg a spam mappát. Ha ehhez a címhez már tartozik fiók, nem küldünk kódot. Ilyenkor jelentkezz be.",
  "codePReset": "Ha ehhez a címhez tartozik fiók, hatjegyű kódot kapsz e-mailben: {email}.",
  "codeHelpReset": "Nem jött semmi? Nézd meg a spam mappát, és ellenőrizd a címet. Fiók nélküli címre nem megy kód.",

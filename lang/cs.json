@@ -51,6 +51,7 @@
  "resend": "Poslat nový kód",
  "resendIn": "Nový kód můžeš poslat za {s} s",
  "resent": "Nový kód je na cestě.",
+ "taken": "Adresa {email} už zřejmě účet má, proto jsme kód neposlali. Přihlas se tady. Pokud neznáš heslo, můžeš si zvolit nové přes odkaz pod tlačítkem.",
  "codeHelp": "Nic nepřišlo? Podívej se do složky se spamem. Pokud už tahle adresa má účet, kód se neposílá. V tom případě se přihlas.",
  "codePReset": "Pokud má {email} účet, dostaneš e-mail se šestimístným kódem.",
  "codeHelpReset": "Nic nepřišlo? Podívej se do složky se spamem a zkontroluj adresu. Adresa bez účtu kód nedostane.",

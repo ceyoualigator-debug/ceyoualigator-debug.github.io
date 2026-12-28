@@ -51,6 +51,7 @@
  "resend": "Trimite un cod nou",
  "resendIn": "Poți trimite un cod nou în {s} s",
  "resent": "Un cod nou este pe drum.",
+ "taken": "Se pare că există deja un cont pentru {email}, așa că nu am trimis niciun cod. Conectează-te aici. Dacă ai uitat parola, poți alege una nouă cu linkul de sub buton.",
  "codeHelp": "Nu a sosit nimic? Uită-te în dosarul de spam. Dacă această adresă are deja un cont, nu se trimite niciun cod. În acest caz, conectează-te.",
  "codePReset": "Dacă {email} are un cont, vei primi un e-mail cu un cod din șase cifre.",
  "codeHelpReset": "Nu a sosit nimic? Uită-te în dosarul de spam și verifică adresa. O adresă fără cont nu primește cod.",

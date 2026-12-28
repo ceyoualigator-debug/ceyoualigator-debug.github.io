@@ -51,6 +51,7 @@
  "resend": "Send en ny kode",
  "resendIn": "Du kan sende en ny kode om {s} s",
  "resent": "En ny kode er på vej.",
+ "taken": "Der ser allerede ud til at være en konto for {email}, så vi har ikke sendt nogen kode. Log ind her. Har du glemt din adgangskode, kan du vælge en ny med linket under knappen.",
  "codeHelp": "Kom der ikke noget? Se i din spammappe. Hvis adressen allerede har en konto, sendes der ingen kode. Log ind i stedet.",
  "codePReset": "Hvis {email} har en konto, får du en mail med en sekscifret kode.",
  "codeHelpReset": "Kom der ikke noget? Se i din spammappe, og tjek adressen. En adresse uden konto får ingen kode.",

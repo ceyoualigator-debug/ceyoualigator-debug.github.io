@@ -52,6 +52,7 @@
  "resend": "Tuma msimbo mpya",
  "resendIn": "Unaweza kutuma msimbo mpya baada ya sekunde {s}",
  "resent": "Msimbo mpya umetumwa.",
+ "taken": "Inaonekana {email} tayari ina akaunti, kwa hiyo hatukutuma msimbo. Ingia hapa. Ikiwa umesahau nenosiri, unaweza kuchagua jipya kwa kiungo kilicho chini ya kitufe.",
  "codeHelp": "Hujapata kitu? Angalia folda ya barua taka. Ikiwa anwani hii tayari ina akaunti, msimbo hautumwi. Basi ingia tu.",
  "codePReset": "Ikiwa {email} ina akaunti, utapata barua pepe yenye msimbo wa tarakimu sita.",
  "codeHelpReset": "Hujapata kitu? Angalia folda ya barua taka, na uhakikishe anwani ni sahihi. Anwani isiyo na akaunti haipati msimbo.",

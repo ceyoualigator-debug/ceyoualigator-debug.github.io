@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '72'; // release.py writes the real one
+export const VERSION = '73'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -317,7 +317,7 @@ export const T = {
     show: '显示', hide: '隐藏', agree: '我已阅读隐私说明，同意把我的资料保存在瑞典，并且我已满 16 岁，或已得到父母同意。', readPrivacy: '阅读隐私说明', register: '注册', have: '已经有账号了？', none: '还没有账号？',
     signInT: '登录', forgot: '忘记密码？',
     codeT: '输入验证码', codeP: '我们给 {email} 发了一封邮件，里面有六位数字的验证码。', code: '验证码', confirm: '确认', resend: '重新发送', resendIn: '{s} 秒后可以重新发送', resent: '新的验证码已发送。',
-    codeHelp: '没收到？看看垃圾邮件。如果这个邮箱已经注册过，就不会收到验证码，请直接登录。', codePReset: '如果 {email} 已经注册过，你会收到一封邮件，里面有六位数字的验证码。', codeHelpReset: '没收到？看看垃圾邮件，也请检查邮箱有没有写错。还没有注册过的邮箱不会收到验证码。',
+    taken: '{email} 好像已经注册过了，所以我们没有发送验证码。请在这里登录。忘了密码的话，可以点按钮下面的链接，设置新密码。', codeHelp: '没收到？看看垃圾邮件。如果这个邮箱已经注册过，就不会收到验证码，请直接登录。', codePReset: '如果 {email} 已经注册过，你会收到一封邮件，里面有六位数字的验证码。', codeHelpReset: '没收到？看看垃圾邮件，也请检查邮箱有没有写错。还没有注册过的邮箱不会收到验证码。',
     forgotT: '重设密码', forgotP: '填写注册时用的邮箱，我们会把验证码发给你。', send: '发送验证码', newT: '设置新密码', save: '保存新密码', saved: '新密码已保存。',
     chapter1: '免费读第一章', rest: '后面的九章还没有开放。',
     accountP: '你用 {email} 登录。', changePw: '更改密码', del: '删除账号', delP: '账号和邮箱会被永久删除，无法恢复。', delYes: '永久删除账号', cancel: '取消', deleted: '账号已删除。',
@@ -346,7 +346,7 @@ export const T = {
     show: 'Visa', hide: 'Dölj', agree: 'Jag har läst integritetstexten och är minst 16 år eller har en förälders tillåtelse.', readPrivacy: 'Läs integritetstexten', register: 'Skapa konto', have: 'Har du redan ett konto?', none: 'Har du inget konto?',
     signInT: 'Logga in', forgot: 'Glömt lösenordet?',
     codeT: 'Skriv in koden', codeP: 'Vi har skickat ett mejl till {email} med en kod på sex siffror.', code: 'Kod', confirm: 'Bekräfta', resend: 'Skicka en ny kod', resendIn: 'Du kan skicka en ny kod om {s} s', resent: 'En ny kod är skickad.',
-    codeHelp: 'Kom det inget? Titta i skräpposten. Om adressen redan har ett konto skickas ingen kod. Logga in i stället.', codePReset: 'Om {email} har ett konto får du ett mejl med en kod på sex siffror.', codeHelpReset: 'Kom det inget? Titta i skräpposten och kolla att adressen är rätt. Adresser utan konto får ingen kod.',
+    taken: 'Det verkar redan finnas ett konto för {email}, så vi har inte skickat någon kod. Logga in här. Har du glömt lösenordet kan du välja ett nytt med länken under knappen.', codeHelp: 'Kom det inget? Titta i skräpposten. Om adressen redan har ett konto skickas ingen kod. Logga in i stället.', codePReset: 'Om {email} har ett konto får du ett mejl med en kod på sex siffror.', codeHelpReset: 'Kom det inget? Titta i skräpposten och kolla att adressen är rätt. Adresser utan konto får ingen kod.',
     forgotT: 'Byt lösenord', forgotP: 'Skriv adressen du skapade kontot med, så skickar vi en kod dit.', send: 'Skicka koden', newT: 'Välj ett nytt lösenord', save: 'Spara nytt lösenord', saved: 'Det nya lösenordet är sparat.',
     chapter1: 'Läs kapitel 1 gratis', rest: 'De nio andra kapitlen är inte öppna än.',
     accountP: 'Du är inloggad som {email}.', changePw: 'Byt lösenord', del: 'Ta bort kontot', delP: 'Kontot och e-postadressen tas bort för alltid och kan inte återställas.', delYes: 'Ta bort kontot för alltid', cancel: 'Avbryt', deleted: 'Kontot är borttaget.',
@@ -375,7 +375,7 @@ export const T = {
     show: 'Show', hide: 'Hide', agree: 'I have read the privacy text, and I am at least 16 years old or have a parent’s permission.', readPrivacy: 'Read the privacy text', register: 'Register', have: 'Already have an account?', none: 'No account yet?',
     signInT: 'Sign in', forgot: 'Forgot your password?',
     codeT: 'Enter the code', codeP: 'We sent an email to {email} with a six-digit code.', code: 'Code', confirm: 'Confirm', resend: 'Send a new code', resendIn: 'You can send a new code in {s} s', resent: 'A new code is on its way.',
-    codeHelp: 'Nothing there? Look in your spam folder. If this address already has an account, no code is sent. Sign in instead.', codePReset: 'If {email} has an account, you will get an email with a six-digit code.', codeHelpReset: 'Nothing there? Look in your spam folder, and check the address. An address without an account gets no code.',
+    taken: 'There seems to be an account for {email} already, so we have not sent a code. Sign in here. If you have forgotten your password, you can choose a new one with the link below the button.', codeHelp: 'Nothing there? Look in your spam folder. If this address already has an account, no code is sent. Sign in instead.', codePReset: 'If {email} has an account, you will get an email with a six-digit code.', codeHelpReset: 'Nothing there? Look in your spam folder, and check the address. An address without an account gets no code.',
     forgotT: 'Change your password', forgotP: 'Enter the address you registered with and we will send a code there.', send: 'Send the code', newT: 'Choose a new password', save: 'Save new password', saved: 'Your new password is saved.',
     chapter1: 'Read chapter 1 free', rest: 'The other nine chapters are not open yet.',
     accountP: 'You are signed in as {email}.', changePw: 'Change password', del: 'Delete account', delP: 'Your account and email address are deleted for good and cannot be brought back.', delYes: 'Delete account for good', cancel: 'Cancel', deleted: 'Your account is deleted.',

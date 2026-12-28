@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=72';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=73';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -29,7 +29,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=72');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=73');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -69,8 +69,13 @@ export async function freshUser() { // asks the server, because books may have b
   return reader(u);
 }
 let waiting = {};
-export const register = (email, password, course, lang) => preview ? pretend(() => { waiting = { email, course }; })
-  : run(() => client.signUp({ email, password, options: { data: { course, lang, ...(course && { ['has_' + course]: true }) } } }));
+export async function register(email, password, course, lang) { // true: a code is on its way. false: the address already has an account; the server then sends nothing and answers with a made-up user without identities
+  if (preview) { await pretend(() => { waiting = { email, course }; }); return true; }
+  try {
+    const { user: u } = await run(() => client.signUp({ email, password, options: { data: { course, lang, ...(course && { ['has_' + course]: true }) } } }));
+    return u?.identities?.length !== 0;
+  } catch (x) { if (['user_already_exists', 'email_exists'].includes(x.message)) return false; throw x; }
+}
 export const signIn = (email, password) => preview ? pretend(() => { fake = { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
   : run(() => client.signInWithPassword({ email, password }));
 export const sendReset = email => preview ? pretend(() => { waiting = { ...waiting, email }; })

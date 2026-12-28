@@ -51,6 +51,7 @@
  "resend": "Kirim kode baru",
  "resendIn": "Kode baru bisa dikirim dalam {s} dtk",
  "resent": "Kode baru sedang dikirim.",
+ "taken": "Sepertinya {email} sudah punya akun, jadi kami tidak mengirim kode. Masuk di sini. Kalau kamu lupa kata sandi, kamu bisa memilih yang baru lewat tautan di bawah tombol.",
  "codeHelp": "Tidak ada email? Lihat folder spam. Jika alamat ini sudah punya akun, kode tidak dikirim. Silakan masuk saja.",
  "codePReset": "Jika {email} punya akun, kamu akan menerima email berisi kode enam angka.",
  "codeHelpReset": "Tidak ada email? Lihat folder spam dan periksa alamatnya. Alamat tanpa akun tidak menerima kode.",

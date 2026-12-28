@@ -51,6 +51,7 @@
  "resend": "Yeni kod gönder",
  "resendIn": "{s} sn sonra yeni kod gönderebilirsin",
  "resent": "Yeni kod yolda.",
+ "taken": "{email} adresinin zaten bir hesabı var gibi görünüyor, bu yüzden kod göndermedik. Buradan giriş yap. Şifreni unuttuysan düğmenin altındaki bağlantıyla yenisini seçebilirsin.",
  "codeHelp": "Bir şey gelmedi mi? Spam klasörüne bak. Bu adresin zaten hesabı varsa kod gönderilmez. O zaman giriş yap.",
  "codePReset": "{email} adresinin bir hesabı varsa altı haneli kod içeren bir e-posta alacaksın.",
  "codeHelpReset": "Bir şey gelmedi mi? Spam klasörüne bak ve adresi kontrol et. Hesabı olmayan adrese kod gönderilmez.",

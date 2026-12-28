@@ -1,7 +1,7 @@
 // The owner's page. The lock is on the server: admin_overview (supabase/admin.sql) only answers the owner's account.
-import { T } from './text.js?v=72';
-import { METHODS } from './pay.js?v=72';
-import * as auth from './auth.js?v=72';
+import { T } from './text.js?v=73';
+import { METHODS } from './pay.js?v=73';
+import * as auth from './auth.js?v=73';
 
 const $ = id => document.getElementById(id);
 const COURSE = { en: 'English from Chinese', 'en-pride': 'English from Chinese, Pride and Prejudice', ja: 'Japanese from Swedish', 'ja-pride': 'Japanese from Swedish, Pride and Prejudice', zh: 'Chinese from Swedish', 'en-zh': 'Chinese from English', 'en-ja': 'Japanese from English', 'es-en': 'English from Spanish', 'fr-en': 'English from French', 'zh-th': 'Thai from Chinese', 'zh-ar': 'Arabic from Chinese', 'zh-hi': 'Hindi from Chinese', 'zh-id': 'Indonesian from Chinese', 'zh-vi': 'Vietnamese from Chinese', 'zh-sv': 'Swedish from Chinese', 'zh-it': 'Italian from Chinese', 'fa-sv': 'Swedish from Farsi', 'ja-en': 'English from Japanese', 'it-zh': 'Chinese from Italian', 'zh-ru': 'Russian from Chinese', 'zh-ko': 'Korean from Chinese', 'zh-pt': 'Portuguese from Chinese', 'zh-de': 'German from Chinese', 'en-de': 'German from English', 'zh-sw': 'Swahili from Chinese', 'en-sw': 'Swahili from English', 'zh-fr': 'French from Chinese', 'en-fr': 'French from English', 'sw-en': 'English from Swahili', 'sw-zh': 'Chinese from Swahili', 'zh-es': 'Spanish from Chinese', 'zh-ja': 'Japanese from Chinese', 'de-en': 'English from German', 'en-es': 'Spanish from English' };

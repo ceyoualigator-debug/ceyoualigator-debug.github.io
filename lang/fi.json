@@ -51,6 +51,7 @@
  "resend": "Lähetä uusi koodi",
  "resendIn": "Voit lähettää uuden koodin {s} s kuluttua",
  "resent": "Uusi koodi on matkalla.",
+ "taken": "Osoitteella {email} näyttää jo olevan tili, joten emme lähettäneet koodia. Kirjaudu sisään tässä. Jos olet unohtanut salasanan, voit valita uuden painikkeen alla olevasta linkistä.",
  "codeHelp": "Eikö mitään tullut? Katso roskapostikansiosta. Jos osoitteella on jo tili, koodia ei lähetetä. Kirjaudu silloin sisään.",
  "codePReset": "Jos osoitteella {email} on tili, saat sähköpostin, jossa on kuusinumeroinen koodi.",
  "codeHelpReset": "Eikö mitään tullut? Katso roskapostikansiosta ja tarkista osoite. Osoitteeseen, jolla ei ole tiliä, ei lähetetä koodia.",

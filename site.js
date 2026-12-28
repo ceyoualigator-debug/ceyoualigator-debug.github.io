@@ -1,8 +1,8 @@
-import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=72';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=72';
-import { CONTACT } from './config.js?v=72';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=72';
-import * as auth from './auth.js?v=72';
+import { COMING, COURSES, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect } from './text.js?v=73';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=73';
+import { CONTACT } from './config.js?v=73';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=73';
+import * as auth from './auth.js?v=73';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -284,7 +284,7 @@ const SUBMIT = {
     if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     if (p.length < 8) return fail('short', 'password');
     if (!$('agree').checked) return fail('agree', 'agree');
-    await auth.register(e, p, course, lang);
+    if (!await auth.register(e, p, course, lang)) { pending = { email: e }; message = T[lang].taken.replace('{email}', () => RTL.includes(lang) ? `\u2068${e}\u2069` : e); return go('sign-in'); } // the address is filled in there, and a new password can be chosen from there
     pending = { email: e, type: 'signup', sent: Date.now() }; go('code');
   },
   async 'sign-in'() {
