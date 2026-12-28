@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '82'; // release.py writes the real one
+export const VERSION = '83'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -48,13 +48,13 @@ export const COURSES = {
     chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
     line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
   },
-  zh: {
-    from: 'sv', home: 'Startsidan', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
-    title: 'Lär dig kinesiska', note: { zh: '中文，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Chinese, for Swedish speakers' },
-    before: 'Under lyktorna stod ett ', after: ' som ingen hade rört på tjugo år.', meaning: 'piano', press: 'Tryck på gāngqín och lyssna',
-    go: 'Börja med kinesiska', book: 'Den första tonen', chapter: 'den-forsta-tonen/',
-    chapters: ['Sju lyktor', 'Pappas verkstad', 'Samma ton', 'Herr Wu', 'Kolonistugan', 'Bandet', 'Breven', 'Den trettonde', 'Tänd'],
-    line: 'Pianot stod orört i tjugo år. Ändå är det nystämt. Bara fyra toner är fel.',
+  'sv-zh-pride': {
+    from: 'sv', home: 'Startsidan', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-sv-zh.svg', sound: 'sound/nanren-sv-zh.mp3',
+    title: 'Läs en klassiker, lär dig kinesiska', note: { zh: '中文，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Chinese, for Swedish speakers' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på nánrén och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: '傲慢与偏见', chapter: 'stolthet-och-fordom-kinesiska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
   },
   'en-zh-pride': {
     from: 'en', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren.svg', sound: 'sound/nanren.mp3',
@@ -256,21 +256,21 @@ export const COURSES = {
     chapters: ['Matope kwenye gauni', 'Mtu mwenye koti jekundu', 'Hapana, ahsante', 'Posa mbaya kuliko zote', 'Barua', 'Pemberley', 'Lydia ametoweka', 'Jambo ambalo hakukuambia', 'Kuuliza mara nyingine'],
     line: 'Alimwita “anayevumilika”. Elizabeth alicheka, akamsimulia kila mtu.',
   },
-  'sw-zh': {
-    from: 'sw', home: 'Mwanzo', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
-    title: 'Jifunze Kichina', note: { zh: '中文，写给说斯瓦希里语的人', sv: 'Kinesiska för dig som talar swahili', en: 'Chinese, for Swahili speakers', sw: 'Kwa wanaozungumza Kiswahili' },
-    before: 'Mtu fulani alirekebisha ', after: ' ambayo hakuna aliyeipiga.', meaning: 'piano', press: 'Bonyeza gāngqín usikilize',
-    go: 'Anza kujifunza Kichina', book: 'Toni ya Kwanza', chapter: 'toni-ya-kwanza/',
-    chapters: ['Taa Saba', 'Karakana ya Baba', 'Nota Ileile', 'Bwana Wu', 'Kibanda cha Bustani', 'Kaseti', 'Barua', 'Tarehe Kumi na Tatu', 'Washa Taa'],
-    line: 'Hakuna aliyeigusa piano kwa miaka ishirini. Hata hivyo imetoka kurekebishwa. Ni nota nne tu zilizo na kosa.',
+  'sw-zh-pride': {
+    from: 'sw', home: 'Mwanzo', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-sw-zh.svg', sound: 'sound/nanren-sw-zh.mp3',
+    title: 'Jifunze Kichina kwa riwaya maarufu', note: { zh: '给说斯瓦希里语的人学的中文', sv: 'Kinesiska för dig som talar swahili', en: 'Chinese, for Swahili speakers', sw: 'Kichina (Mandarin), kwa wanaozungumza Kiswahili' },
+    before: 'Watu wote wanaamini jambo moja: ', after: ' tajiri ambaye hajaoa, bila shaka anatafuta mke.', meaning: 'mwanamume', press: 'Bonyeza nánrén usikilize',
+    go: 'Anza kusoma kitabu hiki', book: 'Pride and Prejudice', original: '傲慢与偏见', chapter: 'pride-and-prejudice-kichina-kwa-kiswahili/',
+    chapters: ['Matope kwenye gauni', 'Mtu mwenye koti jekundu', 'Hapana, ahsante', 'Posa mbaya kuliko zote', 'Barua', 'Pemberley', 'Lydia ametoweka', 'Jambo ambalo hakukuambia', 'Kuuliza mara nyingine'],
+    line: 'Alimwita “anayevumilika”. Elizabeth alicheka, akamsimulia kila mtu.',
   },
-  'it-zh': {
-    from: 'it', home: 'Home', learns: 'zh', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
-    title: 'Impara il cinese', note: { zh: '中文，写给说意大利语的人', sv: 'Kinesiska för dig som talar italienska', en: 'Chinese, for Italian speakers', it: 'Per chi parla italiano' },
-    before: 'Qualcuno aveva accordato il ', after: ' che nessuno suonava mai.', meaning: 'pianoforte', press: 'Premi gāngqín e ascolta',
-    go: 'Inizia a imparare il cinese', book: 'Il primo tono', chapter: 'il-primo-tono/',
-    chapters: ['Sette lanterne', 'Il laboratorio di papà', 'La stessa nota', 'Il signor Wu', 'La casetta nell’orto', 'Il nastro', 'Le lettere', 'Il tredici', 'Accendi la luce'],
-    line: 'Nessuno tocca il pianoforte da vent’anni. Eppure è appena stato accordato. Solo quattro note sono sbagliate.',
+  'it-zh-pride': {
+    from: 'it', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-it-zh.svg', sound: 'sound/nanren-it-zh.mp3',
+    title: 'Leggi un classico, impara il cinese (mandarino)', note: { zh: '给说意大利语的人学的中文', sv: 'Kinesiska för dig som talar italienska', en: 'Chinese, for Italian speakers' },
+    before: 'Tutti sono convinti di una cosa: un ', after: ' solo e pieno di soldi ha per forza bisogno di una moglie.', meaning: 'uomo', press: 'Premi nánrén e ascolta',
+    go: 'Inizia a leggere', book: 'Orgoglio e pregiudizio', original: '傲慢与偏见', chapter: 'orgoglio-e-pregiudizio/',
+    chapters: ['Fango sulla gonna', 'Le giubbe rosse', 'No, grazie', 'La peggiore proposta', 'Una lettera', 'Pemberley', 'Lydia è scappata', 'Quello che non ti ha detto', 'Chiedilo ancora'],
+    line: 'Lui l’ha definita “passabile”. Lei ha riso, e l’ha raccontato a tutti.',
   },
   'ja-en-pride': {
     from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
@@ -292,6 +292,9 @@ export const COURSES = {
 
 // Older books that a newer edition for the same two languages has replaced (retire-book.py). Their addresses, and readers who had chosen them, are led to the new one.
 export const GONE = {
+  'sw-zh': { to: 'sw-zh-pride', was: 'toni-ya-kwanza/' },
+  'it-zh': { to: 'it-zh-pride', was: 'il-primo-tono/' },
+  'zh': { to: 'sv-zh-pride', was: 'den-forsta-tonen/' },
   'en': { to: 'en-pride', was: 'midnight-phone/' },
   'ja': { to: 'ja-pride', was: 'fem-minuter-hemifran/' },
   'en-zh': { to: 'en-zh-pride', was: 'the-first-tone/' },

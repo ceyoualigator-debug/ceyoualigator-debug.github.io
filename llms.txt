@@ -12,7 +12,7 @@
 
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice/): English for Chinese speakers, ten chapters
 - [Stolthet och fördom / 高慢と偏見](https://mipika.com/stolthet-och-fordom/): Japanese for Swedish speakers, ten chapters
-- [Den första tonen](https://mipika.com/den-forsta-tonen/): Chinese (Mandarin) for Swedish speakers, ten chapters
+- [Stolthet och fördom / 傲慢与偏见](https://mipika.com/stolthet-och-fordom-kinesiska/): Chinese (Mandarin) for Swedish speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-learn-chinese/): Chinese (Mandarin) for English speakers, ten chapters
 - [Pride and Prejudice / 高慢と偏見](https://mipika.com/pride-and-prejudice-learn-japanese/): Japanese for English speakers, ten chapters
 - [Orgullo y prejuicio / Pride and Prejudice](https://mipika.com/orgullo-y-prejuicio/): English for Spanish speakers, ten chapters
@@ -38,8 +38,8 @@
 - [傲慢与偏见 / Гордость и предубеждение](https://mipika.com/pride-and-prejudice-russian/): Russian for Chinese speakers, ten chapters
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-swahili/): Swahili for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
-- [Toni ya Kwanza](https://mipika.com/toni-ya-kwanza/): Chinese (Mandarin) for Swahili speakers, ten chapters
-- [Il primo tono](https://mipika.com/il-primo-tono/): Chinese (Mandarin) for Italian speakers, ten chapters
+- [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-kichina-kwa-kiswahili/): Chinese (Mandarin) for Swahili speakers, ten chapters
+- [Orgoglio e pregiudizio / 傲慢与偏见](https://mipika.com/orgoglio-e-pregiudizio/): Chinese (Mandarin) for Italian speakers, ten chapters
 - [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
 - [غرور و تعصب / Stolthet och fördom](https://mipika.com/pride-and-prejudice-farsi-swedish/): Swedish for Persian speakers, ten chapters
 
