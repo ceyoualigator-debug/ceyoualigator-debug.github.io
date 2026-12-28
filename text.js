@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '71'; // release.py writes the real one
+export const VERSION = '72'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -53,6 +53,14 @@ export const COURSES = {
     go: 'Börja med japanska', book: 'Fem minuter hemifrån', chapter: 'fem-minuter-hemifran/',
     chapters: ['Våta fotspår', 'Fem minuter', 'Pappas rum', 'Mamma i luren', 'Pojken bredvid', 'Asken i muren', 'Priset', 'Mannen där ute', 'Öppna'],
     line: 'Pappa har varit borta i tjugo år. I natt klockan tolv ringer han.',
+  },
+  'ja-pride': {
+    from: 'sv', home: 'Startsidan', learns: 'ja', second: true, word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
+    title: 'Läs en klassiker, lär dig japanska', note: { zh: '日语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Japanese, for Swedish speakers' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på otoko och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', chapter: 'stolthet-och-fordom/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
   },
   zh: {
     from: 'sv', home: 'Startsidan', word: 'gāngqín', above: '钢琴', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/piano.svg', sound: 'sound/gangqin.mp3',
