@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=78';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=79';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -20,8 +20,15 @@ const within = (ms, work) => { let timer; return Promise.race([work, new Promise
 async function slowly(r) { // a chapter is several megabytes: it may take its time for as long as something keeps coming
   const parts = [], from = r.body.getReader();
   try {
-    for (;;) { const { done, value } = await within(NO_ANSWER, from.read()); if (done) return await new Blob(parts).text(); parts.push(value); }
+    for (;;) { const { done, value } = await within(NO_ANSWER, from.read()); if (done) return await unpacked(new Blob(parts)); parts.push(value); }
   } catch (x) { from.cancel().catch(() => {}); throw x; }
+}
+async function unpacked(file) { // chapters may be stored gzipped (about half the size); a page of plain text passes through as it is
+  const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (a !== 0x1f || b !== 0x8b) return file.text();
+  if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=79'); // iPhones before iOS 16.4 and Firefox before 113
+  return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
   const { data } = await within(NO_ANSWER, client.getSession());
@@ -29,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=78');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=79');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,

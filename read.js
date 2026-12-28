@@ -1,8 +1,8 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=78';
-import * as auth from './auth.js?v=78';
-import { withHome, withShare } from './home-link.js?v=78';
+import { COURSES, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=79';
+import * as auth from './auth.js?v=79';
+import { withHome, withShare } from './home-link.js?v=79';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
