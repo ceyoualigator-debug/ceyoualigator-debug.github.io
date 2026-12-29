@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=96';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=96';
-import { CONTACT } from './config.js?v=96';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=96';
-import * as auth from './auth.js?v=96';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=96';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=97';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=97';
+import { CONTACT } from './config.js?v=97';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=97';
+import * as auth from './auth.js?v=97';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=97';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -230,7 +230,7 @@ const PAGES = {
   code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
     form(`<div class="field"><label for="code">${t('code')}</label><input id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
     `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p>${pending.type === 'email_change' ? `<p><a href="#account">${t('back')}</a></p>` : `<p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>`}${pending.type === 'email_change' ? '' : pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
-  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="small">${t('forgotPhone')}</p>`) + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
+  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me?.email ? '' : `<p class="small">${t('forgotPhone')}</p>`) + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form((onlyPhone() ? `<div class="field"><label for="old">${t('oldPassword')}</label><input id="old" type="password" dir="ltr" autocomplete="current-password"></div>` : '') + password(true, 'newPassword'), 'save') + (onlyPhone() ? `<p class="also"><a href="#account">${t('back')}</a></p>` : ''),
   'add-email': () => `<h2>${t('addEmail')}</h2><p>${t('addEmailP')}</p>` + form(email(), 'send') + `<p class="also"><a href="#account">${t('back')}</a></p>`,
   shelf: () => { // every book of this reader: chosen, bought or on its way. The one last read is first, then the bought ones

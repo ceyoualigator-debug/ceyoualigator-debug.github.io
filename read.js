@@ -1,8 +1,8 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=96';
-import * as auth from './auth.js?v=96';
-import { withHome, withShare } from './home-link.js?v=96';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=97';
+import * as auth from './auth.js?v=97';
+import { withHome, withShare } from './home-link.js?v=97';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -20,14 +20,14 @@ async function open() {
     if (n === 1 && c.original && !html.slice(html.indexOf('<header'), html.indexOf('</header>')).toLowerCase().includes(c.original.toLowerCase())) html = html.replace(`<h1>${c.book}</h1>`, h => h + `<p style="margin:0 0 12px;font-size:22px;line-height:1.5">${original(c)}</p>`); // the title page also names the book in the language being learned
     html = withShare(withHome(html, './', c.home, c.from), 'https://mipika.com/' + c.chapter, c.book, c.from);
     await Promise.race([auth.setPlace(book, n).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // the place in this book; a slow answer must not hold up the reading
-    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+    if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
     window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
   } catch (x) {
     if (x.message === 'locked' && n > 1) { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';
     const b = Object.assign(document.createElement('button'), { className: 'plain', type: 'button', textContent: t.again });
-    b.addEventListener('click', open); state.append(b);
+    b.addEventListener('click', () => location.reload()); state.append(b); // the whole page: a script the web host refused comes again too
   }
 }
 if (GONE[book]) { // an old link: to the page of the new edition, with a line about it. Early.js has already sent visitors without an account to register

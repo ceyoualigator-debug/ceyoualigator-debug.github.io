@@ -1,9 +1,9 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect } from './text.js?v=96';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=96';
-import { WORDS, BOOK, ANIMALS, animal } from './children-text.js?v=96';
-import * as auth from './auth.js?v=96';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect } from './text.js?v=97';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=97';
+import { WORDS, BOOK, ANIMALS, animal } from './children-text.js?v=97';
+import * as auth from './auth.js?v=97';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);

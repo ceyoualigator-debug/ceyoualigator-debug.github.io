@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '96'; // release.py writes the real one
+export const VERSION = '97'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -19,7 +19,9 @@ export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ড�
 export async function load(lang) {
   if (T[lang]) return true;
   try {
-    const r = await fetch(`lang/${lang}.json?v=${VERSION}`); if (!r.ok) return false;
+    const get = () => Promise.race([fetch(`lang/${lang}.json?v=${VERSION}`), new Promise((_, no) => setTimeout(no, 10000))]); let r = await get();
+    if (!r.ok) { await new Promise(d => setTimeout(d, 700)); r = await get(); } // the web host refused it: once more
+    if (!r.ok) return false;
     T[lang] = { ...T.en, pair: '', ...await r.json() }; return true;
   } catch { return false; }
 }
