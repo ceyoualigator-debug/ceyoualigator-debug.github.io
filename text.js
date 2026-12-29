@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '89'; // release.py writes the real one
+export const VERSION = '90'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -128,6 +128,14 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
+  'en-es-eyre': {
+    from: 'en', home: 'Home', learns: 'es', second: true, story: 'eyre', word: 'ventana', wordLang: 'es', icon: 'art/ventana.svg', sound: 'sound/ventana.mp3',
+    title: 'Book two: read Jane Eyre, learn more Spanish', note: { zh: '西班牙语第二本，写给说英语的人', sv: 'Bok två, spanska för dig som talar engelska', en: 'Spanish, book two, for English speakers' },
+    before: 'There is light in one small ', after: ', at the very top of the house.', meaning: 'window', press: 'Press ventana to hear it',
+    go: 'Start reading', book: 'Jane Eyre', original: 'Jane Eyre', chapter: 'jane-eyre-learn-spanish/',
+    chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
+    line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
+  },
   'en-fr-pride': {
     from: 'en', home: 'Home', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
     title: 'Read a classic, learn French', note: { zh: '法语，写给说英语的人', sv: 'Franska för dig som talar engelska', en: 'French, for English speakers' },
@@ -231,6 +239,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Orgullo y prejuicio', chapter: 'pride-and-prejudice-spanish/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-es-eyre': {
+    from: 'zh', home: '首页', learns: 'es', second: true, story: 'eyre', word: 'viento', wordLang: 'es', icon: 'art/viento.svg', sound: 'sound/viento.mp3',
+    title: '第二本书：读名著，学西班牙语', note: { zh: '西班牙语第二本，写给说中文的人', sv: 'Spanska, bok två, för dig som talar kinesiska', en: 'Spanish, book two, for Chinese speakers' },
+    before: '贝茜打开了大门。', after: '吹进来，像刀子一样。', meaning: '风', press: '按一下 viento，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre-spanish/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'zh-fr-pride': {
     from: 'zh', home: '首页', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
@@ -368,6 +384,14 @@ export const COURSES = {
     chapters: ['Matope kwenye gauni', 'Mtu mwenye koti jekundu', 'Hapana, ahsante', 'Posa mbaya kuliko zote', 'Barua', 'Pemberley', 'Lydia ametoweka', 'Jambo ambalo hakukuambia', 'Kuuliza mara nyingine'],
     line: 'Alimwita “anayevumilika”. Elizabeth alicheka, akamsimulia kila mtu.',
   },
+  'sw-zh-eyre': {
+    from: 'sw', home: 'Mwanzo', learns: 'zh', second: true, story: 'eyre', word: 'yǔ', above: '雨', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/yu-sw-zh.svg', sound: 'sound/yu.mp3',
+    title: 'Kitabu cha pili: endelea kujifunza Kichina kwa riwaya maarufu', note: { zh: '给说斯瓦希里语的人学的中文，第二本书', sv: 'Kinesiska för dig som talar swahili, bok två', en: 'Chinese, book two, for Swahili speakers', sw: 'Kichina (Mandarin), kitabu cha pili, kwa wanaozungumza Kiswahili' },
+    before: 'Upande mmoja kulikuwa na kitambaa chekundu. Upande mwingine kulikuwa na kioo, na nyuma ya kioo kulikuwa na ', after: '.', meaning: 'mvua', press: 'Bonyeza yǔ usikilize',
+    go: 'Anza kusoma kitabu hiki', book: 'Jane Eyre', original: '简·爱', chapter: 'jane-eyre-kichina-kwa-kiswahili/',
+    chapters: ['Helen', 'Kicheko ghorofani', 'Moto', 'Wageni', 'Chini ya mti wa zamani', 'Harusi', 'Nyikani', 'Sauti mara tatu', 'Msomaji, niliolewa naye'],
+    line: 'Hana pesa, hana nyumbani, na si mrembo. Lakini hatainamisha kichwa.',
+  },
   'it-zh-pride': {
     from: 'it', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-it-zh.svg', sound: 'sound/nanren-it-zh.mp3',
     title: 'Leggi un classico, impara il cinese (mandarino)', note: { zh: '给说意大利语的人学的中文', sv: 'Kinesiska för dig som talar italienska', en: 'Chinese, for Italian speakers' },
@@ -375,6 +399,14 @@ export const COURSES = {
     go: 'Inizia a leggere', book: 'Orgoglio e pregiudizio', original: '傲慢与偏见', chapter: 'orgoglio-e-pregiudizio/',
     chapters: ['Fango sulla gonna', 'Le giubbe rosse', 'No, grazie', 'La peggiore proposta', 'Una lettera', 'Pemberley', 'Lydia è scappata', 'Quello che non ti ha detto', 'Chiedilo ancora'],
     line: 'Lui l’ha definita “passabile”. Lei ha riso, e l’ha raccontato a tutti.',
+  },
+  'it-zh-eyre': {
+    from: 'it', home: 'Home', learns: 'zh', second: true, story: 'eyre', word: 'yǔ', above: '雨', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/yu-it-zh.svg', sound: 'sound/yu-it-zh.mp3',
+    title: 'Secondo libro: leggi Jane Eyre, impara più cinese (mandarino)', note: { zh: '给说意大利语的人学的中文，第二本书', sv: 'Kinesiska för dig som talar italienska, bok två', en: 'Chinese, book two, for Italian speakers' },
+    before: 'Da un lato avevo la stoffa rossa. Dall’altro c’era il vetro, e dietro il vetro la ', after: '.', meaning: 'pioggia', press: 'Premi yǔ e ascolta',
+    go: 'Inizia a leggere', book: 'Jane Eyre', original: '简·爱', chapter: 'jane-eyre-cinese/',
+    chapters: ['Helen', 'La risata di sopra', 'Fuoco', 'Gli ospiti', 'Sotto il castagno', 'Il matrimonio', 'La brughiera', 'Tre richiami', 'Lettore, l’ho sposato'],
+    line: 'Non ha soldi, non ha una casa e non è bella. E nessuno le farà abbassare la testa.',
   },
   'ja-en-pride': {
     from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
