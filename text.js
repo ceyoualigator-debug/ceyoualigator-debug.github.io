@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '91'; // release.py writes the real one
+export const VERSION = '92'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -304,6 +304,14 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
+  'zh-id-eyre': {
+    from: 'zh', home: '首页', learns: 'id', second: true, story: 'eyre', word: 'kunci', wordLang: 'id', icon: 'art/kunci.svg', sound: 'sound/kunci.mp3',
+    title: '第二本书：读名著，学印尼语', note: { zh: '印尼语第二本，写给说中文的人', sv: 'Indonesiska, bok två, för dig som talar kinesiska', en: 'Indonesian, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 kunci，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre-indonesian/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
+  },
   'zh-hi-pride': {
     from: 'zh', home: '首页', learns: 'hi', second: true, story: 'pride', word: 'आदमी', wordLang: 'hi', icon: 'art/aadmi.svg', sound: 'sound/aadmi.mp3',
     title: '读名著，学印地语', note: { zh: '印地语，写给说中文的人', sv: 'Hindi för dig som talar kinesiska', en: 'Hindi, for Chinese speakers' },
@@ -327,6 +335,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'كبرياء وهوى', chapter: 'pride-and-prejudice-arabic/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-ar-eyre': {
+    from: 'zh', home: '首页', learns: 'ar', second: true, story: 'eyre', word: 'مِفْتاح', above: 'miftāḥ', aboveLang: 'ar-Latn', wordLang: 'ar', icon: 'art/miftah.svg', sound: 'sound/miftah.mp3',
+    title: '第二本书：读名著，学阿拉伯语', note: { zh: '阿拉伯语第二本，写给说中文的人', sv: 'Arabiska, bok två, för dig som talar kinesiska', en: 'Arabic, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 مِفْتاح，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'جين إير', chapter: 'jane-eyre-arabic/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'zh-sv-pride': {
     from: 'zh', home: '首页', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-zh-sv.svg', sound: 'sound/man-zh-sv.mp3',
@@ -367,6 +383,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Orgulho e Preconceito', chapter: 'pride-and-prejudice-portuguese/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-pt-eyre': {
+    from: 'zh', home: '首页', learns: 'pt', second: true, story: 'eyre', word: 'chave', wordLang: 'pt-BR', icon: 'art/chave.svg', sound: 'sound/chave.mp3',
+    title: '第二本书：读名著，学葡萄牙语', note: { zh: '葡萄牙语第二本，写给说中文的人', sv: 'Portugisiska, bok två, för dig som talar kinesiska', en: 'Portuguese, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 chave，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre-portuguese/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'zh-ru-pride': {
     from: 'zh', home: '首页', learns: 'ru', second: true, story: 'pride', word: 'мужчина', above: 'muzhchína', aboveLang: 'ru-Latn', wordLang: 'ru', icon: 'art/muzhchina.svg', sound: 'sound/muzhchina.mp3',
@@ -463,6 +487,14 @@ export const COURSES = {
     go: 'این کتاب را شروع کن', book: 'غرور و تعصب', original: 'Stolthet och fördom', chapter: 'pride-and-prejudice-farsi-swedish/',
     chapters: ['دامنِ پر از گِل', 'کت‌قرمزها', 'نه، ممنون', 'بدترین خواستگاری', 'یک نامه', 'پمبرلی', 'لیدیا نیست', 'چیزی که به تو نگفت', 'یک بار دیگر می‌پرسد'],
     line: 'گفت «قابل تحمل است». الیزابت خندید و این را برای همه تعریف کرد.',
+  },
+  'fa-sv-eyre': {
+    from: 'fa', home: 'خانه', learns: 'sv', second: true, story: 'eyre', word: 'nyckel', wordLang: 'sv', icon: 'art/nyckel-fa-sv.svg', sound: 'sound/nyckel-fa-sv.mp3',
+    title: 'کتاب دوم: یک شاهکار بخوان، سوئدی بیشتر یاد بگیر', note: { fa: 'سوئدی، کتاب دوم، برای فارسی‌زبانان', en: 'Swedish, book two, for Farsi speakers', sv: 'Svenska, bok två, för dig som talar farsi', zh: '瑞典语第二本，写给说波斯语的人' },
+    before: 'درِ اتاق قرمز قفل است و ', after: ' دست خاله است.', meaning: 'کلید', press: 'برای شنیدن روی nyckel بزن',
+    go: 'این کتاب را شروع کن', book: 'جین ایر', original: 'Jane Eyre', chapter: 'jane-eyre-farsi-swedish/',
+    chapters: ['هلن', 'خنده‌ای از بالا', 'آتش', 'مهمان‌ها', 'زیر درخت بلوط', 'عروسی', 'خلنگزار', 'سه بار جین', 'خواننده، من با او ازدواج کردم'],
+    line: 'نه پول دارد، نه خانه، نه صورتی قشنگ. و هیچ‌کس نمی‌تواند سرش را پایین بیاورد.',
   },
 };
 
