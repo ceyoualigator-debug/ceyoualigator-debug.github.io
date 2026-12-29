@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=98';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=99';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=98'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=99'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=98');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=99');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -160,10 +160,15 @@ export const forgetSkills = async learns => preview ? null : rest('student_skill
 
 // Children that a parent has added to the account (supabase/children.sql). A child never has a sign-in of its own; the page children.html uses these.
 let small = []; // preview only
-export const myChildren = async () => preview ? small.map(c => ({ ...c })) : rest('children?select=id,nickname,animal,paused,has_code&order=created_at');
-export const saveChild = (id, nickname, animal, code) => preview ? pretend(() => { const c = small.find(c => c.id === id) ?? small[small.push({ id: 'child-' + Date.now(), paused: false, has_code: false }) - 1]; Object.assign(c, { nickname, animal }); if (code !== null) { c.code = code; c.has_code = !!code; } })
+export const myChildren = async () => preview ? small.map(c => ({ ...c })) : rest('children?select=id,nickname,animal,paused,has_code,daily_minutes&order=created_at');
+export const saveChild = (id, nickname, animal, code) => preview ? pretend(() => { const c = small.find(c => c.id === id) ?? small[small.push({ id: 'child-' + Date.now(), paused: false, has_code: false, daily_minutes: null }) - 1]; Object.assign(c, { nickname, animal }); if (code !== null) { c.code = code; c.has_code = !!code; } })
   : call('save_child', { p_id: id, p_nickname: nickname, p_animal: animal, p_code: code }); // code: four digits, '' for none, null for no change
 export const pauseChild = (id, paused) => preview ? pretend(() => { small.find(c => c.id === id).paused = paused; }) : rest('children?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ paused }) });
+export const limitChild = (id, minutes) => preview ? pretend(() => { small.find(c => c.id === id).daily_minutes = minutes; }) : rest('children?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ daily_minutes: minutes }) }); // null: no limit
+// What a child has read and practised (supabase/child-study.sql). children-watch.js saves it, the parent's page shows it.
+export const childDays = async from => preview ? [] : rest('child_days?select=child_id,day,seconds&day=gte.' + from);
+export const childStudy = async id => preview ? { chapters: [], words: [] } : (([chapters, words]) => ({ chapters, words }))(await Promise.all([rest(`child_chapters?select=book,chapter,heard,parts,said,understood,last_day&order=chapter&child_id=eq.${id}`), rest(`child_words?select=book,word,right_days,wrong_days,last_right,last_day&child_id=eq.${id}`)]));
+export const saveStudy = async row => preview ? { seconds: row.p_seconds, minutes: null, paused: false } : rest('rpc/save_study', { method: 'POST', body: JSON.stringify(row), keepalive: true });
 export const dropChild = id => preview ? pretend(() => { small = small.filter(c => c.id !== id); }) : rest('children?id=eq.' + id, { method: 'DELETE' });
 export const childCode = async (id, code) => preview ? (small.find(c => c.id === id).code === code ? 'yes' : 'no') : call('child_code', { p_id: id, p_code: code }); // 'yes', 'no', or 'wait' after five wrong codes
 export const forgetChild = id => { try { for (const k of Object.keys(localStorage)) if (k.startsWith(id ? `kid-${id}-` : 'kid-') || !id && k === 'll-kids-book') localStorage.removeItem(k); } catch { /* private window */ } }; // cards, last chapter and chosen book in this browser

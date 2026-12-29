@@ -1,9 +1,10 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
-// Cards won and the last chapter are kept in this browser only, apart for each child.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=98';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=98';
-import * as auth from './auth.js?v=98';
-import { withHome } from './home-link.js?v=98';
+// Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=99';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=99';
+import * as auth from './auth.js?v=99';
+import { withHome } from './home-link.js?v=99';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=99';
 
 const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';
@@ -16,13 +17,18 @@ document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = 
 async function open() {
   state.textContent = t.wait;
   try {
+    await sendLeft();
     const me = (await auth.myChildren()).find(c => c.id === child);
     if (!me || me.paused) return back(me ? 'paused' : '');
-    let html = await auth.chapter(book.id, n);
+    const used = me.daily_minutes ? Math.max(remembered(child), (await auth.childDays(today())).find(d => d.child_id === child && d.day === today())?.seconds ?? 0) : remembered(child);
+    if (me.daily_minutes && used >= me.daily_minutes * 60) return back('enough');
+    let html = withEar(await auth.chapter(book.id, n));
     html = withHome(html.replace("KEY='kids-", `KEY='kid-${child}-`), 'children.html', (WORDS[lang] ?? WORDS.en).myStories, book.from);
     try { localStorage.setItem(placeKey(child, book), n); } catch { /* private window */ }
     if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
     document.open(); document.write(html); document.close();
+    while (document.readyState === 'loading') await new Promise(r => setTimeout(r, 50)); // a large chapter is still being read in
+    watch({ child, book: book.id, chapter: n, used, minutes: me.daily_minutes, soon: (WORDS[lang] ?? WORDS.en).soon });
   } catch (x) {
     if (x.message === 'locked' && n > 1) return back('locked');
     state.textContent = (t.err[x.message] || t.err.other) + ' ';
