@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '87'; // release.py writes the real one
+export const VERSION = '88'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -88,6 +88,14 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
+  'en-ja-eyre': {
+    from: 'en', home: 'Home', learns: 'ja', second: true, story: 'eyre', word: 'aruku', above: 'あるく', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/aruku.svg', sound: 'sound/aruku.mp3',
+    title: 'Book two: read Jane Eyre, learn more Japanese', note: { zh: '日语第二本，写给说英语的人', sv: 'Japanska, bok två, för dig som talar engelska', en: 'Japanese, book two, for English speakers' },
+    before: 'There was no ', after: ' that afternoon.', meaning: 'walk', press: 'Press aruku and listen',
+    go: 'Start reading', book: 'Jane Eyre', original: 'ジェーン・エア', chapter: 'jane-eyre-learn-japanese/',
+    chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
+    line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
+  },
   'es-en-pride': {
     from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: 'Lee un clásico, aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'Para quienes hablan español' },
@@ -95,6 +103,14 @@ export const COURSES = {
     go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Pride and Prejudice', chapter: 'orgullo-y-prejuicio/',
     chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
     line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
+  },
+  'es-en-eyre': {
+    from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'eyre', word: 'book', wordLang: 'en', icon: 'art/book.svg', sound: 'sound/book.mp3',
+    title: 'Lee un clásico, aprende inglés', note: { zh: '英语，写给说西班牙语的人', sv: 'Engelska för dig som talar spanska', en: 'English, for Spanish speakers', es: 'para quienes hablan español' },
+    before: 'Detrás de la cortina roja, ella tenía un ', after: ' y nadie podía encontrarla.', meaning: 'libro', press: 'Toca la palabra para oírla',
+    go: 'Leer el capítulo 1', book: 'Jane Eyre', chapter: 'jane-eyre-ingles/',
+    chapters: ['Helen', 'La risa de arriba', 'Fuego', 'Los invitados', 'Bajo el castaño', 'La boda', 'El páramo', 'Tres llamadas', 'Lector, me casé con él'],
+    line: 'Tenía diez años, y por primera vez devolvió el golpe.',
   },
   'en-es-pride': {
     from: 'en', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
@@ -128,6 +144,14 @@ export const COURSES = {
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
+  'en-sw-eyre': {
+    from: 'en', home: 'Home', learns: 'sw', second: true, story: 'eyre', word: 'ndege', wordLang: 'sw', icon: 'art/ndege.svg', sound: 'sound/ndege.mp3',
+    title: 'Book two: read Jane Eyre, learn more Swahili', note: { zh: '斯瓦希里语，第二本，写给说英语的人', sv: 'Swahili, bok två, för dig som talar engelska', en: 'Swahili, book two, for English speakers' },
+    before: '“I am no ', after: ', and no net holds me.”', meaning: 'bird', press: 'Press ndege to hear it',
+    go: 'Start reading', book: 'Jane Eyre', chapter: 'jane-eyre-learn-swahili/',
+    chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
+    line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
+  },
   'fr-en-pride': {
     from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: 'Lis un classique, apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska, för dig som talar franska', en: 'English, for French speakers' },
@@ -135,6 +159,14 @@ export const COURSES = {
     go: 'Commencer le livre', book: 'Orgueil et préjugés', original: 'Pride and Prejudice', chapter: 'orgueil-et-prejuges/',
     chapters: ['De la boue sur la jupe', 'Un charmant officier', 'C’est non', 'Le dernier homme au monde', 'Deux feuilles de papier', 'Pemberley', 'Lydia a disparu', 'Le secret de Lydia', 'Une deuxième demande'],
     line: '« Pas vilaine, sans plus », dit-il d’elle. Elle éclata de rire, et le raconta à tout le monde.',
+  },
+  'fr-en-eyre': {
+    from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'eyre', word: 'book', wordLang: 'en', icon: 'art/book.svg', sound: 'sound/book.mp3',
+    title: 'Lis Jane Eyre, apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska för dig som talar franska', en: 'English, for French speakers', fr: 'Anglais, pour ceux qui parlent français' },
+    before: 'Une orpheline de dix ans se cache derrière un rideau rouge, avec un ', after: ' sur les genoux. Quelqu’un va la trouver.', meaning: 'livre', press: 'Touche book et écoute',
+    go: 'Commencer le livre', book: 'Jane Eyre', chapter: 'jane-eyre-fr/',
+    chapters: ['Helen', 'Le rire d’en haut', 'Le feu', 'Les invités', 'Sous le marronnier', 'Le mariage', 'La lande', 'Trois appels', 'Lecteur, je l’ai épousé'],
+    line: 'On l’a enfermée dans la chambre où son oncle est mort. Elle avait dix ans, et c’était la première fois qu’elle rendait les coups.',
   },
   'de-en-pride': {
     from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',

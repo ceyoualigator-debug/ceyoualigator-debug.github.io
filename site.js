@@ -1,8 +1,8 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=87';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=87';
-import { CONTACT } from './config.js?v=87';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=87';
-import * as auth from './auth.js?v=87';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=88';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=88';
+import { CONTACT } from './config.js?v=88';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=88';
+import * as auth from './auth.js?v=88';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -202,6 +202,9 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
     `<ol class="chapters${bought ? '' : ' locked'}" start="2" lang="${l}" dir="${dirOf(c)}">${c.chapters.map((name, i) => `<li>${bought ? `<a href="read.html?book=${course}&amp;chapter=${i + 2}" target="_blank" rel="noopener">${name}</a>` : `<span>${name}</span>`}</li>`).join('')}</ol><p class="err" id="err" role="alert"></p>` +
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
+const besides = () => { // the other books in the same two languages: a reader who has one of them always finds the other
+  const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns);
+  return ids.map(id => { const c = COURSES[id]; return `<p class="beside"><a href="#books" data-do="book" data-book="${id}"><img src="${$('cover-' + id).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><span><b lang="${HTML_LANG[c.from]}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</b>${orders && ordered(id) ? `<small>${t('bought')}</small>` : ''}</span></a></p>`; }).join(''); };
 const PAGES = {
   register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(email() + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
@@ -225,8 +228,8 @@ const PAGES = {
     return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf${mine.length > 4 ? ' many' : ''}">${mine.map(card).join('')}</ul>`) +
       (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
-  books: () => { const c = COURSES[course], l = HTML_LANG[c.from];
-    return `<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}<p><a href="#">${t('other')}</a></p>`; },
+  books: () => { const c = COURSES[course], l = HTML_LANG[c.from], beside = besides(), up = !ordered() && beside.includes('<small>'); // a bought book stands above one that is not bought
+    return `${up ? beside : ''}<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}${up ? '' : beside}<p><a href="#">${t('other')}</a></p>`; },
   order: () => `<h2>${onlyFirst(course) ? orderText('whole') : t('orderT')}</h2><p class="test">${onlyFirst(course) ? t('wholeTest') : t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
     `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
@@ -345,7 +348,7 @@ const SUBMIT = {
   },
 };
 const DO = {
-  book(b) { turnTo(b.dataset.book); }, // the link itself then opens the page
+  book(b) { const here = view === 'books' && b.getAttribute('href') === '#books'; turnTo(b.dataset.book); if (here) { draw(); scrollTo(0, 0); focusPage(); } }, // the link itself then opens the page
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
   async out() { await auth.signOut(); me = null; gone = false; wishes = orders = paying = null; go('choose'); },
