@@ -1,8 +1,8 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=92';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=92';
-import { CONTACT } from './config.js?v=92';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=92';
-import * as auth from './auth.js?v=92';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=93';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=93';
+import { CONTACT } from './config.js?v=93';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=93';
+import * as auth from './auth.js?v=93';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -79,7 +79,7 @@ function arrange() { // large covers for the books this visitor can read; below,
   others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
   $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
-    const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}`).join(' '); // the search also finds a language by its own name and its English one
+    const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}${x === 'fa' ? ' Farsi' : ''}`).join(' '); // the search also finds a language by its own name and its English one
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const tongues = [...new Set(mine.map(id => pairOf(id).learns))];
   if (!tongues.includes(tongue)) tongue = mine.includes(course) ? pairOf(course).learns : tongues[0] ?? '';
@@ -104,7 +104,7 @@ async function start(id) { // a book that exists
 /* the two menus: open the book, or have a free first chapter made */
 function wish(pair) { store.set('wish', pair ? pair.join('-') : ''); } // kept while the reader registers
 function wished() { const [reads, learns] = (store.get('wish') || '').split('-'); return LANGUAGES.includes(reads) && LANGUAGES.includes(learns) && reads !== learns ? { reads, learns } : null; }
-const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => d.of(c); };
+const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => c === 'fa' && { en: 'Farsi', sv: 'farsi' }[lang] || d.of(c); }; // the same word as in the books' own notes
 const toLearn = () => { const n = names(); return c => c === 'zh' && MANDARIN[lang] ? `${n(c)} (${MANDARIN[lang]})` : n(c); }; // a language as something to learn: "Chinese (Mandarin)"
 const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital

@@ -25,6 +25,7 @@
 - [Pride and Prejudice / Orgullo y prejuicio](https://mipika.com/pride-and-prejudice-learn-spanish/): Spanish for English speakers, ten chapters
 - [Jane Eyre / Jane Eyre](https://mipika.com/jane-eyre-learn-spanish/): Spanish for English speakers, ten chapters
 - [Pride and Prejudice / Orgueil et préjugés](https://mipika.com/pride-and-prejudice-learn-french/): French for English speakers, ten chapters
+- [Jane Eyre / Jane Eyre](https://mipika.com/jane-eyre-learn-french/): French for English speakers, ten chapters
 - [Pride and Prejudice / Stolz und Vorurteil](https://mipika.com/pride-and-prejudice-learn-german/): German for English speakers, ten chapters
 - [Jane Eyre / Jane Eyre](https://mipika.com/jane-eyre-learn-german/): German for English speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-learn-swahili/): Swahili for English speakers, ten chapters
@@ -40,13 +41,17 @@
 - [傲慢与偏见 / Orgullo y prejuicio](https://mipika.com/pride-and-prejudice-spanish/): Spanish for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-spanish/): Spanish for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgueil et préjugés](https://mipika.com/pride-and-prejudice-french/): French for Chinese speakers, ten chapters
+- [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-french/): French for Chinese speakers, ten chapters
 - [傲慢与偏见 / Orgoglio e pregiudizio](https://mipika.com/pride-and-prejudice-italian/): Italian for Chinese speakers, ten chapters
+- [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-italian/): Italian for Chinese speakers, ten chapters
 - [傲慢与偏见 / Kiêu hãnh và định kiến](https://mipika.com/pride-and-prejudice-vietnamese/): Vietnamese for Chinese speakers, ten chapters
 - [简·爱 / Jên Erơ](https://mipika.com/jane-eyre-vietnamese/): Vietnamese for Chinese speakers, ten chapters
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice-indonesian/): Indonesian for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-indonesian/): Indonesian for Chinese speakers, ten chapters
 - [傲慢与偏见 / प्राइड एंड प्रेजुडिस](https://mipika.com/pride-and-prejudice-hindi/): Hindi for Chinese speakers, ten chapters
+- [简·爱 / जेन आयर](https://mipika.com/jane-eyre-hindi/): Hindi for Chinese speakers, ten chapters
 - [傲慢与偏见 / สาวทรงเสน่ห์](https://mipika.com/pride-and-prejudice-thai/): Thai for Chinese speakers, ten chapters
+- [简·爱 / เจน แอร์](https://mipika.com/jane-eyre-thai/): Thai for Chinese speakers, ten chapters
 - [傲慢与偏见 / كبرياء وهوى](https://mipika.com/pride-and-prejudice-arabic/): Arabic for Chinese speakers, ten chapters
 - [简·爱 / جين إير](https://mipika.com/jane-eyre-arabic/): Arabic for Chinese speakers, ten chapters
 - [傲慢与偏见 / Stolthet och fördom](https://mipika.com/pride-and-prejudice-swedish/): Swedish for Chinese speakers, ten chapters
@@ -56,6 +61,7 @@
 - [傲慢与偏见 / Orgulho e Preconceito](https://mipika.com/pride-and-prejudice-portuguese/): Portuguese for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-portuguese/): Portuguese for Chinese speakers, ten chapters
 - [傲慢与偏见 / Гордость и предубеждение](https://mipika.com/pride-and-prejudice-russian/): Russian for Chinese speakers, ten chapters
+- [简·爱 / Джейн Эйр](https://mipika.com/jane-eyre-russian/): Russian for Chinese speakers, ten chapters
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-swahili/): Swahili for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-swahili/): Swahili for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
@@ -66,8 +72,8 @@
 - [Jane Eyre / 简·爱](https://mipika.com/jane-eyre-cinese/): Chinese (Mandarin) for Italian speakers, ten chapters
 - [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
 - [ジェイン・エア / Jane Eyre](https://mipika.com/jein-ea/): English for Japanese speakers, ten chapters
-- [غرور و تعصب / Stolthet och fördom](https://mipika.com/pride-and-prejudice-farsi-swedish/): Swedish for Persian speakers, ten chapters
-- [جین ایر / Jane Eyre](https://mipika.com/jane-eyre-farsi-swedish/): Swedish for Persian speakers, ten chapters
+- [غرور و تعصب / Stolthet och fördom](https://mipika.com/pride-and-prejudice-farsi-swedish/): Swedish for Farsi (Persian) speakers, ten chapters
+- [جین ایر / Jane Eyre](https://mipika.com/jane-eyre-farsi-swedish/): Swedish for Farsi (Persian) speakers, ten chapters
 
 ## Languages to learn (pages in English)
 
