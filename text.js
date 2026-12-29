@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '88'; // release.py writes the real one
+export const VERSION = '89'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -79,6 +79,14 @@ export const COURSES = {
     go: 'Start reading', book: 'Pride and Prejudice', original: '傲慢与偏见', chapter: 'pride-and-prejudice-learn-chinese/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-zh-eyre': {
+    from: 'en', home: 'Home', learns: 'zh', second: true, story: 'eyre', word: 'yǔ', above: '雨', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/yu.svg', sound: 'sound/yu.mp3',
+    title: 'Book two: read Jane Eyre, learn more Chinese', note: { zh: '给说英语的人学的中文，第二本书', sv: 'Kinesiska för dig som talar engelska, bok två', en: 'Chinese, book two, for English speakers' },
+    before: 'On one side of me was red cloth. On the other was glass, and behind the glass was the ', after: '.', meaning: 'rain', press: 'Press yǔ to hear it',
+    go: 'Start reading', book: 'Jane Eyre', original: '简·爱', chapter: 'jane-eyre-learn-chinese/',
+    chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
+    line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
   },
   'en-ja-pride': {
     from: 'en', home: 'Home', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko-en-ja.svg', sound: 'sound/otoko.mp3',
@@ -208,6 +216,14 @@ export const COURSES = {
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
+  'zh-ko-eyre': {
+    from: 'zh', home: '首页', learns: 'ko', second: true, story: 'eyre', word: '열쇠', above: 'yeolsoe', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/yeolsoe.svg', sound: 'sound/yeolsoe.mp3',
+    title: '第二本书：读名著，学韩语', note: { zh: '韩语第二本，写给说中文的人', sv: 'Koreanska, bok två, för dig som talar kinesiska', en: 'Korean, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 열쇠，听一听',
+    go: '开始读这本书', book: '简·爱', original: '제인 에어', chapter: 'jane-eyre-korean/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
+  },
   'zh-es-pride': {
     from: 'zh', home: '首页', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
     title: '读名著，学西班牙语', note: { zh: '西班牙语，写给说中文的人', sv: 'Spanska för dig som talar kinesiska', en: 'Spanish, for Chinese speakers' },
@@ -239,6 +255,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', original: 'Kiêu hãnh và định kiến', chapter: 'pride-and-prejudice-vietnamese/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-vi-eyre': {
+    from: 'zh', home: '首页', learns: 'vi', second: true, story: 'eyre', word: 'chìa khóa', wordLang: 'vi', icon: 'art/chiakhoa.svg', sound: 'sound/chiakhoa.mp3',
+    title: '第二本书：读名著，学越南语', note: { zh: '越南语第二本，写给说中文的人', sv: 'Vietnamesiska, bok två, för dig som talar kinesiska', en: 'Vietnamese, book two, for Chinese speakers' },
+    before: '红房间的门锁上了，', after: '在舅妈手里。', meaning: '钥匙', press: '按一下 chìa khóa，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'Jên Erơ', chapter: 'jane-eyre-vietnamese/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'zh-id-pride': {
     from: 'zh', home: '首页', learns: 'id', second: true, story: 'pride', word: 'laki-laki', wordLang: 'id', icon: 'art/laki-laki.svg', sound: 'sound/laki-laki.mp3',
@@ -311,6 +335,14 @@ export const COURSES = {
     go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-swahili/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-sw-eyre': {
+    from: 'zh', home: '首页', learns: 'sw', second: true, story: 'eyre', word: 'ndege', wordLang: 'sw', icon: 'art/ndege-zh-sw.svg', sound: 'sound/ndege.mp3',
+    title: '第二本书：读名著，学斯瓦希里语', note: { zh: '斯瓦希里语第二本，写给说中文的人', sv: 'Swahili, bok två, för dig som talar kinesiska', en: 'Swahili, book two, for Chinese speakers' },
+    before: '“我不是', after: '，没有网能抓住我。”', meaning: '鸟', press: '按一下 ndege，听一听',
+    go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre-swahili/',
+    chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
+    line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
   },
   'sw-en-pride': {
     from: 'sw', home: 'Mwanzo', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
