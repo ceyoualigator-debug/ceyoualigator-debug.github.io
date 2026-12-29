@@ -1,5 +1,5 @@
 {
-"gone": "Salah satu buku kami yang terdahulu tidak lagi ditawarkan. Sebagai ganti, ini buku baharu untuk bahasa yang sama.",
+ "gone": "Salah satu buku kami yang terdahulu tidak lagi ditawarkan. Sebagai ganti, ini buku baharu untuk bahasa yang sama.",
  "allBooks": "Semua buku",
  "price": "Harga",
  "priceT": "Beli buku sekali sahaja. Tiada langganan.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Kami membuat paling banyak dua bab serentak untuk anda. Buang satu, atau tunggu sehingga satu siap.",
   "limit": "Terlalu banyak percubaan. Tunggu beberapa minit dan cuba lagi.",
   "network": "Pelayan tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
-  "other": "Tidak berjaya. Cuba lagi."
+  "other": "Tidak berjaya. Cuba lagi.",
+  "phone": "Masukkan nombor telefon yang lengkap.",
+  "phone_credentials": "Nombor telefon atau kata laluan salah.",
+  "email_exists": "Alamat e-mel itu sudah mempunyai akaun."
  },
  "policy": [
   [
    "Apa yang kami simpan",
    "Alamat e-mel anda, bahasa yang anda pilih, dan bila anda mendaftar serta log masuk. Jika anda mencuba tempahan, juga negara dan cara bayaran yang anda pilih. Kata laluan anda disimpan dalam bentuk tersulit sahaja, jadi kami tidak dapat melihatnya. Perkhidmatan log masuk juga menyimpan alamat IP untuk melindungi akaun. Kami juga menyimpan bab terakhir yang anda buka dalam setiap buku."
+  ],
+  [
+   "Jika anda mendaftar dengan nombor telefon",
+   "Kami menyimpan nombor itu sebagai ganti alamat e-mel, hanya supaya anda boleh log masuk. Nombor itu disimpan pada pelayan yang sama di Sweden, walaupun anda tinggal di negara lain, sehingga anda memadam akaun. Kami tidak menghantar SMS, tidak menelefon dan tidak menyemak siapa pemilik nombor itu. Jika anda juga menambah alamat e-mel, kami menggunakannya seperti yang diterangkan di sini. Tanpa e-mel, kami tidak dapat memberitahu anda sebelum memadam akaun yang tidak digunakan selama tiga tahun."
   ],
   [
    "Latihan anda dalam buku kami",
@@ -110,7 +117,7 @@
   ],
   [
    "Mengapa kami boleh menggunakan data anda",
-   "Kami memerlukan alamat e-mel dan kata laluan untuk memberi anda akaun, serta pilihan dan latihan anda untuk memberi buku dan latihan yang sesuai. Itulah perjanjian kami dengan anda (GDPR, Perkara 6.1 b). Tanpa alamat e-mel kami tidak dapat membuat akaun. Kami menyimpan alamat IP kerana kami mempunyai kepentingan sah untuk melindungi akaun dan laman ini (Perkara 6.1 f)."
+   "Kami memerlukan alamat e-mel dan kata laluan untuk memberi anda akaun, serta pilihan dan latihan anda untuk memberi buku dan latihan yang sesuai. Itulah perjanjian kami dengan anda (GDPR, Perkara 6.1 b). Tanpa alamat e-mel atau nombor telefon kami tidak dapat membuat akaun. Kami menyimpan alamat IP kerana kami mempunyai kepentingan sah untuk melindungi akaun dan laman ini (Perkara 6.1 f)."
   ],
   [
    "Di mana disimpan",
@@ -136,5 +143,15 @@
  "shelfP": "Satu akaun untuk semua bahasa anda. Setiap buku dibeli berasingan, {price}.",
  "elsewhere": "Buku dalam bahasa lain",
  "who": "Orang ini mengendalikan Mipika dan bertanggungjawab atas data anda.",
- "dl": "Muat turun data saya"
+ "dl": "Muat turun data saya",
+ "phone": "Nombor telefon",
+ "region": "Negara atau wilayah",
+ "phoneHint": "Semak nombor dengan teliti. Kami tidak menghantar kod, dan anda akan log masuk dengan nombor ini.",
+ "takenPhone": "{phone} sudah mempunyai akaun. Log masuk di sini.",
+ "forgotPhone": "Anda mendaftar dengan nombor telefon? Cara ini hanya boleh digunakan jika anda telah menambah alamat e-mel pada akaun anda.",
+ "addEmail": "Tambah alamat e-mel",
+ "addEmailP": "Dengan alamat e-mel, anda boleh memilih kata laluan baharu jika terlupa, dan kami boleh memberitahu apabila bab sudah siap.",
+ "oldPassword": "Kata laluan semasa",
+ "emailAdded": "Alamat e-mel anda telah ditambah.",
+ "delPhone": "Akaun dan nombor telefon anda akan dipadam selama-lamanya dan tidak boleh dipulihkan."
 }

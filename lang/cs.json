@@ -1,5 +1,5 @@
 {
-"gone": "Jedna z našich dřívějších knih už není v nabídce. Místo ní je tu nová kniha pro stejný jazyk.",
+ "gone": "Jedna z našich dřívějších knih už není v nabídce. Místo ní je tu nová kniha pro stejný jazyk.",
  "allBooks": "Všechny knihy",
  "price": "Cena",
  "priceT": "Knihu koupíš jednou. Žádné předplatné.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Připravujeme pro tebe nejvýš dvě kapitoly najednou. Jednu odeber, nebo počkej, až bude některá hotová.",
   "limit": "Příliš mnoho pokusů. Počkej pár minut a zkus to znovu.",
   "network": "Server není dostupný. Zkontroluj připojení a zkus to znovu.",
-  "other": "Nepovedlo se to. Zkus to znovu."
+  "other": "Nepovedlo se to. Zkus to znovu.",
+  "phone": "Napiš celé telefonní číslo.",
+  "phone_credentials": "Špatné telefonní číslo nebo heslo.",
+  "email_exists": "Tato e-mailová adresa už účet má."
  },
  "policy": [
   [
    "Co ukládáme",
    "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty. Ukládáme také, kterou kapitolu máš v každé knize otevřenou naposledy."
+  ],
+  [
+   "Když se zaregistruješ telefonním číslem",
+   "Pak místo e-mailové adresy ukládáme toto číslo, jen kvůli přihlášení. Je na stejném serveru ve Švédsku, i když žiješ v jiné zemi, dokud účet nesmažeš. Neposíláme SMS, nevoláme a neověřujeme, komu číslo patří. Když přidáš i e-mailovou adresu, používáme ji tak, jak je tu popsáno. Bez ní tě nemůžeme upozornit, než smažeme účet, který se tři roky nepoužíval."
   ],
   [
    "Tvoje procvičování v knihách",
@@ -110,7 +117,7 @@
   ],
   [
    "Proč smíme tvoje údaje používat",
-   "Tvou e-mailovou adresu a heslo potřebujeme, abychom ti dali účet, a tvoje volby a procvičování, abychom ti dali knihy a správná cvičení. To je naše smlouva s tebou (GDPR, čl. 6 odst. 1 písm. b). Bez e-mailové adresy účet vytvořit nemůžeme. IP adresy ukládáme, protože máme oprávněný zájem chránit účty a web (čl. 6 odst. 1 písm. f)."
+   "Tvou e-mailovou adresu a heslo potřebujeme, abychom ti dali účet, a tvoje volby a procvičování, abychom ti dali knihy a správná cvičení. To je naše smlouva s tebou (GDPR, čl. 6 odst. 1 písm. b). Bez e-mailové adresy nebo telefonního čísla účet vytvořit nemůžeme. IP adresy ukládáme, protože máme oprávněný zájem chránit účty a web (čl. 6 odst. 1 písm. f)."
   ],
   [
    "Kde to je",
@@ -136,5 +143,15 @@
  "shelfP": "Jeden účet pro všechny tvoje jazyky. Každá kniha se kupuje zvlášť za {price}.",
  "elsewhere": "Knihy v jiných jazycích",
  "who": "Tato osoba provozuje Mipiku a odpovídá za tvoje údaje.",
- "dl": "Stáhnout moje údaje"
+ "dl": "Stáhnout moje údaje",
+ "phone": "Telefonní číslo",
+ "region": "Země nebo oblast",
+ "phoneHint": "Číslo si dobře zkontroluj. Kód neposíláme a budeš se přihlašovat tímto číslem.",
+ "takenPhone": "Pro {phone} už účet existuje. Přihlas se tady.",
+ "forgotPhone": "Máš účet založený na telefonní číslo? Tohle funguje jen tehdy, když je k účtu přidaná e-mailová adresa.",
+ "addEmail": "Přidat e-mailovou adresu",
+ "addEmailP": "S e-mailovou adresou si můžeš zvolit nové heslo, když svoje zapomeneš, a my ti můžeme dát vědět, až bude kapitola hotová.",
+ "oldPassword": "Současné heslo",
+ "emailAdded": "Tvoje e-mailová adresa je přidaná.",
+ "delPhone": "Tvůj účet a telefonní číslo budou navždy smazány a nepůjde je obnovit."
 }

@@ -51,6 +51,8 @@ label{display:block;font-family:var(--sans)}.field{margin:0 0 18px}.field>label{
 .field input{width:100%;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:18px}
 .field input:focus{outline:3px solid var(--c);outline-offset:1px}.field input[aria-invalid=true]{border-color:var(--bad)}
 .plain,footer{font-family:var(--sans)}.pw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.plain{background:none;border:0;padding:0 4px;min-width:44px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.ways{display:flex;gap:4px;margin:0 0 20px;padding:4px;border:1.5px solid var(--line);border-radius:14px;font-family:var(--sans)}.ways button{flex:1 1 auto;min-width:0;min-height:46px;padding:4px 8px;border:0;border-radius:10px;background:none;color:inherit;font-size:16px;font-weight:600;overflow-wrap:anywhere}.ways button[aria-pressed=true]{background:var(--c);color:var(--on,#fff)}
+.field select{width:100%;min-height:52px;border-radius:12px;font-size:18px}
 .small{font-size:16px;color:var(--soft)}#code{font-size:28px;letter-spacing:.3em;font-variant-numeric:tabular-nums;max-width:9.5em}
 .tick{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 4px}.tick input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--c)}
 #panel .under{margin:0 0 20px;margin-inline-start:36px}.err{color:var(--bad);font-weight:600}#panel .err:empty{display:none}.ok{font-weight:600}

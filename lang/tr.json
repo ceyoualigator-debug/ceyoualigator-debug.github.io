@@ -1,5 +1,5 @@
 {
-"gone": "Önceki kitaplarımızdan biri artık sunulmuyor. Onun yerine aynı dil için yeni bir kitap burada.",
+ "gone": "Önceki kitaplarımızdan biri artık sunulmuyor. Onun yerine aynı dil için yeni bir kitap burada.",
  "allBooks": "Tüm kitaplar",
  "price": "Fiyat",
  "priceT": "Kitabı bir kez satın al. Abonelik yok.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Senin için aynı anda en fazla iki bölüm hazırlıyoruz. Birini kaldır ya da biri hazır olana kadar bekle.",
   "limit": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
   "network": "Sunucuya ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
-  "other": "Olmadı. Tekrar dene."
+  "other": "Olmadı. Tekrar dene.",
+  "phone": "Telefon numarasının tamamını yaz.",
+  "phone_credentials": "Telefon numarası veya şifre yanlış.",
+  "email_exists": "Bu e-posta adresinin zaten bir hesabı var."
  },
  "policy": [
   [
    "Ne saklıyoruz",
    "E-posta adresini, seçtiğin dilleri ve ne zaman kaydolup giriş yaptığını. Sipariş vermeyi denersen, seçtiğin ülke ve ödeme yolunu da. Şifren yalnızca şifrelenmiş biçimde saklanır, yani biz göremeyiz. Giriş hizmeti, hesapları korumak için IP adreslerini de saklar. Her kitapta en son hangi bölümü açtığını da saklarız."
+  ],
+  [
+   "Telefon numarasıyla kaydolursan",
+   "O zaman e-posta adresi yerine bu numarayı, yalnızca giriş yapabilmen için saklarız. Başka bir ülkede yaşasan da numara, hesabını silene kadar İsveç’teki aynı sunucuda durur. SMS göndermeyiz, aramayız ve numaranın kime ait olduğunu kontrol etmeyiz. Bir e-posta adresi de eklersen onu burada anlatıldığı gibi kullanırız. E-posta olmadan, üç yıldır kullanılmayan bir hesabı silmeden önce seni uyaramayız."
   ],
   [
    "Kitaplardaki alıştırmaların",
@@ -110,7 +117,7 @@
   ],
   [
    "Verilerini neden kullanabiliyoruz",
-   "E-posta adresine ve şifrene sana bir hesap vermek için, seçimlerine ve alıştırmalarına ise sana kitapları ve doğru alıştırmaları vermek için ihtiyacımız var. Bu, seninle olan sözleşmemizdir (GDPR, madde 6.1 b). E-posta adresi olmadan hesap açamayız. IP adreslerini, hesapları ve siteyi korumakta meşru menfaatimiz olduğu için saklarız (madde 6.1 f)."
+   "E-posta adresine ve şifrene sana bir hesap vermek için, seçimlerine ve alıştırmalarına ise sana kitapları ve doğru alıştırmaları vermek için ihtiyacımız var. Bu, seninle olan sözleşmemizdir (GDPR, madde 6.1 b). E-posta adresi veya telefon numarası olmadan hesap açamayız. IP adreslerini, hesapları ve siteyi korumakta meşru menfaatimiz olduğu için saklarız (madde 6.1 f)."
   ],
   [
    "Nerede duruyor",
@@ -136,5 +143,15 @@
  "shelfP": "Bütün dillerin için tek hesap. Her kitabı ayrı satın alırsın, {price}.",
  "elsewhere": "Başka dillerdeki kitaplar",
  "who": "Mipika’yı bu kişi yönetir ve verilerinden o sorumludur.",
- "dl": "Verilerimi indir"
+ "dl": "Verilerimi indir",
+ "phone": "Telefon numarası",
+ "region": "Ülke veya bölge",
+ "phoneHint": "Numarayı dikkatle kontrol et. Kod göndermiyoruz ve bu numarayla giriş yapacaksın.",
+ "takenPhone": "{phone} için zaten bir hesap var. Buradan giriş yap.",
+ "forgotPhone": "Telefon numarasıyla mı kaydoldun? Bu yalnızca hesabına bir e-posta adresi eklediysen işe yarar.",
+ "addEmail": "E-posta adresi ekle",
+ "addEmailP": "E-posta adresiyle, şifreni unutursan yenisini seçebilirsin ve bir bölüm hazır olduğunda sana haber verebiliriz.",
+ "oldPassword": "Şu anki şifre",
+ "emailAdded": "E-posta adresin eklendi.",
+ "delPhone": "Hesabın ve telefon numaran kalıcı olarak silinir ve geri getirilemez."
 }

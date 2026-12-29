@@ -94,12 +94,19 @@
   "too_many_requests": "Hanggang dalawang kabanata lang ang ginagawa namin para sa iyo nang sabay. Alisin ang isa, o hintaying maging handa ang isa.",
   "limit": "Masyadong maraming pagsubok. Maghintay ng ilang minuto at subukan ulit.",
   "network": "Hindi maabot ang server. Tingnan ang koneksiyon mo at subukan ulit.",
-  "other": "Hindi iyon gumana. Subukan ulit."
+  "other": "Hindi iyon gumana. Subukan ulit.",
+  "phone": "Ilagay ang buong numero ng telepono mo.",
+  "phone_credentials": "Mali ang numero ng telepono o password.",
+  "email_exists": "May account na ang email address na iyan."
  },
  "policy": [
   [
    "Ano ang itinatago namin",
    "Ang email address mo, ang mga wikang pinili mo, at kung kailan ka nagrehistro at nag-sign in. Kung susubukan mong mag-order, pati ang bansa at paraan ng pagbabayad na pinili mo. Nakatago ang password mo sa anyong hindi nababasa, kaya hindi namin ito nakikita. Nagtatago rin ang serbisyo sa pag-sign in ng mga IP address para protektahan ang mga account. Itinatago rin namin kung aling kabanata ang huli mong binuksan sa bawat libro."
+  ],
+  [
+   "Kung magrehistro ka gamit ang numero ng telepono",
+   "Itatago namin ang numerong iyon sa halip na email address, para lang makapag-sign in ka. Nakatago ito sa parehong server sa Sweden, kahit nakatira ka sa ibang bansa, hanggang burahin mo ang account mo. Hindi kami nagpapadala ng text message, hindi kami tumatawag, at hindi namin sinusuri kung kanino ang numero. Kung magdadagdag ka rin ng email address, gagamitin namin ito ayon sa nakasulat dito. Kung wala nito, hindi ka namin mababalaan bago namin burahin ang account na hindi nagamit nang tatlong taon."
   ],
   [
    "Ang pagsasanay mo sa mga libro",
@@ -111,7 +118,7 @@
   ],
   [
    "Bakit namin puwedeng gamitin ang data mo",
-   "Kailangan namin ang email address at password mo para mabigyan ka ng account, at ang mga pinili mo at ang pagsasanay mo para maibigay ang mga libro at ang tamang pagsasanay. Iyon ang kasunduan namin sa iyo (GDPR, Artikulo 6.1 b). Kung walang email address, hindi kami makakagawa ng account. Nagtatago kami ng mga IP address dahil may lehitimong interes kami sa pagprotekta sa mga account at sa site (Artikulo 6.1 f)."
+   "Kailangan namin ang email address at password mo para mabigyan ka ng account, at ang mga pinili mo at ang pagsasanay mo para maibigay ang mga libro at ang tamang pagsasanay. Iyon ang kasunduan namin sa iyo (GDPR, Artikulo 6.1 b). Kung walang email address o numero ng telepono, hindi kami makakagawa ng account. Nagtatago kami ng mga IP address dahil may lehitimong interes kami sa pagprotekta sa mga account at sa site (Artikulo 6.1 f)."
   ],
   [
    "Nasaan ito",
@@ -153,5 +160,15 @@
  "orderSaved": "Binili mo ang librong ito bilang pagsubok: {way}, {country}.",
  "orderDrop": "Alisin ang pagsubok na pagbili at isara ulit ang mga kabanata",
  "who": "Ang taong ito ang nagpapatakbo ng Mipika at may pananagutan sa data mo.",
- "dl": "I-download ang data ko"
+ "dl": "I-download ang data ko",
+ "phone": "Numero ng telepono",
+ "region": "Bansa o rehiyon",
+ "phoneHint": "Tingnang mabuti ang numero. Hindi kami nagpapadala ng code, at ang numerong ito ang gagamitin mo sa pag-sign in.",
+ "takenPhone": "May account na para sa {phone}. Mag-sign in dito.",
+ "forgotPhone": "Nagrehistro ka ba gamit ang numero ng telepono? Gagana lang ito kung nagdagdag ka ng email address sa account mo.",
+ "addEmail": "Magdagdag ng email address",
+ "addEmailP": "Kapag may email address ka, puwede kang pumili ng bagong password kung makalimutan mo ang sa iyo, at masasabihan ka namin kapag handa na ang isang kabanata.",
+ "oldPassword": "Kasalukuyang password",
+ "emailAdded": "Naidagdag na ang email address mo.",
+ "delPhone": "Tuluyang mabubura ang account at numero ng telepono mo, at hindi na maibabalik ang mga ito."
 }

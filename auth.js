@@ -1,11 +1,11 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=94';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=95';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
 let client, fake = null;
 if (preview) try { fake = JSON.parse(localStorage.getItem('ll-preview')); } catch { /* private window */ } // the pretended reader, without the email typed, so that chapters open in their own tab
-const pretended = () => { try { fake ? localStorage.setItem('ll-preview', JSON.stringify({ ...fake, email: 'reader@example.com' })) : localStorage.removeItem('ll-preview'); } catch { /* private window */ } };
+const pretended = () => { try { fake ? localStorage.setItem('ll-preview', JSON.stringify({ ...fake, ...(fake.email && { email: 'reader@example.com' }), ...(fake.phone && { phone: '8613800138000' }) })) : localStorage.removeItem('ll-preview'); } catch { /* private window */ } };
 // From some countries (China) the server can be slow, or never answer at all. Without a limit the browser waits for minutes.
 const NO_ANSWER = 20000, WHOLE = 90000; // milliseconds without a sign of life, and until all of a short answer is here
 async function limited(url, options, whole = WHOLE) {
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=94'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=95'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=94');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=95');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -52,6 +52,7 @@ async function run(call) {
   if (name === 'AuthRetryableFetchError') throw new Error('network');
   if (status === 429) throw new Error('limit');
   if (code === 'email_address_invalid' || code === 'validation_failed') throw new Error('email');
+  if (code === 'phone_exists') throw new Error('user_already_exists');
   throw new Error(name === 'AuthWeakPasswordError' ? 'weak_password' : code || 'other');
 }
 const pretend = async change => { await new Promise(r => setTimeout(r, 300)); change?.(); pretended(); };
@@ -66,9 +67,10 @@ export async function user() {
 }
 // In the account: course = the book last read, has_ID = a book the reader chose, at_ID = the chapter last opened in it.
 // One entry for each book, so that two devices never overwrite each other's books.
-function reader({ email, user_metadata: m = {} }) {
+// A reader has an email address, a phone number (digits only), or both.
+function reader({ email, phone, user_metadata: m = {} }) {
   const ids = start => Object.keys(m).filter(k => k.startsWith(start) && m[k]).map(k => k.slice(start.length));
-  return { email, course: m.course, books: [...new Set([m.course, ...ids('has_')])].filter(Boolean), at: Object.fromEntries(ids('at_').map(id => [id, m['at_' + id]])) };
+  return { email: email || '', phone: phone || '', course: m.course, books: [...new Set([m.course, ...ids('has_')])].filter(Boolean), at: Object.fromEntries(ids('at_').map(id => [id, m['at_' + id]])) };
 }
 export async function freshUser() { // asks the server, because books may have been added on another device
   if (preview) return fake;
@@ -83,13 +85,26 @@ export async function register(email, password, course, lang) { // true: a code 
     return u?.identities?.length !== 0;
   } catch (x) { if (['user_already_exists', 'email_exists'].includes(x.message)) return false; throw x; }
 }
-export const signIn = (email, password) => preview ? pretend(() => { fake = { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
-  : run(() => client.signInWithPassword({ email, password }));
+// `who` is { email } or { phone }. A phone number is not checked: no text message is sent, and the reader is signed in at once.
+export async function registerPhone(phone, password, course, lang) { // false: the number already has an account
+  if (preview) { await pretend(() => { fake = { email: '', phone, course, books: course ? [course] : [], at: {} }; }); return true; }
+  try { await run(() => client.signUp({ phone, password, options: { data: { course, lang, ...(course && { ['has_' + course]: true }) } } })); return true; }
+  catch (x) { if (x.message === 'user_already_exists') return false; throw x; }
+}
+export async function confirmPassword(password) { // asks the signed-in reader for the password once more: true or false. Also for the children's section
+  if (preview) return true;
+  const u = await user(); if (!u) return false;
+  try { await run(() => client.signInWithPassword({ ...(u.email ? { email: u.email } : { phone: u.phone }), password })); return true; }
+  catch (x) { if (x.message === 'invalid_credentials') return false; throw x; }
+}
+export const addEmail = email => preview ? pretend() : run(() => client.updateUser({ email })); // sends a code to the new address; confirmCode(..., 'email_change') ends it
+export const signIn = (who, password) => preview ? pretend(() => { fake = { email: '', ...who, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
+  : run(() => client.signInWithPassword({ ...who, password }));
 export const sendReset = email => preview ? pretend(() => { waiting = { ...waiting, email }; })
   : run(() => client.resetPasswordForEmail(email));
 export const resend = (email, type) => type === 'recovery' ? sendReset(email) : preview ? pretend()
-  : run(() => client.resend({ type: 'signup', email }));
-export const confirmCode = (email, token, type) => preview ? pretend(() => { fake = { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
+  : run(() => client.resend({ type, email }));
+export const confirmCode = (email, token, type) => preview ? pretend(() => { fake = type === 'email_change' ? { ...fake, email } : { email, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
   : run(() => client.verifyOtp({ email, token, type }));
 export async function newPassword(password) {
   if (preview) return pretend();
@@ -144,7 +159,7 @@ export const saveSkills = async (learns, rows) => preview ? 0 : rest('rpc/save_s
 export const forgetSkills = async learns => preview ? null : rest('student_skills?learns=eq.' + learns, { method: 'DELETE' });
 
 // Everything the server holds about this reader, for the button "Download my data" (supabase/privacy.sql).
-export const myData = async () => preview ? { email: fake.email } : call('export_my_data');
+export const myData = async () => preview ? { email: fake.email, phone: fake.phone } : call('export_my_data');
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   await call('delete_my_account');

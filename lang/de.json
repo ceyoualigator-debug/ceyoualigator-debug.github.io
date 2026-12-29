@@ -1,5 +1,5 @@
 {
-"gone": "Eines unserer früheren Bücher gibt es nicht mehr. Hier ist stattdessen ein neues Buch für dieselbe Sprache.",
+ "gone": "Eines unserer früheren Bücher gibt es nicht mehr. Hier ist stattdessen ein neues Buch für dieselbe Sprache.",
  "allBooks": "Alle Bücher",
  "price": "Preis",
  "priceT": "Einmal kaufen. Kein Abo.",
@@ -94,12 +94,19 @@
   "too_many_requests": "Wir machen höchstens zwei Kapitel gleichzeitig für dich. Entferne eines oder warte, bis eines fertig ist.",
   "limit": "Zu viele Versuche. Warte ein paar Minuten und versuche es noch einmal.",
   "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.",
-  "other": "Das hat nicht geklappt. Versuche es noch einmal."
+  "other": "Das hat nicht geklappt. Versuche es noch einmal.",
+  "phone": "Gib die ganze Telefonnummer ein.",
+  "phone_credentials": "Telefonnummer oder Passwort ist falsch.",
+  "email_exists": "Für diese E-Mail-Adresse gibt es schon ein Konto."
  },
  "policy": [
   [
    "Was wir speichern",
    "Deine E-Mail-Adresse, die gewählten Sprachen und wann du dich registriert und angemeldet hast. Wenn du eine Bestellung ausprobierst, auch das gewählte Land und die Zahlungsart. Dein Passwort wird nur verschlüsselt gespeichert, wir können es nicht sehen. Der Anmeldedienst speichert auch IP-Adressen, um Konten zu schützen. Wir speichern auch, welches Kapitel du in jedem Buch zuletzt geöffnet hast."
+  ],
+  [
+   "Wenn du dich mit einer Telefonnummer registrierst",
+   "Dann speichern wir die Nummer statt einer E-Mail-Adresse, nur damit du dich anmelden kannst. Sie liegt auf demselben Server in Schweden, auch wenn du in einem anderen Land lebst, bis du dein Konto löschst. Wir schicken keine SMS, rufen nicht an und prüfen nicht, wem die Nummer gehört. Wenn du auch eine E-Mail-Adresse hinzufügst, verwenden wir sie wie hier beschrieben. Ohne sie können wir dich nicht warnen, bevor wir ein Konto löschen, das drei Jahre nicht benutzt wurde."
   ],
   [
    "Deine Übungen in den Büchern",
@@ -111,7 +118,7 @@
   ],
   [
    "Warum wir deine Daten nutzen dürfen",
-   "Wir brauchen deine E-Mail-Adresse und dein Passwort, um dir ein Konto zu geben, und deine Auswahl und deine Übungen, um dir die Bücher und die passenden Übungen zu geben. Das ist unser Vertrag mit dir (DSGVO, Artikel 6 Abs. 1 b). Ohne E-Mail-Adresse können wir kein Konto anlegen. IP-Adressen speichern wir, weil wir ein berechtigtes Interesse daran haben, die Konten und die Seite zu schützen (Artikel 6 Abs. 1 f)."
+   "Wir brauchen deine E-Mail-Adresse und dein Passwort, um dir ein Konto zu geben, und deine Auswahl und deine Übungen, um dir die Bücher und die passenden Übungen zu geben. Das ist unser Vertrag mit dir (DSGVO, Artikel 6 Abs. 1 b). Ohne E-Mail-Adresse oder Telefonnummer können wir kein Konto anlegen. IP-Adressen speichern wir, weil wir ein berechtigtes Interesse daran haben, die Konten und die Seite zu schützen (Artikel 6 Abs. 1 f)."
   ],
   [
    "Wo es liegt",
@@ -153,5 +160,15 @@
  "orderSaved": "Du hast dieses Buch im Test gekauft: {way}, {country}.",
  "orderDrop": "Testkauf entfernen und die Kapitel wieder sperren",
  "who": "Diese Person betreibt Mipika und ist für deine Daten verantwortlich.",
- "dl": "Meine Daten herunterladen"
+ "dl": "Meine Daten herunterladen",
+ "phone": "Telefonnummer",
+ "region": "Land oder Region",
+ "phoneHint": "Prüfe die Nummer genau. Wir schicken keinen Code, und du meldest dich mit dieser Nummer an.",
+ "takenPhone": "Für {phone} gibt es schon ein Konto. Melde dich hier an.",
+ "forgotPhone": "Hast du dich mit einer Telefonnummer registriert? Dann geht das nur, wenn du deinem Konto eine E-Mail-Adresse hinzugefügt hast.",
+ "addEmail": "E-Mail-Adresse hinzufügen",
+ "addEmailP": "Mit einer E-Mail-Adresse kannst du ein neues Passwort wählen, wenn du deines vergisst, und wir können dir sagen, wenn ein Kapitel fertig ist.",
+ "oldPassword": "Aktuelles Passwort",
+ "emailAdded": "Deine E-Mail-Adresse ist hinzugefügt.",
+ "delPhone": "Dein Konto und deine Telefonnummer werden endgültig gelöscht und können nicht wiederhergestellt werden."
 }

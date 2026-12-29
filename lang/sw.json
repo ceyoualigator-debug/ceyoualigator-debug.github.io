@@ -1,5 +1,5 @@
 {
-"gone": "Kitabu chetu kimoja cha awali hakipatikani tena. Badala yake, hapa kuna kitabu kipya cha lugha ileile.",
+ "gone": "Kitabu chetu kimoja cha awali hakipatikani tena. Badala yake, hapa kuna kitabu kipya cha lugha ileile.",
  "allBooks": "Vitabu vyote",
  "price": "Bei",
  "priceT": "Nunua kitabu mara moja. Hakuna usajili wa malipo.",
@@ -94,12 +94,19 @@
   "too_many_requests": "Tunakuandikia sura mbili tu kwa wakati mmoja. Ondoa moja, au subiri hadi moja iwe tayari.",
   "limit": "Umejaribu mara nyingi mno. Subiri dakika chache kisha ujaribu tena.",
   "network": "Seva haipatikani. Angalia muunganisho wako kisha ujaribu tena.",
-  "other": "Haikufanikiwa. Jaribu tena."
+  "other": "Haikufanikiwa. Jaribu tena.",
+  "phone": "Andika nambari yote ya simu.",
+  "phone_credentials": "Nambari ya simu au nenosiri si sahihi.",
+  "email_exists": "Barua pepe hiyo tayari ina akaunti."
  },
  "policy": [
   [
    "Tunachohifadhi",
    "Anwani yako ya barua pepe, lugha ulizochagua, na wakati ulipojisajili na kuingia. Ukijaribu kununua, pia nchi na njia ya malipo uliyochagua. Nenosiri lako linahifadhiwa kwa njia ya siri tu, kwa hiyo hatuwezi kuliona. Huduma ya kuingia pia huhifadhi anwani za IP ili kulinda akaunti. Pia tunahifadhi sura uliyofungua mwisho katika kila kitabu."
+  ],
+  [
+   "Ukijisajili kwa nambari ya simu",
+   "Hapo tunahifadhi nambari hiyo badala ya barua pepe, ili uweze kuingia tu. Inahifadhiwa kwenye seva ileile nchini Uswidi, hata kama unaishi nchi nyingine, hadi ufute akaunti yako. Hatutumi SMS, hatupigi simu, na hatukagui nambari ni ya nani. Ukiongeza barua pepe pia, tunaitumia kama ilivyoelezwa hapa. Bila barua pepe hatuwezi kukuarifu kabla ya kufuta akaunti ambayo haijatumika kwa miaka mitatu."
   ],
   [
    "Mazoezi yako katika vitabu",
@@ -111,7 +118,7 @@
   ],
   [
    "Kwa nini tunaweza kutumia taarifa zako",
-   "Tunahitaji barua pepe na nenosiri lako ili kukupa akaunti, na chaguo zako na mazoezi yako ili kukupa vitabu na mazoezi yanayokufaa. Huo ndio mkataba wetu nawe (GDPR, Kifungu cha 6.1 b). Bila barua pepe hatuwezi kufungua akaunti. Tunahifadhi anwani za IP kwa sababu tuna maslahi halali ya kulinda akaunti na tovuti (Kifungu cha 6.1 f)."
+   "Tunahitaji barua pepe na nenosiri lako ili kukupa akaunti, na chaguo zako na mazoezi yako ili kukupa vitabu na mazoezi yanayokufaa. Huo ndio mkataba wetu nawe (GDPR, Kifungu cha 6.1 b). Bila barua pepe au nambari ya simu hatuwezi kufungua akaunti. Tunahifadhi anwani za IP kwa sababu tuna maslahi halali ya kulinda akaunti na tovuti (Kifungu cha 6.1 f)."
   ],
   [
    "Yanahifadhiwa wapi",
@@ -153,5 +160,15 @@
  "orderSaved": "Umenunua kitabu hiki katika jaribio: {way}, {country}.",
  "orderDrop": "Ondoa ununuzi wa majaribio na ufunge sura tena",
  "who": "Mtu huyu anaendesha Mipika na anawajibika kwa taarifa zako.",
- "dl": "Pakua taarifa zangu"
+ "dl": "Pakua taarifa zangu",
+ "phone": "Nambari ya simu",
+ "region": "Nchi au eneo",
+ "phoneHint": "Kagua nambari vizuri. Hatutumi msimbo, na utaingia kwa nambari hii.",
+ "takenPhone": "Tayari kuna akaunti ya {phone}. Ingia hapa.",
+ "forgotPhone": "Ulijisajili kwa nambari ya simu? Njia hii inafanya kazi tu ikiwa umeongeza barua pepe kwenye akaunti yako.",
+ "addEmail": "Ongeza barua pepe",
+ "addEmailP": "Ukiwa na barua pepe unaweza kuchagua nenosiri jipya ukisahau lako, na tunaweza kukuambia sura ikiwa tayari.",
+ "oldPassword": "Nenosiri la sasa",
+ "emailAdded": "Barua pepe yako imeongezwa.",
+ "delPhone": "Akaunti yako na nambari yako ya simu zitafutwa kabisa na haziwezi kurudishwa."
 }

@@ -1,5 +1,5 @@
 {
-"gone": "L’un de nos anciens livres n’est plus proposé. Voici à la place un nouveau livre pour la même langue.",
+ "gone": "L’un de nos anciens livres n’est plus proposé. Voici à la place un nouveau livre pour la même langue.",
  "allBooks": "Tous les livres",
  "price": "Prix",
  "priceT": "Tu achètes le livre une fois. Sans abonnement.",
@@ -94,12 +94,19 @@
   "too_many_requests": "Nous créons au plus deux chapitres à la fois pour toi. Retires-en un, ou attends que l’un soit prêt.",
   "limit": "Trop d’essais. Attends quelques minutes et réessaie.",
   "network": "Le serveur est injoignable. Vérifie ta connexion et réessaie.",
-  "other": "Cela n’a pas marché. Réessaie."
+  "other": "Cela n’a pas marché. Réessaie.",
+  "phone": "Saisis ton numéro de téléphone en entier.",
+  "phone_credentials": "Numéro de téléphone ou mot de passe incorrect.",
+  "email_exists": "Cette adresse e-mail a déjà un compte."
  },
  "policy": [
   [
    "Ce que nous conservons",
    "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre."
+  ],
+  [
+   "Si tu t’inscris avec un numéro de téléphone",
+   "Nous gardons alors ce numéro à la place d’une adresse e-mail, seulement pour te connecter. Il est conservé sur le même serveur en Suède, même si tu vis dans un autre pays, jusqu’à ce que tu supprimes ton compte. Nous n’envoyons pas de SMS, nous n’appelons pas et nous ne vérifions pas à qui appartient le numéro. Si tu ajoutes aussi une adresse e-mail, nous l’utilisons comme décrit ici. Sans elle, nous ne pouvons pas te prévenir avant de supprimer un compte inutilisé depuis trois ans."
   ],
   [
    "Tes exercices dans les livres",
@@ -111,7 +118,7 @@
   ],
   [
    "Pourquoi nous pouvons utiliser tes données",
-   "Nous avons besoin de ton adresse e-mail et de ton mot de passe pour te donner un compte, et de tes choix et de tes exercices pour te donner les livres et l’entraînement qui te convient. C’est notre contrat avec toi (RGPD, article 6.1 b). Sans adresse e-mail, nous ne pouvons pas créer de compte. Nous gardons les adresses IP parce que nous avons un intérêt légitime à protéger les comptes et le site (article 6.1 f)."
+   "Nous avons besoin de ton adresse e-mail et de ton mot de passe pour te donner un compte, et de tes choix et de tes exercices pour te donner les livres et l’entraînement qui te convient. C’est notre contrat avec toi (RGPD, article 6.1 b). Sans adresse e-mail ni numéro de téléphone, nous ne pouvons pas créer de compte. Nous gardons les adresses IP parce que nous avons un intérêt légitime à protéger les comptes et le site (article 6.1 f)."
   ],
   [
    "Où c’est conservé",
@@ -153,5 +160,15 @@
  "orderSaved": "Tu as acheté ce livre dans l’essai : {way}, {country}.",
  "orderDrop": "Retirer l’achat d’essai et refermer les chapitres",
  "who": "Cette personne gère Mipika et est responsable de tes données.",
- "dl": "Télécharger mes données"
+ "dl": "Télécharger mes données",
+ "phone": "Numéro de téléphone",
+ "region": "Pays ou région",
+ "phoneHint": "Vérifie bien le numéro. Nous n’envoyons pas de code, et tu te connecteras avec ce numéro.",
+ "takenPhone": "Il y a déjà un compte pour {phone}. Connecte-toi ici.",
+ "forgotPhone": "Ton compte a été créé avec un numéro de téléphone ? Cela marche seulement si tu y as ajouté une adresse e-mail.",
+ "addEmail": "Ajouter une adresse e-mail",
+ "addEmailP": "Avec une adresse e-mail, tu peux choisir un nouveau mot de passe si tu oublies le tien, et nous pouvons te prévenir quand un chapitre est prêt.",
+ "oldPassword": "Mot de passe actuel",
+ "emailAdded": "Ton adresse e-mail est ajoutée.",
+ "delPhone": "Ton compte et ton numéro de téléphone seront supprimés définitivement et ne pourront pas être récupérés."
 }

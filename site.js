@@ -1,8 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=94';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=94';
-import { CONTACT } from './config.js?v=94';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=94';
-import * as auth from './auth.js?v=94';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=95';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=95';
+import { CONTACT } from './config.js?v=95';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=95';
+import * as auth from './auth.js?v=95';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=95';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -11,7 +12,7 @@ const store = { // the choice of language and book is remembered on this device
   get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
   set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'shelf', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'shelf', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay', 'add-email'];
 
 let lang = 'en';
 async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; } // stays with the old language if the new one can't be fetched
@@ -148,12 +149,14 @@ $('pair').addEventListener('submit', async e => {
   if (!me) return go('register');
   busy = true; try { await enter(); } finally { busy = false; }
 });
-async function enter() { // where a reader lands after signing in, or after a request
+async function enter(fresh) { // fresh: just registered with a phone number, which is shown once more because nothing else checks it
+  // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
   const picked = current(store.get('picked')), w = wished(); store.set('picked', '');
   const chose = me && COURSES[picked];
   if (chose) turnTo(picked); // the book chosen just before signing in wins over the one last read
-  if (!w && me && !course) message = T[lang].accountP.replace('{email}', me.email); // registered before choosing a book: the front page says that it worked
+  if (!w && me && !course) message = signedInAs(); // registered before choosing a book: the front page says that it worked
+  if (fresh && me) message = signedInAs();
   if (!w) return go(!chose && me?.books.length > 1 ? 'shelf' : course ? 'books' : 'choose');
   try { await auth.requestLanguage(w.reads, w.learns); wish(null); } catch (x) { if (x.message === 'too_many_requests') wish(null); message = T[lang].err[x.message] || T[lang].err.other; }
   wishes = await auth.myRequests().catch(() => null); go('request');
@@ -190,6 +193,18 @@ async function loadWishes() {
 const firstOf = id => `read.html?book=${id}&amp;chapter=1`; // free, but only for a reader with an account. c.chapter is the open page about the book
 const isOpen = id => !!COURSES[id].chapters && !auth.preview; // chapters 2 to 10 are on the server
 const email = () => `<div class="field"><label for="email">${t('email')}</label><input id="email" type="email" dir="ltr" autocomplete="email" autocapitalize="none" spellcheck="false" value="${esc(pending?.email ?? '')}"></div>`;
+// Registering and signing in: with a phone number or with an email address. Asian languages start with the phone number, and the last choice is remembered
+let way = ['phone', 'email'].includes(store.get('way')) ? store.get('way') : '';
+const byPhone = () => (pending?.email ? 'email' : way || (PHONE_FIRST.includes(lang) ? 'phone' : 'email')) === 'phone';
+const country = () => DIAL[store.get('country')] ? store.get('country') : homeOf(lang);
+const nameOf = u => u.phone && !u.email ? pretty(u.phone) : u.email;
+const whole2 = s => RTL.includes(lang) ? `\u2066${s}\u2069` : s; // a number or address stays in one piece in right-to-left text
+const signedInAs = () => T[lang].accountP.replace('{email}', () => whole2(nameOf(me)));
+const regions = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'region' }); return Object.keys(DIAL).map(c => [c, d.of(c)]).sort((a, b) => a[1].localeCompare(b[1], HTML_LANG[lang])); };
+const who = isNew => `<div class="ways" role="group">${['phone', 'email'].map(w => `<button type="button" data-do="way" data-way="${w}" aria-pressed="${(w === 'phone') === byPhone()}">${t(w)}</button>`).join('')}</div>` + (!byPhone() ? email() :
+  `<div class="field"><label for="region">${t('region')}</label><select id="region" autocomplete="tel-country-code">${regions().map(([c, n]) => `<option value="${c}"${c === country() ? ' selected' : ''}>${esc(n)} \u200e+${DIAL[c]}</option>`).join('')}</select></div>
+  <div class="field"><label for="phone">${t('phone')}</label><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel-national" maxlength="40" value="${esc(pending?.typed ?? '')}"${isNew ? ' aria-describedby="hint"' : ''}>${isNew ? `<div class="small" id="hint">${t('phoneHint')}</div>` : ''}</div>`);
+const typedPhone = () => { const n = clean($('phone').value, $('region').value); if (!n) fail('phone', 'phone'); else { store.set('country', $('region').value); store.set('way', way = 'phone'); } return n; };
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
 const onlyFirst = id => !COURSES[id].chapters; // the other nine are written when somebody has ordered the complete book; until then an order opens nothing
@@ -206,16 +221,17 @@ const besides = () => { // the other books in the same two languages: a reader w
   const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns);
   return ids.map(id => { const c = COURSES[id]; return `<p class="beside"><a href="#books" data-do="book" data-book="${id}"><img src="${$('cover-' + id).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><span><b lang="${HTML_LANG[c.from]}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</b>${orders && ordered(id) ? `<small>${t('bought')}</small>` : ''}</span></a></p>`; }).join(''); };
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(email() + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(who(true) + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
-  'sign-in': () => `<h2>${t('signInT')}</h2>` + form(email() + password(false), 'signIn') +
+  'sign-in': () => `<h2>${t('signInT')}</h2>` + form(who(false) + password(false), 'signIn') +
     `<p class="also"><a href="#forgot">${t('forgot')}</a></p><p>${t('none')} <a href="#register">${t('register')}</a></p>`,
   code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
     form(`<div class="field"><label for="code">${t('code')}</label><input id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
-    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p><p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>${pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
-  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
-  'new-password': () => `<h2>${t('newT')}</h2>` + form(password(true, 'newPassword'), 'save'),
+    `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p>${pending.type === 'email_change' ? `<p><a href="#account">${t('back')}</a></p>` : `<p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>`}${pending.type === 'email_change' ? '' : pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
+  forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me ? '' : `<p class="small">${t('forgotPhone')}</p>`) + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
+  'new-password': () => `<h2>${t('newT')}</h2>` + form((onlyPhone() ? `<div class="field"><label for="old">${t('oldPassword')}</label><input id="old" type="password" dir="ltr" autocomplete="current-password"></div>` : '') + password(true, 'newPassword'), 'save') + (onlyPhone() ? `<p class="also"><a href="#account">${t('back')}</a></p>` : ''),
+  'add-email': () => `<h2>${t('addEmail')}</h2><p>${t('addEmailP')}</p>` + form(email(), 'send') + `<p class="also"><a href="#account">${t('back')}</a></p>`,
   shelf: () => { // every book of this reader: chosen, bought or on its way. The one last read is first, then the bought ones
     const rank = id => id === current(me.course) ? 0 : ordered(id) ? 1 : 2;
     const mine = Object.keys(COURSES).filter(id => me.books.includes(id) || ordered(id)).sort((a, b) => rank(a) - rank(b));
@@ -235,22 +251,24 @@ const PAGES = {
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
     + `<p class="also"><a href="#books">${t('back')}</a></p>`,
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
-  request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p><ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
+  request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
-  account: () => `<h2>${t('account')}</h2><p>${t('accountP', me)}</p><p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
+  account: () => `<h2>${t('account')}</h2><p>${esc(signedInAs())}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="data">${t('dl')}</button></p>
-    <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t('delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
+    <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t(onlyPhone() ? 'delPhone' : 'delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p><p lang="en">${STORIES}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
   privacy: () => `<h2>${t('privacy')}</h2><div class="prose">${T[lang].policy.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}<h3>${t('contact')}</h3><p>${CONTACT ? `${esc(CONTACT)}<br>${t('who')}` : t('noContact')}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
 };
 
+const onlyPhone = () => !!me && !me.email; // no address to send a code to
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
-  if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay'].includes(v) && !me) return 'sign-in';
+  if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay', 'add-email'].includes(v) && !me) return 'sign-in';
   if (['register', 'sign-in'].includes(v) && me) return 'shelf';
   if (v === 'books' && !course) return 'shelf';
-  if (v === 'code' && !pending?.type) return 'sign-in';
+  if (v === 'code' && !pending?.type) return me ? 'account' : 'sign-in';
+  if (v === 'add-email' && me.email) return 'account';
   if (['books', 'order', 'pay'].includes(v) && !course) return 'choose';
   if (v === 'pay' && !paying?.method) return 'order';
   return v;
@@ -305,18 +323,33 @@ function renewed(u) { // a reader of a book that has been replaced sees the new 
 const signedIn = async () => { me = renewed(await auth.user()); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
 const SUBMIT = {
   async register() {
-    const e = $('email').value.trim(), p = $('password').value;
-    if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
+    const byNumber = byPhone(), n = byNumber && typedPhone(), e = byNumber ? '' : $('email').value.trim(), p = $('password').value;
+    if (byNumber && !n) return;
+    if (!byNumber && !/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     if (p.length < 8) return fail('short', 'password');
     if (!$('agree').checked) return fail('agree', 'agree');
+    if (byNumber) {
+      const typed = $('phone').value;
+      if (!await auth.registerPhone(n, p, course, lang)) { pending = { typed }; message = T[lang].takenPhone.replace('{phone}', () => whole2(pretty(n))); return go('sign-in'); }
+      return enter(true);
+    }
+    store.set('way', way = 'email');
     if (!await auth.register(e, p, course, lang)) { pending = { email: e }; message = T[lang].taken.replace('{email}', () => RTL.includes(lang) ? `\u2068${e}\u2069` : e); return go('sign-in'); } // the address is filled in there, and a new password can be chosen from there
     pending = { email: e, type: 'signup', sent: Date.now() }; go('code');
   },
   async 'sign-in'() {
-    const e = $('email').value.trim(), p = $('password').value;
+    const p = $('password').value;
+    if (byPhone()) {
+      const n = typedPhone(); if (!n) return;
+      if (!p) return fail('phone_credentials', 'password');
+      try { await auth.signIn({ phone: n }, p); } catch (x) { throw x.message === 'invalid_credentials' ? new Error('phone_credentials') : x; }
+      return enter();
+    }
+    const e = $('email').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     if (!p) return fail('invalid_credentials', 'password');
-    try { await auth.signIn(e, p); } catch (x) {
+    store.set('way', way = 'email');
+    try { await auth.signIn({ email: e }, p); } catch (x) {
       if (x.message !== 'email_not_confirmed') throw x;
       await auth.resend(e, 'signup'); // registered but never confirmed: send a fresh code
       pending = { email: e, type: 'signup', sent: Date.now() }; return go('code');
@@ -328,6 +361,7 @@ const SUBMIT = {
     if (!/^\d{6}$/.test(c)) return fail('code', 'code');
     const { type, email: e } = pending;
     await auth.confirmCode(e, c, type);
+    if (type === 'email_change') { await signedIn(); pending = null; message = T[lang].emailAdded; return go('account'); }
     if (type !== 'recovery') return enter();
     await signedIn(); pending = null; go('new-password');
   },
@@ -335,6 +369,11 @@ const SUBMIT = {
     const e = $('email').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     await auth.sendReset(e); pending = { email: e, type: 'recovery', sent: Date.now() }; go('code');
+  },
+  async 'add-email'() {
+    const e = $('email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
+    await auth.addEmail(e); pending = { email: e, type: 'email_change', sent: Date.now() }; go('code');
   },
   async order() { paying.method = document.querySelector('[name=way]:checked').value; go('pay'); },
   async pay() {
@@ -344,6 +383,7 @@ const SUBMIT = {
   },
   async 'new-password'() {
     const p = $('password').value; if (p.length < 8) return fail('short', 'password');
+    if (onlyPhone() && !await auth.confirmPassword($('old').value)) return fail('phone_credentials', 'old'); // nobody else at an open screen can change it
     await auth.newPassword(p); message = t('saved'); go(course ? 'books' : 'account');
   },
 };
@@ -352,7 +392,8 @@ const DO = {
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
   async out() { await auth.signOut(); me = null; gone = false; wishes = orders = paying = null; go('choose'); },
-  async change() { await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
+  way(b) { way = b.dataset.way; store.set('way', way); pending = null; const p = $('password').value, a = $('agree')?.checked; draw(); $('password').value = p; if (a) $('agree').checked = true; document.querySelector(`[data-way=${way}]`).focus(); },
+  async change() { if (onlyPhone()) return go('new-password'); await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
   async data() { // a file that people and other programs can read
     const file = URL.createObjectURL(new Blob([JSON.stringify(await auth.myData(), null, 2)], { type: 'application/json' }));
@@ -375,10 +416,11 @@ async function act(button, work) {
   finally { clearTimeout(slow); busy = false; if (button.isConnected && button.disabled && button.id !== 'resend') { button.disabled = false; button.textContent = label; } else if (button.isConnected && button.id === 'resend' && pending) tick(); }
 }
 $('panel').addEventListener('submit', e => { e.preventDefault(); act($('submit'), SUBMIT[view]); });
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(book|show|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const f = DO[b.dataset.do]; /^(book|show|way|ask-delete|keep|back|unpaid)$/.test(b.dataset.do) ? f(b) : act(b, () => f(b)); });
 $('panel').addEventListener('change', e => { if (e.target.id === 'country') { paying.country = e.target.value; paying.method = ''; $('ways').innerHTML = drawMethods(); } else if (e.target.name === 'way') paying.method = e.target.value; });
 for (const menu of ['lang', 'reads']) $(menu).addEventListener('change', async e => { await speak(e.target.value); store.set('lang', lang);
-  const kept = [...$('panel').querySelectorAll('input:not([type=radio])')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
+  if ($('region') ? !byPhone() : $('email') && ['register', 'sign-in'].includes(view) && byPhone()) store.set('way', way = $('region') ? 'phone' : 'email'); // the form being filled in stays
+  const kept = [...$('panel').querySelectorAll('input:not([type=radio]),#region')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
 addEventListener('hashchange', show);
 

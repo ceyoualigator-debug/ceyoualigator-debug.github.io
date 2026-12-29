@@ -1,5 +1,5 @@
 {
-"gone": "Một trong những cuốn sách trước đây của chúng tôi không còn nữa. Thay vào đó, đây là sách mới cho cùng ngôn ngữ.",
+ "gone": "Một trong những cuốn sách trước đây của chúng tôi không còn nữa. Thay vào đó, đây là sách mới cho cùng ngôn ngữ.",
  "allBooks": "Tất cả sách",
  "price": "Giá",
  "priceT": "Mua sách một lần. Không cần đăng ký trả phí hằng tháng.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Chúng tôi làm tối đa hai chương cùng lúc cho bạn. Hãy xóa một chương hoặc đợi đến khi có chương xong.",
   "limit": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
   "network": "Không kết nối được với máy chủ. Hãy kiểm tra kết nối rồi thử lại.",
-  "other": "Không thành công. Hãy thử lại."
+  "other": "Không thành công. Hãy thử lại.",
+  "phone": "Hãy nhập đầy đủ số điện thoại.",
+  "phone_credentials": "Sai số điện thoại hoặc mật khẩu.",
+  "email_exists": "Địa chỉ email này đã có tài khoản."
  },
  "policy": [
   [
    "Chúng tôi lưu gì",
    "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách."
+  ],
+  [
+   "Nếu bạn đăng ký bằng số điện thoại",
+   "Khi đó chúng tôi lưu số điện thoại thay cho địa chỉ email, chỉ để bạn đăng nhập. Số được lưu trên cùng máy chủ ở Thụy Điển, kể cả khi bạn sống ở nước khác, cho đến khi bạn xóa tài khoản. Chúng tôi không gửi tin nhắn, không gọi điện và không kiểm tra số đó là của ai. Nếu bạn thêm cả địa chỉ email, chúng tôi dùng nó như mô tả ở đây. Nếu không có email, chúng tôi không thể báo trước khi xóa một tài khoản đã ba năm không dùng."
   ],
   [
    "Phần luyện tập của bạn trong sách",
@@ -110,7 +117,7 @@
   ],
   [
    "Vì sao chúng tôi được dùng dữ liệu của bạn",
-   "Chúng tôi cần địa chỉ email và mật khẩu để tạo tài khoản cho bạn, và cần lựa chọn cùng phần luyện tập của bạn để đưa sách và bài tập phù hợp. Đó là thỏa thuận giữa chúng tôi và bạn (GDPR, Điều 6.1 b). Không có địa chỉ email thì chúng tôi không thể tạo tài khoản. Chúng tôi lưu địa chỉ IP vì có lợi ích chính đáng trong việc bảo vệ tài khoản và trang web (Điều 6.1 f)."
+   "Chúng tôi cần địa chỉ email và mật khẩu để tạo tài khoản cho bạn, và cần lựa chọn cùng phần luyện tập của bạn để đưa sách và bài tập phù hợp. Đó là thỏa thuận giữa chúng tôi và bạn (GDPR, Điều 6.1 b). Không có địa chỉ email hoặc số điện thoại thì chúng tôi không thể tạo tài khoản. Chúng tôi lưu địa chỉ IP vì có lợi ích chính đáng trong việc bảo vệ tài khoản và trang web (Điều 6.1 f)."
   ],
   [
    "Lưu ở đâu",
@@ -136,5 +143,15 @@
  "shelfP": "Một tài khoản cho mọi ngôn ngữ của bạn. Mỗi cuốn sách mua riêng, giá {price}.",
  "elsewhere": "Sách bằng ngôn ngữ khác",
  "who": "Người này điều hành Mipika và chịu trách nhiệm về dữ liệu của bạn.",
- "dl": "Tải dữ liệu của tôi"
+ "dl": "Tải dữ liệu của tôi",
+ "phone": "Số điện thoại",
+ "region": "Quốc gia hoặc khu vực",
+ "phoneHint": "Hãy kiểm tra kỹ số điện thoại. Chúng tôi không gửi mã, và bạn sẽ đăng nhập bằng số này.",
+ "takenPhone": "{phone} đã có tài khoản. Hãy đăng nhập tại đây.",
+ "forgotPhone": "Bạn đăng ký bằng số điện thoại? Cách này chỉ dùng được nếu bạn đã thêm địa chỉ email vào tài khoản.",
+ "addEmail": "Thêm địa chỉ email",
+ "addEmailP": "Có địa chỉ email, bạn có thể đặt mật khẩu mới nếu quên, và chúng tôi có thể báo khi chương sách sẵn sàng.",
+ "oldPassword": "Mật khẩu hiện tại",
+ "emailAdded": "Đã thêm địa chỉ email của bạn.",
+ "delPhone": "Tài khoản và số điện thoại của bạn sẽ bị xóa vĩnh viễn và không thể khôi phục."
 }

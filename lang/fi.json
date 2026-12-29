@@ -1,5 +1,5 @@
 {
-"gone": "Yksi aiemmista kirjoistamme ei ole enää saatavilla. Sen tilalla on uusi kirja samaan kieleen.",
+ "gone": "Yksi aiemmista kirjoistamme ei ole enää saatavilla. Sen tilalla on uusi kirja samaan kieleen.",
  "allBooks": "Kaikki kirjat",
  "price": "Hinta",
  "priceT": "Osta kirja kerran. Ei tilausta.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Teemme sinulle enintään kaksi lukua kerrallaan. Poista yksi tai odota, että yksi valmistuu.",
   "limit": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
   "network": "Palvelimeen ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
-  "other": "Se ei onnistunut. Yritä uudelleen."
+  "other": "Se ei onnistunut. Yritä uudelleen.",
+  "phone": "Kirjoita koko puhelinnumero.",
+  "phone_credentials": "Väärä puhelinnumero tai salasana.",
+  "email_exists": "Tällä sähköpostiosoitteella on jo tili."
  },
  "policy": [
   [
    "Mitä säilytämme",
    "Sähköpostiosoitteesi, valitsemasi kielet sekä rekisteröitymisesi ja kirjautumistesi ajankohdat. Jos kokeilet tilaamista, myös valitsemasi maan ja maksutavan. Salasanasi säilytetään vain salattuna, joten emme näe sitä. Kirjautumispalvelu säilyttää myös IP-osoitteita tilien suojaamiseksi. Säilytämme myös tiedon siitä, minkä luvun avasit viimeksi kussakin kirjassa."
+  ],
+  [
+   "Jos rekisteröidyt puhelinnumerolla",
+   "Silloin säilytämme numeron sähköpostiosoitteen sijasta vain kirjautumistasi varten. Se on samalla palvelimella Ruotsissa, vaikka asuisit muussa maassa, kunnes poistat tilisi. Emme lähetä tekstiviestejä, emme soita emmekä tarkista, kenelle numero kuuluu. Jos lisäät myös sähköpostiosoitteen, käytämme sitä tässä kuvatulla tavalla. Ilman sitä emme voi varoittaa sinua ennen kuin poistamme tilin, jota ei ole käytetty kolmeen vuoteen."
   ],
   [
    "Harjoittelusi kirjoissa",
@@ -110,7 +117,7 @@
   ],
   [
    "Miksi saamme käyttää tietojasi",
-   "Tarvitsemme sähköpostiosoitteesi ja salasanasi, jotta voimme antaa sinulle tilin, ja valintasi ja harjoittelusi, jotta voimme antaa sinulle kirjat ja sopivat harjoitukset. Se on sopimuksemme kanssasi (GDPR, 6 artiklan 1 kohdan b alakohta). Ilman sähköpostiosoitetta emme voi luoda tiliä. Säilytämme IP-osoitteita, koska meillä on oikeutettu etu suojata tilejä ja sivustoa (6 artiklan 1 kohdan f alakohta)."
+   "Tarvitsemme sähköpostiosoitteesi ja salasanasi, jotta voimme antaa sinulle tilin, ja valintasi ja harjoittelusi, jotta voimme antaa sinulle kirjat ja sopivat harjoitukset. Se on sopimuksemme kanssasi (GDPR, 6 artiklan 1 kohdan b alakohta). Ilman sähköpostiosoitetta tai puhelinnumeroa emme voi luoda tiliä. Säilytämme IP-osoitteita, koska meillä on oikeutettu etu suojata tilejä ja sivustoa (6 artiklan 1 kohdan f alakohta)."
   ],
   [
    "Missä se on",
@@ -136,5 +143,15 @@
  "shelfP": "Yksi tili kaikille kielillesi. Jokainen kirja ostetaan erikseen, {price}.",
  "elsewhere": "Kirjoja muilla kielillä",
  "who": "Tämä henkilö ylläpitää Mipikaa ja vastaa tiedoistasi.",
- "dl": "Lataa tietoni"
+ "dl": "Lataa tietoni",
+ "phone": "Puhelinnumero",
+ "region": "Maa tai alue",
+ "phoneHint": "Tarkista numero huolellisesti. Emme lähetä koodia, ja kirjaudut tällä numerolla.",
+ "takenPhone": "Numerolla {phone} on jo tili. Kirjaudu tästä.",
+ "forgotPhone": "Rekisteröidyitkö puhelinnumerolla? Tämä toimii vain, jos olet lisännyt tiliisi sähköpostiosoitteen.",
+ "addEmail": "Lisää sähköpostiosoite",
+ "addEmailP": "Sähköpostiosoitteen avulla voit valita uuden salasanan, jos unohdat omasi, ja voimme kertoa, kun luku on valmis.",
+ "oldPassword": "Nykyinen salasana",
+ "emailAdded": "Sähköpostiosoitteesi on lisätty.",
+ "delPhone": "Tilisi ja puhelinnumerosi poistetaan lopullisesti, eikä niitä voi palauttaa."
 }

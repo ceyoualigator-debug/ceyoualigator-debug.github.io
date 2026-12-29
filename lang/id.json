@@ -1,5 +1,5 @@
 {
-"gone": "Salah satu buku lama kami sudah tidak tersedia. Sebagai gantinya, ini buku baru untuk bahasa yang sama.",
+ "gone": "Salah satu buku lama kami sudah tidak tersedia. Sebagai gantinya, ini buku baru untuk bahasa yang sama.",
  "allBooks": "Semua buku",
  "price": "Harga",
  "priceT": "Beli bukunya sekali. Tanpa langganan.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Kami membuat paling banyak dua bab sekaligus untukmu. Hapus satu, atau tunggu sampai ada yang siap.",
   "limit": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
   "network": "Server tidak bisa dihubungi. Periksa koneksimu, lalu coba lagi.",
-  "other": "Tidak berhasil. Coba lagi."
+  "other": "Tidak berhasil. Coba lagi.",
+  "phone": "Tulis nomor telepon lengkap.",
+  "phone_credentials": "Nomor telepon atau kata sandi salah.",
+  "email_exists": "Alamat email itu sudah punya akun."
  },
  "policy": [
   [
    "Yang kami simpan",
    "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku."
+  ],
+  [
+   "Jika Anda mendaftar dengan nomor telepon",
+   "Kami menyimpan nomor itu sebagai pengganti alamat email, hanya supaya Anda bisa masuk. Nomor disimpan di server yang sama di Swedia, juga jika Anda tinggal di negara lain, sampai Anda menghapus akun. Kami tidak mengirim SMS, tidak menelepon, dan tidak memeriksa siapa pemilik nomor itu. Jika Anda juga menambahkan alamat email, kami memakainya seperti dijelaskan di sini. Tanpa email, kami tidak bisa memberi tahu Anda sebelum menghapus akun yang tidak dipakai selama tiga tahun."
   ],
   [
    "Latihanmu di buku kami",
@@ -110,7 +117,7 @@
   ],
   [
    "Mengapa kami boleh memakai data Anda",
-   "Kami memerlukan alamat email dan kata sandi untuk memberi Anda akun, serta pilihan dan latihan Anda untuk memberi buku dan latihan yang tepat. Itulah perjanjian kami dengan Anda (GDPR, Pasal 6.1 b). Tanpa alamat email kami tidak bisa membuat akun. Kami menyimpan alamat IP karena kami punya kepentingan sah untuk melindungi akun dan situs (Pasal 6.1 f)."
+   "Kami memerlukan alamat email dan kata sandi untuk memberi Anda akun, serta pilihan dan latihan Anda untuk memberi buku dan latihan yang tepat. Itulah perjanjian kami dengan Anda (GDPR, Pasal 6.1 b). Tanpa alamat email atau nomor telepon kami tidak bisa membuat akun. Kami menyimpan alamat IP karena kami punya kepentingan sah untuk melindungi akun dan situs (Pasal 6.1 f)."
   ],
   [
    "Di mana disimpan",
@@ -136,5 +143,15 @@
  "shelfP": "Satu akun untuk semua bahasamu. Setiap buku dibeli terpisah, {price}.",
  "elsewhere": "Buku dalam bahasa lain",
  "who": "Orang ini mengelola Mipika dan bertanggung jawab atas data Anda.",
- "dl": "Unduh data saya"
+ "dl": "Unduh data saya",
+ "phone": "Nomor telepon",
+ "region": "Negara atau wilayah",
+ "phoneHint": "Periksa nomornya baik-baik. Kami tidak mengirim kode, dan kamu akan masuk dengan nomor ini.",
+ "takenPhone": "{phone} sudah punya akun. Masuk di sini.",
+ "forgotPhone": "Kamu mendaftar dengan nomor telepon? Cara ini hanya bisa dipakai kalau kamu sudah menambahkan alamat email ke akunmu.",
+ "addEmail": "Tambahkan alamat email",
+ "addEmailP": "Dengan alamat email, kamu bisa membuat kata sandi baru kalau lupa, dan kami bisa memberi tahu kalau bab sudah siap.",
+ "oldPassword": "Kata sandi saat ini",
+ "emailAdded": "Alamat emailmu sudah ditambahkan.",
+ "delPhone": "Akun dan nomor teleponmu akan dihapus selamanya dan tidak bisa dikembalikan."
 }

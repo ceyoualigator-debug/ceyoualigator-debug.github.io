@@ -1,5 +1,5 @@
 {
-"gone": "Um dos nossos livros anteriores não está mais disponível. No lugar dele, aqui está um livro novo para o mesmo idioma.",
+ "gone": "Um dos nossos livros anteriores não está mais disponível. No lugar dele, aqui está um livro novo para o mesmo idioma.",
  "allBooks": "Todos os livros",
  "price": "Preço",
  "priceT": "Compre o livro uma vez. Sem assinatura.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Fazemos no máximo dois capítulos por vez para você. Remova um ou espere até que um fique pronto.",
   "limit": "Tentativas demais. Espere alguns minutos e tente de novo.",
   "network": "Não foi possível acessar o servidor. Verifique sua conexão e tente de novo.",
-  "other": "Não deu certo. Tente de novo."
+  "other": "Não deu certo. Tente de novo.",
+  "phone": "Digite o número de telefone completo.",
+  "phone_credentials": "Número de telefone ou senha incorretos.",
+  "email_exists": "Esse e-mail já tem uma conta."
  },
  "policy": [
   [
    "O que guardamos",
    "Seu e-mail, os idiomas que você escolheu e quando você se cadastrou e entrou. Se você testar um pedido, também o país e a forma de pagamento escolhidos. Sua senha é guardada só de forma cifrada, então não podemos vê-la. O serviço de login também guarda endereços IP para proteger as contas. Também guardamos qual capítulo você abriu por último em cada livro."
+  ],
+  [
+   "Se você se cadastrar com um número de telefone",
+   "Nesse caso guardamos o número em vez de um e-mail, só para você poder entrar. Ele fica no mesmo servidor na Suécia, mesmo que você more em outro país, até você excluir a conta. Não enviamos SMS, não ligamos e não verificamos de quem é o número. Se você também adicionar um e-mail, nós o usamos como descrito aqui. Sem ele, não podemos avisar antes de excluir uma conta que não é usada há três anos."
   ],
   [
    "Sua prática nos livros",
@@ -110,7 +117,7 @@
   ],
   [
    "Por que podemos usar seus dados",
-   "Precisamos do seu e-mail e da sua senha para lhe dar uma conta, e das suas escolhas e da sua prática para lhe dar os livros e os exercícios certos. Esse é o nosso contrato com você (RGPD, artigo 6.1 b). Sem um e-mail não podemos criar uma conta. Guardamos endereços IP porque temos um interesse legítimo em proteger as contas e o site (artigo 6.1 f)."
+   "Precisamos do seu e-mail e da sua senha para lhe dar uma conta, e das suas escolhas e da sua prática para lhe dar os livros e os exercícios certos. Esse é o nosso contrato com você (RGPD, artigo 6.1 b). Sem um e-mail ou um número de telefone não podemos criar uma conta. Guardamos endereços IP porque temos um interesse legítimo em proteger as contas e o site (artigo 6.1 f)."
   ],
   [
    "Onde fica",
@@ -136,5 +143,15 @@
  "shelfP": "Uma só conta para todos os seus idiomas. Cada livro é comprado separadamente, {price}.",
  "elsewhere": "Livros em outras línguas",
  "who": "Esta pessoa administra o Mipika e é responsável pelos seus dados.",
- "dl": "Baixar meus dados"
+ "dl": "Baixar meus dados",
+ "phone": "Número de telefone",
+ "region": "País ou região",
+ "phoneHint": "Confira bem o número. Não enviamos código, e você vai entrar com este número.",
+ "takenPhone": "Já existe uma conta para {phone}. Entre aqui.",
+ "forgotPhone": "Você se cadastrou com um número de telefone? Isto só funciona se você adicionou um e-mail à sua conta.",
+ "addEmail": "Adicionar um e-mail",
+ "addEmailP": "Com um e-mail você pode escolher uma nova senha se esquecer a sua, e podemos avisar quando um capítulo estiver pronto.",
+ "oldPassword": "Senha atual",
+ "emailAdded": "Seu e-mail foi adicionado.",
+ "delPhone": "Sua conta e seu número de telefone serão excluídos para sempre e não poderão ser recuperados."
 }

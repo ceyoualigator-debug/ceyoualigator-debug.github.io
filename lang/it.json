@@ -1,5 +1,5 @@
 {
-"gone": "Uno dei nostri libri precedenti non è più disponibile. Al suo posto ecco un nuovo libro per la stessa lingua.",
+ "gone": "Uno dei nostri libri precedenti non è più disponibile. Al suo posto ecco un nuovo libro per la stessa lingua.",
  "allBooks": "Tutti i libri",
  "price": "Prezzo",
  "priceT": "Compri il libro una volta. Nessun abbonamento.",
@@ -94,12 +94,19 @@
   "too_many_requests": "Facciamo al massimo due capitoli alla volta per te. Rimuovine uno o aspetta che uno sia pronto.",
   "limit": "Troppi tentativi. Aspetta qualche minuto e riprova.",
   "network": "Il server non è raggiungibile. Controlla la connessione e riprova.",
-  "other": "Non ha funzionato. Riprova."
+  "other": "Non ha funzionato. Riprova.",
+  "phone": "Scrivi il numero di telefono completo.",
+  "phone_credentials": "Numero di telefono o password errati.",
+  "email_exists": "Questo indirizzo e-mail ha già un account."
  },
  "policy": [
   [
    "Che cosa conserviamo",
    "Il tuo indirizzo e-mail, le lingue che hai scelto e quando ti sei registrato e hai effettuato l’accesso. Se provi a ordinare, anche il paese e il modo di pagare che hai scelto. La password è conservata solo in forma cifrata, quindi non possiamo vederla. Il servizio di accesso conserva anche gli indirizzi IP per proteggere gli account. Conserviamo anche l’ultimo capitolo che hai aperto in ogni libro."
+  ],
+  [
+   "Se ti registri con un numero di telefono",
+   "In questo caso conserviamo il numero al posto di un indirizzo e-mail, solo per farti accedere. Resta sullo stesso server in Svezia, anche se vivi in un altro Paese, finché non elimini l’account. Non inviamo SMS, non telefoniamo e non controlliamo di chi sia il numero. Se aggiungi anche un indirizzo e-mail, lo usiamo come descritto qui. Senza, non possiamo avvisarti prima di eliminare un account inutilizzato da tre anni."
   ],
   [
    "I tuoi esercizi nei libri",
@@ -111,7 +118,7 @@
   ],
   [
    "Perché possiamo usare i tuoi dati",
-   "Abbiamo bisogno del tuo indirizzo e-mail e della tua password per darti un account, e delle tue scelte e dei tuoi esercizi per darti i libri e la pratica giusta. Questo è il nostro contratto con te (GDPR, articolo 6.1 b). Senza un indirizzo e-mail non possiamo creare un account. Conserviamo gli indirizzi IP perché abbiamo un interesse legittimo a proteggere gli account e il sito (articolo 6.1 f)."
+   "Abbiamo bisogno del tuo indirizzo e-mail e della tua password per darti un account, e delle tue scelte e dei tuoi esercizi per darti i libri e la pratica giusta. Questo è il nostro contratto con te (GDPR, articolo 6.1 b). Senza un indirizzo e-mail o un numero di telefono non possiamo creare un account. Conserviamo gli indirizzi IP perché abbiamo un interesse legittimo a proteggere gli account e il sito (articolo 6.1 f)."
   ],
   [
    "Dove si trova",
@@ -154,5 +161,15 @@
  "orderSaved": "Hai comprato questo libro nella prova: {way}, {country}.",
  "orderDrop": "Rimuovi l’acquisto di prova e chiudi di nuovo i capitoli",
  "who": "Questa persona gestisce Mipika ed è responsabile dei tuoi dati.",
- "dl": "Scarica i miei dati"
+ "dl": "Scarica i miei dati",
+ "phone": "Numero di telefono",
+ "region": "Paese o regione",
+ "phoneHint": "Controlla bene il numero. Non inviamo nessun codice, e accederai con questo numero.",
+ "takenPhone": "Esiste già un account per {phone}. Accedi qui.",
+ "forgotPhone": "Ti sei registrato con un numero di telefono? Funziona solo se hai aggiunto un indirizzo e-mail al tuo account.",
+ "addEmail": "Aggiungi un indirizzo e-mail",
+ "addEmailP": "Con un indirizzo e-mail puoi scegliere una nuova password se dimentichi la tua, e possiamo avvisarti quando un capitolo è pronto.",
+ "oldPassword": "Password attuale",
+ "emailAdded": "Il tuo indirizzo e-mail è stato aggiunto.",
+ "delPhone": "Il tuo account e il tuo numero di telefono saranno eliminati per sempre e non si potranno recuperare."
 }

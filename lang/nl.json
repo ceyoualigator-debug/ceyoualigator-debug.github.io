@@ -1,5 +1,5 @@
 {
-"gone": "Een van onze eerdere boeken is niet meer beschikbaar. In plaats daarvan is hier een nieuw boek voor dezelfde taal.",
+ "gone": "Een van onze eerdere boeken is niet meer beschikbaar. In plaats daarvan is hier een nieuw boek voor dezelfde taal.",
  "allBooks": "Alle boeken",
  "price": "Prijs",
  "priceT": "Koop het boek één keer. Geen abonnement.",
@@ -93,12 +93,19 @@
   "too_many_requests": "We maken hoogstens twee hoofdstukken tegelijk voor je. Verwijder er een of wacht tot er een klaar is.",
   "limit": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
   "network": "De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
-  "other": "Dat lukte niet. Probeer het opnieuw."
+  "other": "Dat lukte niet. Probeer het opnieuw.",
+  "phone": "Vul je hele telefoonnummer in.",
+  "phone_credentials": "Verkeerd telefoonnummer of wachtwoord.",
+  "email_exists": "Dat e-mailadres heeft al een account."
  },
  "policy": [
   [
    "Wat we bewaren",
    "Je e-mailadres, de talen die je koos en wanneer je je registreerde en inlogde. Als je een bestelling uitprobeert, ook het land en de betaalwijze die je koos. Je wachtwoord wordt alleen versleuteld bewaard, dus wij kunnen het niet zien. De inlogdienst bewaart ook IP-adressen om accounts te beschermen. We bewaren ook welk hoofdstuk je in elk boek het laatst hebt geopend."
+  ],
+  [
+   "Als je je registreert met een telefoonnummer",
+   "Dan bewaren we dat nummer in plaats van een e-mailadres, alleen om je te laten inloggen. Het staat op dezelfde server in Zweden, ook als je in een ander land woont, tot je je account verwijdert. We sturen geen sms, bellen niet en controleren niet van wie het nummer is. Als je ook een e-mailadres toevoegt, gebruiken we dat zoals hier beschreven. Zonder e-mailadres kunnen we je niet waarschuwen voordat we een account verwijderen dat drie jaar niet is gebruikt."
   ],
   [
    "Je oefeningen in de boeken",
@@ -110,7 +117,7 @@
   ],
   [
    "Waarom we je gegevens mogen gebruiken",
-   "We hebben je e-mailadres en wachtwoord nodig om je een account te geven, en je keuzes en je oefening om je de boeken en de juiste oefeningen te geven. Dat is onze overeenkomst met jou (AVG, artikel 6.1 b). Zonder e-mailadres kunnen we geen account maken. We bewaren IP-adressen omdat we een gerechtvaardigd belang hebben bij het beschermen van de accounts en de site (artikel 6.1 f)."
+   "We hebben je e-mailadres en wachtwoord nodig om je een account te geven, en je keuzes en je oefening om je de boeken en de juiste oefeningen te geven. Dat is onze overeenkomst met jou (AVG, artikel 6.1 b). Zonder e-mailadres of telefoonnummer kunnen we geen account maken. We bewaren IP-adressen omdat we een gerechtvaardigd belang hebben bij het beschermen van de accounts en de site (artikel 6.1 f)."
   ],
   [
    "Waar het staat",
@@ -136,5 +143,15 @@
  "shelfP": "Eén account voor al je talen. Je koopt elk boek apart, {price}.",
  "elsewhere": "Boeken in andere talen",
  "who": "Deze persoon runt Mipika en is verantwoordelijk voor je gegevens.",
- "dl": "Mijn gegevens downloaden"
+ "dl": "Mijn gegevens downloaden",
+ "phone": "Telefoonnummer",
+ "region": "Land of regio",
+ "phoneHint": "Controleer het nummer goed. We sturen geen code, en je logt in met dit nummer.",
+ "takenPhone": "Er is al een account voor {phone}. Log hier in.",
+ "forgotPhone": "Heb je je geregistreerd met een telefoonnummer? Dan werkt dit alleen als je een e-mailadres aan je account hebt toegevoegd.",
+ "addEmail": "E-mailadres toevoegen",
+ "addEmailP": "Met een e-mailadres kun je een nieuw wachtwoord kiezen als je het jouwe vergeet, en kunnen we je laten weten wanneer een hoofdstuk klaar is.",
+ "oldPassword": "Huidig wachtwoord",
+ "emailAdded": "Je e-mailadres is toegevoegd.",
+ "delPhone": "Je account en telefoonnummer worden voorgoed verwijderd en kunnen niet worden teruggehaald."
 }

@@ -1,5 +1,5 @@
 {
-"gone": "Az egyik korábbi könyvünk már nem érhető el. Helyette itt egy új könyv ugyanahhoz a nyelvhez.",
+ "gone": "Az egyik korábbi könyvünk már nem érhető el. Helyette itt egy új könyv ugyanahhoz a nyelvhez.",
  "allBooks": "Minden könyv",
  "price": "Ár",
  "priceT": "A könyvet egyszer veszed meg. Nincs előfizetés.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Egyszerre legfeljebb két fejezetet készítünk neked. Távolíts el egyet, vagy várd meg, amíg az egyik elkészül.",
   "limit": "Túl sok próbálkozás. Várj néhány percet, és próbáld újra.",
   "network": "A szerver nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.",
-  "other": "Ez nem sikerült. Próbáld újra."
+  "other": "Ez nem sikerült. Próbáld újra.",
+  "phone": "Írd be a teljes telefonszámot.",
+  "phone_credentials": "Hibás telefonszám vagy jelszó.",
+  "email_exists": "Ehhez az e-mail-címhez már van fiók."
  },
  "policy": [
   [
    "Mit tárolunk",
    "Az e-mail-címedet, a választott nyelveket, valamint a regisztráció és a bejelentkezések idejét. Ha kipróbálod a rendelést, a választott országot és fizetési módot is. A jelszavadat csak titkosítva tároljuk, így nem láthatjuk. A bejelentkezési szolgáltatás IP-címeket is tárol a fiókok védelmére. Azt is tároljuk, hogy az egyes könyvekben melyik fejezetet nyitottad meg utoljára."
+  ],
+  [
+   "Ha telefonszámmal regisztrálsz",
+   "Ekkor az e-mail-cím helyett a telefonszámot őrizzük meg, csak azért, hogy be tudj jelentkezni. Ugyanazon a svédországi szerveren van, akkor is, ha más országban élsz, amíg nem törlöd a fiókodat. Nem küldünk SMS-t, nem telefonálunk, és nem ellenőrizzük, kié a szám. Ha e-mail-címet is megadsz, azt az itt leírtak szerint használjuk. Nélküle nem tudunk figyelmeztetni, mielőtt törlünk egy három éve nem használt fiókot."
   ],
   [
    "A gyakorlásod a könyvekben",
@@ -110,7 +117,7 @@
   ],
   [
    "Miért használhatjuk az adataidat",
-   "Az e-mail-címedre és a jelszavadra azért van szükségünk, hogy fiókot adjunk neked, a választásaidra és a gyakorlásodra pedig azért, hogy megkapd a könyveket és a megfelelő feladatokat. Ez a veled kötött szerződésünk (GDPR, 6. cikk (1) bekezdés b) pont). E-mail-cím nélkül nem tudunk fiókot létrehozni. Az IP-címeket azért őrizzük meg, mert jogos érdekünk a fiókok és az oldal védelme (6. cikk (1) bekezdés f) pont)."
+   "Az e-mail-címedre és a jelszavadra azért van szükségünk, hogy fiókot adjunk neked, a választásaidra és a gyakorlásodra pedig azért, hogy megkapd a könyveket és a megfelelő feladatokat. Ez a veled kötött szerződésünk (GDPR, 6. cikk (1) bekezdés b) pont). E-mail-cím vagy telefonszám nélkül nem tudunk fiókot létrehozni. Az IP-címeket azért őrizzük meg, mert jogos érdekünk a fiókok és az oldal védelme (6. cikk (1) bekezdés f) pont)."
   ],
   [
    "Hol van",
@@ -136,5 +143,15 @@
  "shelfP": "Egyetlen fiók az összes nyelvedhez. Minden könyvet külön veszel meg, {price}.",
  "elsewhere": "Könyvek más nyelveken",
  "who": "Ez a személy működteti a Mipikát, és ő felel az adataidért.",
- "dl": "Adataim letöltése"
+ "dl": "Adataim letöltése",
+ "phone": "Telefonszám",
+ "region": "Ország vagy régió",
+ "phoneHint": "Ellenőrizd jól a számot. Nem küldünk kódot, és ezzel a számmal fogsz bejelentkezni.",
+ "takenPhone": "Ehhez a számhoz már van fiók: {phone}. Itt jelentkezz be.",
+ "forgotPhone": "Telefonszámmal regisztráltál? Ez csak akkor működik, ha e-mail-címet is adtál a fiókodhoz.",
+ "addEmail": "E-mail-cím hozzáadása",
+ "addEmailP": "E-mail-címmel új jelszót választhatsz, ha elfelejted a régit, és szólni tudunk, ha elkészült egy fejezet.",
+ "oldPassword": "Jelenlegi jelszó",
+ "emailAdded": "Az e-mail-címedet hozzáadtuk.",
+ "delPhone": "A fiókodat és a telefonszámodat véglegesen töröljük, és nem lehet visszaállítani."
 }

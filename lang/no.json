@@ -1,5 +1,5 @@
 {
-"gone": "En av de tidligere bøkene våre finnes ikke lenger. Her er en ny bok for det samme språket i stedet.",
+ "gone": "En av de tidligere bøkene våre finnes ikke lenger. Her er en ny bok for det samme språket i stedet.",
  "allBooks": "Alle bøker",
  "price": "Pris",
  "priceT": "Kjøp boka én gang. Ikke noe abonnement.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Vi lager høyst to kapitler til deg om gangen. Fjern ett, eller vent til ett er klart.",
   "limit": "For mange forsøk. Vent noen minutter og prøv igjen.",
   "network": "Vi får ikke kontakt med serveren. Sjekk forbindelsen og prøv igjen.",
-  "other": "Det virket ikke. Prøv igjen."
+  "other": "Det virket ikke. Prøv igjen.",
+  "phone": "Skriv hele telefonnummeret.",
+  "phone_credentials": "Feil telefonnummer eller passord.",
+  "email_exists": "Den e-postadressen har allerede en konto."
  },
  "policy": [
   [
    "Hva vi lagrer",
    "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer. Vi lagrer også hvilket kapittel du sist åpnet i hver bok."
+  ],
+  [
+   "Hvis du registrerer deg med et telefonnummer",
+   "Da lagrer vi nummeret i stedet for en e-postadresse, bare for at du skal kunne logge inn. Det ligger på samme server i Sverige, også om du bor i et annet land, til du sletter kontoen. Vi sender ingen SMS, ringer ikke og sjekker ikke hvem nummeret tilhører. Hvis du også legger til en e-postadresse, bruker vi den slik det står her. Uten den kan vi ikke varsle deg før vi sletter en konto som ikke har vært brukt på tre år."
   ],
   [
    "Øvingen din i bøkene",
@@ -110,7 +117,7 @@
   ],
   [
    "Hvorfor vi kan bruke opplysningene dine",
-   "Vi trenger e-postadressen og passordet ditt for å gi deg en konto, og valgene og øvingen din for å gi deg bøkene og de riktige øvelsene. Det er avtalen vår med deg (GDPR, artikkel 6.1 b). Uten e-postadresse kan vi ikke lage en konto. Vi lagrer IP-adresser fordi vi har en berettiget interesse i å beskytte kontoene og nettstedet (artikkel 6.1 f)."
+   "Vi trenger e-postadressen og passordet ditt for å gi deg en konto, og valgene og øvingen din for å gi deg bøkene og de riktige øvelsene. Det er avtalen vår med deg (GDPR, artikkel 6.1 b). Uten e-postadresse eller telefonnummer kan vi ikke lage en konto. Vi lagrer IP-adresser fordi vi har en berettiget interesse i å beskytte kontoene og nettstedet (artikkel 6.1 f)."
   ],
   [
    "Hvor det ligger",
@@ -136,5 +143,15 @@
  "shelfP": "Én konto for alle språkene dine. Du kjøper hver bok for seg, {price}.",
  "elsewhere": "Bøker på andre språk",
  "who": "Denne personen driver Mipika og er ansvarlig for opplysningene dine.",
- "dl": "Last ned opplysningene mine"
+ "dl": "Last ned opplysningene mine",
+ "phone": "Telefonnummer",
+ "region": "Land eller region",
+ "phoneHint": "Sjekk nummeret nøye. Vi sender ingen kode, og du logger inn med dette nummeret.",
+ "takenPhone": "Det finnes allerede en konto for {phone}. Logg inn her.",
+ "forgotPhone": "Registrerte du deg med et telefonnummer? Da virker dette bare hvis du har lagt til en e-postadresse i kontoen.",
+ "addEmail": "Legg til en e-postadresse",
+ "addEmailP": "Med en e-postadresse kan du velge et nytt passord hvis du glemmer ditt, og vi kan si fra når et kapittel er klart.",
+ "oldPassword": "Nåværende passord",
+ "emailAdded": "E-postadressen din er lagt til.",
+ "delPhone": "Kontoen og telefonnummeret ditt slettes for godt og kan ikke hentes tilbake."
 }

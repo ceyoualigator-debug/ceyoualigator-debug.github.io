@@ -1,5 +1,5 @@
 {
-"gone": "Una dintre cărțile noastre mai vechi nu mai este disponibilă. În locul ei, iată o carte nouă pentru aceeași limbă.",
+ "gone": "Una dintre cărțile noastre mai vechi nu mai este disponibilă. În locul ei, iată o carte nouă pentru aceeași limbă.",
  "allBooks": "Toate cărțile",
  "price": "Preț",
  "priceT": "Cumperi cartea o singură dată. Fără abonament.",
@@ -93,12 +93,19 @@
   "too_many_requests": "Facem cel mult două capitole deodată pentru tine. Elimină unul sau așteaptă până când unul este gata.",
   "limit": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
   "network": "Serverul nu răspunde. Verifică conexiunea și încearcă din nou.",
-  "other": "Nu a mers. Încearcă din nou."
+  "other": "Nu a mers. Încearcă din nou.",
+  "phone": "Scrie numărul de telefon complet.",
+  "phone_credentials": "Număr de telefon sau parolă greșită.",
+  "email_exists": "Această adresă de e-mail are deja un cont."
  },
  "policy": [
   [
    "Ce păstrăm",
    "Adresa ta de e-mail, limbile alese și când ți-ai creat contul și te-ai conectat. Dacă încerci o comandă, și țara și modul de plată alese. Parola este păstrată doar criptat, așa că nu o putem vedea. Serviciul de conectare păstrează și adrese IP pentru a proteja conturile. Păstrăm și ultimul capitol deschis în fiecare carte."
+  ],
+  [
+   "Dacă te înregistrezi cu un număr de telefon",
+   "Atunci păstrăm numărul în locul unei adrese de e-mail, doar ca să te poți conecta. Este pe același server din Suedia, chiar dacă locuiești în altă țară, până îți ștergi contul. Nu trimitem SMS-uri, nu sunăm și nu verificăm cui îi aparține numărul. Dacă adaugi și o adresă de e-mail, o folosim așa cum este descris aici. Fără ea nu te putem anunța înainte să ștergem un cont nefolosit de trei ani."
   ],
   [
    "Exercițiile tale din cărți",
@@ -110,7 +117,7 @@
   ],
   [
    "De ce putem folosi datele tale",
-   "Avem nevoie de adresa ta de e-mail și de parolă ca să îți dăm un cont, iar de alegerile și exersarea ta ca să îți dăm cărțile și exercițiile potrivite. Acesta este contractul nostru cu tine (GDPR, articolul 6 alineatul 1 litera b). Fără o adresă de e-mail nu putem crea un cont. Păstrăm adresele IP pentru că avem un interes legitim să protejăm conturile și site-ul (articolul 6 alineatul 1 litera f)."
+   "Avem nevoie de adresa ta de e-mail și de parolă ca să îți dăm un cont, iar de alegerile și exersarea ta ca să îți dăm cărțile și exercițiile potrivite. Acesta este contractul nostru cu tine (GDPR, articolul 6 alineatul 1 litera b). Fără o adresă de e-mail sau un număr de telefon nu putem crea un cont. Păstrăm adresele IP pentru că avem un interes legitim să protejăm conturile și site-ul (articolul 6 alineatul 1 litera f)."
   ],
   [
    "Unde se află",
@@ -136,5 +143,15 @@
  "shelfP": "Un singur cont pentru toate limbile tale. Fiecare carte se cumpără separat, {price}.",
  "elsewhere": "Cărți în alte limbi",
  "who": "Această persoană administrează Mipika și răspunde de datele tale.",
- "dl": "Descarcă datele mele"
+ "dl": "Descarcă datele mele",
+ "phone": "Număr de telefon",
+ "region": "Țară sau regiune",
+ "phoneHint": "Verifică bine numărul. Nu trimitem niciun cod, iar tu te vei conecta cu acest număr.",
+ "takenPhone": "Există deja un cont pentru {phone}. Conectează-te aici.",
+ "forgotPhone": "Te-ai înregistrat cu un număr de telefon? Funcționează doar dacă ai adăugat o adresă de e-mail la cont.",
+ "addEmail": "Adaugă o adresă de e-mail",
+ "addEmailP": "Cu o adresă de e-mail poți alege o parolă nouă dacă o uiți pe a ta, iar noi te putem anunța când un capitol este gata.",
+ "oldPassword": "Parola actuală",
+ "emailAdded": "Adresa ta de e-mail a fost adăugată.",
+ "delPhone": "Contul și numărul tău de telefon vor fi șterse definitiv și nu pot fi recuperate."
 }
