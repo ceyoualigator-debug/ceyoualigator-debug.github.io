@@ -112,6 +112,10 @@
    "Ha bejelentkezve olvasod a könyveinket, a fiókodban tároljuk, mely szavak, hangok és mondatok nehezek neked, milyen gyakran találod el őket, és mikor tanultad meg őket. Minden fejezet végén megnézheted és törölheted. Akkor is eltűnik, ha törlöd a fiókodat. Bejelentkezés után megkérdezzük, hogy a böngészőben korábban végzett gyakorlás a tiéd-e. Csak akkor kerül a fiókodba, ha igent mondasz."
   ],
   [
+   "Gyerekek",
+   "A szülő gyerekeket adhat a saját fiókjához. Egy becenevet, a választott állatot, azt, hogy a gyerek hozzáférése szünetel-e, és ha beállítod, egy négyjegyű kódot tárolunk titkosított formában. Kérjük, becenevet írj, ne a gyerek valódi nevét. A gyereknek soha nincs nálunk saját e-mail-címe, telefonszáma vagy jelszava. Ezt csak arra használjuk, hogy a megfelelő gyerek oldala nyíljon meg, a szülővel kötött megállapodásunk részeként. Hogy a gyerek mely fejezeteket olvasta és mely kártyákat nyerte meg, csak a böngészőben marad, a gyerek hangja pedig soha nem hagyja el az eszközt. A gyerek adatait bármikor módosíthatod vagy törölheted, és a fiókoddal együtt is törlődnek."
+  ],
+  [
    "Mire használjuk",
    "Csak a bejelentkezéshez, a jelszó módosításához, és hogy írjunk, amikor a választott nyelveiden elkészülnek a fejezetek. Nem küldünk reklámot, és nem adunk el adatokat. Amit a gyakorlásodról tárolunk, azt csak arra használjuk, hogy a megfelelő gyakorlatokat adjuk."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "E-mail-címmel új jelszót választhatsz, ha elfelejted a régit, és szólni tudunk, ha elkészült egy fejezet.",
  "oldPassword": "Jelenlegi jelszó",
  "emailAdded": "Az e-mail-címedet hozzáadtuk.",
- "delPhone": "A fiókodat és a telefonszámodat véglegesen töröljük, és nem lehet visszaállítani."
+ "delPhone": "A fiókodat és a telefonszámodat véglegesen töröljük, és nem lehet visszaállítani.",
+ "adults": "Felnőtteknek",
+ "kids": "Gyerekeknek 6 éves kortól",
+ "kidsT": "Mesék, amelyekkel a gyerekek új nyelvet tanulnak",
+ "kidsP": "Egy mesélő hangosan olvas, és az új szavak egyenként bújnak be a mesébe. Nagy képekkel, képes játékkal és beszéddel.",
+ "kidsFor": "Az első könyv kínaiul beszélő, angolul tanuló gyerekeknek szól: Óz, a nagy varázsló, tíz fejezetben. További nyelvek is jönnek.",
+ "kidsGo": "Gyermek hozzáadása"
 }

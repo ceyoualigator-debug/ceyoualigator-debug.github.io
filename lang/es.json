@@ -113,6 +113,10 @@
    "Cuando has iniciado sesión y lees nuestros libros, guardamos en tu cuenta qué palabras, sonidos y frases te resultan difíciles, cuántas veces aciertas y cuándo los dominas. Puedes verlo y borrarlo al final de cada capítulo. También desaparece si borras tu cuenta. Cuando inicias sesión, te preguntamos si la práctica anterior en este navegador es tuya. Solo se añade a tu cuenta si dices que sí."
   ],
   [
+   "Niños",
+   "Un padre o una madre puede añadir niños a su propia cuenta. Guardamos un apodo, el animal que elijas, si el niño está en pausa y, si pones uno, un código de cuatro cifras en forma cifrada. Escribe un apodo, no el nombre real. Un niño nunca tiene con nosotros un correo, un número de teléfono ni una contraseña propios. Lo usamos solo para abrir la página del niño correcto, como parte de nuestro acuerdo con el padre o la madre. Los capítulos leídos y las tarjetas ganadas se guardan solo en el navegador, y la voz del niño nunca sale del dispositivo. Puedes cambiar o quitar a un niño cuando quieras, y sus datos se borran junto con tu cuenta."
+  ],
+  [
    "Para qué sirve",
    "Solo para iniciar tu sesión, cambiar tu contraseña y escribirte cuando estén listos los capítulos en tus idiomas. No enviamos publicidad ni vendemos datos. Lo que guardamos sobre tu práctica se usa solo para darte los ejercicios adecuados."
   ],
@@ -170,5 +174,11 @@
  "addEmailP": "Con un correo electrónico puedes elegir una contraseña nueva si olvidas la tuya, y podemos avisarte cuando un capítulo esté listo.",
  "oldPassword": "Contraseña actual",
  "emailAdded": "Tu correo electrónico está añadido.",
- "delPhone": "Tu cuenta y tu número de teléfono se eliminarán para siempre y no se podrán recuperar."
+ "delPhone": "Tu cuenta y tu número de teléfono se eliminarán para siempre y no se podrán recuperar.",
+ "adults": "Para adultos",
+ "kids": "Para niños desde 6 años",
+ "kidsT": "Cuentos que enseñan a los niños un idioma nuevo",
+ "kidsP": "Un narrador lee en voz alta y las palabras nuevas entran en el cuento una a una. Con imágenes grandes, un juego de imágenes y práctica para hablar.",
+ "kidsFor": "El primer libro es para niños que hablan chino y aprenden inglés: El maravilloso mago de Oz, en diez capítulos. Vendrán más idiomas.",
+ "kidsGo": "Añade a tu hijo o hija"
 }

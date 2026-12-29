@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=95';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=96';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=95'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=96'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=95');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=96');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -115,7 +115,7 @@ export const setCourse = course => preview ? pretend(() => { fake.course = cours
   : run(() => client.updateUser({ data: { course, ['has_' + course]: true } }));
 export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
 // The student record is also kept in the browser. Hers leaves together with her; practice without an account (ll-coach-zh) stays.
-const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2,3}-/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
+const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2,3}-|^ll-child$/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
 export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
 async function rest(path, options) { // the data server, as the signed-in reader
   const bearer = await token();
@@ -158,11 +158,21 @@ export const mySkills = async learns => preview ? [] : rest('student_skills?sele
 export const saveSkills = async (learns, rows) => preview ? 0 : rest('rpc/save_skills', { method: 'POST', body: JSON.stringify({ p_learns: learns, p_rows: rows }), keepalive: true });
 export const forgetSkills = async learns => preview ? null : rest('student_skills?learns=eq.' + learns, { method: 'DELETE' });
 
+// Children that a parent has added to the account (supabase/children.sql). A child never has a sign-in of its own; the page children.html uses these.
+let small = []; // preview only
+export const myChildren = async () => preview ? small.map(c => ({ ...c })) : rest('children?select=id,nickname,animal,paused,has_code&order=created_at');
+export const saveChild = (id, nickname, animal, code) => preview ? pretend(() => { const c = small.find(c => c.id === id) ?? small[small.push({ id: 'child-' + Date.now(), paused: false, has_code: false }) - 1]; Object.assign(c, { nickname, animal }); if (code !== null) { c.code = code; c.has_code = !!code; } })
+  : call('save_child', { p_id: id, p_nickname: nickname, p_animal: animal, p_code: code }); // code: four digits, '' for none, null for no change
+export const pauseChild = (id, paused) => preview ? pretend(() => { small.find(c => c.id === id).paused = paused; }) : rest('children?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ paused }) });
+export const dropChild = id => preview ? pretend(() => { small = small.filter(c => c.id !== id); }) : rest('children?id=eq.' + id, { method: 'DELETE' });
+export const childCode = async (id, code) => preview ? (small.find(c => c.id === id).code === code ? 'yes' : 'no') : call('child_code', { p_id: id, p_code: code }); // 'yes', 'no', or 'wait' after five wrong codes
+export const forgetChild = id => { try { for (const k of Object.keys(localStorage)) if (k.startsWith(id ? `kid-${id}-` : 'kid-')) localStorage.removeItem(k); } catch { /* private window */ } }; // cards and last chapter in this browser
+
 // Everything the server holds about this reader, for the button "Download my data" (supabase/privacy.sql).
 export const myData = async () => preview ? { email: fake.email, phone: fake.phone } : call('export_my_data');
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   await call('delete_my_account');
-  dropRecord();
+  dropRecord(); forgetChild();
   await client.signOut({ scope: 'local' });
 }

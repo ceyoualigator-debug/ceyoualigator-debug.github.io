@@ -113,6 +113,10 @@
    "Kapag naka-sign in ka at nagbabasa ng mga libro namin, itinatago namin sa account mo kung aling mga salita, tunog at pangungusap ang mahirap para sa iyo, gaano kadalas kang tama, at kailan mo natutuhan ang mga ito. Makikita at mabubura mo ito sa dulo ng bawat kabanata. Nawawala rin ito kapag binura mo ang account mo. Kapag nag-sign in ka, tinatanong namin kung sa iyo ang naunang pagsasanay sa browser na ito. Idinadagdag lang ito sa account mo kung oo ang sagot mo."
   ],
   [
+   "Mga bata",
+   "Puwedeng magdagdag ang magulang ng mga bata sa sarili niyang account. Itinatago namin ang palayaw, ang hayop na pinili mo, kung naka-pause ang bata at, kung maglalagay ka nito, isang code na may apat na numero sa anyong hindi nababasa. Palayaw ang isulat, hindi ang tunay na pangalan ng bata. Hindi kailanman magkakaroon ang bata ng sarili niyang email address, numero ng telepono o password sa amin. Ginagamit lang namin ito para buksan ang page ng tamang bata, bilang bahagi ng kasunduan namin sa magulang. Sa browser lang nakatago kung aling mga kabanata ang nabasa ng bata at kung aling mga card ang napanalunan niya, at hindi kailanman umaalis sa device ang boses ng bata. Puwede mong baguhin o alisin ang bata kahit kailan, at kasamang mabubura ang mga bata kapag binura mo ang account mo."
+  ],
+  [
    "Para saan ito",
    "Para lang makapag-sign in ka, mapalitan ang password mo, at ma-email ka kapag handa na ang mga kabanata sa mga wikang pinili mo. Hindi kami nagpapadala ng ads at hindi kami nagbebenta ng data. Ang itinatago namin tungkol sa pagsasanay mo ay ginagamit lang para bigyan ka ng tamang pagsasanay."
   ],
@@ -170,5 +174,11 @@
  "addEmailP": "Kapag may email address ka, puwede kang pumili ng bagong password kung makalimutan mo ang sa iyo, at masasabihan ka namin kapag handa na ang isang kabanata.",
  "oldPassword": "Kasalukuyang password",
  "emailAdded": "Naidagdag na ang email address mo.",
- "delPhone": "Tuluyang mabubura ang account at numero ng telepono mo, at hindi na maibabalik ang mga ito."
+ "delPhone": "Tuluyang mabubura ang account at numero ng telepono mo, at hindi na maibabalik ang mga ito.",
+ "adults": "Para sa matatanda",
+ "kids": "Para sa mga batang 6 taon pataas",
+ "kidsT": "Mga kuwentong nagtuturo sa mga bata ng bagong wika",
+ "kidsP": "May tagapagkuwentong nagbabasa nang malakas, at isa-isang pumapasok sa kuwento ang mga bagong salita. May malalaking larawan, larong larawan at pagsasalita.",
+ "kidsFor": "Ang unang libro ay para sa mga batang nagsasalita ng Chinese at nag-aaral ng English: The Wonderful Wizard of Oz, sa sampung kabanata. May susunod pang ibang mga wika.",
+ "kidsGo": "Idagdag ang anak mo"
 }

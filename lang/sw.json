@@ -113,6 +113,10 @@
    "Unapokuwa umeingia na unasoma vitabu vyetu, tunahifadhi katika akaunti yako maneno, sauti na sentensi zinazokuwia vigumu, ni mara ngapi unapata jibu sahihi, na lini umeyamudu. Unaweza kuona na kufuta haya mwishoni mwa kila sura. Pia hutoweka ukifuta akaunti yako. Unapoingia, tunauliza kama mazoezi ya awali katika kivinjari hiki ni yako. Yanaongezwa kwenye akaunti yako ukisema ndiyo tu."
   ],
   [
+   "Watoto",
+   "Mzazi anaweza kuongeza watoto kwenye akaunti yake mwenyewe. Tunahifadhi jina la utani, mnyama unayemchagua, kama mtoto amesimamishwa kwa muda, na ukiweka, namba ya siri ya tarakimu nne kwa njia iliyofichwa. Tafadhali andika jina la utani, si jina halisi la mtoto. Mtoto hapati kamwe barua pepe, namba ya simu au nenosiri lake mwenyewe kwetu. Tunatumia haya tu kufungua ukurasa wa mtoto sahihi, kama sehemu ya makubaliano yetu na mzazi. Sura alizosoma mtoto na kadi alizoshinda zinabaki kwenye kivinjari tu, na sauti ya mtoto haitoki kamwe kwenye kifaa. Unaweza kubadilisha au kuondoa mtoto wakati wowote, na taarifa zake zinafutwa pamoja na akaunti yako."
+  ],
+  [
    "Tunayatumia kwa nini",
    "Kwa ajili ya kukuwezesha kuingia, kubadilisha nenosiri lako, na kukutumia barua pepe sura za lugha ulizochagua zinapokuwa tayari. Hatutumi matangazo wala hatuuzi data. Tunachohifadhi kuhusu mazoezi yako kinatumika tu kukupa mazoezi yanayokufaa."
   ],
@@ -170,5 +174,11 @@
  "addEmailP": "Ukiwa na barua pepe unaweza kuchagua nenosiri jipya ukisahau lako, na tunaweza kukuambia sura ikiwa tayari.",
  "oldPassword": "Nenosiri la sasa",
  "emailAdded": "Barua pepe yako imeongezwa.",
- "delPhone": "Akaunti yako na nambari yako ya simu zitafutwa kabisa na haziwezi kurudishwa."
+ "delPhone": "Akaunti yako na nambari yako ya simu zitafutwa kabisa na haziwezi kurudishwa.",
+ "adults": "Kwa watu wazima",
+ "kids": "Kwa watoto kuanzia miaka 6",
+ "kidsT": "Hadithi zinazowafundisha watoto lugha mpya",
+ "kidsP": "Msimulizi anasoma kwa sauti, na maneno mapya yanaingia kwenye hadithi moja baada ya jingine. Pamoja na picha kubwa, mchezo wa picha na mazoezi ya kuzungumza.",
+ "kidsFor": "Kitabu cha kwanza ni cha watoto wanaozungumza Kichina na wanaojifunza Kiingereza: Mchawi wa Ajabu wa Oz, katika sura kumi. Lugha nyingine zitafuata.",
+ "kidsGo": "Ongeza mtoto wako"
 }

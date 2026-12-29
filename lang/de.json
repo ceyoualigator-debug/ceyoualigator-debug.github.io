@@ -113,6 +113,10 @@
    "Wenn du angemeldet bist und unsere Bücher liest, speichern wir in deinem Konto, welche Wörter, Laute und Sätze dir schwerfallen, wie oft du sie richtig hast und wann du sie beherrschst. Am Ende jedes Kapitels kannst du das ansehen und löschen. Es verschwindet auch, wenn du dein Konto löschst. Nach dem Anmelden fragen wir, ob frühere Übungen in diesem Browser von dir sind. Nur wenn du Ja sagst, werden sie deinem Konto hinzugefügt."
   ],
   [
+   "Kinder",
+   "Eltern können Kinder zu ihrem eigenen Konto hinzufügen. Wir speichern einen Spitznamen, das gewählte Tier, ob das Kind pausiert ist, und, wenn du einen festlegst, einen vierstelligen Code in verschlüsselter Form. Bitte schreib einen Spitznamen, nicht den echten Namen des Kindes. Ein Kind bekommt bei uns nie eine eigene E-Mail-Adresse, Telefonnummer oder ein eigenes Passwort. Wir nutzen diese Angaben nur, um die Seite des richtigen Kindes zu öffnen, als Teil unserer Vereinbarung mit dem Elternteil. Welche Kapitel ein Kind gelesen und welche Karten es gewonnen hat, bleibt nur im Browser, und die Stimme des Kindes verlässt nie das Gerät. Du kannst ein Kind jederzeit ändern oder entfernen, und mit deinem Konto werden auch die Kinder gelöscht."
+  ],
+  [
    "Wofür wir es brauchen",
    "Nur um dich anzumelden, dein Passwort zu ändern und dir zu schreiben, wenn Kapitel in deinen gewählten Sprachen fertig sind. Wir schicken keine Werbung und verkaufen keine Daten. Was wir über deine Übungen speichern, nutzen wir nur, um dir die passenden Übungen zu geben."
   ],
@@ -170,5 +174,11 @@
  "addEmailP": "Mit einer E-Mail-Adresse kannst du ein neues Passwort wählen, wenn du deines vergisst, und wir können dir sagen, wenn ein Kapitel fertig ist.",
  "oldPassword": "Aktuelles Passwort",
  "emailAdded": "Deine E-Mail-Adresse ist hinzugefügt.",
- "delPhone": "Dein Konto und deine Telefonnummer werden endgültig gelöscht und können nicht wiederhergestellt werden."
+ "delPhone": "Dein Konto und deine Telefonnummer werden endgültig gelöscht und können nicht wiederhergestellt werden.",
+ "adults": "Für Erwachsene",
+ "kids": "Für Kinder ab 6",
+ "kidsT": "Geschichten, mit denen Kinder eine neue Sprache lernen",
+ "kidsP": "Eine Erzählstimme liest vor, und neue Wörter schleichen sich eins nach dem anderen in die Geschichte. Mit großen Bildern, einem Bilderspiel und Sprechen.",
+ "kidsFor": "Das erste Buch ist für Kinder, die Chinesisch sprechen und Englisch lernen: Der Zauberer von Oz in zehn Kapiteln. Weitere Sprachen folgen.",
+ "kidsGo": "Kind hinzufügen"
 }

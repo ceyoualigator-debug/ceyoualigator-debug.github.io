@@ -112,6 +112,10 @@
    "Als je bent ingelogd en onze boeken leest, bewaren we in je account welke woorden, klanken en zinnen je moeilijk vindt, hoe vaak je ze goed hebt en wanneer je ze beheerst. Aan het eind van elk hoofdstuk kun je dit bekijken en verwijderen. Het verdwijnt ook als je je account verwijdert. Na het inloggen vragen we of eerdere oefeningen in deze browser van jou zijn. Ze worden alleen aan je account toegevoegd als je ja zegt."
   ],
   [
+   "Kinderen",
+   "Een ouder kan kinderen toevoegen aan het eigen account. We bewaren een bijnaam, het dier dat je kiest, of het kind op pauze staat en, als je die instelt, een code van vier cijfers in versleutelde vorm. Schrijf een bijnaam, niet de echte naam van het kind. Een kind krijgt bij ons nooit een eigen e-mailadres, telefoonnummer of wachtwoord. We gebruiken dit alleen om de pagina van het juiste kind te openen, als onderdeel van onze overeenkomst met de ouder. Welke hoofdstukken een kind heeft gelezen en welke kaarten het heeft gewonnen, blijft alleen in de browser, en de stem van het kind verlaat het apparaat nooit. Je kunt een kind altijd wijzigen of verwijderen, en de gegevens verdwijnen samen met je account."
+  ],
+  [
    "Waarvoor het is",
    "Alleen om je in te loggen, je wachtwoord te wijzigen en je te mailen als hoofdstukken in jouw talen klaar zijn. We sturen geen reclame en verkopen geen gegevens. Wat we over je oefeningen bewaren, gebruiken we alleen om je de juiste oefeningen te geven."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Met een e-mailadres kun je een nieuw wachtwoord kiezen als je het jouwe vergeet, en kunnen we je laten weten wanneer een hoofdstuk klaar is.",
  "oldPassword": "Huidig wachtwoord",
  "emailAdded": "Je e-mailadres is toegevoegd.",
- "delPhone": "Je account en telefoonnummer worden voorgoed verwijderd en kunnen niet worden teruggehaald."
+ "delPhone": "Je account en telefoonnummer worden voorgoed verwijderd en kunnen niet worden teruggehaald.",
+ "adults": "Voor volwassenen",
+ "kids": "Voor kinderen vanaf 6",
+ "kidsT": "Verhalen die kinderen een nieuwe taal leren",
+ "kidsP": "Een verteller leest voor, en nieuwe woorden sluipen een voor een het verhaal in. Met grote platen, een plaatjesspel en spreken.",
+ "kidsFor": "Het eerste boek is voor kinderen die Chinees spreken en Engels leren: De tovenaar van Oz, in tien hoofdstukken. Meer talen volgen.",
+ "kidsGo": "Voeg je kind toe"
 }

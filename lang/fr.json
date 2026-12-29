@@ -113,6 +113,10 @@
    "Quand tu es connecté(e) et que tu lis nos livres, nous gardons dans ton compte les mots, les sons et les phrases que tu trouves difficiles, combien de fois tu réponds juste et quand tu les maîtrises. Tu peux voir et supprimer tout cela à la fin de chaque chapitre. Cela disparaît aussi si tu supprimes ton compte. Après ta connexion, nous te demandons si les exercices faits auparavant dans ce navigateur sont les tiens. Ils ne sont ajoutés à ton compte que si tu réponds oui."
   ],
   [
+   "Enfants",
+   "Un parent peut ajouter des enfants à son propre compte. Nous conservons un surnom, l’animal choisi, si l’accès de l’enfant est en pause et, si tu en mets un, un code à quatre chiffres sous forme chiffrée. Écris un surnom, pas le vrai nom de l’enfant. Un enfant n’a jamais chez nous d’adresse e-mail, de numéro de téléphone ni de mot de passe à lui. Nous utilisons ces données seulement pour ouvrir la page du bon enfant, dans le cadre de notre accord avec le parent. Les chapitres lus et les cartes gagnées restent uniquement dans le navigateur, et la voix de l’enfant ne quitte jamais l’appareil. Tu peux modifier ou retirer un enfant à tout moment, et ses données disparaissent avec ton compte."
+  ],
+  [
    "À quoi cela sert",
    "Uniquement à te connecter, à changer ton mot de passe et à t’écrire quand des chapitres dans tes langues sont prêts. Nous n’envoyons pas de publicité et ne vendons aucune donnée. Ce que nous gardons sur tes exercices sert uniquement à te proposer les bons exercices."
   ],
@@ -170,5 +174,11 @@
  "addEmailP": "Avec une adresse e-mail, tu peux choisir un nouveau mot de passe si tu oublies le tien, et nous pouvons te prévenir quand un chapitre est prêt.",
  "oldPassword": "Mot de passe actuel",
  "emailAdded": "Ton adresse e-mail est ajoutée.",
- "delPhone": "Ton compte et ton numéro de téléphone seront supprimés définitivement et ne pourront pas être récupérés."
+ "delPhone": "Ton compte et ton numéro de téléphone seront supprimés définitivement et ne pourront pas être récupérés.",
+ "adults": "Pour adultes",
+ "kids": "Pour enfants dès 6 ans",
+ "kidsT": "Des histoires qui apprennent une nouvelle langue aux enfants",
+ "kidsP": "Une voix lit l’histoire, et les mots nouveaux s’y glissent un par un. Avec de grandes images, un jeu d’images et des exercices pour parler.",
+ "kidsFor": "Le premier livre s’adresse aux enfants qui parlent chinois et apprennent l’anglais : Le Magicien d’Oz, en dix chapitres. D’autres langues suivront.",
+ "kidsGo": "Ajouter ton enfant"
 }

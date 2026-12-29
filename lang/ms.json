@@ -112,6 +112,10 @@
    "Apabila anda log masuk dan membaca buku kami, kami menyimpan dalam akaun anda perkataan, bunyi dan ayat yang sukar bagi anda, berapa kerap anda betul dan bila anda menguasainya. Anda boleh melihat dan memadamnya di akhir setiap bab. Ia juga hilang jika anda memadam akaun anda. Selepas anda log masuk, kami bertanya sama ada latihan terdahulu dalam pelayar ini milik anda. Latihan itu hanya ditambahkan pada akaun anda jika anda menjawab ya."
   ],
   [
+   "Kanak-kanak",
+   "Ibu bapa boleh menambah anak pada akaun sendiri. Kami menyimpan nama timangan, haiwan yang anda pilih, sama ada akses anak dijeda, dan jika anda menetapkannya, kod empat angka dalam bentuk tersulit. Sila tulis nama timangan, bukan nama sebenar anak. Seorang anak tidak pernah mempunyai e-mel, nombor telefon atau kata laluan sendiri dengan kami. Kami menggunakannya hanya untuk membuka halaman anak yang betul, sebagai sebahagian daripada perjanjian kami dengan ibu bapa. Bab yang telah dibaca dan kad yang dimenangi hanya disimpan dalam pelayar, dan suara anak tidak pernah meninggalkan peranti. Anda boleh mengubah atau membuang maklumat anak pada bila-bila masa, dan ia dipadamkan bersama akaun anda."
+  ],
+  [
    "Untuk apa",
    "Hanya untuk log masuk, menukar kata laluan dan menghantar e-mel apabila bab dalam bahasa pilihan anda siap. Kami tidak menghantar iklan dan tidak menjual data. Apa yang kami simpan tentang latihan anda hanya digunakan untuk memberi anda latihan yang sesuai."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Dengan alamat e-mel, anda boleh memilih kata laluan baharu jika terlupa, dan kami boleh memberitahu apabila bab sudah siap.",
  "oldPassword": "Kata laluan semasa",
  "emailAdded": "Alamat e-mel anda telah ditambah.",
- "delPhone": "Akaun dan nombor telefon anda akan dipadam selama-lamanya dan tidak boleh dipulihkan."
+ "delPhone": "Akaun dan nombor telefon anda akan dipadam selama-lamanya dan tidak boleh dipulihkan.",
+ "adults": "Untuk dewasa",
+ "kids": "Untuk kanak-kanak dari 6 tahun",
+ "kidsT": "Cerita yang mengajar kanak-kanak bahasa baharu",
+ "kidsP": "Seorang pencerita membaca dengan kuat, dan perkataan baharu masuk ke dalam cerita satu demi satu. Dengan gambar besar, permainan gambar dan latihan bertutur.",
+ "kidsFor": "Buku pertama adalah untuk kanak-kanak yang bertutur bahasa Cina dan belajar bahasa Inggeris: Ahli Sihir Oz, dalam sepuluh bab. Bahasa lain akan menyusul.",
+ "kidsGo": "Tambah anak anda"
 }

@@ -112,6 +112,10 @@
    "Când ești conectat(ă) și citești cărțile noastre, păstrăm în contul tău ce cuvinte, sunete și propoziții ți se par grele, cât de des răspunzi corect și când le-ai învățat. Le poți vedea și șterge la sfârșitul fiecărui capitol. Dispar și dacă îți ștergi contul. După conectare te întrebăm dacă exercițiile făcute anterior în acest browser sunt ale tale. Se adaugă la contul tău numai dacă răspunzi da."
   ],
   [
+   "Copii",
+   "Un părinte poate adăuga copii la propriul cont. Păstrăm o poreclă, animalul ales, dacă accesul copilului este suspendat și, dacă setezi unul, un cod din patru cifre în formă criptată. Scrie o poreclă, nu numele real al copilului. Un copil nu are niciodată la noi adresă de e-mail, număr de telefon sau parolă proprii. Folosim aceste date doar pentru a deschide pagina copilului potrivit, ca parte a acordului nostru cu părintele. Capitolele citite și cartonașele câștigate rămân doar în browser, iar vocea copilului nu părăsește niciodată dispozitivul. Poți modifica sau elimina un copil oricând, iar datele lui se șterg odată cu contul tău."
+  ],
+  [
    "La ce folosește",
    "Doar ca să te conectezi, să îți schimbi parola și să îți scriem când capitolele în limbile tale sunt gata. Nu trimitem reclame și nu vindem date. Ce păstrăm despre exercițiile tale folosim doar ca să îți dăm exercițiile potrivite."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Cu o adresă de e-mail poți alege o parolă nouă dacă o uiți pe a ta, iar noi te putem anunța când un capitol este gata.",
  "oldPassword": "Parola actuală",
  "emailAdded": "Adresa ta de e-mail a fost adăugată.",
- "delPhone": "Contul și numărul tău de telefon vor fi șterse definitiv și nu pot fi recuperate."
+ "delPhone": "Contul și numărul tău de telefon vor fi șterse definitiv și nu pot fi recuperate.",
+ "adults": "Pentru adulți",
+ "kids": "Pentru copii de la 6 ani",
+ "kidsT": "Povești care îi învață pe copii o limbă nouă",
+ "kidsP": "Un povestitor citește cu voce tare, iar cuvintele noi intră în poveste unul câte unul. Cu imagini mari, un joc cu imagini și exerciții de vorbire.",
+ "kidsFor": "Prima carte este pentru copiii care vorbesc chineză și învață engleză: Vrăjitorul din Oz, în zece capitole. Vor urma și alte limbi.",
+ "kidsGo": "Adaugă copilul"
 }

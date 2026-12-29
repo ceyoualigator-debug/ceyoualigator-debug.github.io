@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=95';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=95';
-import { CONTACT } from './config.js?v=95';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=95';
-import * as auth from './auth.js?v=95';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=95';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=96';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=96';
+import { CONTACT } from './config.js?v=96';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=96';
+import * as auth from './auth.js?v=96';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=96';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -23,7 +23,7 @@ let gone = !!(store.get('gone') || GONE[store.get('course')] || GONE[store.get('
 const byLink = !!store.get('gone'); // by an old link to a chapter: read.js left the new book in `picked`
 store.set('gone', '');
 let course = COURSES[current(store.get('course'))] ? current(store.get('course')) : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null;
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null, recovered = false; // recovered: a code from the reader's own email was typed on this page
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
 
 const dirOf = c => RTL.includes(c.from) ? 'rtl' : 'ltr'; // a book's own direction
@@ -94,7 +94,7 @@ function turnTo(id) { // the signed-in reader takes out this book: it joins the 
   auth.setCourse(id).catch(() => {});
 }
 async function start(id) { // a book that exists
-  const c = COURSES[id]; wish(null); gone = false;
+  const c = COURSES[id]; wish(null); gone = false; store.set('after', '');
   if (!me) { course = id; store.set('course', id); }
   if (!store.get('lang') && !detect()) await speak(c.from); // a browser language the site doesn't speak: use the book's
   if (me) turnTo(id);
@@ -152,6 +152,7 @@ $('pair').addEventListener('submit', async e => {
 async function enter(fresh) { // fresh: just registered with a phone number, which is shown once more because nothing else checks it
   // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
+  if (store.get('after') === 'children') { store.set('after', ''); store.set('picked', ''); return location.assign('children.html'); } // came from the children's page
   const picked = current(store.get('picked')), w = wished(); store.set('picked', '');
   const chose = me && COURSES[picked];
   if (chose) turnTo(picked); // the book chosen just before signing in wins over the one last read
@@ -253,7 +254,7 @@ const PAGES = {
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
   request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
-  account: () => `<h2>${t('account')}</h2><p>${esc(signedInAs())}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="#request">${t('requestsT')}</a></p>
+  account: () => `<h2>${t('account')}</h2><p>${esc(signedInAs())}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="children.html">${t('kids')}</a></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="data">${t('dl')}</button></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t(onlyPhone() ? 'delPhone' : 'delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p><p lang="en">${STORIES}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
@@ -264,6 +265,8 @@ const onlyPhone = () => !!me && !me.email; // no address to send a code to
 const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) === h) show(); else location.hash = h; };
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
+  if (v === 'new-password' && me?.email && !recovered) v = 'account'; // typing the address is not enough: only a code sent to the reader's email leads here
+  if (me && store.get('child') && !['choose', 'privacy', 'about', 'forgot', 'code', 'new-password'].includes(v)) { location.replace('children.html?lock'); return 'choose'; } // a child is using this browser: the parent's password opens the account (children.js)
   if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay', 'add-email'].includes(v) && !me) return 'sign-in';
   if (['register', 'sign-in'].includes(v) && me) return 'shelf';
   if (v === 'books' && !course) return 'shelf';
@@ -282,7 +285,7 @@ function draw(moved) {
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
-  $('footAbout').textContent = t('about');
+  $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toChildren').lastElementChild.textContent = t('kids');
   const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
   $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
   $('priceT').textContent = t('priceT'); $('priceP').textContent = T[lang].costs.replace('{price}', PRICE); $('privT').textContent = t('privT'); $('privGo').textContent = t('readPrivacy');
@@ -363,7 +366,7 @@ const SUBMIT = {
     await auth.confirmCode(e, c, type);
     if (type === 'email_change') { await signedIn(); pending = null; message = T[lang].emailAdded; return go('account'); }
     if (type !== 'recovery') return enter();
-    await signedIn(); pending = null; go('new-password');
+    await signedIn(); pending = null; recovered = true; go('new-password');
   },
   async forgot() {
     const e = $('email').value.trim();
@@ -384,7 +387,7 @@ const SUBMIT = {
   async 'new-password'() {
     const p = $('password').value; if (p.length < 8) return fail('short', 'password');
     if (onlyPhone() && !await auth.confirmPassword($('old').value)) return fail('phone_credentials', 'old'); // nobody else at an open screen can change it
-    await auth.newPassword(p); message = t('saved'); go(course ? 'books' : 'account');
+    await auth.newPassword(p); recovered = false; message = t('saved'); go(course ? 'books' : 'account');
   },
 };
 const DO = {
@@ -423,6 +426,9 @@ for (const menu of ['lang', 'reads']) $(menu).addEventListener('change', async e
   const kept = [...$('panel').querySelectorAll('input:not([type=radio]),#region')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
 addEventListener('hashchange', show);
+// A child takes over in another tab, or the browser brings back an old, open account page: look again at what may be seen.
+addEventListener('pageshow', e => { if (e.persisted && store.get('child')) show(); });
+addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) show(); });
 
 await signedIn();
 if (byLink && me && COURSES[store.get('picked')]) { turnTo(store.get('picked')); store.set('picked', ''); gone = true; } // the link decides, not the book last read, also when the server is slow

@@ -1,13 +1,14 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=95';
-import * as auth from './auth.js?v=95';
-import { withHome, withShare } from './home-link.js?v=95';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=96';
+import * as auth from './auth.js?v=96';
+import { withHome, withShare } from './home-link.js?v=96';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
 try { lang = localStorage.getItem('ll-lang') || lang; } catch { /* private window */ }
 if (!await load(lang)) lang = 'en';
+try { if (localStorage.getItem('ll-child')) location.replace('children.html'); } catch { /* private window */ } // a child is using this browser (children.js)
 const t = T[lang] ?? T.en, state = document.getElementById('state');
 document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
 

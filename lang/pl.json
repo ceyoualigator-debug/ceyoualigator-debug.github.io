@@ -112,6 +112,10 @@
    "Gdy jesteś na swoim koncie i czytasz nasze książki, zapisujemy na nim, które słowa, dźwięki i zdania są dla ciebie trudne, jak często odpowiadasz dobrze i kiedy udało ci się je opanować. Możesz to zobaczyć i usunąć na końcu każdego rozdziału. Znika to także, gdy usuniesz konto. Po zalogowaniu pytamy, czy wcześniejsze ćwiczenia w tej przeglądarce są twoje. Dodajemy je do twojego konta tylko wtedy, gdy odpowiesz „tak”."
   ],
   [
+   "Dzieci",
+   "Rodzic może dodać dzieci do własnego konta. Przechowujemy przezwisko, wybrane zwierzę, informację, czy dostęp dziecka jest wstrzymany, oraz, jeśli go ustawisz, czterocyfrowy kod w postaci zaszyfrowanej. Wpisz przezwisko, a nie prawdziwe imię i nazwisko dziecka. Dziecko nigdy nie ma u nas własnego adresu e-mail, numeru telefonu ani hasła. Używamy tych danych tylko po to, by otworzyć stronę właściwego dziecka, w ramach naszej umowy z rodzicem. To, które rozdziały dziecko przeczytało i jakie karty zdobyło, zostaje tylko w przeglądarce, a głos dziecka nigdy nie opuszcza urządzenia. Dane dziecka możesz w każdej chwili zmienić lub usunąć; znikają też razem z twoim kontem."
+  ],
+  [
    "Do czego to służy",
    "Tylko do logowania, zmiany hasła i powiadamiania cię, gdy rozdziały w twoich językach są gotowe. Nie wysyłamy reklam i nie sprzedajemy danych. To, co zapisujemy o twoich ćwiczeniach, służy tylko do dobrania odpowiednich ćwiczeń."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Z adresem e-mail możesz ustawić nowe hasło, gdy zapomnisz swojego, a my możemy dać Ci znać, że rozdział jest gotowy.",
  "oldPassword": "Obecne hasło",
  "emailAdded": "Twój adres e-mail został dodany.",
- "delPhone": "Twoje konto i numer telefonu zostaną usunięte na zawsze i nie da się ich odzyskać."
+ "delPhone": "Twoje konto i numer telefonu zostaną usunięte na zawsze i nie da się ich odzyskać.",
+ "adults": "Dla dorosłych",
+ "kids": "Dla dzieci od 6 lat",
+ "kidsT": "Opowieści, które uczą dzieci nowego języka",
+ "kidsP": "Lektor czyta na głos, a nowe słowa wchodzą do opowieści jedno po drugim. Z dużymi obrazkami, grą obrazkową i mówieniem.",
+ "kidsFor": "Pierwsza książka jest dla dzieci, które mówią po chińsku i uczą się angielskiego: Czarnoksiężnik z Krainy Oz, w dziesięciu rozdziałach. Kolejne języki wkrótce.",
+ "kidsGo": "Dodaj dziecko"
 }

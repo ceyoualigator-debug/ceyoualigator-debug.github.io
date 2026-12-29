@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '95'; // release.py writes the real one
+export const VERSION = '96'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -593,6 +593,7 @@ export const current = id => GONE[id]?.to ?? id;
 
 export const T = {
   zh: {
+    adults: "成人", kids: "6岁以上儿童", kidsT: "听故事，学外语", kidsP: "有人把故事讲给孩子听，新的单词一个一个悄悄走进故事里。有大图画、看图游戏，还可以开口说。", kidsFor: "第一本书给说中文、学英语的孩子：《绿野仙踪》，一共十章。以后还会有更多语言。", kidsGo: "添加孩子",
     gone: '我们以前的一本书已经下架了。这里有一本学同一种语言的新书。',
     allBooks: '所有的书', price: '价格', priceT: '一次买断，不用订阅。', privT: '没有 Cookie，没有广告，没有跟踪', find: '搜索语言或书名', noFind: '没有找到这样的书。', theme: '浅色或深色',
     share: '分享给朋友', copied: '链接已复制',
@@ -616,6 +617,7 @@ export const T = {
     policy: [['我们保存什么', '你的邮箱、你选的语言，以及注册和登录的时间。如果你试用订购功能，还会保存你选的国家或地区和付款方式。密码经过加密处理，我们看不到。登录服务还会记录 IP 地址，用来防止盗用账号。我们也会保存你在每本书里最后打开的章节。'],
       ['如果你用手机号注册', '我们会保存你的手机号来代替邮箱，只用来让你登录。号码保存在瑞典的同一台服务器上。如果你在中国，这意味着你的手机号会传到境外。删除账号时，号码也会一起删除。我们不发短信，不打电话，也不核实号码是谁的。如果你另外添加了邮箱，我们会按照这里的说明使用它。如果没有邮箱，账号三年没有使用时，我们无法在删除之前通知你。'],
       ['你的学习记录', '如果你登录后阅读我们的书，我们会在你的账号里保存哪些词、发音和句子对你来说比较难、你答对的次数，以及你什么时候掌握了它们。你可以在每一章的最后查看并删除这份记录。删除账号时，它也会一起删除。登录后，我们会问你这个浏览器里之前的练习是不是你做的。只有你回答“是”，才会加到你的账号里。'],
+      ["孩子的信息", "家长可以在自己的账号里添加孩子。我们保存一个昵称、你选的动物、是否暂停，以及你设置的四位数密码（加密保存，可以不设）。请写昵称，不要写孩子的真实姓名。孩子在我们这里没有自己的邮箱、手机号或登录密码。这些信息只用来打开对应孩子的页面，这是我们与家长约定的一部分。孩子读过哪些章节、得到哪些卡片，只保存在浏览器里；孩子的声音不会离开这台设备。你可以随时修改或删除孩子，删除账号时孩子的信息也会一起删除。"],
       ['用来做什么', '只用来让你登录、重设密码，以及在你选的语言有新章节时通知你。我们不发广告，也不出售你的资料。学习记录只用来给你安排合适的练习。'],
       ['我们为什么可以使用这些资料', '我们需要你的邮箱和密码来为你建立账号，需要你的选择和学习记录来提供书和合适的练习。这是我们与你之间的约定（GDPR 第 6 条第 1 款 b 项）。没有邮箱或手机号，我们无法建立账号。我们保存 IP 地址，是因为保护账号和网站是我们的正当利益（第 6 条第 1 款 f 项）。'],
       ['存在哪里', '资料保存在瑞典斯德哥尔摩的服务器上，由 Supabase 公司代为处理。如果你在中国，这意味着你的邮箱会传到境外。我们的网页和邮件由 Hostinger 公司（塞浦路斯，欧盟）发送，它能看到每位访客的 IP 地址，它的网络在许多国家都有服务器。如果你从我们的旧网址进来，美国的 GitHub 也会看到。这些公司如果在欧盟以外处理资料，须遵守欧盟的数据保护标准合同。'],
@@ -625,6 +627,7 @@ export const T = {
     who: 'Mipika 由此人运营，并由其对你的个人资料负责。', dl: '下载我的资料', contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
+    adults: "För vuxna", kids: "För barn från 6 år", kidsT: "Sagor som lär barn ett nytt språk", kidsP: "En sagoberättare läser högt, och nya ord smyger sig in i sagan ett i taget. Med stora bilder, ett bildspel och övningar i att tala.", kidsFor: "Den första boken är för barn som talar kinesiska och lär sig engelska: Trollkarlen från Oz, i tio kapitel. Fler språk kommer.", kidsGo: "Lägg till ditt barn",
     gone: 'En av våra tidigare böcker finns inte kvar. Här är en ny bok för samma språk i stället.',
     allBooks: 'Alla böcker', price: 'Pris', priceT: 'Köp boken en gång. Ingen prenumeration.', privT: 'Inga kakor, ingen reklam, ingen spårning', find: 'Sök efter ett språk eller en bok', noFind: 'Ingen bok passar.', theme: 'Ljust eller mörkt',
     share: 'Dela med en vän', copied: 'Länken är kopierad',
@@ -648,6 +651,7 @@ export const T = {
     policy: [['Det här sparar vi', 'Din e-postadress, språken du valt och när du skapade kontot och loggade in. Om du provar att beställa sparas också landet och betalsättet du valde. Lösenordet sparas bara i krypterad form, så vi kan inte se det. Inloggningstjänsten sparar också IP-adresser för att skydda kontona. Vi sparar också vilket kapitel du öppnade senast i varje bok.'],
       ['Om du skapar konto med ett telefonnummer', 'Då sparar vi numret i stället för en e-postadress, bara för att du ska kunna logga in. Det finns på samma server i Sverige, även om du bor i ett annat land, tills du tar bort kontot. Vi skickar inga sms, ringer inte och kontrollerar inte vem numret tillhör. Om du också lägger till en e-postadress använder vi den så som det står här. Utan den kan vi inte varna dig innan vi tar bort ett konto som inte har använts på tre år.'],
       ['Din övning i böckerna', 'När du är inloggad och läser våra böcker sparar vi i ditt konto vilka ord, ljud och meningar du tycker är svåra, hur ofta du får rätt och när du har lärt dig dem. Du kan se och radera det i slutet av varje kapitel. Det försvinner också om du raderar kontot. När du har loggat in frågar vi om tidigare övning i den här webbläsaren är din. Den läggs till i ditt konto bara om du svarar ja.'],
+      ["Barn", "En förälder kan lägga till barn i sitt eget konto. Vi sparar ett smeknamn, djuret du väljer, om barnet är pausat och, om du vill ha en, en kod med fyra siffror i krypterad form. Skriv ett smeknamn, inte barnets riktiga namn. Ett barn får aldrig någon egen e-postadress, något telefonnummer eller lösenord hos oss. Vi använder uppgifterna bara för att öppna rätt barns sida, som en del av vårt avtal med föräldern. Vilka kapitel barnet har läst och vilka kort det har vunnit sparas bara i webbläsaren, och barnets röst lämnar aldrig enheten. Du kan ändra eller ta bort ett barn när du vill, och barnen försvinner tillsammans med ditt konto."],
       ['Vad det används till', 'Bara till att logga in dig, byta lösenord och mejla dig när kapitel på språk du valt är klara. Vi skickar ingen reklam och säljer inga uppgifter. Det vi sparar om din övning används bara till att ge dig rätt övning.'],
       ['Därför får vi använda uppgifterna', 'Vi behöver din e-postadress och ditt lösenord för att ge dig ett konto, och dina val och din övning för att ge dig böckerna och rätt övningar. Det är vårt avtal med dig (GDPR, artikel 6.1 b). Utan e-postadress eller telefonnummer kan vi inte skapa något konto. Vi sparar IP-adresser för att vi har ett berättigat intresse av att skydda kontona och sidan (artikel 6.1 f).'],
       ['Var det finns', 'På en server i Stockholm. Företaget Supabase sköter den åt oss. Våra sidor och mejl skickas av företaget Hostinger (Cypern, EU), som ser varje besökares IP-adress. Deras nät har servrar i många länder. Kommer du via vår gamla adress ser även GitHub i USA den. Om företagen hanterar uppgifter utanför EU sker det enligt EU:s standardavtal för dataskydd.'],
@@ -657,6 +661,7 @@ export const T = {
     who: 'Den här personen driver Mipika och är ansvarig för dina uppgifter.', dl: 'Ladda ner mina uppgifter', contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
+    adults: "For adults", kids: "For children from 6", kidsT: "Stories that teach children a new language", kidsP: "A storyteller reads aloud, and new words slip into the story one at a time. With big pictures, a picture game and speaking.", kidsFor: "The first book is for children who speak Chinese and are learning English: The Wonderful Wizard of Oz, in ten chapters. More languages will follow.", kidsGo: "Add your child",
     gone: 'One of our earlier books is no longer offered. Here is a new book for the same language instead.',
     allBooks: 'All books', price: 'Price', priceT: 'Buy the book once. No subscription.', privT: 'No cookies, no ads, no tracking', find: 'Search for a language or a book', noFind: 'No book matches.', theme: 'Light or dark',
     share: 'Share with a friend', copied: 'Link copied',
@@ -680,6 +685,7 @@ export const T = {
     policy: [['What we keep', 'Your email address, the languages you chose, and when you registered and signed in. If you try ordering, also the country and way to pay you chose. Your password is stored only in scrambled form, so we cannot see it. The sign-in service also keeps IP addresses to protect accounts. We also keep which chapter you opened last in each book.'],
       ['If you register with a phone number', 'Then we keep that number instead of an email address, only to sign you in. It is kept on the same server in Sweden, also if you live in another country, until you delete your account. We send no text messages, do not call, and do not check who the number belongs to. If you also add an email address, we use it as described here. Without one, we cannot warn you before we delete an account that has not been used for three years.'],
       ['Your practice in the books', 'When you are signed in and read our books, we save in your account which words, sounds and sentences you find hard, how often you get them right and when you have mastered them. You can see and delete this at the end of every chapter. It also disappears if you delete your account. When you sign in, we ask if earlier practice in this browser is yours. It is added to your account only if you say yes.'],
+      ["Children", "A parent can add children to their own account. We keep a nickname, the animal you choose, whether the child is paused and, if you set one, a four-digit code in scrambled form. Please write a nickname, not the child’s real name. A child never gets an email address, phone number or password of its own with us. We use this only to open the right child’s page, as part of our agreement with the parent. Which chapters a child has read and which cards it has won are kept only in the browser, and the child’s voice never leaves the device. You can change or remove a child at any time, and children are removed together with your account."],
       ['What it is for', 'Only to sign you in, change your password and email you when chapters in languages you chose are ready. We send no advertising and sell no data. What we save about your practice is used only to give you the right practice.'],
       ['Why we may use your data', 'We need your email address and password to give you an account, and your choices and your practice to give you the books and the right exercises. That is our agreement with you (GDPR, Article 6.1 b). Without an email address or a phone number we cannot make an account. We keep IP addresses because we have a legitimate interest in protecting the accounts and the site (Article 6.1 f).'],
       ['Where it is', 'On a server in Stockholm, Sweden, run for us by the company Supabase. If you live in China, this means your email address leaves the country. Our pages and emails are sent by the company Hostinger (Cyprus, EU), which sees the IP address of every visitor. Its network has servers in many countries. If you come through our old address, GitHub in the USA sees it too. If these companies handle data outside the EU, they do so under the EU’s standard contracts for data protection.'],

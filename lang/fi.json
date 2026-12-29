@@ -112,6 +112,10 @@
    "Kun olet kirjautunut ja luet kirjojamme, tallennamme tilillesi, mitkä sanat, äänteet ja lauseet ovat sinulle vaikeita, kuinka usein ne menevät oikein ja milloin olet oppinut ne. Voit katsoa ja poistaa tiedot jokaisen luvun lopussa. Ne katoavat myös, jos poistat tilisi. Kun olet kirjautunut, kysymme, ovatko aiemmat harjoitukset tässä selaimessa sinun. Ne lisätään tiliisi vain, jos vastaat kyllä."
   ],
   [
+   "Lapset",
+   "Vanhempi voi lisätä lapsia omaan tiliinsä. Säilytämme lempinimen, valitsemasi eläimen, tiedon siitä, onko lapsen käyttö tauolla, ja halutessasi nelinumeroisen koodin salatussa muodossa. Kirjoita lempinimi, älä lapsen oikeaa nimeä. Lapsella ei ole meillä koskaan omaa sähköpostiosoitetta, puhelinnumeroa eikä salasanaa. Käytämme tietoja vain oikean lapsen sivun avaamiseen, osana sopimustamme vanhemman kanssa. Luetut luvut ja voitetut kortit säilyvät vain selaimessa, eikä lapsen ääni koskaan poistu laitteelta. Voit muuttaa tai poistaa lapsen tiedot milloin vain, ja ne poistuvat myös tilisi mukana."
+  ],
+  [
    "Mihin sitä käytetään",
    "Vain kirjautumiseen, salasanan vaihtamiseen ja ilmoittamiseen, kun valitsemiesi kielten luvut ovat valmiita. Emme lähetä mainoksia emmekä myy tietoja. Harjoittelustasi tallennettuja tietoja käytetään vain sopivien harjoitusten antamiseen."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Sähköpostiosoitteen avulla voit valita uuden salasanan, jos unohdat omasi, ja voimme kertoa, kun luku on valmis.",
  "oldPassword": "Nykyinen salasana",
  "emailAdded": "Sähköpostiosoitteesi on lisätty.",
- "delPhone": "Tilisi ja puhelinnumerosi poistetaan lopullisesti, eikä niitä voi palauttaa."
+ "delPhone": "Tilisi ja puhelinnumerosi poistetaan lopullisesti, eikä niitä voi palauttaa.",
+ "adults": "Aikuisille",
+ "kids": "Lapsille 6 vuodesta alkaen",
+ "kidsT": "Tarinoita, joista lapsi oppii uuden kielen",
+ "kidsP": "Kertoja lukee ääneen, ja uudet sanat hiipivät tarinaan yksi kerrallaan. Mukana on isoja kuvia, kuvapeli ja puhumista.",
+ "kidsFor": "Ensimmäinen kirja on lapsille, jotka puhuvat kiinaa ja opettelevat englantia: Ihmemaa Oz, kymmenen lukua. Lisää kieliä tulossa.",
+ "kidsGo": "Lisää lapsesi"
 }

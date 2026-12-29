@@ -112,6 +112,10 @@
    "Quando você entra na sua conta e lê os nossos livros, guardamos na conta quais palavras, sons e frases são difíceis para você, quantas vezes você acerta e quando os domina. Você pode ver e apagar isso no fim de cada capítulo. Isso também desaparece se você excluir a conta. Quando você entra, perguntamos se a prática anterior neste navegador é sua. Ela só é adicionada à sua conta se você disser que sim."
   ],
   [
+   "Crianças",
+   "Um pai ou uma mãe pode adicionar crianças à própria conta. Guardamos um apelido, o animal escolhido, se o acesso da criança está em pausa e, se você definir um, um código de quatro dígitos em forma codificada. Escreva um apelido, não o nome verdadeiro da criança. Uma criança nunca tem conosco e-mail, número de telefone ou senha próprios. Usamos isso apenas para abrir a página da criança certa, como parte do nosso acordo com o pai ou a mãe. Os capítulos lidos e os cartões ganhos ficam só no navegador, e a voz da criança nunca sai do aparelho. Você pode alterar ou remover uma criança quando quiser, e os dados dela são apagados junto com a sua conta."
+  ],
+  [
    "Para que serve",
    "Só para você entrar, mudar sua senha e receber um e-mail quando os capítulos nos seus idiomas estiverem prontos. Não enviamos publicidade e não vendemos dados. O que guardamos sobre sua prática serve só para dar a você os exercícios certos."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Com um e-mail você pode escolher uma nova senha se esquecer a sua, e podemos avisar quando um capítulo estiver pronto.",
  "oldPassword": "Senha atual",
  "emailAdded": "Seu e-mail foi adicionado.",
- "delPhone": "Sua conta e seu número de telefone serão excluídos para sempre e não poderão ser recuperados."
+ "delPhone": "Sua conta e seu número de telefone serão excluídos para sempre e não poderão ser recuperados.",
+ "adults": "Para adultos",
+ "kids": "Para crianças a partir dos 6",
+ "kidsT": "Histórias que ensinam uma nova língua às crianças",
+ "kidsP": "Um narrador lê em voz alta, e palavras novas entram na história uma a uma. Com imagens grandes, um jogo de imagens e prática de fala.",
+ "kidsFor": "O primeiro livro é para crianças que falam chinês e aprendem inglês: O Maravilhoso Mágico de Oz, em dez capítulos. Outras línguas virão.",
+ "kidsGo": "Adicionar criança"
 }

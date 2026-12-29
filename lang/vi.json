@@ -112,6 +112,10 @@
    "Khi bạn đăng nhập và đọc sách của chúng tôi, chúng tôi lưu trong tài khoản của bạn những từ, âm và câu bạn thấy khó, bạn làm đúng bao nhiêu lần và khi nào bạn đã nắm vững. Bạn có thể xem và xóa phần này ở cuối mỗi chương. Nó cũng mất đi nếu bạn xóa tài khoản. Khi bạn đăng nhập, chúng tôi hỏi phần luyện tập trước đó trong trình duyệt này có phải của bạn không. Phần đó chỉ được thêm vào tài khoản nếu bạn trả lời có."
   ],
   [
+   "Trẻ em",
+   "Cha mẹ có thể thêm con vào tài khoản của mình. Chúng tôi lưu biệt danh, con vật bạn chọn, việc tạm dừng hay không, và nếu bạn đặt, một mã bốn chữ số ở dạng mã hóa. Hãy viết biệt danh, không viết tên thật của trẻ. Trẻ không bao giờ có email, số điện thoại hay mật khẩu riêng với chúng tôi. Chúng tôi chỉ dùng thông tin này để mở đúng trang của trẻ, theo thỏa thuận với cha mẹ. Những chương trẻ đã đọc và thẻ trẻ đã thắng chỉ lưu trong trình duyệt, và giọng nói của trẻ không bao giờ rời khỏi thiết bị. Bạn có thể thay đổi hoặc xóa thông tin của trẻ bất cứ lúc nào, và thông tin đó cũng bị xóa cùng tài khoản của bạn."
+  ],
+  [
    "Dùng để làm gì",
    "Chỉ để bạn đăng nhập, đổi mật khẩu và để gửi email khi các chương bằng ngôn ngữ bạn chọn đã xong. Chúng tôi không gửi quảng cáo và không bán dữ liệu. Những gì chúng tôi lưu về việc luyện tập của bạn chỉ dùng để đưa ra bài luyện phù hợp."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Có địa chỉ email, bạn có thể đặt mật khẩu mới nếu quên, và chúng tôi có thể báo khi chương sách sẵn sàng.",
  "oldPassword": "Mật khẩu hiện tại",
  "emailAdded": "Đã thêm địa chỉ email của bạn.",
- "delPhone": "Tài khoản và số điện thoại của bạn sẽ bị xóa vĩnh viễn và không thể khôi phục."
+ "delPhone": "Tài khoản và số điện thoại của bạn sẽ bị xóa vĩnh viễn và không thể khôi phục.",
+ "adults": "Cho người lớn",
+ "kids": "Cho trẻ từ 6 tuổi",
+ "kidsT": "Những câu chuyện dạy trẻ một ngôn ngữ mới",
+ "kidsP": "Người kể chuyện đọc thành tiếng, và từ mới lần lượt đi vào câu chuyện. Có tranh lớn, trò chơi tranh và luyện nói.",
+ "kidsFor": "Cuốn đầu tiên dành cho trẻ nói tiếng Trung và đang học tiếng Anh: Phù thủy xứ Oz, gồm mười chương. Các ngôn ngữ khác sẽ tiếp nối.",
+ "kidsGo": "Thêm con của bạn"
 }

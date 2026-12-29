@@ -112,6 +112,10 @@
    "Když se přihlásíš a čteš naše knihy, ukládáme do tvého účtu, která slova, zvuky a věty jsou pro tebe těžké, jak často je máš správně a kdy ses je naučil/a. Na konci každé kapitoly si to můžeš prohlédnout a smazat. Zmizí to také, když smažeš účet. Po přihlášení se zeptáme, jestli je dřívější procvičování v tomto prohlížeči tvoje. K účtu se přidá jen tehdy, když odpovíš ano."
   ],
   [
+   "Děti",
+   "Rodič může do svého účtu přidat děti. Ukládáme přezdívku, zvíře, které vybereš, zda je dítě pozastavené, a pokud ho nastavíš, čtyřmístný kód v zašifrované podobě. Napiš prosím přezdívku, ne skutečné jméno dítěte. Dítě u nás nikdy nemá vlastní e-mail, telefonní číslo ani heslo. Údaje používáme jen k otevření stránky správného dítěte v rámci naší dohody s rodičem. Které kapitoly dítě četlo a které kartičky získalo, zůstává jen v prohlížeči a hlas dítěte nikdy neopustí zařízení. Údaje dítěte můžeš kdykoli změnit nebo odstranit a zmizí i spolu s tvým účtem."
+  ],
+  [
    "K čemu to slouží",
    "Jen k přihlášení, změně hesla a k tomu, abychom ti napsali, až budou kapitoly ve tvých jazycích hotové. Neposíláme reklamu a neprodáváme data. To, co ukládáme o tvém procvičování, slouží jen k tomu, abychom ti dali správné cvičení."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "S e-mailovou adresou si můžeš zvolit nové heslo, když svoje zapomeneš, a my ti můžeme dát vědět, až bude kapitola hotová.",
  "oldPassword": "Současné heslo",
  "emailAdded": "Tvoje e-mailová adresa je přidaná.",
- "delPhone": "Tvůj účet a telefonní číslo budou navždy smazány a nepůjde je obnovit."
+ "delPhone": "Tvůj účet a telefonní číslo budou navždy smazány a nepůjde je obnovit.",
+ "adults": "Pro dospělé",
+ "kids": "Pro děti od 6 let",
+ "kidsT": "Příběhy, které děti naučí nový jazyk",
+ "kidsP": "Vypravěč čte nahlas a nová slova vstupují do příběhu jedno po druhém. S velkými obrázky, obrázkovou hrou a mluvením.",
+ "kidsFor": "První kniha je pro děti, které mluví čínsky a učí se anglicky: Čaroděj ze země Oz v deseti kapitolách. Další jazyky budou následovat.",
+ "kidsGo": "Přidat dítě"
 }

@@ -113,6 +113,10 @@
    "Quando hai effettuato l’accesso e leggi i nostri libri, salviamo nel tuo account quali parole, suoni e frasi trovi difficili, quante volte rispondi bene e quando li hai imparati. Puoi vedere e cancellare tutto alla fine di ogni capitolo. Sparisce anche se elimini il tuo account. Dopo l’accesso ti chiediamo se gli esercizi fatti prima in questo browser sono tuoi. Vengono aggiunti al tuo account solo se rispondi di sì."
   ],
   [
+   "Bambini",
+   "Un genitore può aggiungere bambini al proprio account. Conserviamo un soprannome, l’animale scelto, se l’accesso del bambino è in pausa e, se lo imposti, un codice di quattro cifre in forma cifrata. Scrivi un soprannome, non il vero nome del bambino. Da noi un bambino non ha mai un’email, un numero di telefono o una password propri. Usiamo questi dati solo per aprire la pagina del bambino giusto, come parte del nostro accordo con il genitore. I capitoli letti e le carte vinte restano solo nel browser, e la voce del bambino non lascia mai il dispositivo. Puoi modificare o rimuovere un bambino in qualsiasi momento, e i suoi dati si cancellano insieme al tuo account."
+  ],
+  [
    "A che cosa serve",
    "Solo per farti accedere, cambiare la password e scriverti quando i capitoli nelle tue lingue sono pronti. Non inviamo pubblicità e non vendiamo dati. Ciò che salviamo sui tuoi esercizi serve solo a darti gli esercizi giusti."
   ],
@@ -171,5 +175,11 @@
  "addEmailP": "Con un indirizzo e-mail puoi scegliere una nuova password se dimentichi la tua, e possiamo avvisarti quando un capitolo è pronto.",
  "oldPassword": "Password attuale",
  "emailAdded": "Il tuo indirizzo e-mail è stato aggiunto.",
- "delPhone": "Il tuo account e il tuo numero di telefono saranno eliminati per sempre e non si potranno recuperare."
+ "delPhone": "Il tuo account e il tuo numero di telefono saranno eliminati per sempre e non si potranno recuperare.",
+ "adults": "Per adulti",
+ "kids": "Per bambini dai 6 anni",
+ "kidsT": "Storie che insegnano ai bambini una nuova lingua",
+ "kidsP": "Una voce legge la storia e le parole nuove vi entrano una alla volta. Con grandi immagini, un gioco di figure e un po’ di conversazione.",
+ "kidsFor": "Il primo libro è per bambini che parlano cinese e imparano l’inglese: Il meraviglioso mago di Oz, in dieci capitoli. Seguiranno altre lingue.",
+ "kidsGo": "Aggiungi tuo figlio o tua figlia"
 }

@@ -112,6 +112,10 @@
    "Når du er logget inn og leser bøkene våre, lagrer vi på kontoen din hvilke ord, lyder og setninger du synes er vanskelige, hvor ofte du svarer riktig, og når du har lært dem. Du kan se og slette dette på slutten av hvert kapittel. Det forsvinner også hvis du sletter kontoen. Når du har logget inn, spør vi om tidligere øvelser i denne nettleseren er dine. De legges til i kontoen din bare hvis du svarer ja."
   ],
   [
+   "Barn",
+   "En forelder kan legge til barn i sin egen konto. Vi lagrer et kallenavn, dyret du velger, om barnet er satt på pause og, hvis du lager en, en firesifret kode i kryptert form. Skriv et kallenavn, ikke barnets virkelige navn. Et barn får aldri egen e-postadresse, eget telefonnummer eller eget passord hos oss. Vi bruker dette bare for å åpne riktig barns side, som en del av avtalen vår med forelderen. Hvilke kapitler barnet har lest og hvilke kort det har vunnet, lagres bare i nettleseren, og barnets stemme forlater aldri enheten. Du kan endre eller fjerne et barn når som helst, og barna slettes sammen med kontoen din."
+  ],
+  [
    "Hva det brukes til",
    "Bare til å logge deg inn, bytte passord og skrive til deg når kapitler på språkene dine er klare. Vi sender ikke reklame og selger ikke data. Det vi lagrer om øvingen din, brukes bare til å gi deg riktig øving."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Med en e-postadresse kan du velge et nytt passord hvis du glemmer ditt, og vi kan si fra når et kapittel er klart.",
  "oldPassword": "Nåværende passord",
  "emailAdded": "E-postadressen din er lagt til.",
- "delPhone": "Kontoen og telefonnummeret ditt slettes for godt og kan ikke hentes tilbake."
+ "delPhone": "Kontoen og telefonnummeret ditt slettes for godt og kan ikke hentes tilbake.",
+ "adults": "For voksne",
+ "kids": "For barn fra 6 år",
+ "kidsT": "Historier som lærer barn et nytt språk",
+ "kidsP": "En forteller leser høyt, og nye ord sniker seg inn i historien ett om gangen. Med store bilder, et bildespill og snakking.",
+ "kidsFor": "Den første boken er for barn som snakker kinesisk og lærer engelsk: Trollmannen fra Oz, i ti kapitler. Flere språk kommer.",
+ "kidsGo": "Legg til barnet ditt"
 }

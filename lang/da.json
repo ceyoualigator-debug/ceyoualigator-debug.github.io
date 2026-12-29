@@ -112,6 +112,10 @@
    "Når du er logget ind og læser vores bøger, gemmer vi på din konto, hvilke ord, lyde og sætninger du synes er svære, hvor ofte du svarer rigtigt, og hvornår du har lært dem. Du kan se og slette det i slutningen af hvert kapitel. Det forsvinder også, hvis du sletter din konto. Når du er logget ind, spørger vi, om tidligere øvelser i denne browser er dine. De føjes kun til din konto, hvis du svarer ja."
   ],
   [
+   "Børn",
+   "En forælder kan tilføje børn til sin egen konto. Vi gemmer et kælenavn, det dyr du vælger, om barnet er sat på pause, og hvis du vælger en, en firecifret kode i krypteret form. Skriv et kælenavn, ikke barnets rigtige navn. Et barn får aldrig sin egen e-mailadresse, sit eget telefonnummer eller sin egen adgangskode hos os. Vi bruger det kun til at åbne det rigtige barns side som en del af vores aftale med forælderen. Hvilke kapitler barnet har læst, og hvilke kort det har vundet, gemmes kun i browseren, og barnets stemme forlader aldrig enheden. Du kan ændre eller fjerne et barn når som helst, og børnene slettes sammen med din konto."
+  ],
+  [
    "Hvad det bruges til",
    "Kun til at logge dig ind, skifte din adgangskode og skrive til dig, når kapitler på dine sprog er klar. Vi sender ingen reklamer og sælger ingen data. Det, vi gemmer om din øvelse, bruges kun til at give dig den rigtige øvelse."
   ],
@@ -153,5 +157,11 @@
  "addEmailP": "Med en e-mailadresse kan du vælge en ny adgangskode, hvis du glemmer din, og vi kan give besked, når et kapitel er klar.",
  "oldPassword": "Nuværende adgangskode",
  "emailAdded": "Din e-mailadresse er tilføjet.",
- "delPhone": "Din konto og dit telefonnummer slettes for altid og kan ikke gendannes."
+ "delPhone": "Din konto og dit telefonnummer slettes for altid og kan ikke gendannes.",
+ "adults": "For voksne",
+ "kids": "For børn fra 6 år",
+ "kidsT": "Historier, der lærer børn et nyt sprog",
+ "kidsP": "En fortæller læser højt, og nye ord sniger sig ind i historien et ad gangen. Med store billeder, et billedspil og taleøvelser.",
+ "kidsFor": "Den første bog er for børn, der taler kinesisk og lærer engelsk: Troldmanden fra Oz i ti kapitler. Flere sprog følger.",
+ "kidsGo": "Tilføj dit barn"
 }
