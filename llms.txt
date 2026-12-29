@@ -4,7 +4,7 @@
 
 - Chapter 1 of every book is free to read with a free account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
-- The site can be read in 33 languages, and readers can choose to learn any of the same 33.
+- The site can be read in 34 languages, and readers can choose to learn any of the same 34.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
 - Contact: hello@mipika.com
 
@@ -72,6 +72,7 @@
 - [Jane Eyre / 简·爱](https://mipika.com/jane-eyre-cinese/): Chinese (Mandarin) for Italian speakers, ten chapters
 - [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
 - [ジェイン・エア / Jane Eyre](https://mipika.com/jein-ea/): English for Japanese speakers, ten chapters
+- [Pagmamataas at Pagkiling / Pride and Prejudice](https://mipika.com/pagmamataas-at-pagkiling/): English for Filipino speakers, ten chapters
 - [غرور و تعصب / Stolthet och fördom](https://mipika.com/pride-and-prejudice-farsi-swedish/): Swedish for Farsi (Persian) speakers, ten chapters
 - [جین ایر / Jane Eyre](https://mipika.com/jane-eyre-farsi-swedish/): Swedish for Farsi (Persian) speakers, ten chapters
 
@@ -87,6 +88,7 @@
 - [Spanish](https://mipika.com/learn/spanish/)
 - [Persian (Farsi)](https://mipika.com/learn/persian/)
 - [Finnish](https://mipika.com/learn/finnish/)
+- [Filipino (Tagalog)](https://mipika.com/learn/filipino/)
 - [French](https://mipika.com/learn/french/)
 - [Hebrew](https://mipika.com/learn/hebrew/)
 - [Hindi](https://mipika.com/learn/hindi/)
@@ -127,6 +129,7 @@ Written in the language the reader speaks, at https://mipika.com/READER/LANGUAGE
 - [Español](https://mipika.com/es/)
 - [فارسی](https://mipika.com/fa/)
 - [Suomi](https://mipika.com/fi/)
+- [Filipino](https://mipika.com/fil/)
 - [Français](https://mipika.com/fr/)
 - [עברית](https://mipika.com/he/)
 - [हिन्दी](https://mipika.com/hi/)

@@ -1,10 +1,10 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '93'; // release.py writes the real one
+export const VERSION = '94'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
 // For a pair without a book in COURSES we make a free first chapter.
-export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh'];
+export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh'];
 export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh: 'zh-CN', no: 'nb' };
 // `original`: the title a famous book is really published under in the language being learned, never our own translation (none for Swahili: no published translation found). Shown beside the reader's own title
 export const original = c => c.original ? `<bdi class="original" lang="${HTML_LANG[c.learns]}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${c.original}</bdi>` : '';
@@ -12,7 +12,7 @@ export const original = c => c.original ? `<bdi class="original" lang="${HTML_LA
 // What people who search for Mandarin call it. Shown after the word for Chinese wherever a visitor chooses what to learn, and used by seo/build.py.
 // Books being made, by the reader's language. A language leaves the page by itself when its book is in COURSES.
 export const COMING = { en: ['fr', 'de', 'sw'], zh: ['ar', 'vi', 'th', 'id', 'hi'], it: ['zh'], fa: ['sv'], ja: ['en'] };
-export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
+export const MANDARIN = { ar: 'الماندرين', bn: 'ম্যান্ডারিন', cs: 'mandarínština', da: 'mandarin', de: 'Mandarin', el: 'μανδαρινικά', en: 'Mandarin', es: 'mandarín', fa: 'ماندارین', fi: 'mandariinikiina', fil: 'Mandarin', fr: 'mandarin', he: 'מנדרינית', hi: 'मैंडरिन', hu: 'mandarin', id: 'Mandarin', it: 'mandarino', ja: '普通話', ko: '만다린', ms: 'Mandarin', nl: 'Mandarijn', no: 'mandarin', pl: 'mandaryński', pt: 'mandarim', ro: 'mandarină', ru: 'мандаринский', sv: 'mandarin', sw: 'Mandarin', th: 'จีนกลาง', tr: 'Mandarin', uk: 'мандаринська', ur: 'مینڈارن', vi: 'Quan Thoại' };
 
 // The site speaks all of them. Chinese, Swedish and English are at the end of this file, the others in lang/CODE.json, fetched when needed.
 // What a lang file lacks (the test order) is shown in English.
@@ -25,7 +25,7 @@ export async function load(lang) {
 }
 // The first language in the visitor's browser settings that the site speaks.
 export function detect(wanted = navigator.languages ?? [navigator.language]) {
-  const old = { nb: 'no', nn: 'no', iw: 'he', in: 'id' };
+  const old = { nb: 'no', nn: 'no', iw: 'he', in: 'id', tl: 'fil' };
   return wanted.map(w => { const c = String(w).toLowerCase().split(/[-_]/)[0]; return old[c] ?? c; }).find(c => LANGUAGES.includes(c));
 }
 
@@ -527,6 +527,14 @@ export const COURSES = {
     go: 'この本を読みはじめる', book: 'ジェイン・エア', original: 'Jane Eyre', chapter: 'jein-ea/',
     chapters: ['ヘレン', '上の階の笑い声', '火', 'お客たち', 'とちの木の下で', '結婚式', '荒れ野', '三度の声', '読者よ、私は彼と結婚した'],
     line: '十歳の女の子が、鍵のかかった部屋に入れられた。そして、本当のことを言った。',
+  },
+  'fil-en-pride': {
+    from: 'fil', home: 'Home', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
+    title: 'Magbasa ng klasiko, matuto ng Ingles', note: { zh: '英语，写给说菲律宾语的人', sv: 'Engelska för dig som talar filippinska', en: 'English, for Filipino speakers', fil: 'Para sa mga nagsasalita ng Filipino' },
+    before: 'May isang bagay na pinaniniwalaan ng lahat: ang isang binatang ', after: ' na may pera ay tiyak na naghahanap ng asawa.', meaning: 'lalaki', press: 'Pindutin ang man at makinig',
+    go: 'Simulan ang libro', book: 'Pagmamataas at Pagkiling', original: 'Pride and Prejudice', chapter: 'pagmamataas-at-pagkiling/',
+    chapters: ['Putik sa Palda', 'Ang Lalaking May Pulang Amerikana', 'Hindi Po, Salamat', 'Ang Pinakamasamang Alok ng Kasal sa Mundo', 'Dalawang Pilas ng Papel', 'Pemberley', 'Wala Na si Lydia', 'Ang Hindi Niya Sinabi sa Iyo', 'Ang Parehong Tanong'],
+    line: '“Puwede na,” sabi niya tungkol sa kaniya. Tumawa siya, at ikinuwento niya ito sa lahat.',
   },
   'fa-sv-pride': {
     from: 'fa', home: 'خانه', learns: 'sv', second: true, story: 'pride', word: 'man', wordLang: 'sv', icon: 'art/man-fa-sv.svg', sound: 'sound/man-fa-sv.mp3',

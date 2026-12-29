@@ -10,7 +10,7 @@
     return;
   }
   const q = new URLSearchParams(location.search), book = q.get('book');
-  if (!/^[a-z]{2}(-[a-z]+)*$/.test(book) || !/^([1-9]|10)$/.test(q.get('chapter'))) return; // read.js knows what to do
+  if (!/^[a-z]{2,3}(-[a-z]+)*$/.test(book) || !/^([1-9]|10)$/.test(q.get('chapter'))) return; // read.js knows what to do
   try {
     if (localStorage.getItem('learnlanguage-account') || localStorage.getItem('ll-preview')) return;
     localStorage.setItem('ll-course', book); localStorage.setItem('ll-picked', book);

@@ -1,8 +1,8 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=93';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=93';
-import { CONTACT } from './config.js?v=93';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=93';
-import * as auth from './auth.js?v=93';
+import { COMING, COURSES, GONE, current, LANGUAGES, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=94';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=94';
+import { CONTACT } from './config.js?v=94';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=94';
+import * as auth from './auth.js?v=94';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -166,7 +166,7 @@ const ordered = (id = course) => { const b = pairOf(id); return orders?.find(o =
 const methodName = m => m === 'card' ? t('card') : lang === 'zh' && CHINESE[m] || lang === 'ja' && m === 'konbini' && 'コンビニ' || METHODS[m];
 const orderLang = () => T[lang].orderT !== T.en.orderT ? HTML_LANG[lang] : 'en'; // the test order exists only in the languages books are written in
 const countryName = c => new Intl.DisplayNames([orderLang()], { type: 'region' }).of(c);
-const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', sw: 'KE', fa: 'SE', ja: 'JP' }; // the first suggestion when the browser names no country
+const HOME_COUNTRY = { zh: 'CN', sv: 'SE', es: 'ES', fr: 'FR', de: 'DE', it: 'IT', sw: 'KE', fa: 'SE', ja: 'JP', fil: 'PH' }; // the first suggestion when the browser names no country
 const choice = () => paying ??= { country: COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? HOME_COUNTRY[lang] ?? 'US', method: '' };
 const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label class="way"><input type="radio" name="way" value="${m}"${(paying.method ? paying.method === m : !i) ? ' checked' : ''}><span>${methodName(m)}</span></label>`).join('');
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="${dirOf(COURSES[course])}">${COURSES[course].book} ${original(COURSES[course])}</span><b>${PRICE}</b></p>`;
