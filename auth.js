@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=97';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=98';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=97'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=98'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=97');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=98');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -166,7 +166,7 @@ export const saveChild = (id, nickname, animal, code) => preview ? pretend(() =>
 export const pauseChild = (id, paused) => preview ? pretend(() => { small.find(c => c.id === id).paused = paused; }) : rest('children?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ paused }) });
 export const dropChild = id => preview ? pretend(() => { small = small.filter(c => c.id !== id); }) : rest('children?id=eq.' + id, { method: 'DELETE' });
 export const childCode = async (id, code) => preview ? (small.find(c => c.id === id).code === code ? 'yes' : 'no') : call('child_code', { p_id: id, p_code: code }); // 'yes', 'no', or 'wait' after five wrong codes
-export const forgetChild = id => { try { for (const k of Object.keys(localStorage)) if (k.startsWith(id ? `kid-${id}-` : 'kid-')) localStorage.removeItem(k); } catch { /* private window */ } }; // cards and last chapter in this browser
+export const forgetChild = id => { try { for (const k of Object.keys(localStorage)) if (k.startsWith(id ? `kid-${id}-` : 'kid-') || !id && k === 'll-kids-book') localStorage.removeItem(k); } catch { /* private window */ } }; // cards, last chapter and chosen book in this browser
 
 // Everything the server holds about this reader, for the button "Download my data" (supabase/privacy.sql).
 export const myData = async () => preview ? { email: fake.email, phone: fake.phone } : call('export_my_data');

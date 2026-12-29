@@ -113,7 +113,7 @@
   ],
   [
    "Barn",
-   "En forelder kan legge til barn i sin egen konto. Vi lagrer et kallenavn, dyret du velger, om barnet er satt på pause og, hvis du lager en, en firesifret kode i kryptert form. Skriv et kallenavn, ikke barnets virkelige navn. Et barn får aldri egen e-postadresse, eget telefonnummer eller eget passord hos oss. Vi bruker dette bare for å åpne riktig barns side, som en del av avtalen vår med forelderen. Hvilke kapitler barnet har lest og hvilke kort det har vunnet, lagres bare i nettleseren, og barnets stemme forlater aldri enheten. Du kan endre eller fjerne et barn når som helst, og barna slettes sammen med kontoen din."
+   "En forelder kan legge til barn i sin egen konto. Vi lagrer et kallenavn, dyret du velger, om barnet er satt på pause og, hvis du lager en, en firesifret kode i kryptert form. Skriv et kallenavn, ikke barnets virkelige navn. Et barn får aldri egen e-postadresse, eget telefonnummer eller eget passord hos oss. Vi bruker dette bare for å åpne riktig barns side, som en del av avtalen vår med forelderen. Hvilken bok som er valgt, hvilke kapitler barnet har lest og hvilke kort det har vunnet, lagres bare i nettleseren, og barnets stemme forlater aldri enheten. Du kan endre eller fjerne et barn når som helst, og barna slettes sammen med kontoen din."
   ],
   [
    "Hva det brukes til",
@@ -162,6 +162,6 @@
  "kids": "For barn fra 6 år",
  "kidsT": "Historier som lærer barn et nytt språk",
  "kidsP": "En forteller leser høyt, og nye ord sniker seg inn i historien ett om gangen. Med store bilder, et bildespill og snakking.",
- "kidsFor": "Den første boken er for barn som snakker kinesisk og lærer engelsk: Trollmannen fra Oz, i ti kapitler. Flere språk kommer.",
+ "kidsFor": "Den første boken: Trollmannen fra Oz, i ti kapitler. Fortellingens språk: {langs}. Flere språk kommer.",
  "kidsGo": "Legg til barnet ditt"
 }

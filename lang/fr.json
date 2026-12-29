@@ -114,7 +114,7 @@
   ],
   [
    "Enfants",
-   "Un parent peut ajouter des enfants à son propre compte. Nous conservons un surnom, l’animal choisi, si l’accès de l’enfant est en pause et, si tu en mets un, un code à quatre chiffres sous forme chiffrée. Écris un surnom, pas le vrai nom de l’enfant. Un enfant n’a jamais chez nous d’adresse e-mail, de numéro de téléphone ni de mot de passe à lui. Nous utilisons ces données seulement pour ouvrir la page du bon enfant, dans le cadre de notre accord avec le parent. Les chapitres lus et les cartes gagnées restent uniquement dans le navigateur, et la voix de l’enfant ne quitte jamais l’appareil. Tu peux modifier ou retirer un enfant à tout moment, et ses données disparaissent avec ton compte."
+   "Un parent peut ajouter des enfants à son propre compte. Nous conservons un surnom, l’animal choisi, si l’accès de l’enfant est en pause et, si tu en mets un, un code à quatre chiffres sous forme chiffrée. Écris un surnom, pas le vrai nom de l’enfant. Un enfant n’a jamais chez nous d’adresse e-mail, de numéro de téléphone ni de mot de passe à lui. Nous utilisons ces données seulement pour ouvrir la page du bon enfant, dans le cadre de notre accord avec le parent. Le livre choisi, les chapitres lus et les cartes gagnées restent uniquement dans le navigateur, et la voix de l’enfant ne quitte jamais l’appareil. Tu peux modifier ou retirer un enfant à tout moment, et ses données disparaissent avec ton compte."
   ],
   [
    "À quoi cela sert",
@@ -179,6 +179,6 @@
  "kids": "Pour enfants dès 6 ans",
  "kidsT": "Des histoires qui apprennent une nouvelle langue aux enfants",
  "kidsP": "Une voix lit l’histoire, et les mots nouveaux s’y glissent un par un. Avec de grandes images, un jeu d’images et des exercices pour parler.",
- "kidsFor": "Le premier livre s’adresse aux enfants qui parlent chinois et apprennent l’anglais : Le Magicien d’Oz, en dix chapitres. D’autres langues suivront.",
+ "kidsFor": "Le premier livre : Le Magicien d’Oz, en dix chapitres. Langues de l’histoire : {langs}. D’autres langues suivront.",
  "kidsGo": "Ajouter ton enfant"
 }

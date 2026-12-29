@@ -113,7 +113,7 @@
   ],
   [
    "Crianças",
-   "Um pai ou uma mãe pode adicionar crianças à própria conta. Guardamos um apelido, o animal escolhido, se o acesso da criança está em pausa e, se você definir um, um código de quatro dígitos em forma codificada. Escreva um apelido, não o nome verdadeiro da criança. Uma criança nunca tem conosco e-mail, número de telefone ou senha próprios. Usamos isso apenas para abrir a página da criança certa, como parte do nosso acordo com o pai ou a mãe. Os capítulos lidos e os cartões ganhos ficam só no navegador, e a voz da criança nunca sai do aparelho. Você pode alterar ou remover uma criança quando quiser, e os dados dela são apagados junto com a sua conta."
+   "Um pai ou uma mãe pode adicionar crianças à própria conta. Guardamos um apelido, o animal escolhido, se o acesso da criança está em pausa e, se você definir um, um código de quatro dígitos em forma codificada. Escreva um apelido, não o nome verdadeiro da criança. Uma criança nunca tem conosco e-mail, número de telefone ou senha próprios. Usamos isso apenas para abrir a página da criança certa, como parte do nosso acordo com o pai ou a mãe. O livro escolhido, os capítulos lidos e os cartões ganhos ficam só no navegador, e a voz da criança nunca sai do aparelho. Você pode alterar ou remover uma criança quando quiser, e os dados dela são apagados junto com a sua conta."
   ],
   [
    "Para que serve",
@@ -162,6 +162,6 @@
  "kids": "Para crianças a partir dos 6",
  "kidsT": "Histórias que ensinam uma nova língua às crianças",
  "kidsP": "Um narrador lê em voz alta, e palavras novas entram na história uma a uma. Com imagens grandes, um jogo de imagens e prática de fala.",
- "kidsFor": "O primeiro livro é para crianças que falam chinês e aprendem inglês: O Maravilhoso Mágico de Oz, em dez capítulos. Outras línguas virão.",
+ "kidsFor": "O primeiro livro: O Maravilhoso Mágico de Oz, em dez capítulos. Línguas da história: {langs}. Outras línguas virão.",
  "kidsGo": "Adicionar criança"
 }

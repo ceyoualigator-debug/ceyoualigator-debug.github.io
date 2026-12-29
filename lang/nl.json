@@ -113,7 +113,7 @@
   ],
   [
    "Kinderen",
-   "Een ouder kan kinderen toevoegen aan het eigen account. We bewaren een bijnaam, het dier dat je kiest, of het kind op pauze staat en, als je die instelt, een code van vier cijfers in versleutelde vorm. Schrijf een bijnaam, niet de echte naam van het kind. Een kind krijgt bij ons nooit een eigen e-mailadres, telefoonnummer of wachtwoord. We gebruiken dit alleen om de pagina van het juiste kind te openen, als onderdeel van onze overeenkomst met de ouder. Welke hoofdstukken een kind heeft gelezen en welke kaarten het heeft gewonnen, blijft alleen in de browser, en de stem van het kind verlaat het apparaat nooit. Je kunt een kind altijd wijzigen of verwijderen, en de gegevens verdwijnen samen met je account."
+   "Een ouder kan kinderen toevoegen aan het eigen account. We bewaren een bijnaam, het dier dat je kiest, of het kind op pauze staat en, als je die instelt, een code van vier cijfers in versleutelde vorm. Schrijf een bijnaam, niet de echte naam van het kind. Een kind krijgt bij ons nooit een eigen e-mailadres, telefoonnummer of wachtwoord. We gebruiken dit alleen om de pagina van het juiste kind te openen, als onderdeel van onze overeenkomst met de ouder. Welk boek is gekozen, welke hoofdstukken een kind heeft gelezen en welke kaarten het heeft gewonnen, blijft alleen in de browser, en de stem van het kind verlaat het apparaat nooit. Je kunt een kind altijd wijzigen of verwijderen, en de gegevens verdwijnen samen met je account."
   ],
   [
    "Waarvoor het is",
@@ -162,6 +162,6 @@
  "kids": "Voor kinderen vanaf 6",
  "kidsT": "Verhalen die kinderen een nieuwe taal leren",
  "kidsP": "Een verteller leest voor, en nieuwe woorden sluipen een voor een het verhaal in. Met grote platen, een plaatjesspel en spreken.",
- "kidsFor": "Het eerste boek is voor kinderen die Chinees spreken en Engels leren: De tovenaar van Oz, in tien hoofdstukken. Meer talen volgen.",
+ "kidsFor": "Het eerste boek: De tovenaar van Oz, in tien hoofdstukken. Talen van het verhaal: {langs}. Meer talen volgen.",
  "kidsGo": "Voeg je kind toe"
 }

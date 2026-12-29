@@ -114,7 +114,7 @@
   ],
   [
    "Kinder",
-   "Eltern können Kinder zu ihrem eigenen Konto hinzufügen. Wir speichern einen Spitznamen, das gewählte Tier, ob das Kind pausiert ist, und, wenn du einen festlegst, einen vierstelligen Code in verschlüsselter Form. Bitte schreib einen Spitznamen, nicht den echten Namen des Kindes. Ein Kind bekommt bei uns nie eine eigene E-Mail-Adresse, Telefonnummer oder ein eigenes Passwort. Wir nutzen diese Angaben nur, um die Seite des richtigen Kindes zu öffnen, als Teil unserer Vereinbarung mit dem Elternteil. Welche Kapitel ein Kind gelesen und welche Karten es gewonnen hat, bleibt nur im Browser, und die Stimme des Kindes verlässt nie das Gerät. Du kannst ein Kind jederzeit ändern oder entfernen, und mit deinem Konto werden auch die Kinder gelöscht."
+   "Eltern können Kinder zu ihrem eigenen Konto hinzufügen. Wir speichern einen Spitznamen, das gewählte Tier, ob das Kind pausiert ist, und, wenn du einen festlegst, einen vierstelligen Code in verschlüsselter Form. Bitte schreib einen Spitznamen, nicht den echten Namen des Kindes. Ein Kind bekommt bei uns nie eine eigene E-Mail-Adresse, Telefonnummer oder ein eigenes Passwort. Wir nutzen diese Angaben nur, um die Seite des richtigen Kindes zu öffnen, als Teil unserer Vereinbarung mit dem Elternteil. Welches Buch ausgewählt ist, welche Kapitel ein Kind gelesen und welche Karten es gewonnen hat, bleibt nur im Browser, und die Stimme des Kindes verlässt nie das Gerät. Du kannst ein Kind jederzeit ändern oder entfernen, und mit deinem Konto werden auch die Kinder gelöscht."
   ],
   [
    "Wofür wir es brauchen",
@@ -179,6 +179,6 @@
  "kids": "Für Kinder ab 6",
  "kidsT": "Geschichten, mit denen Kinder eine neue Sprache lernen",
  "kidsP": "Eine Erzählstimme liest vor, und neue Wörter schleichen sich eins nach dem anderen in die Geschichte. Mit großen Bildern, einem Bilderspiel und Sprechen.",
- "kidsFor": "Das erste Buch ist für Kinder, die Chinesisch sprechen und Englisch lernen: Der Zauberer von Oz in zehn Kapiteln. Weitere Sprachen folgen.",
+ "kidsFor": "Das erste Buch: Der Zauberer von Oz in zehn Kapiteln. Sprachen der Geschichte: {langs}. Weitere Sprachen folgen.",
  "kidsGo": "Kind hinzufügen"
 }

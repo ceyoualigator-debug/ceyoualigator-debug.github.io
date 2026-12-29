@@ -113,7 +113,7 @@
   ],
   [
    "Lapset",
-   "Vanhempi voi lisätä lapsia omaan tiliinsä. Säilytämme lempinimen, valitsemasi eläimen, tiedon siitä, onko lapsen käyttö tauolla, ja halutessasi nelinumeroisen koodin salatussa muodossa. Kirjoita lempinimi, älä lapsen oikeaa nimeä. Lapsella ei ole meillä koskaan omaa sähköpostiosoitetta, puhelinnumeroa eikä salasanaa. Käytämme tietoja vain oikean lapsen sivun avaamiseen, osana sopimustamme vanhemman kanssa. Luetut luvut ja voitetut kortit säilyvät vain selaimessa, eikä lapsen ääni koskaan poistu laitteelta. Voit muuttaa tai poistaa lapsen tiedot milloin vain, ja ne poistuvat myös tilisi mukana."
+   "Vanhempi voi lisätä lapsia omaan tiliinsä. Säilytämme lempinimen, valitsemasi eläimen, tiedon siitä, onko lapsen käyttö tauolla, ja halutessasi nelinumeroisen koodin salatussa muodossa. Kirjoita lempinimi, älä lapsen oikeaa nimeä. Lapsella ei ole meillä koskaan omaa sähköpostiosoitetta, puhelinnumeroa eikä salasanaa. Käytämme tietoja vain oikean lapsen sivun avaamiseen, osana sopimustamme vanhemman kanssa. Valittu kirja, luetut luvut ja voitetut kortit säilyvät vain selaimessa, eikä lapsen ääni koskaan poistu laitteelta. Voit muuttaa tai poistaa lapsen tiedot milloin vain, ja ne poistuvat myös tilisi mukana."
   ],
   [
    "Mihin sitä käytetään",
@@ -162,6 +162,6 @@
  "kids": "Lapsille 6 vuodesta alkaen",
  "kidsT": "Tarinoita, joista lapsi oppii uuden kielen",
  "kidsP": "Kertoja lukee ääneen, ja uudet sanat hiipivät tarinaan yksi kerrallaan. Mukana on isoja kuvia, kuvapeli ja puhumista.",
- "kidsFor": "Ensimmäinen kirja on lapsille, jotka puhuvat kiinaa ja opettelevat englantia: Ihmemaa Oz, kymmenen lukua. Lisää kieliä tulossa.",
+ "kidsFor": "Ensimmäinen kirja: Ihmemaa Oz, kymmenen lukua. Tarinan kielet: {langs}. Lisää kieliä tulossa.",
  "kidsGo": "Lisää lapsesi"
 }

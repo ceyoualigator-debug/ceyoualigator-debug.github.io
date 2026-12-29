@@ -113,7 +113,7 @@
   ],
   [
    "Copii",
-   "Un părinte poate adăuga copii la propriul cont. Păstrăm o poreclă, animalul ales, dacă accesul copilului este suspendat și, dacă setezi unul, un cod din patru cifre în formă criptată. Scrie o poreclă, nu numele real al copilului. Un copil nu are niciodată la noi adresă de e-mail, număr de telefon sau parolă proprii. Folosim aceste date doar pentru a deschide pagina copilului potrivit, ca parte a acordului nostru cu părintele. Capitolele citite și cartonașele câștigate rămân doar în browser, iar vocea copilului nu părăsește niciodată dispozitivul. Poți modifica sau elimina un copil oricând, iar datele lui se șterg odată cu contul tău."
+   "Un părinte poate adăuga copii la propriul cont. Păstrăm o poreclă, animalul ales, dacă accesul copilului este suspendat și, dacă setezi unul, un cod din patru cifre în formă criptată. Scrie o poreclă, nu numele real al copilului. Un copil nu are niciodată la noi adresă de e-mail, număr de telefon sau parolă proprii. Folosim aceste date doar pentru a deschide pagina copilului potrivit, ca parte a acordului nostru cu părintele. Cartea aleasă, capitolele citite și cartonașele câștigate rămân doar în browser, iar vocea copilului nu părăsește niciodată dispozitivul. Poți modifica sau elimina un copil oricând, iar datele lui se șterg odată cu contul tău."
   ],
   [
    "La ce folosește",
@@ -162,6 +162,6 @@
  "kids": "Pentru copii de la 6 ani",
  "kidsT": "Povești care îi învață pe copii o limbă nouă",
  "kidsP": "Un povestitor citește cu voce tare, iar cuvintele noi intră în poveste unul câte unul. Cu imagini mari, un joc cu imagini și exerciții de vorbire.",
- "kidsFor": "Prima carte este pentru copiii care vorbesc chineză și învață engleză: Vrăjitorul din Oz, în zece capitole. Vor urma și alte limbi.",
+ "kidsFor": "Prima carte: Vrăjitorul din Oz, în zece capitole. Limbile poveștii: {langs}. Vor urma și alte limbi.",
  "kidsGo": "Adaugă copilul"
 }

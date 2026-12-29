@@ -113,7 +113,7 @@
   ],
   [
    "Dzieci",
-   "Rodzic może dodać dzieci do własnego konta. Przechowujemy przezwisko, wybrane zwierzę, informację, czy dostęp dziecka jest wstrzymany, oraz, jeśli go ustawisz, czterocyfrowy kod w postaci zaszyfrowanej. Wpisz przezwisko, a nie prawdziwe imię i nazwisko dziecka. Dziecko nigdy nie ma u nas własnego adresu e-mail, numeru telefonu ani hasła. Używamy tych danych tylko po to, by otworzyć stronę właściwego dziecka, w ramach naszej umowy z rodzicem. To, które rozdziały dziecko przeczytało i jakie karty zdobyło, zostaje tylko w przeglądarce, a głos dziecka nigdy nie opuszcza urządzenia. Dane dziecka możesz w każdej chwili zmienić lub usunąć; znikają też razem z twoim kontem."
+   "Rodzic może dodać dzieci do własnego konta. Przechowujemy przezwisko, wybrane zwierzę, informację, czy dostęp dziecka jest wstrzymany, oraz, jeśli go ustawisz, czterocyfrowy kod w postaci zaszyfrowanej. Wpisz przezwisko, a nie prawdziwe imię i nazwisko dziecka. Dziecko nigdy nie ma u nas własnego adresu e-mail, numeru telefonu ani hasła. Używamy tych danych tylko po to, by otworzyć stronę właściwego dziecka, w ramach naszej umowy z rodzicem. To, która książka jest wybrana, które rozdziały dziecko przeczytało i jakie karty zdobyło, zostaje tylko w przeglądarce, a głos dziecka nigdy nie opuszcza urządzenia. Dane dziecka możesz w każdej chwili zmienić lub usunąć; znikają też razem z twoim kontem."
   ],
   [
    "Do czego to służy",
@@ -162,6 +162,6 @@
  "kids": "Dla dzieci od 6 lat",
  "kidsT": "Opowieści, które uczą dzieci nowego języka",
  "kidsP": "Lektor czyta na głos, a nowe słowa wchodzą do opowieści jedno po drugim. Z dużymi obrazkami, grą obrazkową i mówieniem.",
- "kidsFor": "Pierwsza książka jest dla dzieci, które mówią po chińsku i uczą się angielskiego: Czarnoksiężnik z Krainy Oz, w dziesięciu rozdziałach. Kolejne języki wkrótce.",
+ "kidsFor": "Pierwsza książka: Czarnoksiężnik z Krainy Oz, w dziesięciu rozdziałach. Języki opowieści: {langs}. Kolejne języki wkrótce.",
  "kidsGo": "Dodaj dziecko"
 }

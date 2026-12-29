@@ -114,7 +114,7 @@
   ],
   [
    "Watoto",
-   "Mzazi anaweza kuongeza watoto kwenye akaunti yake mwenyewe. Tunahifadhi jina la utani, mnyama unayemchagua, kama mtoto amesimamishwa kwa muda, na ukiweka, namba ya siri ya tarakimu nne kwa njia iliyofichwa. Tafadhali andika jina la utani, si jina halisi la mtoto. Mtoto hapati kamwe barua pepe, namba ya simu au nenosiri lake mwenyewe kwetu. Tunatumia haya tu kufungua ukurasa wa mtoto sahihi, kama sehemu ya makubaliano yetu na mzazi. Sura alizosoma mtoto na kadi alizoshinda zinabaki kwenye kivinjari tu, na sauti ya mtoto haitoki kamwe kwenye kifaa. Unaweza kubadilisha au kuondoa mtoto wakati wowote, na taarifa zake zinafutwa pamoja na akaunti yako."
+   "Mzazi anaweza kuongeza watoto kwenye akaunti yake mwenyewe. Tunahifadhi jina la utani, mnyama unayemchagua, kama mtoto amesimamishwa kwa muda, na ukiweka, namba ya siri ya tarakimu nne kwa njia iliyofichwa. Tafadhali andika jina la utani, si jina halisi la mtoto. Mtoto hapati kamwe barua pepe, namba ya simu au nenosiri lake mwenyewe kwetu. Tunatumia haya tu kufungua ukurasa wa mtoto sahihi, kama sehemu ya makubaliano yetu na mzazi. Kitabu kilichochaguliwa, sura alizosoma mtoto na kadi alizoshinda zinabaki kwenye kivinjari tu, na sauti ya mtoto haitoki kamwe kwenye kifaa. Unaweza kubadilisha au kuondoa mtoto wakati wowote, na taarifa zake zinafutwa pamoja na akaunti yako."
   ],
   [
    "Tunayatumia kwa nini",
@@ -179,6 +179,6 @@
  "kids": "Kwa watoto kuanzia miaka 6",
  "kidsT": "Hadithi zinazowafundisha watoto lugha mpya",
  "kidsP": "Msimulizi anasoma kwa sauti, na maneno mapya yanaingia kwenye hadithi moja baada ya jingine. Pamoja na picha kubwa, mchezo wa picha na mazoezi ya kuzungumza.",
- "kidsFor": "Kitabu cha kwanza ni cha watoto wanaozungumza Kichina na wanaojifunza Kiingereza: Mchawi wa Ajabu wa Oz, katika sura kumi. Lugha nyingine zitafuata.",
+ "kidsFor": "Kitabu cha kwanza: Mchawi wa Ajabu wa Oz, katika sura kumi. Lugha za hadithi: {langs}. Lugha nyingine zitafuata.",
  "kidsGo": "Ongeza mtoto wako"
 }

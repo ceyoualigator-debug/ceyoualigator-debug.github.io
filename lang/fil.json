@@ -114,7 +114,7 @@
   ],
   [
    "Mga bata",
-   "Puwedeng magdagdag ang magulang ng mga bata sa sarili niyang account. Itinatago namin ang palayaw, ang hayop na pinili mo, kung naka-pause ang bata at, kung maglalagay ka nito, isang code na may apat na numero sa anyong hindi nababasa. Palayaw ang isulat, hindi ang tunay na pangalan ng bata. Hindi kailanman magkakaroon ang bata ng sarili niyang email address, numero ng telepono o password sa amin. Ginagamit lang namin ito para buksan ang page ng tamang bata, bilang bahagi ng kasunduan namin sa magulang. Sa browser lang nakatago kung aling mga kabanata ang nabasa ng bata at kung aling mga card ang napanalunan niya, at hindi kailanman umaalis sa device ang boses ng bata. Puwede mong baguhin o alisin ang bata kahit kailan, at kasamang mabubura ang mga bata kapag binura mo ang account mo."
+   "Puwedeng magdagdag ang magulang ng mga bata sa sarili niyang account. Itinatago namin ang palayaw, ang hayop na pinili mo, kung naka-pause ang bata at, kung maglalagay ka nito, isang code na may apat na numero sa anyong hindi nababasa. Palayaw ang isulat, hindi ang tunay na pangalan ng bata. Hindi kailanman magkakaroon ang bata ng sarili niyang email address, numero ng telepono o password sa amin. Ginagamit lang namin ito para buksan ang page ng tamang bata, bilang bahagi ng kasunduan namin sa magulang. Sa browser lang nakatago kung aling libro ang napili, kung aling mga kabanata ang nabasa ng bata at kung aling mga card ang napanalunan niya, at hindi kailanman umaalis sa device ang boses ng bata. Puwede mong baguhin o alisin ang bata kahit kailan, at kasamang mabubura ang mga bata kapag binura mo ang account mo."
   ],
   [
    "Para saan ito",
@@ -179,6 +179,6 @@
  "kids": "Para sa mga batang 6 taon pataas",
  "kidsT": "Mga kuwentong nagtuturo sa mga bata ng bagong wika",
  "kidsP": "May tagapagkuwentong nagbabasa nang malakas, at isa-isang pumapasok sa kuwento ang mga bagong salita. May malalaking larawan, larong larawan at pagsasalita.",
- "kidsFor": "Ang unang libro ay para sa mga batang nagsasalita ng Chinese at nag-aaral ng English: The Wonderful Wizard of Oz, sa sampung kabanata. May susunod pang ibang mga wika.",
+ "kidsFor": "Ang unang libro: The Wonderful Wizard of Oz, sa sampung kabanata. Mga wika ng kuwento: {langs}. May susunod pang ibang mga wika.",
  "kidsGo": "Idagdag ang anak mo"
 }

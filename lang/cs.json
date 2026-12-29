@@ -113,7 +113,7 @@
   ],
   [
    "Děti",
-   "Rodič může do svého účtu přidat děti. Ukládáme přezdívku, zvíře, které vybereš, zda je dítě pozastavené, a pokud ho nastavíš, čtyřmístný kód v zašifrované podobě. Napiš prosím přezdívku, ne skutečné jméno dítěte. Dítě u nás nikdy nemá vlastní e-mail, telefonní číslo ani heslo. Údaje používáme jen k otevření stránky správného dítěte v rámci naší dohody s rodičem. Které kapitoly dítě četlo a které kartičky získalo, zůstává jen v prohlížeči a hlas dítěte nikdy neopustí zařízení. Údaje dítěte můžeš kdykoli změnit nebo odstranit a zmizí i spolu s tvým účtem."
+   "Rodič může do svého účtu přidat děti. Ukládáme přezdívku, zvíře, které vybereš, zda je dítě pozastavené, a pokud ho nastavíš, čtyřmístný kód v zašifrované podobě. Napiš prosím přezdívku, ne skutečné jméno dítěte. Dítě u nás nikdy nemá vlastní e-mail, telefonní číslo ani heslo. Údaje používáme jen k otevření stránky správného dítěte v rámci naší dohody s rodičem. Která kniha je vybraná, které kapitoly dítě četlo a které kartičky získalo, zůstává jen v prohlížeči a hlas dítěte nikdy neopustí zařízení. Údaje dítěte můžeš kdykoli změnit nebo odstranit a zmizí i spolu s tvým účtem."
   ],
   [
    "K čemu to slouží",
@@ -162,6 +162,6 @@
  "kids": "Pro děti od 6 let",
  "kidsT": "Příběhy, které děti naučí nový jazyk",
  "kidsP": "Vypravěč čte nahlas a nová slova vstupují do příběhu jedno po druhém. S velkými obrázky, obrázkovou hrou a mluvením.",
- "kidsFor": "První kniha je pro děti, které mluví čínsky a učí se anglicky: Čaroděj ze země Oz v deseti kapitolách. Další jazyky budou následovat.",
+ "kidsFor": "První kniha: Čaroděj ze země Oz, v deseti kapitolách. Jazyky příběhu: {langs}. Další jazyky budou následovat.",
  "kidsGo": "Přidat dítě"
 }

@@ -113,7 +113,7 @@
   ],
   [
    "Anak-anak",
-   "Orang tua dapat menambahkan anak ke akunnya sendiri. Kami menyimpan nama panggilan, hewan yang kamu pilih, apakah akses anak sedang dijeda, dan jika kamu membuatnya, kode empat angka dalam bentuk teracak. Tulislah nama panggilan, bukan nama asli anak. Anak tidak pernah memiliki email, nomor telepon, atau kata sandi sendiri pada kami. Kami memakainya hanya untuk membuka halaman anak yang benar, sebagai bagian dari perjanjian kami dengan orang tua. Bab yang sudah dibaca dan kartu yang dimenangkan anak hanya disimpan di peramban, dan suara anak tidak pernah keluar dari perangkat. Kamu dapat mengubah atau menghapus data anak kapan saja, dan data itu ikut terhapus bersama akunmu."
+   "Orang tua dapat menambahkan anak ke akunnya sendiri. Kami menyimpan nama panggilan, hewan yang kamu pilih, apakah akses anak sedang dijeda, dan jika kamu membuatnya, kode empat angka dalam bentuk teracak. Tulislah nama panggilan, bukan nama asli anak. Anak tidak pernah memiliki email, nomor telepon, atau kata sandi sendiri pada kami. Kami memakainya hanya untuk membuka halaman anak yang benar, sebagai bagian dari perjanjian kami dengan orang tua. Buku yang dipilih, bab yang sudah dibaca, dan kartu yang dimenangkan anak hanya disimpan di peramban, dan suara anak tidak pernah keluar dari perangkat. Kamu dapat mengubah atau menghapus data anak kapan saja, dan data itu ikut terhapus bersama akunmu."
   ],
   [
    "Untuk apa",
@@ -162,6 +162,6 @@
  "kids": "Untuk anak mulai 6 tahun",
  "kidsT": "Cerita yang mengajarkan bahasa baru kepada anak",
  "kidsP": "Seorang pencerita membacakan dengan suara, dan kata-kata baru masuk ke cerita satu per satu. Dengan gambar besar, permainan gambar, dan latihan berbicara.",
- "kidsFor": "Buku pertama untuk anak yang berbahasa Mandarin dan belajar bahasa Inggris: Penyihir dari Oz, dalam sepuluh bab. Bahasa lain akan menyusul.",
+ "kidsFor": "Buku pertama: Penyihir dari Oz, dalam sepuluh bab. Bahasa ceritanya: {langs}. Bahasa lain akan menyusul.",
  "kidsGo": "Tambahkan anakmu"
 }
