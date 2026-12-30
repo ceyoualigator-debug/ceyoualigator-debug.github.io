@@ -87,6 +87,8 @@
 - [傲慢与偏见 / Ylpeys ja ennakkoluulo](https://mipika.com/pride-and-prejudice-finnish/): Finnish for Chinese speakers, ten chapters
 - [傲慢与偏见 / Pýcha a předsudek](https://mipika.com/pride-and-prejudice-czech/): Czech for Chinese speakers, ten chapters
 - [傲慢与偏见 / Gurur ve Önyargı](https://mipika.com/pride-and-prejudice-turkish/): Turkish for Chinese speakers, ten chapters
+- [傲慢与偏见 / Trots en vooroordeel](https://mipika.com/pride-and-prejudice-dutch/): Dutch for Chinese speakers, ten chapters
+- [傲慢与偏见 / Büszkeség és balítélet](https://mipika.com/pride-and-prejudice-hungarian/): Hungarian for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-kichina-kwa-kiswahili/): Chinese (Mandarin) for Swahili speakers, ten chapters

@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '104'; // release.py writes the real one
+export const VERSION = '105'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -647,6 +647,22 @@ export const COURSES = {
     title: '读名著，学土耳其语', note: { zh: '土耳其语，写给说中文的人', sv: 'Turkiska för dig som talar kinesiska', en: 'Turkish, for Chinese speakers' },
     before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 adam，听一听',
     go: '开始读这本书', book: '傲慢与偏见', original: 'Gurur ve Önyargı', chapter: 'pride-and-prejudice-turkish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-nl-pride': {
+    from: 'zh', home: '首页', learns: 'nl', second: true, story: 'pride', word: 'man', wordLang: 'nl', icon: 'art/man-zh-nl.svg', sound: 'sound/man-zh-nl.mp3',
+    title: '读名著，学荷兰语', note: { zh: '荷兰语，写给说中文的人', sv: 'Nederländska för dig som talar kinesiska', en: 'Dutch, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 man，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Trots en vooroordeel', chapter: 'pride-and-prejudice-dutch/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-hu-pride': {
+    from: 'zh', home: '首页', learns: 'hu', second: true, story: 'pride', word: 'férfi', wordLang: 'hu', icon: 'art/ferfi.svg', sound: 'sound/ferfi.mp3',
+    title: '读名著，学匈牙利语', note: { zh: '匈牙利语，写给说中文的人', sv: 'Ungerska för dig som talar kinesiska', en: 'Hungarian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 férfi，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Büszkeség és balítélet', chapter: 'pride-and-prejudice-hungarian/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
