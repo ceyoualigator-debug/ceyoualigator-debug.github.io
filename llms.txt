@@ -81,6 +81,9 @@
 - [简·爱 / Джейн Эйр](https://mipika.com/jane-eyre-russian/): Russian for Chinese speakers, ten chapters
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-swahili/): Swahili for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre-swahili/): Swahili for Chinese speakers, ten chapters
+- [傲慢与偏见 / Angkuh dan Prasangka](https://mipika.com/pride-and-prejudice-malay/): Malay for Chinese speakers, ten chapters
+- [傲慢与偏见 / Duma i uprzedzenie](https://mipika.com/pride-and-prejudice-polish/): Polish for Chinese speakers, ten chapters
+- [傲慢与偏见 / Pagmamataas at Pagkiling](https://mipika.com/pride-and-prejudice-filipino/): Filipino (Tagalog) for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-kichina-kwa-kiswahili/): Chinese (Mandarin) for Swahili speakers, ten chapters

@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '102'; // release.py writes the real one
+export const VERSION = '103'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -601,6 +601,30 @@ export const COURSES = {
     go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre-swahili/',
     chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
     line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
+  },
+  'zh-ms-pride': {
+    from: 'zh', home: '首页', learns: 'ms', second: true, story: 'pride', word: 'lelaki', wordLang: 'ms', icon: 'art/lelaki.svg', sound: 'sound/lelaki.mp3',
+    title: '读名著，学马来语', note: { zh: '马来语，写给说中文的人', sv: 'Malajiska för dig som talar kinesiska', en: 'Malay, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 lelaki，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Angkuh dan Prasangka', chapter: 'pride-and-prejudice-malay/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-pl-pride': {
+    from: 'zh', home: '首页', learns: 'pl', second: true, story: 'pride', word: 'mężczyzna', wordLang: 'pl', icon: 'art/mezczyzna.svg', sound: 'sound/mezczyzna.mp3',
+    title: '读名著，学波兰语', note: { zh: '波兰语，写给说中文的人', sv: 'Polska för dig som talar kinesiska', en: 'Polish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mężczyzna，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Duma i uprzedzenie', chapter: 'pride-and-prejudice-polish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-fil-pride': {
+    from: 'zh', home: '首页', learns: 'fil', second: true, story: 'pride', word: 'lalaki', wordLang: 'fil', icon: 'art/lalaki.svg', sound: 'sound/lalaki.mp3',
+    title: '读名著，学菲律宾语', note: { zh: '菲律宾语，写给说中文的人', sv: 'Filippinska för dig som talar kinesiska', en: 'Filipino, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 lalaki，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Pagmamataas at Pagkiling', chapter: 'pride-and-prejudice-filipino/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
   'sw-en-pride': {
     from: 'sw', home: 'Mwanzo', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
