@@ -6,12 +6,14 @@
 - Readers can press a word to hear it, and practise saying words and building sentences.
 - The site can be read in 34 languages, and readers can choose to learn any of the same 34, and also Cantonese, Khmer, Lao, Burmese.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
+- For work: https://mipika.com/business.html has business English for people who know the basics (emails, meetings, negotiations), told as an office story. The first book, Reply All (抄送所有人), is for Chinese speakers.
 - Contact: hello@mipika.com
 
 ## Books that exist now
 
 - [傲慢与偏见 / Pride and Prejudice](https://mipika.com/pride-and-prejudice/): English for Chinese speakers, ten chapters
 - [简·爱 / Jane Eyre](https://mipika.com/jane-eyre/): English for Chinese speakers, ten chapters
+- [抄送所有人 / Reply All](https://mipika.com/reply-all/): English for Chinese speakers, ten chapters
 - [Stolthet och fördom / 高慢と偏見](https://mipika.com/stolthet-och-fordom/): Japanese for Swedish speakers, ten chapters
 - [Jane Eyre / ジェーン・エア](https://mipika.com/jane-eyre-japanska/): Japanese for Swedish speakers, ten chapters
 - [Stolthet och fördom / 傲慢与偏见](https://mipika.com/stolthet-och-fordom-kinesiska/): Chinese (Mandarin) for Swedish speakers, ten chapters

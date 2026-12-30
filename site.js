@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=106';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=106';
-import { CONTACT } from './config.js?v=106';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=106';
-import * as auth from './auth.js?v=106';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=106';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=107';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=107';
+import { CONTACT } from './config.js?v=107';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=107';
+import * as auth from './auth.js?v=107';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=107';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -77,8 +77,8 @@ function search() { // all books, or those that hold every word typed
 $('find').addEventListener('input', search);
 function arrange() { // large covers for the books this visitor can read; below, a list of all books, the visitor's own first, then those in English
   const mine = [], others = [], n = names(), learn = toLearn();
-  for (const id in COURSES) { (COURSES[id].from === lang ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', COURSES[id].from !== lang); }
-  others.sort((a, b) => (COURSES[b].from === 'en') - (COURSES[a].from === 'en'));
+  for (const id in COURSES) { const here = COURSES[id].from === lang && !COURSES[id].section; (here ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', !here); }
+  const near = id => COURSES[id].from === lang ? 2 : COURSES[id].from === 'en' ? 1 : 0; others.sort((a, b) => near(b) - near(a));
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
   $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
     const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}${{ fa: ' Farsi', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
@@ -286,7 +286,7 @@ function draw(moved) {
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
-  $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toChildren').lastElementChild.textContent = t('kids');
+  $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); $('toChildren').lastElementChild.textContent = t('kids');
   const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
   $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
   $('priceT').textContent = t('priceT'); $('priceP').textContent = T[lang].costs.replace('{price}', PRICE); $('privT').textContent = t('privT'); $('privGo').textContent = t('readPrivacy');

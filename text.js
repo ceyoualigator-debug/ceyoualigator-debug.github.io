@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '106'; // release.py writes the real one
+export const VERSION = '107'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -51,6 +51,14 @@ export const COURSES = {
     go: '开始读这本书', book: '简·爱', original: 'Jane Eyre', chapter: 'jane-eyre/',
     chapters: ['海伦', '楼上的笑声', '火', '客人', '栗子树下', '婚礼', '荒原', '三声', '读者，我嫁给了他'],
     line: '她没有钱，没有家，也不漂亮。可是谁也别想让她低头。',
+  },
+  'en-work': { // the business section (business.html). `section`: not among the large covers of the front page; `first`: the title of chapter 1. Ordered under its own code (supabase/en-work.sql)
+    from: 'zh', home: '首页', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: '读故事，学商务英语', note: { zh: '商务英语，写给有基础的中文读者', sv: 'Affärsengelska för dig som talar kinesiska', en: 'Business English, for Chinese speakers' },
+    before: '那封信是他', after: '发给所有人的。', meaning: '不小心', press: '按一下 by mistake，听一听',
+    go: '开始读这本书', book: '抄送所有人', original: 'Reply All', chapter: 'reply-all/', first: '误发的邮件',
+    chapters: ['凌晨两点', '不叫尼娜', '十三还是三十', '来访的客人', '撒谎的一页', '恕我直言', '碎掉的灯', '百分之十', '回复所有人'],
+    line: '一封发错的邮件，一个没人敢开口的会。她只有两天。',
   },
   'ja-pride': {
     from: 'sv', home: 'Startsidan', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
@@ -1157,6 +1165,7 @@ export const current = id => GONE[id]?.to ?? id;
 
 export const T = {
   zh: {
+    work: "职场商务", workT: "读办公室故事，说得出口的商务英语", workP: "你学过基础英语，可是一开会就说不出话？跟着故事里的人写邮件、开电话会、谈价钱。真正上班用的句子都在故事里：按一下听发音，选出最合适的回答，再大声说出来。", workFor: "第一本书是《抄送所有人》，共十章，写给有英语基础的中文读者。以后会有更多语言。",
     adults: "成人", kids: "6岁以上儿童", kidsT: "听故事，学外语", kidsP: "有人把故事讲给孩子听，新的单词一个一个悄悄走进故事里。有大图画、看图游戏，还可以开口说。", kidsFor: "第一本书：《绿野仙踪》，一共十章。讲故事的语言：{langs}。以后还会有更多语言。", kidsGo: "添加孩子",
     gone: '我们以前的一本书已经下架了。这里有一本学同一种语言的新书。',
     allBooks: '所有的书', price: '价格', priceT: '一次买断，不用订阅。', privT: '没有 Cookie，没有广告，没有跟踪', find: '搜索语言或书名', noFind: '没有找到这样的书。', theme: '浅色或深色',
@@ -1191,6 +1200,7 @@ export const T = {
     who: 'Mipika 由此人运营，并由其对你的个人资料负责。', dl: '下载我的资料', contact: '联系方式', noContact: '网站开放之前会在这里写上联系方式。',
   },
   sv: {
+    work: "För jobbet", workT: "Kontorsberättelser som får dig att säga det på mötet", workP: "Du kan grunderna men tystnar på mötet? Följ med i en berättelse där folk skriver mejl, håller möten och förhandlar om priset. Meningarna du behöver på jobbet finns i berättelsen: tryck och lyssna, välj det svar som låter bäst och säg det högt.", workFor: "Den första boken är för dig som talar kinesiska och kan grundläggande engelska. Fler språk kommer.",
     adults: "För vuxna", kids: "För barn från 6 år", kidsT: "Sagor som lär barn ett nytt språk", kidsP: "En sagoberättare läser högt, och nya ord smyger sig in i sagan ett i taget. Med stora bilder, ett bildspel och övningar i att tala.", kidsFor: "Den första boken: Trollkarlen från Oz, i tio kapitel. Sagan berättas på: {langs}. Fler språk kommer.", kidsGo: "Lägg till ditt barn",
     gone: 'En av våra tidigare böcker finns inte kvar. Här är en ny bok för samma språk i stället.',
     allBooks: 'Alla böcker', price: 'Pris', priceT: 'Köp boken en gång. Ingen prenumeration.', privT: 'Inga kakor, ingen reklam, ingen spårning', find: 'Sök efter ett språk eller en bok', noFind: 'Ingen bok passar.', theme: 'Ljust eller mörkt',
@@ -1225,6 +1235,7 @@ export const T = {
     who: 'Den här personen driver Mipika och är ansvarig för dina uppgifter.', dl: 'Ladda ner mina uppgifter', contact: 'Kontakt', noContact: 'Kontaktuppgifter läggs till här innan sidan öppnas.',
   },
   en: {
+    work: "For work", workT: "Office stories that help you speak up at work", workP: "You know the basics, but go quiet in the meeting? Follow a story in which people write emails, hold calls and discuss prices. The sentences you need at work are in the story: press to hear one, choose the reply that sounds right, then say it aloud.", workFor: "The first book is for people who speak Chinese and know basic English. More languages will follow.",
     adults: "For adults", kids: "For children from 6", kidsT: "Stories that teach children a new language", kidsP: "A storyteller reads aloud, and new words slip into the story one at a time. With big pictures, a picture game and speaking.", kidsFor: "The first book: The Wonderful Wizard of Oz, in ten chapters. The story is told in: {langs}. More languages will follow.", kidsGo: "Add your child",
     gone: 'One of our earlier books is no longer offered. Here is a new book for the same language instead.',
     allBooks: 'All books', price: 'Price', priceT: 'Buy the book once. No subscription.', privT: 'No cookies, no ads, no tracking', find: 'Search for a language or a book', noFind: 'No book matches.', theme: 'Light or dark',
