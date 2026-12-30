@@ -1,11 +1,13 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '105'; // release.py writes the real one
+export const VERSION = '106'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
 // For a pair without a book in COURSES we make a free first chapter.
 export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh'];
-export const HTML_LANG = { ...Object.fromEntries(LANGUAGES.map(c => [c, c])), zh: 'zh-CN', no: 'nb' };
+// Languages that can be learned but that the site is not read in: the lists of languages to learn have them, the menus for the language of the site do not.
+export const LEARN_ONLY = ['yue', 'km', 'lo', 'my'];
+export const HTML_LANG = { ...Object.fromEntries([...LANGUAGES, ...LEARN_ONLY].map(c => [c, c])), zh: 'zh-CN', no: 'nb', yue: 'yue-Hant' }; // Cantonese in traditional characters, as in Hong Kong
 // `original`: the title a famous book is really published under in the language being learned, never our own translation (none for Swahili: no published translation found). Shown beside the reader's own title
 export const original = c => c.original ? `<bdi class="original" lang="${HTML_LANG[c.learns]}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${c.original}</bdi>` : '';
 
@@ -663,6 +665,86 @@ export const COURSES = {
     title: '读名著，学匈牙利语', note: { zh: '匈牙利语，写给说中文的人', sv: 'Ungerska för dig som talar kinesiska', en: 'Hungarian, for Chinese speakers' },
     before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 férfi，听一听',
     go: '开始读这本书', book: '傲慢与偏见', original: 'Büszkeség és balítélet', chapter: 'pride-and-prejudice-hungarian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-ro-pride': {
+    from: 'zh', home: '首页', learns: 'ro', second: true, story: 'pride', word: 'bărbat', wordLang: 'ro', icon: 'art/barbat.svg', sound: 'sound/barbat.mp3',
+    title: '读名著，学罗马尼亚语', note: { zh: '罗马尼亚语，写给说中文的人', sv: 'Rumänska för dig som talar kinesiska', en: 'Romanian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 bărbat，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Mândrie și prejudecată', chapter: 'pride-and-prejudice-romanian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-da-pride': {
+    from: 'zh', home: '首页', learns: 'da', second: true, story: 'pride', word: 'mand', wordLang: 'da', icon: 'art/mand.svg', sound: 'sound/mand.mp3',
+    title: '读名著，学丹麦语', note: { zh: '丹麦语，写给说中文的人', sv: 'Danska för dig som talar kinesiska', en: 'Danish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mand，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Stolthed og fordom', chapter: 'pride-and-prejudice-danish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-yue-pride': {
+    from: 'zh', home: '首页', learns: 'yue', second: true, story: 'pride', word: '男人', above: 'naam4 jan2', aboveLang: 'yue-Latn', wordLang: 'yue', icon: 'art/naamjan.svg', sound: 'sound/naamjan.mp3',
+    title: '读名著，学粤语', note: { zh: '粤语，写给说中文的人', sv: 'Kantonesiska för dig som talar kinesiska', en: 'Cantonese, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 男人，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: '傲慢與偏見', chapter: 'pride-and-prejudice-cantonese/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-fa-pride': {
+    from: 'zh', home: '首页', learns: 'fa', second: true, story: 'pride', word: 'مرد', above: 'mard', aboveLang: 'fa-Latn', wordLang: 'fa', icon: 'art/mard.svg', sound: 'sound/mard.mp3',
+    title: '读名著，学波斯语', note: { zh: '波斯语，写给说中文的人', sv: 'Persiska för dig som talar kinesiska', en: 'Farsi, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 مرد，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'غرور و تعصب', chapter: 'pride-and-prejudice-farsi/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-el-pride': {
+    from: 'zh', home: '首页', learns: 'el', second: true, story: 'pride', word: 'άντρας', above: 'ándras', aboveLang: 'el-Latn', wordLang: 'el', icon: 'art/antras.svg', sound: 'sound/antras.mp3',
+    title: '读名著，学希腊语', note: { zh: '希腊语，写给说中文的人', sv: 'Grekiska för dig som talar kinesiska', en: 'Greek, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 άντρας，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Περηφάνια και προκατάληψη', chapter: 'pride-and-prejudice-greek/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-km-pride': {
+    from: 'zh', home: '首页', learns: 'km', second: true, story: 'pride', word: 'បុរស', above: 'bo-rawh', aboveLang: 'km-Latn', wordLang: 'km', icon: 'art/borawh.svg', sound: 'sound/borawh.mp3',
+    title: '读名著，学高棉语', note: { zh: '高棉语，写给说中文的人', sv: 'Khmer för dig som talar kinesiska', en: 'Khmer, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 បុរស，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-khmer/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-he-pride': {
+    from: 'zh', home: '首页', learns: 'he', second: true, story: 'pride', word: 'גֶּבֶר', above: 'géver', aboveLang: 'he-Latn', wordLang: 'he', icon: 'art/gever.svg', sound: 'sound/gever.mp3',
+    title: '读名著，学希伯来语', note: { zh: '希伯来语，写给说中文的人', sv: 'Hebreiska för dig som talar kinesiska', en: 'Hebrew, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 גֶּבֶר，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'גאווה ודעה קדומה', chapter: 'pride-and-prejudice-hebrew/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-lo-pride': {
+    from: 'zh', home: '首页', learns: 'lo', second: true, story: 'pride', word: 'ຜູ້ຊາຍ', above: 'phuu saai', aboveLang: 'lo-Latn', wordLang: 'lo', icon: 'art/phusai.svg', sound: 'sound/phusai.mp3',
+    title: '读名著，学老挝语', note: { zh: '老挝语，写给说中文的人', sv: 'Laotiska för dig som talar kinesiska', en: 'Lao, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 ຜູ້ຊາຍ，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-lao/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-my-pride': {
+    from: 'zh', home: '首页', learns: 'my', second: true, story: 'pride', word: 'ယောက်ျား', above: 'yaut kya', aboveLang: 'my-Latn', wordLang: 'my', icon: 'art/yaukkya.svg', sound: 'sound/yaukkya.mp3',
+    title: '读名著，学缅甸语', note: { zh: '缅甸语，写给说中文的人', sv: 'Burmesiska för dig som talar kinesiska', en: 'Burmese, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 ယောက်ျား，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', chapter: 'pride-and-prejudice-burmese/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-no-pride': {
+    from: 'zh', home: '首页', learns: 'no', second: true, story: 'pride', word: 'mann', wordLang: 'nb', icon: 'art/mann-no.svg', sound: 'sound/mann-no.mp3',
+    title: '读名著，学挪威语', note: { zh: '挪威语，写给说中文的人', sv: 'Norska för dig som talar kinesiska', en: 'Norwegian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mann，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Stolthet og fordom', chapter: 'pride-and-prejudice-norwegian/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },

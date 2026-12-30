@@ -1,10 +1,10 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
 // Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=105';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=105';
-import * as auth from './auth.js?v=105';
-import { withHome } from './home-link.js?v=105';
-import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=105';
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=106';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=106';
+import * as auth from './auth.js?v=106';
+import { withHome } from './home-link.js?v=106';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=106';
 
 const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';

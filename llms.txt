@@ -4,7 +4,7 @@
 
 - Chapter 1 of every book is free to read with a free account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
-- The site can be read in 34 languages, and readers can choose to learn any of the same 34.
+- The site can be read in 34 languages, and readers can choose to learn any of the same 34, and also Cantonese, Khmer, Lao, Burmese.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
 - Contact: hello@mipika.com
 
@@ -89,6 +89,16 @@
 - [傲慢与偏见 / Gurur ve Önyargı](https://mipika.com/pride-and-prejudice-turkish/): Turkish for Chinese speakers, ten chapters
 - [傲慢与偏见 / Trots en vooroordeel](https://mipika.com/pride-and-prejudice-dutch/): Dutch for Chinese speakers, ten chapters
 - [傲慢与偏见 / Büszkeség és balítélet](https://mipika.com/pride-and-prejudice-hungarian/): Hungarian for Chinese speakers, ten chapters
+- [傲慢与偏见 / Mândrie și prejudecată](https://mipika.com/pride-and-prejudice-romanian/): Romanian for Chinese speakers, ten chapters
+- [傲慢与偏见 / Stolthed og fordom](https://mipika.com/pride-and-prejudice-danish/): Danish for Chinese speakers, ten chapters
+- [傲慢与偏见 / 傲慢與偏見](https://mipika.com/pride-and-prejudice-cantonese/): Cantonese for Chinese speakers, ten chapters
+- [傲慢与偏见 / غرور و تعصب](https://mipika.com/pride-and-prejudice-farsi/): Persian (Farsi) for Chinese speakers, ten chapters
+- [傲慢与偏见 / Περηφάνια και προκατάληψη](https://mipika.com/pride-and-prejudice-greek/): Greek for Chinese speakers, ten chapters
+- [傲慢与偏见](https://mipika.com/pride-and-prejudice-khmer/): Khmer (Cambodian) for Chinese speakers, ten chapters
+- [傲慢与偏见 / גאווה ודעה קדומה](https://mipika.com/pride-and-prejudice-hebrew/): Hebrew for Chinese speakers, ten chapters
+- [傲慢与偏见](https://mipika.com/pride-and-prejudice-lao/): Lao (Laotian) for Chinese speakers, ten chapters
+- [傲慢与偏见](https://mipika.com/pride-and-prejudice-burmese/): Burmese (Myanmar) for Chinese speakers, ten chapters
+- [傲慢与偏见 / Stolthet og fordom](https://mipika.com/pride-and-prejudice-norwegian/): Norwegian for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-kichina-kwa-kiswahili/): Chinese (Mandarin) for Swahili speakers, ten chapters
@@ -172,6 +182,10 @@
 - [Urdu](https://mipika.com/learn/urdu/)
 - [Vietnamese](https://mipika.com/learn/vietnamese/)
 - [Chinese (Mandarin)](https://mipika.com/learn/chinese/)
+- [Cantonese](https://mipika.com/learn/cantonese/)
+- [Khmer (Cambodian)](https://mipika.com/learn/khmer/)
+- [Lao (Laotian)](https://mipika.com/learn/lao/)
+- [Burmese (Myanmar)](https://mipika.com/learn/burmese/)
 
 ## Pages for one language learned from another
 
