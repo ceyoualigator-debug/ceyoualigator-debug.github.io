@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '100'; // release.py writes the real one
+export const VERSION = '101'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -138,6 +138,30 @@ export const COURSES = {
     chapters: ['Helen', 'La risa de arriba', 'Fuego', 'Los invitados', 'Bajo el castaño', 'La boda', 'El páramo', 'Tres llamadas', 'Lector, me casé con él'],
     line: 'Tenía diez años, y por primera vez devolvió el golpe.',
   },
+  'es-pt-pride': {
+    from: 'es', home: 'Inicio', learns: 'pt', second: true, story: 'pride', word: 'homem', wordLang: 'pt-BR', icon: 'art/homem.svg', sound: 'sound/homem.mp3',
+    title: 'Lee un clásico, aprende portugués', note: { zh: '葡萄牙语，写给说西班牙语的人', sv: 'Portugisiska för dig som talar spanska', en: 'Portuguese, for Spanish speakers', es: 'Para quienes hablan español' },
+    before: 'Todo el mundo está de acuerdo: un ', after: ' soltero y con dinero tiene que estar buscando esposa.', meaning: 'hombre', press: 'Toca homem y escucha',
+    go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Orgulho e Preconceito', chapter: 'orgullo-y-prejuicio-portugues/',
+    chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
+    line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
+  },
+  'es-fr-pride': {
+    from: 'es', home: 'Inicio', learns: 'fr', second: true, story: 'pride', word: 'homme', wordLang: 'fr', icon: 'art/homme.svg', sound: 'sound/homme.mp3',
+    title: 'Lee un clásico, aprende francés', note: { zh: '法语，写给说西班牙语的人', sv: 'Franska för dig som talar spanska', en: 'French, for Spanish speakers', es: 'Para quienes hablan español' },
+    before: 'Hay una cosa en la que todo el mundo está de acuerdo: un ', after: ' soltero y con dinero tiene que estar buscando esposa.', meaning: 'hombre', press: 'Toca homme y escucha',
+    go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Orgueil et Préjugés', chapter: 'orgullo-y-prejuicio-frances/',
+    chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
+    line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
+  },
+  'es-it-pride': {
+    from: 'es', home: 'Inicio', learns: 'it', second: true, story: 'pride', word: 'uomo', wordLang: 'it', icon: 'art/uomo.svg', sound: 'sound/uomo.mp3',
+    title: 'Lee un clásico, aprende italiano', note: { zh: '意大利语，写给说西班牙语的人', sv: 'Italienska för dig som talar spanska', en: 'Italian, for Spanish speakers', es: 'Para quienes hablan español' },
+    before: 'Todo el mundo está de acuerdo: un ', after: ' soltero y con dinero tiene que estar buscando esposa.', meaning: 'hombre', press: 'Toca uomo y escucha',
+    go: 'Empezar el libro', book: 'Orgullo y prejuicio', original: 'Orgoglio e pregiudizio', chapter: 'orgullo-y-prejuicio-italiano/',
+    chapters: ['Lodo en la falda', 'El hombre de la casaca roja', 'No, gracias', 'La peor propuesta del mundo', 'Dos hojas de papel', 'Pemberley', 'Lydia se fue', 'Lo que él no te contó', 'La misma pregunta'],
+    line: '«Es pasable», dijo él de ella. Ella se rio, y se lo contó a todo el mundo.',
+  },
   'en-es-pride': {
     from: 'en', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
     title: 'Read a classic, learn Spanish', note: { zh: '用英语学西班牙语', sv: 'Spanska för dig som talar engelska', en: 'Spanish, for English speakers' },
@@ -202,6 +226,54 @@ export const COURSES = {
     chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
     line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
   },
+  'en-hi-pride': {
+    from: 'en', home: 'Home', learns: 'hi', second: true, story: 'pride', word: 'आदमी', wordLang: 'hi', icon: 'art/aadmi-en-hi.svg', sound: 'sound/aadmi.mp3',
+    title: 'Read a classic, learn Hindi', note: { zh: '印地语，写给说英语的人', sv: 'Hindi för dig som talar engelska', en: 'Hindi, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press आदमी to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'प्राइड एंड प्रेजुडिस', chapter: 'pride-and-prejudice-learn-hindi/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-ko-pride': {
+    from: 'en', home: 'Home', learns: 'ko', second: true, story: 'pride', word: '남자', above: 'namja', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/namja-en-ko.svg', sound: 'sound/namja.mp3',
+    title: 'Read a classic, learn Korean', note: { zh: '韩语，给说英语的人', sv: 'Koreanska för dig som talar engelska', en: 'Korean, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press 남자 and listen',
+    go: 'Start reading', book: 'Pride and Prejudice', original: '오만과 편견', chapter: 'pride-and-prejudice-learn-korean/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-it-pride': {
+    from: 'en', home: 'Home', learns: 'it', second: true, story: 'pride', word: 'uomo', wordLang: 'it', icon: 'art/uomo.svg', sound: 'sound/uomo.mp3',
+    title: 'Read a classic, learn Italian', note: { zh: '用英语学意大利语', sv: 'Italienska för dig som talar engelska', en: 'Italian, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press uomo to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgoglio e pregiudizio', chapter: 'pride-and-prejudice-learn-italian/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-ru-pride': {
+    from: 'en', home: 'Home', learns: 'ru', second: true, story: 'pride', word: 'мужчина', above: 'muzhchína', aboveLang: 'ru-Latn', wordLang: 'ru', icon: 'art/muzhchina-en-ru.svg', sound: 'sound/muzhchina-en-ru.mp3',
+    title: 'Read a classic, learn Russian', note: { zh: '用英语学俄语', sv: 'Ryska för dig som talar engelska', en: 'Russian, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press мужчина to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Гордость и предубеждение', chapter: 'pride-and-prejudice-learn-russian/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-ar-pride': {
+    from: 'en', home: 'Home', learns: 'ar', second: true, story: 'pride', word: 'رَجُل', above: 'rajul', aboveLang: 'ar-Latn', wordLang: 'ar', icon: 'art/rajul.svg', sound: 'sound/rajul.mp3',
+    title: 'Read a classic, learn Arabic', note: { zh: '阿拉伯语，写给说英语的人', sv: 'Arabiska för dig som talar engelska', en: 'Arabic, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press رَجُل and listen',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'كبرياء وهوى', chapter: 'pride-and-prejudice-learn-arabic/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-pt-pride': {
+    from: 'en', home: 'Home', learns: 'pt', second: true, story: 'pride', word: 'homem', wordLang: 'pt-BR', icon: 'art/homem.svg', sound: 'sound/homem.mp3',
+    title: 'Read a classic, learn Portuguese', note: { zh: '用英语学葡萄牙语', sv: 'Portugisiska för dig som talar engelska', en: 'Portuguese, for English speakers' },
+    before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press homem to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgulho e Preconceito', chapter: 'pride-and-prejudice-learn-portuguese/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
   'fr-en-pride': {
     from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: 'Lis un classique, apprends l’anglais', note: { zh: '英语，写给说法语的人', sv: 'Engelska, för dig som talar franska', en: 'English, for French speakers' },
@@ -217,6 +289,14 @@ export const COURSES = {
     go: 'Commencer le livre', book: 'Jane Eyre', chapter: 'jane-eyre-fr/',
     chapters: ['Helen', 'Le rire d’en haut', 'Le feu', 'Les invités', 'Sous le marronnier', 'Le mariage', 'La lande', 'Trois appels', 'Lecteur, je l’ai épousé'],
     line: 'On l’a enfermée dans la chambre où son oncle est mort. Elle avait dix ans, et c’était la première fois qu’elle rendait les coups.',
+  },
+  'fr-es-pride': {
+    from: 'fr', home: 'Accueil', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Lis un classique, apprends l’espagnol', note: { zh: '西班牙语，写给说法语的人', sv: 'Spanska, för dig som talar franska', en: 'Spanish, for French speakers', fr: 'L’espagnol, pour ceux qui parlent français' },
+    before: 'Tout le monde est d’accord là-dessus : un ', after: ' riche et célibataire est forcément à la recherche d’une épouse.', meaning: 'homme', press: 'Touche hombre et écoute',
+    go: 'Commencer le livre', book: 'Orgueil et préjugés', original: 'Orgullo y prejuicio', chapter: 'orgueil-et-prejuges-espagnol/',
+    chapters: ['De la boue sur la jupe', 'Un charmant officier', 'C’est non', 'Le dernier homme au monde', 'Deux feuilles de papier', 'Pemberley', 'Lydia a disparu', 'Le secret de Lydia', 'Une deuxième demande'],
+    line: '« Pas vilaine, sans plus », dit-il d’elle. Elle éclata de rire, et le raconta à tout le monde.',
   },
   'de-en-pride': {
     from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
@@ -583,6 +663,14 @@ export const COURSES = {
     title: 'Leia um clássico, aprenda inglês', note: { zh: '英语，写给说葡萄牙语的人', sv: 'Engelska för dig som talar portugisiska', en: 'English, for Portuguese speakers', pt: 'Para quem fala português' },
     before: 'Numa coisa todo mundo concorda: um ', after: ' solteiro e com dinheiro só pode estar procurando uma esposa.', meaning: 'homem', press: 'Toque em man e escute',
     go: 'Começar o livro', book: 'Orgulho e Preconceito', original: 'Pride and Prejudice', chapter: 'orgulho-e-preconceito/',
+    chapters: ['Lama na saia', 'O homem do casaco vermelho', 'Não, obrigada', 'O pior pedido de casamento do mundo', 'Duas folhas de papel', 'Pemberley', 'Lydia foi embora', 'O que ele não te contou', 'A mesma pergunta'],
+    line: '“É tolerável”, disse ele sobre ela. Ela riu, e contou para todo mundo.',
+  },
+  'pt-es-pride': {
+    from: 'pt', home: 'Início', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Leia um clássico, aprenda espanhol', note: { zh: '西班牙语，写给说葡萄牙语的人', sv: 'Spanska för dig som talar portugisiska', en: 'Spanish, for Portuguese speakers', pt: 'Espanhol, para quem fala português' },
+    before: 'Numa coisa todo mundo concorda: um ', after: ' solteiro e com dinheiro só pode estar procurando uma esposa.', meaning: 'homem', press: 'Toque em hombre e escute',
+    go: 'Começar o livro', book: 'Orgulho e Preconceito', original: 'Orgullo y prejuicio', chapter: 'orgulho-e-preconceito-espanhol/',
     chapters: ['Lama na saia', 'O homem do casaco vermelho', 'Não, obrigada', 'O pior pedido de casamento do mundo', 'Duas folhas de papel', 'Pemberley', 'Lydia foi embora', 'O que ele não te contou', 'A mesma pergunta'],
     line: '“É tolerável”, disse ele sobre ela. Ela riu, e contou para todo mundo.',
   },
