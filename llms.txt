@@ -26,6 +26,9 @@
 - [Orgullo y prejuicio / Orgulho e Preconceito](https://mipika.com/orgullo-y-prejuicio-portugues/): Portuguese for Spanish speakers, ten chapters
 - [Orgullo y prejuicio / Orgueil et Préjugés](https://mipika.com/orgullo-y-prejuicio-frances/): French for Spanish speakers, ten chapters
 - [Orgullo y prejuicio / Orgoglio e pregiudizio](https://mipika.com/orgullo-y-prejuicio-italiano/): Italian for Spanish speakers, ten chapters
+- [Orgullo y prejuicio / 高慢と偏見](https://mipika.com/orgullo-y-prejuicio-japones/): Japanese for Spanish speakers, ten chapters
+- [Orgullo y prejuicio / 오만과 편견](https://mipika.com/orgullo-y-prejuicio-coreano/): Korean for Spanish speakers, ten chapters
+- [Orgullo y prejuicio / Stolz und Vorurteil](https://mipika.com/orgullo-y-prejuicio-aleman/): German for Spanish speakers, ten chapters
 - [Pride and Prejudice / Orgullo y prejuicio](https://mipika.com/pride-and-prejudice-learn-spanish/): Spanish for English speakers, ten chapters
 - [Jane Eyre / Jane Eyre](https://mipika.com/jane-eyre-learn-spanish/): Spanish for English speakers, ten chapters
 - [Pride and Prejudice / Orgueil et préjugés](https://mipika.com/pride-and-prejudice-learn-french/): French for English speakers, ten chapters
@@ -43,8 +46,11 @@
 - [Orgueil et préjugés / Pride and Prejudice](https://mipika.com/orgueil-et-prejuges/): English for French speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-fr/): English for French speakers, ten chapters
 - [Orgueil et préjugés / Orgullo y prejuicio](https://mipika.com/orgueil-et-prejuges-espagnol/): Spanish for French speakers, ten chapters
+- [Orgueil et préjugés / Orgoglio e pregiudizio](https://mipika.com/orgueil-et-prejuges-italien/): Italian for French speakers, ten chapters
 - [Stolz und Vorurteil / Pride and Prejudice](https://mipika.com/stolz-und-vorurteil/): English for German speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-englisch/): English for German speakers, ten chapters
+- [Stolz und Vorurteil / Orgullo y prejuicio](https://mipika.com/stolz-und-vorurteil-spanisch/): Spanish for German speakers, ten chapters
+- [Stolz und Vorurteil / Orgueil et Préjugés](https://mipika.com/stolz-und-vorurteil-franzoesisch/): French for German speakers, ten chapters
 - [傲慢与偏见 / 高慢と偏見](https://mipika.com/pride-and-prejudice-japanese/): Japanese for Chinese speakers, ten chapters
 - [简·爱 / ジェーン・エア](https://mipika.com/jane-eyre-japanese/): Japanese for Chinese speakers, ten chapters
 - [傲慢与偏见 / 오만과 편견](https://mipika.com/pride-and-prejudice-korean/): Korean for Chinese speakers, ten chapters
@@ -84,19 +90,28 @@
 - [Orgoglio e pregiudizio / Pride and Prejudice](https://mipika.com/orgoglio-e-pregiudizio-inglese/): English for Italian speakers, ten chapters
 - [高慢と偏見 / Pride and Prejudice](https://mipika.com/koman-to-henken/): English for Japanese speakers, ten chapters
 - [ジェイン・エア / Jane Eyre](https://mipika.com/jein-ea/): English for Japanese speakers, ten chapters
+- [高慢と偏見 / 오만과 편견](https://mipika.com/koman-to-henken-kankokugo/): Korean for Japanese speakers, ten chapters
 - [Pagmamataas at Pagkiling / Pride and Prejudice](https://mipika.com/pagmamataas-at-pagkiling/): English for Filipino speakers, ten chapters
 - [प्राइड एंड प्रेजुडिस / Pride and Prejudice](https://mipika.com/hindi-se-english-pride-and-prejudice/): English for Hindi speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-bahasa-inggris/): English for Indonesian speakers, ten chapters
+- [Pride and Prejudice / 高慢と偏見](https://mipika.com/pride-and-prejudice-bahasa-jepang/): Japanese for Indonesian speakers, ten chapters
 - [تکبر اور تعصب / Pride and Prejudice](https://mipika.com/takabbur-aur-taassub/): English for Urdu speakers, ten chapters
 - [Orgulho e Preconceito / Pride and Prejudice](https://mipika.com/orgulho-e-preconceito/): English for Portuguese speakers, ten chapters
 - [Orgulho e Preconceito / Orgullo y prejuicio](https://mipika.com/orgulho-e-preconceito-espanhol/): Spanish for Portuguese speakers, ten chapters
+- [Orgulho e Preconceito / Orgueil et Préjugés](https://mipika.com/orgulho-e-preconceito-frances/): French for Portuguese speakers, ten chapters
+- [Orgulho e Preconceito / Orgoglio e pregiudizio](https://mipika.com/orgulho-e-preconceito-italiano/): Italian for Portuguese speakers, ten chapters
 - [প্রাইড অ্যান্ড প্রেজুডিস / Pride and Prejudice](https://mipika.com/pride-and-prejudice-bangla/): English for Bengali speakers, ten chapters
 - [Гордость и предубеждение / Pride and Prejudice](https://mipika.com/gordost-i-predubezhdenie/): English for Russian speakers, ten chapters
+- [Гордость и предубеждение / Stolz und Vorurteil](https://mipika.com/gordost-i-predubezhdenie-nemetskiy/): German for Russian speakers, ten chapters
 - [كبرياء وهوى / Pride and Prejudice](https://mipika.com/pride-and-prejudice-arabic-english/): English for Arabic speakers, ten chapters
+- [كبرياء وهوى / Orgueil et Préjugés](https://mipika.com/pride-and-prejudice-arabic-french/): French for Arabic speakers, ten chapters
 - [Kiêu hãnh và định kiến / Pride and Prejudice](https://mipika.com/kieu-hanh-va-dinh-kien/): English for Vietnamese speakers, ten chapters
+- [Kiêu hãnh và định kiến / 傲慢与偏见](https://mipika.com/kieu-hanh-va-dinh-kien-tieng-trung/): Chinese (Mandarin) for Vietnamese speakers, ten chapters
 - [Gurur ve Önyargı / Pride and Prejudice](https://mipika.com/gurur-ve-onyargi/): English for Turkish speakers, ten chapters
+- [Gurur ve Önyargı / Stolz und Vorurteil](https://mipika.com/gurur-ve-onyargi-almanca/): German for Turkish speakers, ten chapters
 - [สาวทรงเสน่ห์ / Pride and Prejudice](https://mipika.com/sao-song-sane/): English for Thai speakers, ten chapters
 - [오만과 편견 / Pride and Prejudice](https://mipika.com/omangwa-pyeongyeon/): English for Korean speakers, ten chapters
+- [오만과 편견 / 高慢と偏見](https://mipika.com/omangwa-pyeongyeon-ilboneo/): Japanese for Korean speakers, ten chapters
 - [Гордість і упередження / Pride and Prejudice](https://mipika.com/hordist-i-uperedzhennia/): English for Ukrainian speakers, ten chapters
 - [Duma i uprzedzenie / Pride and Prejudice](https://mipika.com/duma-i-uprzedzenie/): English for Polish speakers, ten chapters
 - [Angkuh dan Prasangka / Pride and Prejudice](https://mipika.com/angkuh-dan-prasangka/): English for Malay speakers, ten chapters
