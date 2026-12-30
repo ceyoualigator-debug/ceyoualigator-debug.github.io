@@ -4,7 +4,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '107';
+  const VERSION = '108';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent; // #state: the chapter pages, which speak for themselves from then on
   const say = () => {
@@ -34,7 +34,7 @@
   addEventListener('unhandledrejection', e => { if (/import/i.test(e.reason?.message ?? '')) broken(); }); // the sign-in library, which auth.js fetches by itself
   try { const theme = localStorage.getItem('ll-theme'); if (theme === 'light' || theme === 'dark') root.dataset.theme = theme; } catch { /* private window */ } // chosen with the button at the top
   if (!location.pathname.endsWith('/read.html')) {
-    if (location.hash.length < 2) return;
+    if (location.hash.length < 2 && !location.pathname.endsWith('/business.html')) return; // business.html: its file holds the Chinese book, which is not for everyone
     root.classList.add('inside');
     addEventListener('load', () => setTimeout(() => root.classList.remove('inside'), 15000)); // site.js did not start: show what there is
     return;

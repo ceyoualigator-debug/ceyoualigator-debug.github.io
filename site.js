@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original } from './text.js?v=107';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=107';
-import { CONTACT } from './config.js?v=107';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=107';
-import * as auth from './auth.js?v=107';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=107';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=108';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=108';
+import { CONTACT } from './config.js?v=108';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=108';
+import * as auth from './auth.js?v=108';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=108';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -80,7 +80,7 @@ function arrange() { // large covers for the books this visitor can read; below,
   for (const id in COURSES) { const here = COURSES[id].from === lang && !COURSES[id].section; (here ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', !here); }
   const near = id => COURSES[id].from === lang ? 2 : COURSES[id].from === 'en' ? 1 : 0; others.sort((a, b) => near(b) - near(a));
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
-  $('more').querySelector('ul').innerHTML = [...mine, ...others].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
+  $('more').querySelector('ul').innerHTML = [...mine, ...others].filter(shownTo(lang)).map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
     const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}${{ fa: ' Farsi', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const tongues = [...new Set(mine.map(id => pairOf(id).learns))];
@@ -105,11 +105,11 @@ async function start(id) { // a book that exists
 
 /* the two menus: open the book, or have a free first chapter made */
 function wish(pair) { store.set('wish', pair ? pair.join('-') : ''); } // kept while the reader registers
-function wished() { const [reads, learns] = (store.get('wish') || '').split('-'); return LANGUAGES.includes(reads) && LEARNS.includes(learns) && reads !== learns ? { reads, learns } : null; }
+function wished() { const [reads, ...rest] = (store.get('wish') || '').split('-'), learns = rest.join('-'); return learns === WORK ? canAskWork(reads) ? { reads, learns } : null : LANGUAGES.includes(reads) && LEARNS.includes(learns) && reads !== learns ? { reads, learns } : null; } // business.js writes one too
 const names = () => { const d = new Intl.DisplayNames([HTML_LANG[lang]], { type: 'language' }); return c => c === 'fa' && { en: 'Farsi', sv: 'farsi' }[lang] || d.of(c); }; // the same word as in the books' own notes
 const toLearn = () => { const n = names(); return c => c === 'zh' && MANDARIN[lang] ? `${n(c)} (${MANDARIN[lang]})` : n(c); }; // a language as something to learn: "Chinese (Mandarin)"
 const capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
-const pairName = ({ reads, learns }) => { const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
+const pairName = ({ reads, learns }) => { if (learns === WORK) return `${t('work')}: ${pairName({ reads, learns: 'en' })}`; const d = names(), n = c => lang === 'sv' ? d(c).toLocaleLowerCase('sv') : d(c); // Safari writes Swedish language names with a capital
   return T[lang].pair ? capital(t('pair', { reads: n(reads), learns: n(learns) })) : `${t('speak')}: ${n(reads)}. ${t('learn')}: ${n(learns)}.`; };
 const bookFor = (reads, learns) => Object.keys(COURSES).find(id => COURSES[id].from === reads && (COURSES[id].learns ?? id) === learns);
 function drawMenus() { // what the visitor speaks is also the language of the site; languages without a book are in the second menu
@@ -220,7 +220,7 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
     (bought ? `<p class="also"><a href="#order">${t('orderMine')}</a></p>` : '');
 };
 const besides = () => { // the other books in the same two languages: a reader who has one of them always finds the other
-  const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns);
+  const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns && shownTo(lang)(id));
   return ids.map(id => { const c = COURSES[id]; return `<p class="beside"><a href="#books" data-do="book" data-book="${id}"><img src="${$('cover-' + id).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><span><b lang="${HTML_LANG[c.from]}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</b>${orders && ordered(id) ? `<small>${t('bought')}</small>` : ''}</span></a></p>`; }).join(''); };
 const PAGES = {
   register: () => `<h2>${t('registerT')}</h2><p>${wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(who(true) + password(true) +
@@ -286,7 +286,7 @@ function draw(moved) {
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
-  $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); $('toChildren').lastElementChild.textContent = t('kids');
+  $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); for (const [id, page] of [['toWork', 'business.html'], ['toChildren', 'children.html']]) $(id).setAttribute('href', carry(page, lang, store.get('lang'))); $('toChildren').lastElementChild.textContent = t('kids');
   const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
   $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
   $('priceT').textContent = t('priceT'); $('priceP').textContent = T[lang].costs.replace('{price}', PRICE); $('privT').textContent = t('privT'); $('privGo').textContent = t('readPrivacy');
@@ -433,7 +433,7 @@ addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) show(
 
 await signedIn();
 if (byLink && me && COURSES[store.get('picked')]) { turnTo(store.get('picked')); store.set('picked', ''); gone = true; } // the link decides, not the book last read, also when the server is slow
-show();
+if (me && location.hash === '#request' && wished()) await enter(); else show(); // asked for on business.html
 document.body.dataset.ready = ''; // seo.css keeps the English text of the file hidden until now
 if (view === 'choose' && LEARNS.includes(askedLearn) && askedLearn !== lang) { // the language chosen on the page the visitor came from
   const id = bookFor(lang, askedLearn);

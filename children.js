@@ -1,10 +1,10 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect } from './text.js?v=107';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=107';
-import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=107';
-import { today, remembered, sendLeft } from './children-watch.js?v=107';
-import * as auth from './auth.js?v=107';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=108';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=108';
+import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=108';
+import { today, remembered, sendLeft } from './children-watch.js?v=108';
+import * as auth from './auth.js?v=108';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -75,7 +75,7 @@ const PAGES = {
 };
 function draw(focus) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; document.title = `${t('kids')} · Mipika`;
-  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); $('toChildren').lastElementChild.textContent = t('kids'); $('footPrivacy').textContent = t('readPrivacy');
+  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); for (const [id, page] of [['toAdults', './'], ['toWork', 'business.html']]) $(id).setAttribute('href', carry(page, lang, store.get('ll-lang'))); $('toChildren').lastElementChild.textContent = t('kids'); $('footPrivacy').textContent = t('readPrivacy');
   page.innerHTML = PAGES[view](); const own = view === 'door' || view === 'wait' ? '' : pageLang(); page.lang = own; page.dir = own ? 'ltr' : ''; note = '';
   for (const i of page.querySelectorAll('[data-h]')) i.style.height = i.dataset.h * 1.2 + 'px'; // set here: the page's security rules allow no styles inside the text
   if (focus) { const h = page.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } scrollTo(0, 0); }
@@ -120,7 +120,7 @@ const DO = {
   change() { if (child) lockUp('nobody'); home(); }, // stays locked for the next child
   locked() { note = w('locked'); draw(); scrollTo(0, 0); },
   parent() { if (view === 'study') child = null; show(open ? 'parent' : 'lock'); },
-  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=107').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
+  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=108').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   add() { editing = null; show('form'); }, edit(b) { editing = b.dataset.id; show('form'); },
   askDrop(b) { editing = 'drop' + b.dataset.id; draw(); page.querySelector('.danger').focus(); }, noDrop() { editing = null; view = 'parent'; draw(); },
