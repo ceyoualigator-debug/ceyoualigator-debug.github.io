@@ -163,5 +163,22 @@
  "kidsT": "Mesék, amelyekkel a gyerekek új nyelvet tanulnak",
  "kidsP": "Egy mesélő hangosan olvas, és az új szavak egyenként bújnak be a mesébe. Nagy képekkel, képes játékkal és beszéddel.",
  "kidsFor": "Az első könyv: Óz, a nagy varázsló, tíz fejezetben. A mese nyelvei: {langs}. További nyelvek is jönnek.",
- "kidsGo": "Gyermek hozzáadása"
+ "kidsGo": "Gyermek hozzáadása",
+ "wholeTest": "Ez csak próba. Nem vonunk le pénzt, és ne adj meg kártyaadatokat. A rendelésedből tudjuk, hogy a teljes könyvet szeretnéd. Új fejezeteket még nem nyit meg.",
+ "orderMine": "A próbavásárlásod",
+ "orderTest": "Ez csak próba. Nem vonunk le pénzt, és ne adj meg kártyaadatokat. A próbafizetés után megnyílik a 2–10. fejezet.",
+ "country": "Melyik országból fizetsz?",
+ "ways": "Fizetési mód",
+ "card": "Kártya",
+ "toPay": "Tovább a fizetéshez (próba)",
+ "payTest": "Ez csak próba. Nem vonunk le pénzt.",
+ "payP": "Amikor a könyv valóban kapható lesz, itt fizethetsz majd. A fizetés módja: {way}. Most válaszd ki, mi történjen a próbában.",
+ "payCard": "Amikor a könyv valóban kapható lesz, itt fizethetsz majd kártyával. Most válaszd ki, mi történjen a próbában.",
+ "payYes": "Mintha fizettem volna",
+ "payNo": "Mintha lemondtam volna",
+ "payDone": "A próbavásárlás kész. Nem vontunk le pénzt. A 2–10. fejezet már nyitva van.",
+ "payStopped": "A vásárlás megszakadt. Semmit sem mentettünk el.",
+ "orderSaved": "Ezt a könyvet a próbában megvetted: {way}, {country}.",
+ "orderDrop": "A próbavásárlás törlése és a fejezetek újbóli lezárása",
+ "orderT": "A 2–10. fejezet megvásárlása"
 }

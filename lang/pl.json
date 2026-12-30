@@ -163,5 +163,22 @@
  "kidsT": "Opowieści, które uczą dzieci nowego języka",
  "kidsP": "Lektor czyta na głos, a nowe słowa wchodzą do opowieści jedno po drugim. Z dużymi obrazkami, grą obrazkową i mówieniem.",
  "kidsFor": "Pierwsza książka: Czarnoksiężnik z Krainy Oz, w dziesięciu rozdziałach. Języki opowieści: {langs}. Kolejne języki wkrótce.",
- "kidsGo": "Dodaj dziecko"
+ "kidsGo": "Dodaj dziecko",
+ "wholeTest": "To jest test. Nie pobieramy pieniędzy i nie należy podawać danych karty. Twoje zamówienie mówi nam, że chcesz całą książkę. Na razie nie otwiera nowych rozdziałów.",
+ "orderMine": "Twój zakup testowy",
+ "orderTest": "To jest test. Nie pobieramy pieniędzy i nie należy podawać danych karty. Po testowej płatności otworzą się rozdziały 2–10.",
+ "country": "Z jakiego kraju płacisz?",
+ "ways": "Sposób płatności",
+ "card": "Karta",
+ "toPay": "Przejdź do płatności (test)",
+ "payTest": "To jest test. Nie pobieramy pieniędzy.",
+ "payP": "Gdy książka naprawdę trafi do sprzedaży, zapłacisz tutaj przez {way}. Na razie wybierz, co ma się stać w teście.",
+ "payCard": "Gdy książka naprawdę trafi do sprzedaży, zapłacisz tutaj kartą. Na razie wybierz, co ma się stać w teście.",
+ "payYes": "Udaj, że zapłacono",
+ "payNo": "Udaj, że anulowano",
+ "payDone": "Zakup testowy gotowy. Nie pobrano pieniędzy. Rozdziały 2–10 są już otwarte.",
+ "payStopped": "Zakup anulowano. Nic nie zapisano.",
+ "orderSaved": "Ta książka jest kupiona w teście: {way}, {country}.",
+ "orderDrop": "Usuń zakup testowy i ponownie zamknij rozdziały",
+ "orderT": "Kup rozdziały 2–10"
 }

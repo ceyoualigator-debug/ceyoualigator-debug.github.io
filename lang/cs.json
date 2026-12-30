@@ -163,5 +163,22 @@
  "kidsT": "Příběhy, které děti naučí nový jazyk",
  "kidsP": "Vypravěč čte nahlas a nová slova vstupují do příběhu jedno po druhém. S velkými obrázky, obrázkovou hrou a mluvením.",
  "kidsFor": "První kniha: Čaroděj ze země Oz, v deseti kapitolách. Jazyky příběhu: {langs}. Další jazyky budou následovat.",
- "kidsGo": "Přidat dítě"
+ "kidsGo": "Přidat dítě",
+ "wholeTest": "Tohle je jen zkouška. Žádné peníze se nestrhnou a údaje o kartě nezadávej. Objednávka nám řekne, že chceš celou knihu. Nové kapitoly zatím neotevře.",
+ "orderMine": "Tvůj zkušební nákup",
+ "orderTest": "Tohle je jen zkouška. Žádné peníze se nestrhnou a údaje o kartě nezadávej. Po zkušební platbě se otevřou kapitoly 2 až 10.",
+ "country": "Ze které země platíš?",
+ "ways": "Způsob platby",
+ "card": "Karta",
+ "toPay": "Přejít k platbě (zkouška)",
+ "payTest": "Tohle je jen zkouška. Žádné peníze se nestrhnou.",
+ "payP": "Až se kniha začne opravdu prodávat, zaplatíš tady přes {way}. Zatím vyber, co se má při zkoušce stát.",
+ "payCard": "Až se kniha začne opravdu prodávat, zaplatíš tady kartou. Zatím vyber, co se má při zkoušce stát.",
+ "payYes": "Jako by bylo zaplaceno",
+ "payNo": "Jako by bylo zrušeno",
+ "payDone": "Zkušební nákup je hotový. Žádné peníze se nestrhly. Kapitoly 2 až 10 jsou teď otevřené.",
+ "payStopped": "Nákup je zrušený. Nic se neuložilo.",
+ "orderSaved": "Tahle kniha je zkušebně koupená: {way}, {country}.",
+ "orderDrop": "Odebrat zkušební nákup a kapitoly znovu zamknout",
+ "orderT": "Koupit kapitoly 2 až 10"
 }

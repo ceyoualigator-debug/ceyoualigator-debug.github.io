@@ -163,5 +163,22 @@
  "kidsT": "Cerita yang mengajarkan bahasa baru kepada anak",
  "kidsP": "Seorang pencerita membacakan dengan suara, dan kata-kata baru masuk ke cerita satu per satu. Dengan gambar besar, permainan gambar, dan latihan berbicara.",
  "kidsFor": "Buku pertama: Penyihir dari Oz, dalam sepuluh bab. Bahasa ceritanya: {langs}. Bahasa lain akan menyusul.",
- "kidsGo": "Tambahkan anakmu"
+ "kidsGo": "Tambahkan anakmu",
+ "wholeTest": "Ini hanya uji coba. Tidak ada uang yang ditarik, dan jangan masukkan data kartu. Pesananmu memberi tahu kami bahwa kamu ingin buku lengkapnya. Pesanan ini belum membuka bab baru.",
+ "orderMine": "Pembelian uji cobamu",
+ "orderTest": "Ini hanya uji coba. Tidak ada uang yang ditarik, dan jangan masukkan data kartu. Setelah kamu berpura-pura membayar, bab 2 sampai 10 terbuka.",
+ "country": "Kamu membayar dari negara mana?",
+ "ways": "Cara membayar",
+ "card": "Kartu",
+ "toPay": "Lanjut ke pembayaran (uji coba)",
+ "payTest": "Ini hanya uji coba. Tidak ada uang yang ditarik.",
+ "payP": "Saat buku ini benar-benar dijual, kamu akan membayar di sini dengan {way}. Untuk sekarang, pilih apa yang terjadi dalam uji coba.",
+ "payCard": "Saat buku ini benar-benar dijual, kamu akan membayar di sini dengan kartu. Untuk sekarang, pilih apa yang terjadi dalam uji coba.",
+ "payYes": "Anggap saya sudah membayar",
+ "payNo": "Anggap saya membatalkan",
+ "payDone": "Pembelian uji cobamu selesai. Tidak ada uang yang ditarik. Bab 2 sampai 10 sekarang terbuka.",
+ "payStopped": "Pembelian dibatalkan. Tidak ada yang disimpan.",
+ "orderSaved": "Kamu membeli buku ini dalam uji coba: {way}, {country}.",
+ "orderDrop": "Hapus pembelian uji coba dan kunci lagi babnya",
+ "orderT": "Beli bab 2 sampai 10"
 }

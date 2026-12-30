@@ -163,5 +163,22 @@
  "kidsT": "Tarinoita, joista lapsi oppii uuden kielen",
  "kidsP": "Kertoja lukee ääneen, ja uudet sanat hiipivät tarinaan yksi kerrallaan. Mukana on isoja kuvia, kuvapeli ja puhumista.",
  "kidsFor": "Ensimmäinen kirja: Ihmemaa Oz, kymmenen lukua. Tarinan kielet: {langs}. Lisää kieliä tulossa.",
- "kidsGo": "Lisää lapsesi"
+ "kidsGo": "Lisää lapsesi",
+ "wholeTest": "Tämä on testi. Rahaa ei veloiteta, eikä kortin tietoja pidä antaa. Tilauksesi kertoo meille, että haluat koko kirjan. Se ei vielä avaa uusia lukuja.",
+ "orderMine": "Testiostoksesi",
+ "orderTest": "Tämä on testi. Rahaa ei veloiteta, eikä kortin tietoja pidä antaa. Testimaksun jälkeen luvut 2–10 avautuvat.",
+ "country": "Mistä maasta maksat?",
+ "ways": "Maksutapa",
+ "card": "Kortti",
+ "toPay": "Siirry maksamaan (testi)",
+ "payTest": "Tämä on testi. Rahaa ei veloiteta.",
+ "payP": "Kun kirja on oikeasti myynnissä, maksat täällä. Maksutapa: {way}. Valitse nyt, mitä testissä tapahtuu.",
+ "payCard": "Kun kirja on oikeasti myynnissä, maksat täällä kortilla. Valitse nyt, mitä testissä tapahtuu.",
+ "payYes": "Leiki, että maksoin",
+ "payNo": "Leiki, että peruin",
+ "payDone": "Testiostos on valmis. Rahaa ei veloitettu. Luvut 2–10 ovat nyt auki.",
+ "payStopped": "Ostos peruttiin. Mitään ei tallennettu.",
+ "orderSaved": "Ostit tämän kirjan testissä: {way}, {country}.",
+ "orderDrop": "Poista testiostos ja lukitse luvut uudelleen",
+ "orderT": "Osta luvut 2–10"
 }

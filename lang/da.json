@@ -163,5 +163,22 @@
  "kidsT": "Historier, der lærer børn et nyt sprog",
  "kidsP": "En fortæller læser højt, og nye ord sniger sig ind i historien et ad gangen. Med store billeder, et billedspil og taleøvelser.",
  "kidsFor": "Den første bog: Troldmanden fra Oz i ti kapitler. Historiens sprog: {langs}. Flere sprog følger.",
- "kidsGo": "Tilføj dit barn"
+ "kidsGo": "Tilføj dit barn",
+ "wholeTest": "Dette er en test. Der bliver ikke trukket penge, og du skal ikke skrive kortoplysninger. Din bestilling fortæller os, at du gerne vil have hele bogen. Den åbner ikke nye kapitler endnu.",
+ "orderMine": "Dit testkøb",
+ "orderTest": "Dette er en test. Der bliver ikke trukket penge, og du skal ikke skrive kortoplysninger. Når du har ladet, som om du betaler, åbner kapitel 2 til 10.",
+ "country": "Hvilket land betaler du fra?",
+ "ways": "Hvordan du vil betale",
+ "card": "Kort",
+ "toPay": "Gå til betaling (test)",
+ "payTest": "Dette er en test. Der bliver ikke trukket penge.",
+ "payP": "Når bogen virkelig er til salg, betaler du her med {way}. Vælg indtil videre, hvad der skal ske i testen.",
+ "payCard": "Når bogen virkelig er til salg, betaler du her med kort. Vælg indtil videre, hvad der skal ske i testen.",
+ "payYes": "Lad, som om jeg har betalt",
+ "payNo": "Lad, som om jeg har annulleret",
+ "payDone": "Dit testkøb er færdigt. Der blev ikke trukket penge. Kapitel 2 til 10 er nu åbne.",
+ "payStopped": "Købet blev annulleret. Intet blev gemt.",
+ "orderSaved": "Du har købt denne bog i testen: {way}, {country}.",
+ "orderDrop": "Fjern testkøbet, og lås kapitlerne igen",
+ "orderT": "Køb kapitel 2 til 10"
 }

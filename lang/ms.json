@@ -163,5 +163,22 @@
  "kidsT": "Cerita yang mengajar kanak-kanak bahasa baharu",
  "kidsP": "Seorang pencerita membaca dengan kuat, dan perkataan baharu masuk ke dalam cerita satu demi satu. Dengan gambar besar, permainan gambar dan latihan bertutur.",
  "kidsFor": "Buku pertama: Ahli Sihir Oz, dalam sepuluh bab. Bahasa cerita: {langs}. Bahasa lain akan menyusul.",
- "kidsGo": "Tambah anak anda"
+ "kidsGo": "Tambah anak anda",
+ "wholeTest": "Ini hanya ujian. Tiada wang ditolak, dan jangan masukkan maklumat kad. Pesanan anda memberitahu kami bahawa anda mahukan buku lengkap. Pesanan ini belum membuka bab baharu.",
+ "orderMine": "Pembelian ujian anda",
+ "orderTest": "Ini hanya ujian. Tiada wang ditolak, dan jangan masukkan maklumat kad. Selepas anda membuat bayaran ujian, bab 2 hingga 10 akan dibuka.",
+ "country": "Anda membayar dari negara mana?",
+ "ways": "Cara membayar",
+ "card": "Kad",
+ "toPay": "Pergi ke pembayaran (ujian)",
+ "payTest": "Ini hanya ujian. Tiada wang ditolak.",
+ "payP": "Apabila buku ini benar-benar dijual, anda akan membayar di sini dengan {way}. Buat masa ini, pilih apa yang berlaku dalam ujian.",
+ "payCard": "Apabila buku ini benar-benar dijual, anda akan membayar di sini dengan kad. Buat masa ini, pilih apa yang berlaku dalam ujian.",
+ "payYes": "Anggap saya sudah membayar",
+ "payNo": "Anggap saya membatalkan",
+ "payDone": "Pembelian ujian anda selesai. Tiada wang ditolak. Bab 2 hingga 10 kini dibuka.",
+ "payStopped": "Pembelian dibatalkan. Tiada apa-apa disimpan.",
+ "orderSaved": "Anda membeli buku ini dalam ujian: {way}, {country}.",
+ "orderDrop": "Buang pembelian ujian dan kunci semula bab-babnya",
+ "orderT": "Beli bab 2 hingga 10"
 }

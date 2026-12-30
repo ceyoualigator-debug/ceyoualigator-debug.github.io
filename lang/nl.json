@@ -163,5 +163,22 @@
  "kidsT": "Verhalen die kinderen een nieuwe taal leren",
  "kidsP": "Een verteller leest voor, en nieuwe woorden sluipen een voor een het verhaal in. Met grote platen, een plaatjesspel en spreken.",
  "kidsFor": "Het eerste boek: De tovenaar van Oz, in tien hoofdstukken. Talen van het verhaal: {langs}. Meer talen volgen.",
- "kidsGo": "Voeg je kind toe"
+ "kidsGo": "Voeg je kind toe",
+ "wholeTest": "Dit is een test. Er wordt geen geld afgeschreven en je hoeft geen kaartgegevens in te vullen. Je bestelling laat ons weten dat je het hele boek wilt. Er gaan nog geen nieuwe hoofdstukken mee open.",
+ "orderMine": "Je testaankoop",
+ "orderTest": "Dit is een test. Er wordt geen geld afgeschreven en je hoeft geen kaartgegevens in te vullen. Na de testbetaling gaan hoofdstuk 2 tot en met 10 open.",
+ "country": "Vanuit welk land betaal je?",
+ "ways": "Hoe je wilt betalen",
+ "card": "Kaart",
+ "toPay": "Naar de betaling (test)",
+ "payTest": "Dit is een test. Er wordt geen geld afgeschreven.",
+ "payP": "Als het boek echt te koop is, betaal je hier met {way}. Kies nu wat er in de test gebeurt.",
+ "payCard": "Als het boek echt te koop is, betaal je hier met een kaart. Kies nu wat er in de test gebeurt.",
+ "payYes": "Doe alsof ik heb betaald",
+ "payNo": "Doe alsof ik heb geannuleerd",
+ "payDone": "Je testaankoop is klaar. Er is geen geld afgeschreven. Hoofdstuk 2 tot en met 10 zijn nu open.",
+ "payStopped": "De aankoop is geannuleerd. Er is niets opgeslagen.",
+ "orderSaved": "Je hebt dit boek in de test gekocht: {way}, {country}.",
+ "orderDrop": "Verwijder de testaankoop en sluit de hoofdstukken weer",
+ "orderT": "Koop hoofdstuk 2 tot en met 10"
 }

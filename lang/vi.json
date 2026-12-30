@@ -163,5 +163,22 @@
  "kidsT": "Những câu chuyện dạy trẻ một ngôn ngữ mới",
  "kidsP": "Người kể chuyện đọc thành tiếng, và từ mới lần lượt đi vào câu chuyện. Có tranh lớn, trò chơi tranh và luyện nói.",
  "kidsFor": "Cuốn đầu tiên: Phù thủy xứ Oz, gồm mười chương. Ngôn ngữ kể chuyện: {langs}. Các ngôn ngữ khác sẽ tiếp nối.",
- "kidsGo": "Thêm con của bạn"
+ "kidsGo": "Thêm con của bạn",
+ "wholeTest": "Đây chỉ là bản thử. Không có khoản tiền nào bị trừ, và bạn đừng nhập thông tin thẻ. Đơn đặt của bạn cho chúng tôi biết bạn muốn cả cuốn sách. Đơn này chưa mở thêm chương nào.",
+ "orderMine": "Lần mua thử của bạn",
+ "orderTest": "Đây chỉ là bản thử. Không có khoản tiền nào bị trừ, và bạn đừng nhập thông tin thẻ. Sau khi bạn thanh toán thử, chương 2 đến 10 sẽ mở.",
+ "country": "Bạn thanh toán từ nước nào?",
+ "ways": "Cách thanh toán",
+ "card": "Thẻ",
+ "toPay": "Đến bước thanh toán (thử)",
+ "payTest": "Đây chỉ là bản thử. Không có khoản tiền nào bị trừ.",
+ "payP": "Khi sách được bán thật, bạn sẽ thanh toán tại đây bằng {way}. Còn bây giờ, hãy chọn điều xảy ra trong bản thử.",
+ "payCard": "Khi sách được bán thật, bạn sẽ thanh toán tại đây bằng thẻ. Còn bây giờ, hãy chọn điều xảy ra trong bản thử.",
+ "payYes": "Coi như tôi đã trả tiền",
+ "payNo": "Coi như tôi đã hủy",
+ "payDone": "Bạn đã mua thử xong. Không có khoản tiền nào bị trừ. Chương 2 đến 10 đã mở.",
+ "payStopped": "Đã hủy mua. Không có gì được lưu.",
+ "orderSaved": "Bạn đã mua thử cuốn sách này: {way}, {country}.",
+ "orderDrop": "Xóa lần mua thử và khóa lại các chương",
+ "orderT": "Mua chương 2 đến 10"
 }

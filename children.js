@@ -1,10 +1,10 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect } from './text.js?v=99';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=99';
-import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=99';
-import { today, remembered, sendLeft } from './children-watch.js?v=99';
-import * as auth from './auth.js?v=99';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect } from './text.js?v=100';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=100';
+import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=100';
+import { today, remembered, sendLeft } from './children-watch.js?v=100';
+import * as auth from './auth.js?v=100';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -13,7 +13,8 @@ let lang = 'en';
 const speak = async l => { if (LANGUAGES.includes(l) && await load(l)) { try { await ready(l); } catch { /* these texts stay in English */ } lang = l; } };
 const q = new URLSearchParams(location.search), linked = q.get('lang'); // from the pages made by seo/build.py: for this visit only
 await speak(LANGUAGES.includes(linked) ? linked : store.get('ll-lang') || detect());
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => esc(v[k])), t = (k, v = {}) => fill(T[lang][k], v), w = (k, v = {}) => fill((WORDS[lang] ?? WORDS.en)[k], v);
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => esc(v[k])), t = (k, v = {}) => fill(T[lang][k], v), digits = n => lang === 'fa' ? String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : n, // Farsi writes its numbers with its own digits
+  w = (k, v = {}) => fill((WORDS[lang] ?? WORDS.en)[k], Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'number' ? digits(x) : x])));
 
 let me = await auth.user(), kids = null, orders = null, days = [], study = null, names = null, view = '', child = null, typed = '', note = '', editing = null, open = false, country = '', method = '', busy = false; // open: the parent has entered the password on this page
 const why = ['lock', 'locked', 'paused', 'enough'].find(k => q.has(k)); if (location.search) history.replaceState(null, '', location.pathname);
@@ -45,7 +46,7 @@ const PAGES = {
   enough: () => `<div class="center enough">${animal(child.animal)}<h1>${w('enoughT', { name: child.nickname })}</h1><p class="say">${w('enoughP')}</p><div class="tools"><button class="plain" type="button" data-do="change">${w('change')}</button>${parents()}</div></div>`,
   child: () => { const book = bookFor(child), at = Number(store.get(placeKey(child.id, book))) || 0, l = HTML_LANG[book.from], dir = RTL.includes(book.from) ? 'rtl' : 'ltr', bought = isBought(book), can = n => n === 1 || bought, to = n => `children-read.html?chapter=${n}&amp;book=${book.id}`, others = BOOKS.filter(b => b.from === book.from && b !== book);
     return `<div class="mine-top">${animal(child.animal)}<h1>${w('hello', { name: child.nickname })}</h1></div><p class="say" role="status">${note}</p>${child.daily_minutes ? `<p class="learning">${w('left', { n: mins(leftOf(child)) })}</p>` : ''}<p><a class="big" href="${to(can(at) && at || 1)}">${PLAY}${at && can(at) ? w('goOn', { n: at }) : w('start')}</a></p>
-      <h2 lang="${l}" dir="${dir}">${book.name}</h2><p class="learning">${w('learning', { lang: langName(book.learns, wordsIn()) })}</p><ol class="tiles" dir="${dir}">${book.chapters.map((name, i) => { const n = i + 1, won = cardsOf(child.id, book, n), inside = `<span class="num">${can(n) ? n : LOCK}</span><span><b lang="${l}">${name}</b><small dir="auto">${w('chapter', { n })}${won ? ` · ${w('cards', { n: won })}` : ''}</small></span>`;
+      <h2 lang="${l}" dir="${dir}">${book.name}</h2><p class="learning">${w('learning', { lang: langName(book.learns, wordsIn()) })}</p><ol class="tiles" dir="${dir}">${book.chapters.map((name, i) => { const n = i + 1, won = cardsOf(child.id, book, n), inside = `<span class="num">${can(n) ? digits(n) : LOCK}</span><span><b lang="${l}">${name}</b><small dir="auto">${w('chapter', { n })}${won ? ` · ${w('cards', { n: won })}` : ''}</small></span>`;
         return `<li${can(n) ? '' : ' class="shut"'}>${can(n) ? `<a href="${to(n)}">${inside}</a>` : `<button type="button" data-do="locked">${inside}</button>`}</li>`; }).join('')}</ol>${others.length ? `<h2>${w('alsoLearn')}</h2><div class="others">${others.map(b => `<button type="button" data-do="book" data-id="${b.id}">${big(langName(b.learns, wordsIn()))}</button>`).join('')}</div>` : ''}<div class="tools"><button class="plain" type="button" data-do="change">${w('change')}</button>${parents()}</div>`; },
   lock: () => `<div class="sheet"><h1>${w('lockT')}</h1><p>${w('lockP')}</p><form novalidate>${password()}${err}<button class="go">${w('lockGo')}</button></form><p class="also"><a href="./#forgot">${t('forgot')}</a></p><p><button class="plain" type="button" data-do="change">${w('toKids')}</button></p></div>`,
   parent: () => { const book = usual(), sorted = a => a.map(l => [l, big(langName(l, wordsIn()))]).sort((x, y) => x[1].localeCompare(y[1])), options = (a, now) => sorted(a).map(([l, n]) => `<option value="${l}"${l === now ? ' selected' : ''}>${n}</option>`).join('');
@@ -62,9 +63,9 @@ const PAGES = {
     const word = x => { const b = bookOf(x.book), a = names?.[b?.learns]?.[x.word] ?? x.word.replace(/_/g, ' '), m = names?.[b?.from]?.[x.word]; return `<li><b lang="${b ? HTML_LANG[b.learns] ?? b.learns : ''}">${esc(a)}</b>${m && m !== a ? ` <span lang="${HTML_LANG[b.from]}">${esc(m)}</span>` : ''}</li>`; };
     return `<div class="sheet study"><div class="mine-top">${animal(k.animal)}<h1>${w('studyT', { name: k.nickname })}</h1></div><p class="advice">${w(advice, { name: k.nickname })}</p>
       <h2>${w('limitT')}</h2><p id="now">${todayLine(k)}</p><div class="field"><label for="limit">${w('limitL')}</label><select id="limit"><option value="">${w('noLimit')}</option>${LIMITS.map(n => `<option value="${n}"${n === k.daily_minutes ? ' selected' : ''}>${w('min', { n })}</option>`).join('')}</select></div><p class="ok" id="limitOk" role="status">${note}</p>${err}<p class="note">${w('limitP')}</p>
-      <h2>${w('week')}</h2><p>${w('weekSum', { n: sum, d: on })}</p><ol class="week">${week.map((d, i) => `<li><b>${d.n || '·'}</b><i data-h="${Math.round(100 * d.n / top)}"></i><span title="${when(d.day, { dateStyle: 'long' })}">${days7[i]}</span></li>`).join('')}</ol><p class="note">${w('countP')}</p>
+      <h2>${w('week')}</h2><p>${w('weekSum', { n: sum, d: on })}</p><ol class="week">${week.map((d, i) => `<li><b>${digits(d.n || '·')}</b><i data-h="${Math.round(100 * d.n / top)}"></i><span title="${when(d.day, { dateStyle: 'long' })}">${days7[i]}</span></li>`).join('')}</ol><p class="note">${w('countP')}</p>
       <h2>${w('storyT')}</h2>${chapters.length ? [...new Set(chapters.map(c => c.book))].map(id => { const b = bookOf(id); return `${b ? `<h3><bdi lang="${HTML_LANG[b.from]}">${b.name}</bdi> · ${big(langName(b.learns, wordsIn()))}</h3>` : ''}<ul class="read">${chapters.filter(c => c.book === id).map(c => `<li><b>${w('chapter', { n: c.chapter })}</b><meter min="0" max="100" value="${read(c)}" aria-hidden="true"></meter><span>${w('heard', { p: read(c) })}</span>${c.said ? `<small>${w('spoke', { ok: c.understood, n: c.said })}</small>` : ''}</li>`).join('')}</ul>`; }).join('') : `<p>${w('nothing')}</p>`}
-      <h2>${w('wordsT')}</h2>${words.length ? ['hard', 'begun', 'kept'].map(s => { const a = of(s); return a.length ? `<h3>${w(s)} · ${a.length}</h3><ul class="known">${a.map(word).join('')}</ul>` : ''; }).join('') + `<p class="note">${w('wordsP')}</p>` : `<p>${w('nothing')}</p>`}
+      <h2>${w('wordsT')}</h2>${words.length ? ['hard', 'begun', 'kept'].map(s => { const a = of(s); return a.length ? `<h3>${w(s)}${lang === 'fa' ? ':' : ' ·'} ${digits(a.length)}</h3><ul class="known">${a.map(word).join('')}</ul>` : ''; }).join('') + `<p class="note">${w('wordsP')}</p>` : `<p>${w('nothing')}</p>`}
       <p><button class="go" type="button" data-do="parent">${t('back')}</button></p></div>`; },
   form: () => { const k = kids.find(k => k.id === editing), pick = k?.animal ?? Object.keys(ANIMALS).find(a => !kids.some(x => x.animal === a)) ?? 'panda';
     return `<div class="sheet"><h1>${w(k ? 'formEdit' : kids.length ? 'formT' : 'firstT')}</h1><form novalidate><div class="field"><label for="nick">${w('nick')}</label><input id="nick" maxlength="20" autocomplete="off" value="${esc(k?.nickname ?? '')}" aria-describedby="nickHelp"><div class="small" id="nickHelp">${w('nickHelp')}</div></div>
@@ -119,7 +120,7 @@ const DO = {
   change() { if (child) lockUp('nobody'); home(); }, // stays locked for the next child
   locked() { note = w('locked'); draw(); scrollTo(0, 0); },
   parent() { if (view === 'study') child = null; show(open ? 'parent' : 'lock'); },
-  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=99').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
+  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=100').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   add() { editing = null; show('form'); }, edit(b) { editing = b.dataset.id; show('form'); },
   askDrop(b) { editing = 'drop' + b.dataset.id; draw(); page.querySelector('.danger').focus(); }, noDrop() { editing = null; view = 'parent'; draw(); },
