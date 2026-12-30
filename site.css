@@ -36,6 +36,14 @@ h1{margin:0;padding:20px var(--gut) 24px;font-size:clamp(31px,4.4vw,56px);line-h
 .w:lang(ar){font-family:"Arabic word",Literata,serif;font-size:1.15em}
 .w:lang(hi){font-family:"Hindi word",Literata,serif}
 .w:lang(th){font-family:"Thai word",Literata,serif;font-size:1.1em}
+.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
+.w rt:is(:lang(my),:lang(km),:lang(lo)){position:relative;top:-.3em} /* tall letters: the Latin ones must not touch them */
+.w:lang(el),.original:lang(el){font-family:"Greek word",Literata,serif}
+.w:lang(he),.original:lang(he){font-family:"Hebrew word",Literata,serif;font-size:1.1em}
+.w:lang(fa),.original:lang(fa){font-family:"Farsi word",Literata,serif}
+:lang(lo){font-family:"Lao word",Literata,serif}
+:lang(km){font-family:"Khmer word",Literata,serif}
+:lang(my){font-family:"Burmese word",Literata,serif}
 ruby{ruby-align:center}
 .w.on{background:#ffd267;color:#2a1c00;border-radius:6px;border-color:transparent}
 .hint{display:flex;align-items:center;gap:10px;min-height:56px;font-size:16px}.hint img{width:52px;height:52px;border-radius:12px}

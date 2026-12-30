@@ -12,3 +12,4 @@ body:not([data-view=choose]) #guide,html:not([lang=en]) #guide{display:none}
 .page a.go{color:var(--on)}.page .cover a.go{color:#241900}.page .cover .w{padding:4px 3px}.page .cover .hint{margin:8px 0 14px}
 html[lang=ur] body{line-height:2}
 #guide{padding-top:0;padding-bottom:36px;margin-top:-24px}#guide summary{max-width:none}
+rt:is(:lang(hi),:lang(bn),:lang(th),:lang(my),:lang(km),:lang(lo)):not(:lang(hi-Latn),:lang(bn-Latn),:lang(th-Latn)){ruby-align:start} /* centred, Chromium tears the first letter from its vowel sign */

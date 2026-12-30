@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '103'; // release.py writes the real one
+export const VERSION = '104'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -623,6 +623,30 @@ export const COURSES = {
     title: '读名著，学菲律宾语', note: { zh: '菲律宾语，写给说中文的人', sv: 'Filippinska för dig som talar kinesiska', en: 'Filipino, for Chinese speakers' },
     before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 lalaki，听一听',
     go: '开始读这本书', book: '傲慢与偏见', original: 'Pagmamataas at Pagkiling', chapter: 'pride-and-prejudice-filipino/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-fi-pride': {
+    from: 'zh', home: '首页', learns: 'fi', second: true, story: 'pride', word: 'mies', wordLang: 'fi', icon: 'art/mies.svg', sound: 'sound/mies.mp3',
+    title: '读名著，学芬兰语', note: { zh: '芬兰语，写给说中文的人', sv: 'Finska för dig som talar kinesiska', en: 'Finnish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mies，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Ylpeys ja ennakkoluulo', chapter: 'pride-and-prejudice-finnish/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-cs-pride': {
+    from: 'zh', home: '首页', learns: 'cs', second: true, story: 'pride', word: 'muž', wordLang: 'cs', icon: 'art/muz.svg', sound: 'sound/muz.mp3',
+    title: '读名著，学捷克语', note: { zh: '捷克语，写给说中文的人', sv: 'Tjeckiska för dig som talar kinesiska', en: 'Czech, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 muž，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Pýcha a předsudek', chapter: 'pride-and-prejudice-czech/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-tr-pride': {
+    from: 'zh', home: '首页', learns: 'tr', second: true, story: 'pride', word: 'adam', wordLang: 'tr', icon: 'art/adam.svg', sound: 'sound/adam.mp3',
+    title: '读名著，学土耳其语', note: { zh: '土耳其语，写给说中文的人', sv: 'Turkiska för dig som talar kinesiska', en: 'Turkish, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 adam，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Gurur ve Önyargı', chapter: 'pride-and-prejudice-turkish/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
