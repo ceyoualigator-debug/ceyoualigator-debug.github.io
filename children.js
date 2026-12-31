@@ -1,10 +1,10 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=110';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=110';
-import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=110';
-import { today, remembered, sendLeft } from './children-watch.js?v=110';
-import * as auth from './auth.js?v=110';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=111';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=111';
+import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=111';
+import { today, remembered, sendLeft } from './children-watch.js?v=111';
+import * as auth from './auth.js?v=111';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -17,6 +17,8 @@ const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => esc(v[k])), t = (k, v =
   w = (k, v = {}) => fill((WORDS[lang] ?? WORDS.en)[k], Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typeof x === 'number' ? digits(x) : x])));
 
 let me = await auth.user(), kids = null, orders = null, days = [], study = null, names = null, view = '', child = null, typed = '', note = '', editing = null, open = false, country = '', method = '', busy = false; // open: the parent has entered the password on this page
+const TO = { company: 'company.html', books: './#shelf', account: './#account' }; let to = TO[q.get('to')] ?? ''; // the page that asked for the password
+const active = () => { const id = store.get('ll-child'); return id !== 'nobody' && kids?.find(k => k.id === id) || null; }; // the child that is logged in in this browser
 const why = ['lock', 'locked', 'paused', 'enough'].find(k => q.has(k)); if (location.search) history.replaceState(null, '', location.pathname);
 // The book of a child: its own choice on this device, else the parent's choice, else one that is bought (first in the language of the page), else one told in the language of the page.
 const usual = () => bookOf(store.get('ll-kids-book')) ?? BOOKS.find(b => b.from === lang && isBought(b)) ?? BOOKS.find(isBought) ?? BOOKS.find(b => b.from === lang) ?? BOOKS.find(b => b.from === 'en') ?? BOOKS[0];
@@ -34,6 +36,7 @@ const LIMITS = [10, 15, 20, 30, 45, 60, 90, 120];
 const stateOf = x => !x.last_right ? 'hard' : x.right_days > 1 ? 'kept' : 'begun';
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>', PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>';
 const err = '<p class="err" id="err" role="alert"></p>', parents = () => `<button class="plain" type="button" data-do="parent">${w('parents')}</button>`;
+const leave = () => `<button class="go" type="button" data-do="change">${t('signOut')}</button>`; // the child logs out by itself, without a password
 const password = () => `<div class="field"><label for="password">${t('password')}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="current-password"><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div></div>`;
 const methodName = m => m === 'card' ? w('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
 const pageLang = () => WORDS[lang] ? '' : 'en'; // the texts below the first page exist in eleven languages
@@ -43,14 +46,14 @@ const PAGES = {
   wait: () => `<p class="center say" role="status">${t('wait')}</p>${err}`,
   who: () => `<div class="center"><h1>${w('whoT')}</h1><p class="say" role="status">${note}</p><ul class="kids">${kids.map(k => `<li><button type="button" class="${k.paused ? 'resting' : ''}" data-do="child" data-id="${k.id}">${animal(k.animal)}<bdi>${esc(k.nickname)}</bdi></button></li>`).join('')}</ul><div class="tools">${parents()}</div></div>`,
   code: () => `<div class="center"><h1>${w('codeT', { name: child.nickname })}</h1><div class="dots" role="img" aria-label="${typed.length} / 4">${[0, 1, 2, 3].map(i => `<i class="${i < typed.length ? 'on' : ''}"></i>`).join('')}</div><p class="say" role="status">${note}</p><div class="pad" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-do="digit" data-n="${n}">${n}</button>`).join('')}<span></span><button type="button" data-do="digit" data-n="0">0</button><button type="button" class="wide" data-do="clear">${w('clear')}</button></div><div class="tools"><button class="plain" type="button" data-do="change">${w('change')}</button>${parents()}</div></div>`,
-  enough: () => `<div class="center enough">${animal(child.animal)}<h1>${w('enoughT', { name: child.nickname })}</h1><p class="say">${w('enoughP')}</p><div class="tools"><button class="plain" type="button" data-do="change">${w('change')}</button>${parents()}</div></div>`,
+  enough: () => `<div class="center enough">${animal(child.animal)}<h1>${w('enoughT', { name: child.nickname })}</h1><p class="say">${w('enoughP')}</p><div class="tools">${leave()}${parents()}</div></div>`,
   child: () => { const book = bookFor(child), at = Number(store.get(placeKey(child.id, book))) || 0, l = HTML_LANG[book.from], dir = RTL.includes(book.from) ? 'rtl' : 'ltr', bought = isBought(book), can = n => n === 1 || bought, to = n => `children-read.html?chapter=${n}&amp;book=${book.id}`, others = BOOKS.filter(b => b.from === book.from && b !== book);
     return `<div class="mine-top">${animal(child.animal)}<h1>${w('hello', { name: child.nickname })}</h1></div><p class="say" role="status">${note}</p>${child.daily_minutes ? `<p class="learning">${w('left', { n: mins(leftOf(child)) })}</p>` : ''}<p><a class="big" href="${to(can(at) && at || 1)}">${PLAY}${at && can(at) ? w('goOn', { n: at }) : w('start')}</a></p>
       <h2 lang="${l}" dir="${dir}">${book.name}</h2><p class="learning">${w('learning', { lang: langName(book.learns, wordsIn()) })}</p><ol class="tiles" dir="${dir}">${book.chapters.map((name, i) => { const n = i + 1, won = cardsOf(child.id, book, n), inside = `<span class="num">${can(n) ? digits(n) : LOCK}</span><span><b lang="${l}">${name}</b><small dir="auto">${w('chapter', { n })}${won ? ` · ${w('cards', { n: won })}` : ''}</small></span>`;
-        return `<li${can(n) ? '' : ' class="shut"'}>${can(n) ? `<a href="${to(n)}">${inside}</a>` : `<button type="button" data-do="locked">${inside}</button>`}</li>`; }).join('')}</ol>${others.length ? `<h2>${w('alsoLearn')}</h2><div class="others">${others.map(b => `<button type="button" data-do="book" data-id="${b.id}">${big(langName(b.learns, wordsIn()))}</button>`).join('')}</div>` : ''}<div class="tools"><button class="plain" type="button" data-do="change">${w('change')}</button>${parents()}</div>`; },
-  lock: () => `<div class="sheet"><h1>${w('lockT')}</h1><p>${w('lockP')}</p><form novalidate>${password()}${err}<button class="go">${w('lockGo')}</button></form><p class="also"><a href="./#forgot">${t('forgot')}</a></p><p><button class="plain" type="button" data-do="change">${w('toKids')}</button></p></div>`,
+        return `<li${can(n) ? '' : ' class="shut"'}>${can(n) ? `<a href="${to(n)}">${inside}</a>` : `<button type="button" data-do="locked">${inside}</button>`}</li>`; }).join('')}</ol>${others.length ? `<h2>${w('alsoLearn')}</h2><div class="others">${others.map(b => `<button type="button" data-do="book" data-id="${b.id}">${big(langName(b.learns, wordsIn()))}</button>`).join('')}</div>` : ''}<div class="tools">${leave()}${parents()}</div>`; },
+  lock: () => `<div class="sheet"><h1>${w('lockT')}</h1>${active() ? `<p><b>${w('isIn', { name: active().nickname })}</b></p>` : ''}<p>${w('lockP')}</p><form novalidate>${password()}${err}<button class="go">${w('lockGo')}</button></form><p class="also"><a href="./#forgot">${t('forgot')}</a></p><p><button class="plain" type="button" data-do="kids">${w('toKids')}</button></p></div>`,
   parent: () => { const book = usual(), sorted = a => a.map(l => [l, big(langName(l, wordsIn()))]).sort((x, y) => x[1].localeCompare(y[1])), options = (a, now) => sorted(a).map(([l, n]) => `<option value="${l}"${l === now ? ' selected' : ''}>${n}</option>`).join('');
-    return `<div class="sheet"><h1>${w('parentT')}</h1><p>${w('parentP')}</p>${note ? `<p class="ok" role="status">${note}</p>` : ''}<ul class="list">${kids.map(k => `<li>${animal(k.animal)}<b><bdi>${esc(k.nickname)}</bdi>${k.paused ? ` <small>(${w('isPaused')})</small>` : ''}<small class="time">${todayLine(k)}</small></b><div class="row"><button class="go" type="button" data-do="study" data-id="${k.id}">${w('study')}</button>${[['edit', 'edit'], ['pause', k.paused ? 'resume' : 'pause'], ['askDrop', 'drop']].map(([d, s]) => `<button class="plain" type="button" data-do="${d}" data-id="${k.id}">${w(s)}</button>`).join('')}</div>${editing === 'drop' + k.id ? `<div class="sure"><p>${w('dropP', { name: k.nickname })}</p><p class="row"><button class="go danger" type="button" data-do="drop" data-id="${k.id}">${w('dropYes')}</button><button class="plain" type="button" data-do="noDrop">${w('cancel')}</button></p></div>` : ''}</li>`).join('')}</ul>${err}
+    return `<div class="sheet"><h1>${w('parentT')}</h1><p>${w('parentP')}</p>${note ? `<p class="ok" role="status">${note}</p>` : ''}<p class="signed"><span>${w('noneIn')}</span><button class="plain" type="button" data-do="out">${t('signOut')}</button></p><ul class="list">${kids.map(k => `<li>${animal(k.animal)}<b><bdi>${esc(k.nickname)}</bdi>${k.paused ? ` <small>(${w('isPaused')})</small>` : ''}<small class="time">${todayLine(k)}</small></b><div class="row"><button class="go" type="button" data-do="study" data-id="${k.id}">${w('study')}</button>${[['edit', 'edit'], ['pause', k.paused ? 'resume' : 'pause'], ['askDrop', 'drop']].map(([d, s]) => `<button class="plain" type="button" data-do="${d}" data-id="${k.id}">${w(s)}</button>`).join('')}</div>${editing === 'drop' + k.id ? `<div class="sure"><p>${w('dropP', { name: k.nickname })}</p><p class="row"><button class="go danger" type="button" data-do="drop" data-id="${k.id}">${w('dropYes')}</button><button class="plain" type="button" data-do="noDrop">${w('cancel')}</button></p></div>` : ''}</li>`).join('')}</ul>${err}
       <p class="row"><button class="plain" type="button" data-do="add">${w('add')}</button></p><p><button class="big" type="button" data-do="give">${w('give')}</button></p><p class="note">${w('giveP')}</p>
       <h2>${w('books')}</h2><div class="field"><label for="storyIn">${w('storyIn')}</label><select id="storyIn">${options([...new Set(BOOKS.map(b => b.from))], book.from)}</select></div><div class="field"><label for="learn">${w('learn')}</label><select id="learn">${options(BOOKS.filter(b => b.from === book.from).map(b => b.learns), book.learns)}</select></div>
       <p><b lang="${HTML_LANG[book.from]}"><bdi>${book.name}</bdi></b></p><h2>${w('buyT')}</h2>${!orders ? `<p>${t('wait')}</p>` : isBought(book) ? `<p>${w('bought')}</p><p><button class="plain" type="button" data-do="unbuy">${w('unbuy')}</button></p>` : `<p>${w('buyP', { price: PRICE })}</p><p class="note">${w('buyTest')}</p><div class="field"><label for="country">${w('country')}</label><select id="country">${COUNTRIES.map(c => [c, new Intl.DisplayNames([WORDS[lang] ? HTML_LANG[lang] : 'en'], { type: 'region' }).of(c)]).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}"${c === country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><div class="field"><label for="way">${w('way')}</label><select id="way">${methodsIn(country).map(m => `<option value="${m}"${m === method ? ' selected' : ''}>${methodName(m)}</option>`).join('')}</select></div><p><button class="go" type="button" data-do="buy">${w('buyGo')}</button></p>`}
@@ -75,6 +78,7 @@ const PAGES = {
 };
 function draw(focus) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; document.title = `${t('kids')} · Mipika`;
+  const locked = store.get('ll-child'); $('out').textContent = t('signOut'); $('out').hidden = !me || view === 'wait' || locked === 'nobody' && view !== 'lock';
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); for (const [id, page] of [['toAdults', './'], ['toWork', 'business.html']]) $(id).setAttribute('href', carry(page, lang, store.get('ll-lang'))); $('toChildren').lastElementChild.textContent = t('kids'); $('footPrivacy').textContent = t('readPrivacy');
   page.innerHTML = PAGES[view](); const own = view === 'door' || view === 'wait' ? '' : pageLang(); page.lang = own; page.dir = own ? 'ltr' : ''; note = '';
   for (const i of page.querySelectorAll('[data-h]')) i.style.height = i.dataset.h * 1.2 + 'px'; // set here: the page's security rules allow no styles inside the text
@@ -94,6 +98,7 @@ async function start() {
   if (!me) return home();
   view = 'wait'; draw();
   try { await refresh(); } catch (x) { page.insertAdjacentHTML('beforeend', `<p class="center"><button class="go" type="button" data-do="again">${t('again')}</button></p>`); return fail(x.message); }
+  if (store.get('ll-child') && !active()) lockUp('nobody'); // a child that was removed on another device
   if (why === 'lock' && kids.length) return show('lock');
   const last = kids.find(k => k.id === store.get('ll-child'));
   if (last && !last.paused) { child = last; if (why === 'locked') note = w('locked'); return show(leftOf(last) > 0 ? 'child' : 'enough'); } // back from a chapter
@@ -117,10 +122,12 @@ const DO = {
     note = w(r === 'wait' ? 'codeWait' : 'codeNo'); draw();
   },
   clear() { typed = ''; draw(); },
-  change() { if (child) lockUp('nobody'); home(); }, // stays locked for the next child
+  change() { if (view !== 'code' && active()) { note = w('childOut', { name: active().nickname }); lockUp('nobody'); } home(); }, // the child logs out; the parent's account stays locked
+  kids() { to = ''; const k = active(); if (k && !k.paused) return enterChild(k); home(); },
+  async out() { if (active()) return DO.change(); await auth.signOut(); me = kids = orders = null; open = false; home(); },
   locked() { note = w('locked'); draw(); scrollTo(0, 0); },
   parent() { if (view === 'study') child = null; show(open ? 'parent' : 'lock'); },
-  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=110').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
+  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=111').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   add() { editing = null; show('form'); }, edit(b) { editing = b.dataset.id; show('form'); },
   askDrop(b) { editing = 'drop' + b.dataset.id; draw(); page.querySelector('.danger').focus(); }, noDrop() { editing = null; view = 'parent'; draw(); },
@@ -134,7 +141,7 @@ const DO = {
 const SUBMIT = {
   async lock() {
     const p = $('password').value; if (!p || !await auth.confirmPassword(p)) { $('err').textContent = w('lockNo'); return $('password').focus(); }
-    open = true; lockUp(''); child = null; show('parent');
+    open = true; const k = active(); lockUp(''); child = null; if (to) return location.assign(to); if (k) note = w('childOut', { name: k.nickname }); show('parent');
   },
   async form() {
     const nick = $('nick').value.trim(), pin = $('pin').value.trim(), off = $('noPin')?.checked;
@@ -146,13 +153,14 @@ const SUBMIT = {
 };
 const act = async work => { if (busy) return; busy = true; if ($('err')) $('err').textContent = ''; try { await work(); } catch (x) { fail(x.message); } finally { busy = false; } };
 page.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) act(() => DO[b.dataset.do](b)); });
+$('out').addEventListener('click', () => act(DO.out));
 page.addEventListener('submit', e => { e.preventDefault(); act(SUBMIT[view]); });
 page.addEventListener('change', e => { if (e.target.id === 'country') { country = e.target.value; method = ''; draw(); $('country').focus(); } else if (e.target.id === 'way') method = e.target.value;
   else if (e.target.id === 'limit') { const n = Number(e.target.value) || null, k = child; act(async () => { await auth.limitChild(k.id, n); k.daily_minutes = n; note = w('limitOk'); draw(); $('limit').focus({ preventScroll: true }); }); }
   else if (['storyIn', 'learn'].includes(e.target.id)) { const from = $('storyIn').value, b = BOOKS.find(b => b.from === from && b.learns === $('learn').value) ?? BOOKS.find(b => b.from === from), id = e.target.id; // the parent's choice is for every child; a child can still change it
     store.set('ll-kids-book', b.id); for (const k of kids) store.set(`kid-${k.id}-book`, ''); draw(); $(id).focus(); } });
 addEventListener('keydown', e => { if (view !== 'code' || e.ctrlKey || e.metaKey) return; if (/^\d$/.test(e.key)) act(() => DO.digit({ dataset: { n: e.key } })); else if (e.key === 'Backspace') DO.clear(); });
-addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue && kids) { open = false; if (['parent', 'form', 'study'].includes(view)) home(); } }); // handed over to a child in another tab
+addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue && kids) { open = false; if (['parent', 'form', 'study'].includes(view) || !active() && ['child', 'enough'].includes(view)) home(); } }); // handed over to a child in another tab
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // never an old, unlocked page from the browser's memory
 $('lang').replaceChildren(...LANGUAGES.map(c => { const n = new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c); return new Option(n.charAt(0).toLocaleUpperCase() + n.slice(1), c); }).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });

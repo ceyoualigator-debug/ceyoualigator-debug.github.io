@@ -1,14 +1,14 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=110';
-import * as auth from './auth.js?v=110';
-import { withHome, withShare } from './home-link.js?v=110';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=111';
+import * as auth from './auth.js?v=111';
+import { withHome, withShare, addOut } from './home-link.js?v=111';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
 try { lang = localStorage.getItem('ll-lang') || lang; } catch { /* private window */ }
 if (!await load(lang)) lang = 'en';
-try { if (localStorage.getItem('ll-child')) location.replace('children.html'); } catch { /* private window */ } // a child is using this browser (children.js)
+try { if (localStorage.getItem('ll-child')) location.replace('children.html?lock&to=books'); } catch { /* private window */ } // a child is using this browser (children.js)
 const t = T[lang] ?? T.en, state = document.getElementById('state');
 document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
 
@@ -23,6 +23,7 @@ async function open() {
     if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
     window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
+    addOut(t.signOut, () => { try { sessionStorage.setItem('ll-out', '1'); } catch { /* private window */ } location.href = './'; }); // the front page signs out, after the chapter has saved its record
   } catch (x) {
     if (x.message === 'locked' && n > 1) { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';

@@ -52,24 +52,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
-<link rel="stylesheet" href="fonts/literata.css?v=110">
-<link rel="stylesheet" href="site.css?v=110">
-<script src="early.js?v=110"></script>
-<link rel="modulepreload" href="text.js?v=110">
-<link rel="modulepreload" href="auth.js?v=110">
-<link rel="modulepreload" href="phone.js?v=110">
-<link rel="modulepreload" href="config.js?v=110">
-<link rel="modulepreload" href="vendor/auth-js.js?v=110">
-<link rel="modulepreload" href="pay.js?v=110">
-<link rel="modulepreload" href="credits.js?v=110">
-<link rel="stylesheet" href="seo.css?v=110">
+<link rel="stylesheet" href="fonts/literata.css?v=111">
+<link rel="stylesheet" href="site.css?v=111">
+<script src="early.js?v=111"></script>
+<link rel="modulepreload" href="text.js?v=111">
+<link rel="modulepreload" href="auth.js?v=111">
+<link rel="modulepreload" href="phone.js?v=111">
+<link rel="modulepreload" href="config.js?v=111">
+<link rel="modulepreload" href="vendor/auth-js.js?v=111">
+<link rel="modulepreload" href="pay.js?v=111">
+<link rel="modulepreload" href="credits.js?v=111">
+<link rel="stylesheet" href="seo.css?v=111">
 </head><body data-view="choose" data-app>
 <header>
   <a class="name" href="#"><img src="art/logo.svg" alt="" width="28" height="28">Mipika</a>
-  <nav><button class="to" type="button" data-to="more"></button><button class="to" type="button" data-to="facts"></button><a id="navBook" href="#shelf" hidden></a><a id="navAccount" href="#account" hidden></a><a id="navSign" href="#sign-in"></a>
+  <nav><button class="to" type="button" data-to="more"></button><button class="to" type="button" data-to="facts"></button><a id="navBook" href="#shelf" hidden></a><a id="navAccount" href="#account" hidden></a><a id="navSign" href="#sign-in"></a><button id="out" type="button" hidden></button>
   <select id="lang"></select><button id="theme" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></nav>
 </header>
 <nav id="who"><a id="toAdults" href="./" aria-current="page"><span>For adults</span></a><a id="toWork" href="business.html"><img src="art/paint/business-small.webp" alt="" width="480" height="360"><span>For work</span></a><a id="toChildren" href="children.html"><img src="art/paint/children-small.webp" alt="" width="480" height="360"><span>For children from 6</span></a></nav>
+<p id="kidIn" role="status" hidden><span></span><button type="button"></button></p>
 <p id="preview" hidden></p>
 <main>
   <div id="hero">
@@ -391,5 +392,5 @@
   <div id="panel" tabindex="-1" hidden></div>
 </main>
 <footer><a id="footAbout" class="small" href="#about"></a></footer>
-<script type="module" src="site.js?v=110"></script>
+<script type="module" src="site.js?v=111"></script>
 </body></html>

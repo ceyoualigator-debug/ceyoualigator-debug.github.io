@@ -19,3 +19,11 @@ export function withShare(html, address, title, from) {
   const fill = { address, title: title.replace(/[&"<]/g, c => `&#${c.charCodeAt()};`), word: w[0], copied: w[1] };
   return html.slice(0, end) + SHARE.replace(/\{(address|title|word|copied)\}/g, (_, k) => fill[k]) + html.slice(end);
 }
+
+// "Log out" in the bar of an opened chapter. Added after the chapter is written, so the chapter files know nothing of it.
+export async function addOut(word, work) {
+  while (!document.getElementById('aa')) { if (document.readyState === 'complete') return; await new Promise(r => setTimeout(r, 50)); }
+  const b = Object.assign(document.createElement('button'), { id: 'leave', type: 'button', textContent: word, dir: 'auto' }), home = document.querySelector('#home a');
+  b.style.cssText = 'margin-inline-start:auto;flex:none;white-space:nowrap;font-size:15px;font-family:sans-serif'; home.style.minWidth = '48px'; home.lastElementChild.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5';
+  b.addEventListener('click', work); document.getElementById('aa').before(b);
+}

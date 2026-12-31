@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=110';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=110';
-import { CONTACT } from './config.js?v=110';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=110';
-import * as auth from './auth.js?v=110';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=110';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=111';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=111';
+import { CONTACT } from './config.js?v=111';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=111';
+import * as auth from './auth.js?v=111';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=111';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -269,7 +269,7 @@ const go = v => { const h = v === 'choose' ? '' : v; if (location.hash.slice(1) 
 function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
   if (v === 'new-password' && me?.email && !recovered) v = 'account'; // typing the address is not enough: only a code sent to the reader's email leads here
-  if (me && store.get('child') && !['choose', 'privacy', 'about', 'forgot', 'code', 'new-password'].includes(v)) { location.replace('children.html?lock'); return 'choose'; } // a child is using this browser: the parent's password opens the account (children.js)
+  if (me && store.get('child') && !['choose', 'privacy', 'about', 'forgot', 'code', 'new-password'].includes(v)) { location.replace('children.html?lock&to=' + (v === 'account' ? 'account' : 'books')); return 'choose'; } // a child is using this browser: the parent's password opens the account (children.js)
   if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay', 'add-email'].includes(v) && !me) return 'sign-in';
   if (['register', 'sign-in'].includes(v) && me) return 'shelf';
   if (v === 'books' && !course) return 'shelf';
@@ -287,6 +287,7 @@ function draw(moved) {
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
+  const kid = !!me && !!store.get('child') && store.get('child') !== 'nobody'; $('out').textContent = $('kidIn').lastElementChild.textContent = t('signOut'); $('out').hidden = !me || kid; $('kidIn').hidden = !kid; $('kidIn').firstElementChild.textContent = t('kidIn');
   arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
   $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); for (const [id, page] of [['toWork', 'business.html'], ['toChildren', 'children.html']]) $(id).setAttribute('href', carry(page, lang, store.get('lang'))); $('toChildren').lastElementChild.textContent = t('kids');
   const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
@@ -428,11 +429,13 @@ for (const menu of ['lang', 'reads']) $(menu).addEventListener('change', async e
   if ($('region') ? !byPhone() : $('email') && ['register', 'sign-in'].includes(view) && byPhone()) store.set('way', way = $('region') ? 'phone' : 'email'); // the form being filled in stays
   const kept = [...$('panel').querySelectorAll('input:not([type=radio]),#region')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]); draw();
   for (const [id, v] of kept) { const i = $(id); if (i) i.type === 'checkbox' ? i.checked = v : i.value = v; } });
+$('out').addEventListener('click', e => act(e.currentTarget, DO.out)); $('kidIn').lastElementChild.addEventListener('click', () => { store.set('child', 'nobody'); show(); }); // the child leaves; the parent's account stays locked
 addEventListener('hashchange', show);
 // A child takes over in another tab, or the browser brings back an old, open account page: look again at what may be seen.
-addEventListener('pageshow', e => { if (e.persisted && store.get('child')) show(); });
-addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) show(); });
+addEventListener('pageshow', e => { if (e.persisted) me && !auth.preview && !localStorage.getItem('learnlanguage-account') ? location.reload() : store.get('child') && show(); });
+addEventListener('storage', e => { if (e.key === 'll-child') show(); });
 
+try { if (sessionStorage.getItem('ll-out')) { sessionStorage.removeItem('ll-out'); await auth.signOut(); } } catch { /* private window */ } // "Log out" in a chapter (read.js)
 await signedIn();
 if (byLink && me && COURSES[store.get('picked')]) { turnTo(store.get('picked')); store.set('picked', ''); gone = true; } // the link decides, not the book last read, also when the server is slow
 if (me && location.hash === '#request' && wished()) await enter(); else show(); // asked for on business.html

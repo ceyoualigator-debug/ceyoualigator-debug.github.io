@@ -1,14 +1,14 @@
 // Company accounts: an admin buys places, invites employees and sees who has joined; an invited employee joins here. The rules are on the server (supabase/company.sql); this page only shows and asks.
 // An invitation is company.html#join-CODE. The part after # is never sent to the web host.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, carry } from './text.js?v=110';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=110';
-import { FIRM } from './company-text.js?v=110';
-import * as auth from './auth.js?v=110';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, carry } from './text.js?v=111';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=111';
+import { FIRM } from './company-text.js?v=111';
+import * as auth from './auth.js?v=111';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const memory = {}, store = { get(k) { try { return localStorage.getItem(k) ?? memory[k] ?? ''; } catch { return memory[k] ?? ''; } }, set(k, v) { memory[k] = v; try { localStorage.setItem(k, v); } catch { /* private window */ } } };
-if (store.get('ll-child')) location.replace('children.html?lock'); // a child is using this browser (children.js)
+if (store.get('ll-child') && (store.get('learnlanguage-account') || store.get('ll-preview'))) location.replace('children.html?lock&to=company'); // a child is using this browser (children.js)
 let lang = 'en';
 const speak = async l => { if (LANGUAGES.includes(l) && await load(l)) lang = l; };
 const linked = new URLSearchParams(location.search).get('lang');
@@ -69,7 +69,7 @@ function sum() { if (!$('sum')) return; const n = Number(places), good = Number.
 function draw(focus) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; document.title = `${t('firm')} · Mipika`;
   $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); for (const [id, k, to] of [['toAdults', 'adults', './'], ['toWork', 'work', 'business.html'], ['toChildren', 'kids', 'children.html']]) { $(id).lastElementChild.textContent = t(k); $(id).setAttribute('href', carry(to, lang, store.get('ll-lang'))); }
-  $('footPrivacy').textContent = t('readPrivacy'); $('navShelf').textContent = t('books'); $('navShelf').hidden = !me;
+  $('footPrivacy').textContent = t('readPrivacy'); $('navShelf').textContent = t('books'); $('navShelf').hidden = !me; $('out').textContent = t('signOut'); $('out').hidden = !me;
   const typed = [...page.querySelectorAll('input,textarea')].map(i => [i.id, i.value]); // a new language, or another part of the page that changed, must not empty a form
   page.innerHTML = PAGES[view](); page.lang = own() === lang ? '' : 'en'; page.dir = own() === lang ? '' : 'ltr'; document.body.dataset.view = view;
   if (!focus) for (const [id, v] of typed) if ($(id) && id !== 'places') $(id).value = v;
@@ -98,8 +98,8 @@ async function home() { // where this visitor belongs now
 const fail2 = html => page.insertAdjacentHTML('afterbegin', `<p class="ok strip" role="status">${html}</p>`);
 async function mail() { const r = await auth.sendInvites(); if (r?.sent) { await refresh(); draw(); } }
 const DO = {
-  register() { if (auth.preview) return DO.signin(); store.set('ll-after', 'company'); location.href = './#register'; },
-  async signin() { if (auth.preview) { await auth.signIn({ email: 'reader@example.com' }, ''); me = await auth.user(); return home(); } store.set('ll-after', 'company'); location.href = './#sign-in'; },
+  register() { if (auth.preview) return DO.signin(); store.set('ll-after', 'company'); location.href = carry('./', lang, store.get('ll-lang')) + '#register'; },
+  async signin() { if (auth.preview) { await auth.signIn({ email: 'reader@example.com' }, ''); me = await auth.user(); return home(); } store.set('ll-after', 'company'); location.href = carry('./', lang, store.get('ll-lang')) + '#sign-in'; },
   again: home, decline() { store.set('ll-join', ''); return home(); },
   ask(b) { ask = b.dataset.id; draw(); page.querySelector('.danger')?.focus(); }, cancel() { ask = ''; draw(); },
   async copy(b) { const url = linkOf(b.dataset.id); try { await navigator.clipboard.writeText(url); b.textContent = t('copied'); setTimeout(() => { if (b.isConnected) b.textContent = w('copy'); }, 2500); } catch { const p = b.closest('li,section'), old = p.querySelector('.link'); if (!old) b.parentElement.insertAdjacentHTML('beforebegin', `<p class="link" dir="ltr">${url}</p>`); getSelection().selectAllChildren(p.querySelector('.link')); } },
@@ -145,9 +145,10 @@ page.addEventListener('change', e => { if (e.target.id === 'country') { country 
   else if (e.target.id === 'book' && firm) { const id = e.target.value; act(partOf(e.target), async () => { await auth.company('company_read', { p_book: id }); await again(firm.role === 'admin' ? 'own' : 'page'); $('book')?.focus({ preventScroll: true }); }); } });
 addEventListener('hashchange', () => { if (readCode()) { history.replaceState(null, '', location.pathname); home(); } }); // a second invitation opened in the same tab
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
-addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) location.replace('children.html?lock'); });
+addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) location.replace('children.html?lock&to=company'); });
+$('out').addEventListener('click', () => act('page', async () => { await auth.signOut(); me = firm = invite = null; await home(); }));
 $('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
-if (auth.preview) (await import('./company-try.js?v=110')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
+if (auth.preview) (await import('./company-try.js?v=111')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
 me = await auth.user(); view = 'wait'; draw(); await home();
 document.body.dataset.ready = '';

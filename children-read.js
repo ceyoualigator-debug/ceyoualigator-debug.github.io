@@ -1,10 +1,10 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
 // Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=110';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=110';
-import * as auth from './auth.js?v=110';
-import { withHome } from './home-link.js?v=110';
-import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=110';
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=111';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=111';
+import * as auth from './auth.js?v=111';
+import { withHome, addOut } from './home-link.js?v=111';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=111';
 
 const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';
@@ -28,6 +28,7 @@ async function open() {
     if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
     document.open(); document.write(html); document.close();
     while (document.readyState === 'loading') await new Promise(r => setTimeout(r, 50)); // a large chapter is still being read in
+    addOut(t.signOut, () => { try { localStorage.setItem('ll-child', 'nobody'); } catch { /* private window */ } location.href = 'children.html'; }); // the parent's account stays locked
     watch({ child, book: book.id, chapter: n, used, minutes: me.daily_minutes, soon: (WORDS[lang] ?? WORDS.en).soon });
   } catch (x) {
     if (x.message === 'locked' && n > 1) return back('locked');

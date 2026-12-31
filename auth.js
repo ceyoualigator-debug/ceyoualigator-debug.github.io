@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=110';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=111';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=110'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=111'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=110');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=111');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -99,7 +99,7 @@ export async function confirmPassword(password) { // asks the signed-in reader f
 }
 export const addEmail = email => preview ? pretend() : run(() => client.updateUser({ email })); // sends a code to the new address; confirmCode(..., 'email_change') ends it
 export const signIn = (who, password) => preview ? pretend(() => { fake = { email: '', ...who, course: waiting.course, books: waiting.course ? [waiting.course] : [], at: {} }; })
-  : run(() => client.signInWithPassword({ ...who, password }));
+  : run(() => client.signInWithPassword({ ...who, password })).then(r => { try { localStorage.removeItem('ll-child'); } catch { /* private window */ } return r; }); // the parent's password was just typed, so a lock from an earlier visit is over
 export const sendReset = email => preview ? pretend(() => { waiting = { ...waiting, email }; })
   : run(() => client.resetPasswordForEmail(email));
 export const resend = (email, type) => type === 'recovery' ? sendReset(email) : preview ? pretend()
@@ -116,7 +116,7 @@ export const setCourse = course => preview ? pretend(() => { fake.course = cours
 export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
 // The student record is also kept in the browser. Hers leaves together with her; practice without an account (ll-coach-zh) stays.
 const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2,3}-|^ll-(child|join)$/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
-export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
+export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }).catch(() => {}).finally(() => { try { localStorage.removeItem(KEY); } catch { /* private window */ } }); }; // also when the server cannot be reached
 async function rest(path, options) { // the data server, as the signed-in reader
   const bearer = await token();
   let r;
@@ -143,7 +143,7 @@ export const myOrders = async () => {
   return c?.book ? [...mine, { reads: c.book === 'en-work' ? 'zh' : c.book.slice(0, -'-en-work'.length), learns: 'en', book: c.book, company: c.company }] : mine;
 };
 // Company accounts (supabase/company.sql): every step is a function on the server that looks up the caller's own company. company.html uses them.
-export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=110')).answer(name, args) : call(name, args);
+export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=111')).answer(name, args) : call(name, args);
 export async function sendInvites() { // emails the invitations that are due (supabase/functions/company-invite)
   if (preview) return company('send');
   const bearer = await token();
