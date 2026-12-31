@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '108'; // release.py writes the real one
+export const VERSION = '109'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -151,6 +151,14 @@ export const COURSES = {
     go: 'Leer el capítulo 1', book: 'Jane Eyre', chapter: 'jane-eyre-ingles/',
     chapters: ['Helen', 'La risa de arriba', 'Fuego', 'Los invitados', 'Bajo el castaño', 'La boda', 'El páramo', 'Tres llamadas', 'Lector, me casé con él'],
     line: 'Tenía diez años, y por primera vez devolvió el golpe.',
+  },
+  'es-en-work': { // business section, like en-work
+    from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: 'Lee una historia, aprende inglés para el trabajo', note: { zh: '商务英语，写给说西班牙语的人', sv: 'Affärsengelska för dig som talar spanska', en: 'Business English, for Spanish speakers', es: 'Inglés para el trabajo · Con nivel básico' },
+    before: 'Pero nadie cambia ', after: ' a un proveedor con el que trabaja desde hace ocho años.', meaning: 'por error', press: 'Toca by mistake y escucha',
+    go: 'Empezar el libro', book: 'Responder a todos', original: 'Reply All', chapter: 'reply-all-spanish/', first: 'El correo equivocado',
+    chapters: ['Las dos de la mañana', 'No me llamo Nina', '¿Trece o treinta?', 'La visita', 'La página que mentía', 'Con todo respeto', 'Cristales rotos', 'El diez por ciento', 'Responder a todos'],
+    line: 'Un correo enviado por error y una reunión en la que nadie se atreve a hablar. Le quedan dos días.',
   },
   'es-pt-pride': {
     from: 'es', home: 'Inicio', learns: 'pt', second: true, story: 'pride', word: 'homem', wordLang: 'pt-BR', icon: 'art/homem.svg', sound: 'sound/homem.mp3',
@@ -328,6 +336,14 @@ export const COURSES = {
     chapters: ['Helen', 'Le rire d’en haut', 'Le feu', 'Les invités', 'Sous le marronnier', 'Le mariage', 'La lande', 'Trois appels', 'Lecteur, je l’ai épousé'],
     line: 'On l’a enfermée dans la chambre où son oncle est mort. Elle avait dix ans, et c’était la première fois qu’elle rendait les coups.',
   },
+  'fr-en-work': { // business section, like en-work
+    from: 'fr', home: 'Accueil', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: 'Lis une histoire, apprends l’anglais du travail', note: { zh: '商务英语，写给说法语的人', sv: 'Affärsengelska för dig som talar franska', en: 'Business English, for French speakers', fr: 'Anglais professionnel, bases acquises' },
+    before: 'Elle aussi avait déjà envoyé quelque chose ', after: '.', meaning: 'par erreur', press: 'Touche by mistake et écoute',
+    go: 'Commencer le livre', book: 'Répondre à tous', original: 'Reply All', chapter: 'reply-all-french/', first: 'Le mail envoyé par erreur',
+    chapters: ['Deux heures du matin', 'Pas Nina', 'Treize ou trente', 'La visiteuse', 'La page qui mentait', 'Sauf votre respect', 'Du verre cassé', 'Dix pour cent', 'Répondre à tous'],
+    line: 'Un mail parti à la mauvaise adresse, une réunion où personne n’ose parler. Elle a deux jours.',
+  },
   'fr-es-pride': {
     from: 'fr', home: 'Accueil', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
     title: 'Lis un classique, apprends l’espagnol', note: { zh: '西班牙语，写给说法语的人', sv: 'Spanska, för dig som talar franska', en: 'Spanish, for French speakers', fr: 'L’espagnol, pour ceux qui parlent français' },
@@ -359,6 +375,14 @@ export const COURSES = {
     go: 'Buch anfangen', book: 'Jane Eyre', chapter: 'jane-eyre-englisch/',
     chapters: ['Helen', 'Das Lachen da oben', 'Feuer', 'Die Gäste', 'Unter der Kastanie', 'Die Hochzeit', 'Das Moor', 'Drei Rufe', 'Leser, ich habe ihn geheiratet'],
     line: 'Kein Geld, kein Zuhause, nicht einmal hübsch. Aber den Kopf senkt sie vor niemandem.',
+  },
+  'de-en-work': { // business section, like en-work
+    from: 'de', home: 'Startseite', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: 'Lies eine Geschichte, lerne Business-Englisch', note: { zh: '商务英语，写给说德语的人', sv: 'Affärsengelska för dig som talar tyska', en: 'Business English, for German speakers', de: 'Business-Englisch mit Vorkenntnissen' },
+    before: 'Aber niemand tauscht ', after: ' einen Lieferanten aus, mit dem er seit acht Jahren arbeitet.', meaning: 'aus Versehen', press: 'Tippe auf by mistake und hör zu',
+    go: 'Buch anfangen', book: 'Allen antworten', original: 'Reply All', chapter: 'reply-all-german/', first: 'Aus Versehen verschickt',
+    chapters: ['Zwei Uhr nachts', 'Nicht Nina', 'Dreizehn oder dreißig', 'Der Besuch', 'Die Seite, die lügt', 'Bei allem Respekt', 'Scherben', 'Zehn Prozent', 'Allen antworten'],
+    line: 'Eine falsch verschickte Mail, eine Konferenz, in der sich niemand traut zu reden. Sie hat zwei Tage.',
   },
   'de-es-pride': {
     from: 'de', home: 'Startseite', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
@@ -832,6 +856,14 @@ export const COURSES = {
     chapters: ['ヘレン', '上の階の笑い声', '火', 'お客たち', 'とちの木の下で', '結婚式', '荒れ野', '三度の声', '読者よ、私は彼と結婚した'],
     line: '十歳の女の子が、鍵のかかった部屋に入れられた。そして、本当のことを言った。',
   },
+  'ja-en-work': { // business section, like en-work
+    from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: '物語で、仕事の英語を学ぶ', note: { zh: '商务英语，写给说日语的人', sv: 'Affärsengelska för dig som talar japanska', en: 'Business English, for Japanese speakers', ja: 'ビジネス英語　基礎のある方へ' },
+    before: 'けれど、八年も付き合ってきた仕入先を、', after: '替える人はいない。', meaning: 'うっかり', press: 'by mistake を押して、聞いてみましょう',
+    go: 'この本を読みはじめる', book: '全員に返信', original: 'Reply All', chapter: 'reply-all-japanese/', first: '誤って送られたメール',
+    chapters: ['午前二時', 'ニーナじゃない', '十三か、三十か', '海を越えてきた客', '嘘をつくページ', 'お言葉ですが', '割れたランプ', '一割', '全員に返信'],
+    line: '間違って届いた一通のメール。誰も口を開けない会議。残された時間は、二日。',
+  },
   'ja-ko-pride': {
     from: 'ja', home: 'ホーム', learns: 'ko', second: true, story: 'pride', word: '남자', above: 'ナムジャ', aboveLang: 'ja', wordLang: 'ko', icon: 'art/namja-ja-ko.svg', sound: 'sound/namja.mp3',
     title: '名作で韓国語を学ぶ', note: { zh: '韩语，写给说日语的人', sv: 'Koreanska för dig som talar japanska', en: 'Korean, for Japanese speakers', ja: '日本語を話す人のために' },
@@ -999,6 +1031,14 @@ export const COURSES = {
     go: '책 읽기 시작', book: '오만과 편견', original: 'Pride and Prejudice', chapter: 'omangwa-pyeongyeon/',
     chapters: ['치마에 묻은 진흙', '빨간 군복의 남자', '고맙지만 사양할게요', '세상에서 가장 나쁜 청혼', '종이 두 장', '펨벌리', '사라진 리디아', '그가 말하지 않은 것', '같은 질문'],
     line: '“그럭저럭이군.” 그가 그녀를 두고 말했다. 그녀는 웃으며 모두에게 그 이야기를 해 버렸다.',
+  },
+  'ko-en-work': { // business section, like en-work
+    from: 'ko', home: '홈', learns: 'en', second: true, story: 'work', section: 'work', word: 'by mistake', wordLang: 'en', icon: 'art/mistake.svg', sound: 'sound/by-mistake.mp3',
+    title: '이야기로 배우는 비즈니스 영어', note: { zh: '商务英语，写给说韩语的人', sv: 'Affärsengelska för dig som talar koreanska', en: 'Business English, for Korean speakers', ko: '비즈니스 영어 · 기초가 있는 분께' },
+    before: '그 메일은 ', after: ' 모두에게 보내졌다.', meaning: '실수로', press: 'by mistake를 누르고 들어 보세요',
+    go: '책 읽기 시작', book: '전체 회신', original: 'Reply All', chapter: 'reply-all-korean/', first: '잘못 보낸 메일',
+    chapters: ['새벽 두 시', '니나가 아닙니다', '십삼과 삼십', '찾아온 손님', '거짓말하는 페이지', '외람된 말씀이지만', '깨진 램프', '10퍼센트', '모두에게'],
+    line: '잘못 보낸 메일 한 통, 아무도 입을 못 떼는 회의. 남은 시간은 이틀.',
   },
   'ko-ja-pride': {
     from: 'ko', home: '홈', learns: 'ja', second: true, story: 'pride', word: 'おとこ', above: '오토코', aboveLang: 'ko', wordLang: 'ja', icon: 'art/otoko-ko-ja.svg', sound: 'sound/otoko.mp3',

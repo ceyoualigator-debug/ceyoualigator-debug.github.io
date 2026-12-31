@@ -1,7 +1,7 @@
 // The business section: one page that shows what it is, the book, its chapters and how to use it. Only the book told in the reader's own language is shown; without one, the reader can ask for it. The book itself is an ordinary book of the site (`section: 'work'` in text.js), so reading, buying and "My books" work as for all others.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBook, canAskWork, carry } from './text.js?v=108';
-import { PRICE } from './pay.js?v=108';
-import { DOES, HOW, FOR, PICK } from './business-text.js?v=108';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBook, canAskWork, carry } from './text.js?v=109';
+import { PRICE } from './pay.js?v=109';
+import { DOES, HOW, FOR, PICK } from './business-text.js?v=109';
 
 const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 if (store.get('ll-child')) location.replace('children.html'); // a child is using this browser (children.js)
