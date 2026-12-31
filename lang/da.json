@@ -119,6 +119,10 @@
    "En forælder kan tilføje børn til sin egen konto. Vi gemmer et kælenavn, det dyr du vælger, om barnet er sat på pause, og hvis du vælger en, en firecifret kode i krypteret form. Skriv et kælenavn, ikke barnets rigtige navn. Et barn får aldrig sin egen e-mailadresse, sit eget telefonnummer eller sin egen adgangskode hos os. Vi gemmer også, hvad barnet øver: minutter om dagen (slettes efter 90 dage), hvilke dele af hvert kapitel det har lyttet til eller læst, hvilke ord det kan eller synes er svære, hvor ofte dets tale blev forstået, og den tidsgrænse du sætter. For hvert kapitel og hvert ord gemmer vi også den seneste dag, det blev øvet. Vi bruger det kun til at åbne det rigtige barns side, vise dig, hvordan det går med at lære, og overholde din tidsgrænse, som en del af vores aftale med forælderen. Hvilken bog der er valgt, og hvilke kort barnet har vundet, gemmes kun i browseren. Barnets stemme forlader aldrig enheden. Du kan ændre eller fjerne et barn når som helst, og børnene slettes sammen med din konto."
   ],
   [
+   "Hvis din virksomhed betaler for din bog",
+   "Når du bliver medlem af en virksomhed, gemmer vi navnet, du skriver, din rolle, erhvervsbogen og den dag, du kom med. Virksomhedens administratorer ser dette, og hvilket kapitel i bogen du sidst åbnede. Vi viser dem aldrig dine øvelser, fejl, læsetider, din e-mailadresse eller dit telefonnummer. Du kan når som helst forlade virksomheden på virksomhedssiden, og din egen konto bliver. Hvis du opretter en virksomhedskonto, gemmer vi også virksomhedens navn, hvor mange pladser den har købt, landet og betalingsmåden. Hvis en administrator inviterer dig med e-mail, gemmer vi adressen, til du er med, højst 30 dage, og i krypteret form i 7 dage for at forhindre misbrug. Vi bruger det kun til at åbne den bog, virksomheden betaler for, og til at virksomheden kan styre sine pladser, efter aftalen med dig (artikel 6.1 b) og virksomhedens legitime interesse (artikel 6.1 f)."
+  ],
+  [
    "Hvad det bruges til",
    "Kun til at logge dig ind, skifte din adgangskode og skrive til dig, når kapitler på dine sprog er klar. Vi sender ingen reklamer og sælger ingen data. Det, vi gemmer om din øvelse, bruges kun til at give dig den rigtige øvelse."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Nuværende adgangskode",
  "emailAdded": "Din e-mailadresse er tilføjet.",
  "delPhone": "Din konto og dit telefonnummer slettes for altid og kan ikke gendannes.",
+ "firm": "For virksomheder",
+ "firmP": "Virksomheden betaler, medarbejderne læser. Inviter dem med e-mail eller et link, og se, hvem der er begyndt.",
+ "firmReg": "Først skal du have din egen konto. Derefter kommer du videre til virksomhedssiden.",
+ "firmPays": "{company} betaler for denne bog.",
  "adults": "For voksne",
  "kids": "For børn fra 6 år",
  "kidsT": "Historier, der lærer børn et nyt sprog",

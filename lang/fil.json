@@ -120,6 +120,10 @@
    "Puwedeng magdagdag ang magulang ng mga bata sa sarili niyang account. Itinatago namin ang palayaw, ang hayop na pinili mo, kung naka-pause ang bata at, kung maglalagay ka nito, isang code na may apat na numero sa anyong hindi nababasa. Palayaw ang isulat, hindi ang tunay na pangalan ng bata. Hindi kailanman magkakaroon ang bata ng sarili niyang email address, numero ng telepono o password sa amin. Itinatago rin namin kung ano ang sinasanay ng bata: ilang minuto bawat araw (binubura pagkaraan ng 90 araw), aling bahagi ng bawat kabanata ang napakinggan o nabasa niya, aling mga salita ang alam na niya o mahirap para sa kanya, gaano kadalas naintindihan ang pagsasalita niya, at ang limitasyon sa oras na itinakda mo. Para sa bawat kabanata at bawat salita, itinatago rin namin ang huling araw na sinanay ito. Ginagamit lang namin ang lahat ng ito para buksan ang page ng tamang bata, ipakita sa iyo kung paano siya natututo, at sundin ang limitasyon mo sa oras, bilang bahagi ng kasunduan namin sa magulang. Sa browser lang nakatago kung aling libro ang napili at kung aling mga card ang napanalunan. Hindi kailanman umaalis sa device ang boses ng bata. Puwede mong baguhin o alisin ang bata kahit kailan, at kasamang mabubura ang mga bata kapag binura mo ang account mo."
   ],
   [
+   "Kung ang kompanya mo ang nagbabayad ng libro mo",
+   "Kapag sumali ka sa isang kompanya, itinatago namin ang pangalang isusulat mo, ang papel mo, ang librong pangnegosyo at ang araw ng pagsali mo. Nakikita ito ng mga admin ng kompanya, pati kung aling kabanata ng librong iyon ang huli mong binuksan. Hindi namin kailanman ipinapakita sa kanila ang mga pagsasanay, pagkakamali, oras ng pagbabasa, email address o numero ng telepono mo. Puwede kang umalis sa kompanya kahit kailan sa pahina para sa mga kompanya, at mananatili ang sarili mong account. Kung gagawa ka ng account ng kompanya, itinatago rin namin ang pangalan ng kompanya, kung ilang puwesto ang binili nito, ang bansa at ang paraan ng pagbabayad. Kung iimbitahan ka ng admin sa email, itinatago namin ang address hanggang sumali ka, hindi lalampas sa 30 araw, at sa naka-encrypt na anyo sa loob ng 7 araw para maiwasan ang pag-abuso. Ginagamit lang namin ito para buksan ang librong binabayaran ng kompanya at para mapamahalaan ng kompanya ang mga puwesto nito, ayon sa kasunduan namin sa iyo (Artikulo 6.1 b) at sa lehitimong interes ng kompanya (Artikulo 6.1 f)."
+  ],
+  [
    "Para saan ito",
    "Para lang makapag-sign in ka, mapalitan ang password mo, at ma-email ka kapag handa na ang mga kabanata sa mga wikang pinili mo. Hindi kami nagpapadala ng ads at hindi kami nagbebenta ng data. Ang itinatago namin tungkol sa pagsasanay mo ay ginagamit lang para bigyan ka ng tamang pagsasanay."
   ],
@@ -178,6 +182,10 @@
  "oldPassword": "Kasalukuyang password",
  "emailAdded": "Naidagdag na ang email address mo.",
  "delPhone": "Tuluyang mabubura ang account at numero ng telepono mo, at hindi na maibabalik ang mga ito.",
+ "firm": "Para sa mga kompanya",
+ "firmP": "Ang kompanya ang nagbabayad, ang mga empleyado ang nagbabasa. Imbitahan sila sa email o sa isang link, at tingnan kung sino ang nagsimula na.",
+ "firmReg": "Kailangan mo muna ng sarili mong account. Pagkatapos, pupunta ka sa pahina para sa mga kompanya.",
+ "firmPays": "{company} ang nagbabayad para sa librong ito.",
  "adults": "Para sa matatanda",
  "kids": "Para sa mga batang 6 taon pataas",
  "kidsT": "Mga kuwentong nagtuturo sa mga bata ng bagong wika",

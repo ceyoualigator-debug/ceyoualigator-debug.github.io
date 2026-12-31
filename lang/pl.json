@@ -119,6 +119,10 @@
    "Rodzic może dodać dzieci do własnego konta. Przechowujemy przezwisko, wybrane zwierzę, informację, czy dostęp dziecka jest wstrzymany, oraz, jeśli go ustawisz, czterocyfrowy kod w postaci zaszyfrowanej. Wpisz przezwisko, a nie prawdziwe imię i nazwisko dziecka. Dziecko nigdy nie ma u nas własnego adresu e-mail, numeru telefonu ani hasła. Przechowujemy też informacje o tym, co dziecko ćwiczy: minuty dziennie (usuwane po 90 dniach), których części każdego rozdziału wysłuchało lub które przeczytało, które słowa zna, a które są dla niego trudne, jak często jego mowa była zrozumiana, oraz ustawiony przez ciebie limit czasu. Dla każdego rozdziału i każdego słowa przechowujemy też datę ostatniego ćwiczenia. Używamy tego wszystkiego tylko po to, by otworzyć stronę właściwego dziecka, pokazać ci, jak dziecko się uczy, i przestrzegać limitu czasu, w ramach naszej umowy z rodzicem. To, która książka jest wybrana i jakie karty dziecko zdobyło, zostaje tylko w przeglądarce. Głos dziecka nigdy nie opuszcza urządzenia. Dane dziecka możesz w każdej chwili zmienić lub usunąć; znikają też razem z twoim kontem."
   ],
   [
+   "Jeśli firma płaci za Twoją książkę",
+   "Gdy dołączasz do firmy, przechowujemy imię i nazwisko, które wpiszesz, Twoją rolę, książkę biznesową i dzień dołączenia. Administratorzy firmy to widzą, a także to, który rozdział tej książki był ostatnio otwarty. Nigdy nie pokazujemy im Twoich ćwiczeń, błędów, czasu czytania, adresu e-mail ani numeru telefonu. W każdej chwili możesz opuścić firmę na stronie dla firm, a Twoje własne konto zostaje. Jeśli zakładasz konto firmowe, przechowujemy też nazwę firmy, liczbę kupionych miejsc, kraj i sposób płatności. Jeśli administrator zaprosi Cię e-mailem, przechowujemy adres do chwili dołączenia, najwyżej 30 dni, a w postaci zaszyfrowanej 7 dni, aby zapobiec nadużyciom. Używamy tego tylko po to, by otworzyć książkę, za którą płaci firma, i by firma mogła zarządzać swoimi miejscami, na podstawie umowy z Tobą (art. 6 ust. 1 lit. b) i uzasadnionego interesu firmy (art. 6 ust. 1 lit. f)."
+  ],
+  [
    "Do czego to służy",
    "Tylko do logowania, zmiany hasła i powiadamiania cię, gdy rozdziały w twoich językach są gotowe. Nie wysyłamy reklam i nie sprzedajemy danych. To, co zapisujemy o twoich ćwiczeniach, służy tylko do dobrania odpowiednich ćwiczeń."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Obecne hasło",
  "emailAdded": "Twój adres e-mail został dodany.",
  "delPhone": "Twoje konto i numer telefonu zostaną usunięte na zawsze i nie da się ich odzyskać.",
+ "firm": "Dla firm",
+ "firmP": "Firma płaci, pracownicy czytają. Zaproś ich e-mailem albo jednym linkiem i zobacz, kto już zaczął.",
+ "firmReg": "Najpierw potrzebujesz własnego konta. Potem przejdziesz na stronę dla firm.",
+ "firmPays": "Za tę książkę płaci {company}.",
  "adults": "Dla dorosłych",
  "kids": "Dla dzieci od 6 lat",
  "kidsT": "Opowieści, które uczą dzieci nowego języka",

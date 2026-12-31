@@ -119,6 +119,10 @@
    "Un părinte poate adăuga copii la propriul cont. Păstrăm o poreclă, animalul ales, dacă accesul copilului este suspendat și, dacă setezi unul, un cod din patru cifre în formă criptată. Scrie o poreclă, nu numele real al copilului. Un copil nu are niciodată la noi adresă de e-mail, număr de telefon sau parolă proprii. Păstrăm și ce exersează copilul: minutele pe zi (șterse după 90 de zile), ce părți din fiecare capitol a ascultat sau a citit, ce cuvinte știe sau i se par grele, de câte ori a fost înțeles când a vorbit și limita de timp pe care o setezi. Pentru fiecare capitol și fiecare cuvânt păstrăm și ultima zi în care a fost exersat. Folosim toate acestea doar pentru a deschide pagina copilului potrivit, pentru a-ți arăta cum învață copilul și pentru a respecta limita de timp, ca parte a acordului nostru cu părintele. Cartea aleasă și cartonașele câștigate rămân doar în browser. Vocea copilului nu părăsește niciodată dispozitivul. Poți modifica sau elimina un copil oricând, iar datele lui se șterg odată cu contul tău."
   ],
   [
+   "Dacă firma ta îți plătește cartea",
+   "Când intri într-o firmă, păstrăm numele pe care îl scrii, rolul tău, cartea de afaceri și ziua în care ai intrat. Administratorii firmei văd acestea și ce capitol din carte ai deschis ultima dată. Nu le arătăm niciodată exercițiile, greșelile, timpul de citire, adresa de e-mail sau numărul tău de telefon. Poți părăsi firma oricând pe pagina pentru firme, iar contul tău rămâne. Dacă creezi un cont de firmă, păstrăm și numele firmei, câte locuri a cumpărat, țara și modul de plată. Dacă un administrator te invită prin e-mail, păstrăm adresa până când intri, cel mult 30 de zile, și în formă criptată 7 zile, ca să prevenim abuzurile. Le folosim numai ca să deschidem cartea plătită de firmă și ca firma să-și administreze locurile, conform acordului cu tine (articolul 6.1 b) și interesului legitim al firmei (articolul 6.1 f)."
+  ],
+  [
    "La ce folosește",
    "Doar ca să te conectezi, să îți schimbi parola și să îți scriem când capitolele în limbile tale sunt gata. Nu trimitem reclame și nu vindem date. Ce păstrăm despre exercițiile tale folosim doar ca să îți dăm exercițiile potrivite."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Parola actuală",
  "emailAdded": "Adresa ta de e-mail a fost adăugată.",
  "delPhone": "Contul și numărul tău de telefon vor fi șterse definitiv și nu pot fi recuperate.",
+ "firm": "Pentru firme",
+ "firmP": "Firma plătește, angajații citesc. Invită-i prin e-mail sau cu un singur link și vezi cine a început.",
+ "firmReg": "Mai întâi ai nevoie de un cont al tău. Apoi mergi la pagina pentru firme.",
+ "firmPays": "{company} plătește această carte.",
  "adults": "Pentru adulți",
  "kids": "Pentru copii de la 6 ani",
  "kidsT": "Povești care îi învață pe copii o limbă nouă",

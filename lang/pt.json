@@ -119,6 +119,10 @@
    "Um pai ou uma mãe pode adicionar crianças à própria conta. Guardamos um apelido, o animal escolhido, se o acesso da criança está em pausa e, se você definir um, um código de quatro dígitos em forma codificada. Escreva um apelido, não o nome verdadeiro da criança. Uma criança nunca tem conosco e-mail, número de telefone ou senha próprios. Também guardamos o que a criança pratica: os minutos por dia (apagados após 90 dias), quais partes de cada capítulo ela ouviu ou leu, quais palavras ela sabe ou acha difíceis, quantas vezes a fala dela foi entendida e o limite de tempo que você definir. De cada capítulo e de cada palavra, guardamos também o último dia em que houve prática. Usamos tudo isso apenas para abrir a página da criança certa, mostrar a você como ela está aprendendo e respeitar o seu limite de tempo, como parte do nosso acordo com o pai ou a mãe. O livro escolhido e os cartões ganhos ficam só no navegador. A voz da criança nunca sai do aparelho. Você pode alterar ou remover uma criança quando quiser, e os dados dela são apagados junto com a sua conta."
   ],
   [
+   "Se a sua empresa paga o seu livro",
+   "Quando você entra em uma empresa, guardamos o nome que você escreve, a sua função, o livro de negócios e o dia em que entrou. Os administradores da empresa veem isso e qual capítulo desse livro você abriu por último. Nunca mostramos a eles seus exercícios, erros, tempos de leitura, e-mail ou número de telefone. Você pode sair da empresa a qualquer momento na página para empresas, e a sua própria conta continua. Se você criar uma conta de empresa, também guardamos o nome da empresa, quantas vagas ela comprou, o país e a forma de pagamento. Se um administrador convidar você por e-mail, guardamos o endereço até você entrar, por no máximo 30 dias, e em forma cifrada por 7 dias para evitar abusos. Usamos isso somente para abrir o livro que a empresa paga e para que a empresa administre as suas vagas, conforme o acordo com você (artigo 6.1 b) e o interesse legítimo da empresa (artigo 6.1 f)."
+  ],
+  [
    "Para que serve",
    "Só para você entrar, mudar sua senha e receber um e-mail quando os capítulos nos seus idiomas estiverem prontos. Não enviamos publicidade e não vendemos dados. O que guardamos sobre sua prática serve só para dar a você os exercícios certos."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Senha atual",
  "emailAdded": "Seu e-mail foi adicionado.",
  "delPhone": "Sua conta e seu número de telefone serão excluídos para sempre e não poderão ser recuperados.",
+ "firm": "Para empresas",
+ "firmP": "A empresa paga, os funcionários leem. Convide-os por e-mail ou com um link e veja quem já começou.",
+ "firmReg": "Primeiro você precisa da sua própria conta. Depois você vai para a página para empresas.",
+ "firmPays": "{company} paga este livro.",
  "adults": "Para adultos",
  "kids": "Para crianças a partir dos 6",
  "kidsT": "Histórias que ensinam uma nova língua às crianças",

@@ -119,6 +119,10 @@
    "Cha mẹ có thể thêm con vào tài khoản của mình. Chúng tôi lưu biệt danh, con vật bạn chọn, việc tạm dừng hay không, và nếu bạn đặt, một mã bốn chữ số ở dạng mã hóa. Hãy viết biệt danh, không viết tên thật của trẻ. Trẻ không bao giờ có email, số điện thoại hay mật khẩu riêng với chúng tôi. Chúng tôi cũng lưu việc luyện tập của trẻ: số phút mỗi ngày (xóa sau 90 ngày), những phần nào của mỗi chương trẻ đã nghe hoặc đọc, những từ nào trẻ đã biết hoặc thấy khó, bao nhiêu lần lời trẻ nói được hiểu, và giới hạn thời gian bạn đặt. Với mỗi chương và mỗi từ, chúng tôi cũng lưu ngày luyện tập gần nhất. Chúng tôi chỉ dùng tất cả những điều này để mở đúng trang của trẻ, cho bạn thấy trẻ học thế nào và giữ giới hạn thời gian của bạn, theo thỏa thuận với cha mẹ. Cuốn sách đã chọn và thẻ trẻ đã thắng chỉ lưu trong trình duyệt. Giọng nói của trẻ không bao giờ rời khỏi thiết bị. Bạn có thể thay đổi hoặc xóa thông tin của trẻ bất cứ lúc nào, và thông tin đó cũng bị xóa cùng tài khoản của bạn."
   ],
   [
+   "Nếu công ty trả tiền sách cho bạn",
+   "Khi bạn tham gia một công ty, chúng tôi lưu tên bạn viết, vai trò của bạn, cuốn sách thương mại và ngày bạn tham gia. Quản trị viên của công ty thấy những điều này và chương nào của cuốn sách đó bạn mở gần đây nhất. Chúng tôi không bao giờ cho họ xem bài luyện tập, lỗi, thời gian đọc, địa chỉ email hay số điện thoại của bạn. Bạn có thể rời công ty bất cứ lúc nào ở trang dành cho công ty, và tài khoản riêng của bạn vẫn còn. Nếu bạn tạo tài khoản công ty, chúng tôi cũng lưu tên công ty, số chỗ đã mua, quốc gia và cách thanh toán. Nếu quản trị viên mời bạn qua email, chúng tôi lưu địa chỉ cho đến khi bạn tham gia, tối đa 30 ngày, và ở dạng mã hóa trong 7 ngày để ngăn lạm dụng. Chúng tôi chỉ dùng những thông tin này để mở cuốn sách công ty trả tiền và để công ty quản lý các chỗ của mình, theo thỏa thuận với bạn (Điều 6.1 b) và lợi ích chính đáng của công ty (Điều 6.1 f)."
+  ],
+  [
    "Dùng để làm gì",
    "Chỉ để bạn đăng nhập, đổi mật khẩu và để gửi email khi các chương bằng ngôn ngữ bạn chọn đã xong. Chúng tôi không gửi quảng cáo và không bán dữ liệu. Những gì chúng tôi lưu về việc luyện tập của bạn chỉ dùng để đưa ra bài luyện phù hợp."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Mật khẩu hiện tại",
  "emailAdded": "Đã thêm địa chỉ email của bạn.",
  "delPhone": "Tài khoản và số điện thoại của bạn sẽ bị xóa vĩnh viễn và không thể khôi phục.",
+ "firm": "Dành cho công ty",
+ "firmP": "Công ty trả tiền, nhân viên đọc. Mời họ qua email hoặc bằng một liên kết, và xem ai đã bắt đầu.",
+ "firmReg": "Trước hết bạn cần có tài khoản riêng. Sau đó bạn sẽ đến trang dành cho công ty.",
+ "firmPays": "{company} trả tiền cho cuốn sách này.",
  "adults": "Cho người lớn",
  "kids": "Cho trẻ từ 6 tuổi",
  "kidsT": "Những câu chuyện dạy trẻ một ngôn ngữ mới",

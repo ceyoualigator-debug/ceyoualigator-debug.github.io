@@ -119,6 +119,10 @@
    "Orang tua dapat menambahkan anak ke akunnya sendiri. Kami menyimpan nama panggilan, hewan yang kamu pilih, apakah akses anak sedang dijeda, dan jika kamu membuatnya, kode empat angka dalam bentuk teracak. Tulislah nama panggilan, bukan nama asli anak. Anak tidak pernah memiliki email, nomor telepon, atau kata sandi sendiri pada kami. Kami juga menyimpan apa yang dilatih anak: jumlah menit per hari (dihapus setelah 90 hari), bagian mana dari setiap bab yang sudah didengar atau dibaca, kata mana yang sudah dikuasai atau masih sulit, seberapa sering ucapannya dipahami, dan batas waktu yang kamu atur. Untuk setiap bab dan setiap kata, kami juga menyimpan tanggal terakhir kali dilatih. Semua ini kami pakai hanya untuk membuka halaman anak yang benar, menunjukkan kepadamu bagaimana anak belajar, dan menjaga batas waktu, sebagai bagian dari perjanjian kami dengan orang tua. Buku yang dipilih dan kartu yang dimenangkan hanya disimpan di peramban. Suara anak tidak pernah keluar dari perangkat. Kamu dapat mengubah atau menghapus data anak kapan saja, dan data itu ikut terhapus bersama akunmu."
   ],
   [
+   "Jika perusahaanmu membayar bukumu",
+   "Saat kamu bergabung dengan perusahaan, kami menyimpan nama yang kamu tulis, peranmu, buku bisnisnya, dan hari kamu bergabung. Admin perusahaan melihat ini dan bab mana di buku itu yang terakhir kamu buka. Kami tidak pernah memperlihatkan latihan, kesalahan, waktu membaca, alamat email, atau nomor teleponmu kepada mereka. Kamu bisa keluar dari perusahaan kapan saja di halaman perusahaan, dan akunmu sendiri tetap ada. Jika kamu membuat akun perusahaan, kami juga menyimpan nama perusahaan, jumlah tempat yang dibeli, negara, dan cara pembayaran. Jika admin mengundangmu lewat email, kami menyimpan alamatnya sampai kamu bergabung, paling lama 30 hari, dan dalam bentuk teracak selama 7 hari untuk mencegah penyalahgunaan. Kami memakainya hanya untuk membuka buku yang dibayar perusahaan dan agar perusahaan bisa mengatur tempatnya, sesuai kesepakatan denganmu (Pasal 6.1 b) dan kepentingan sah perusahaan (Pasal 6.1 f)."
+  ],
+  [
    "Untuk apa",
    "Hanya untuk membantumu masuk, mengubah kata sandi, dan mengirim email saat bab dalam bahasa pilihanmu siap. Kami tidak mengirim iklan dan tidak menjual data. Yang kami simpan tentang latihanmu hanya dipakai untuk memberimu latihan yang tepat."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Kata sandi saat ini",
  "emailAdded": "Alamat emailmu sudah ditambahkan.",
  "delPhone": "Akun dan nomor teleponmu akan dihapus selamanya dan tidak bisa dikembalikan.",
+ "firm": "Untuk perusahaan",
+ "firmP": "Perusahaan membayar, karyawan membaca. Undang mereka lewat email atau satu tautan, dan lihat siapa yang sudah mulai.",
+ "firmReg": "Pertama, kamu perlu akun sendiri. Setelah itu kamu lanjut ke halaman perusahaan.",
+ "firmPays": "{company} membayar buku ini.",
  "adults": "Untuk dewasa",
  "kids": "Untuk anak mulai 6 tahun",
  "kidsT": "Cerita yang mengajarkan bahasa baru kepada anak",

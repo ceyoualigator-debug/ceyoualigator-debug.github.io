@@ -120,6 +120,10 @@
    "Un parent peut ajouter des enfants à son propre compte. Nous conservons un surnom, l’animal choisi, si l’accès de l’enfant est en pause et, si tu en mets un, un code à quatre chiffres sous forme chiffrée. Écris un surnom, pas le vrai nom de l’enfant. Un enfant n’a jamais chez nous d’adresse e-mail, de numéro de téléphone ni de mot de passe à lui. Nous conservons aussi ce que l’enfant travaille : les minutes par jour (supprimées après 90 jours), les parties de chaque chapitre qu’il a écoutées ou lues, les mots qu’il connaît ou trouve difficiles, combien de fois il a été compris en parlant, et la limite de temps que tu fixes. Pour chaque chapitre et chaque mot, nous conservons aussi le dernier jour où il a été travaillé. Nous utilisons tout cela seulement pour ouvrir la page du bon enfant, te montrer comment il apprend et respecter ta limite de temps, dans le cadre de notre accord avec le parent. Le livre choisi et les cartes gagnées restent uniquement dans le navigateur. La voix de l’enfant ne quitte jamais l’appareil. Tu peux modifier ou retirer un enfant à tout moment, et ses données disparaissent avec ton compte."
   ],
   [
+   "Si ton entreprise paie ton livre",
+   "Quand tu rejoins une entreprise, nous gardons le nom que tu écris, ton rôle, le livre professionnel et le jour de ton arrivée. Les administrateurs de l’entreprise voient cela, ainsi que le dernier chapitre de ce livre que tu as ouvert. Nous ne leur montrons jamais tes exercices, tes erreurs, tes temps de lecture, ton adresse e-mail ni ton numéro de téléphone. Tu peux quitter l’entreprise à tout moment sur la page des entreprises, et ton propre compte reste. Si tu crées un compte d’entreprise, nous gardons aussi le nom de l’entreprise, le nombre de places achetées, le pays et le moyen de paiement. Si un administrateur t’invite par e-mail, nous gardons l’adresse jusqu’à ce que tu rejoignes l’entreprise, 30 jours au maximum, et sous forme chiffrée pendant 7 jours pour éviter les abus. Nous utilisons cela seulement pour ouvrir le livre payé par l’entreprise et pour qu’elle puisse gérer ses places, selon notre accord avec toi (article 6.1 b) et l’intérêt légitime de l’entreprise (article 6.1 f)."
+  ],
+  [
    "À quoi cela sert",
    "Uniquement à te connecter, à changer ton mot de passe et à t’écrire quand des chapitres dans tes langues sont prêts. Nous n’envoyons pas de publicité et ne vendons aucune donnée. Ce que nous gardons sur tes exercices sert uniquement à te proposer les bons exercices."
   ],
@@ -178,6 +182,10 @@
  "oldPassword": "Mot de passe actuel",
  "emailAdded": "Ton adresse e-mail est ajoutée.",
  "delPhone": "Ton compte et ton numéro de téléphone seront supprimés définitivement et ne pourront pas être récupérés.",
+ "firm": "Pour les entreprises",
+ "firmP": "L’entreprise paie, les employés lisent. Invite-les par e-mail ou avec un lien, et vois qui a commencé.",
+ "firmReg": "Il te faut d’abord ton propre compte. Ensuite, tu passes à la page des entreprises.",
+ "firmPays": "{company} paie ce livre.",
  "adults": "Pour adultes",
  "kids": "Pour enfants dès 6 ans",
  "kidsT": "Des histoires qui apprennent une nouvelle langue aux enfants",

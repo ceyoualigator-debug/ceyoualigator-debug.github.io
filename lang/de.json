@@ -120,6 +120,10 @@
    "Eltern können Kinder zu ihrem eigenen Konto hinzufügen. Wir speichern einen Spitznamen, das gewählte Tier, ob das Kind pausiert ist, und, wenn du einen festlegst, einen vierstelligen Code in verschlüsselter Form. Bitte schreib einen Spitznamen, nicht den echten Namen des Kindes. Ein Kind bekommt bei uns nie eine eigene E-Mail-Adresse, Telefonnummer oder ein eigenes Passwort. Wir speichern auch, was das Kind übt: Minuten pro Tag (nach 90 Tagen gelöscht), welche Teile jedes Kapitels es gehört oder gelesen hat, welche Wörter es kann oder schwer findet, wie oft sein Sprechen verstanden wurde, und die Zeitgrenze, die du festlegst. Zu jedem Kapitel und jedem Wort speichern wir auch den letzten Tag, an dem es geübt wurde. Wir nutzen das alles nur, um die Seite des richtigen Kindes zu öffnen, dir zu zeigen, wie dein Kind lernt, und deine Zeitgrenze einzuhalten, als Teil unserer Vereinbarung mit dem Elternteil. Welches Buch ausgewählt ist und welche Karten das Kind gewonnen hat, bleibt nur im Browser. Die Stimme des Kindes verlässt nie das Gerät. Du kannst ein Kind jederzeit ändern oder entfernen, und mit deinem Konto werden auch die Kinder gelöscht."
   ],
   [
+   "Wenn deine Firma dein Buch bezahlt",
+   "Wenn du einer Firma beitrittst, speichern wir den Namen, den du angibst, deine Rolle, das Business-Buch und den Tag deines Beitritts. Die Admins der Firma sehen das und welches Kapitel dieses Buches du zuletzt geöffnet hast. Deine Übungen, Fehler, Lesezeiten, E-Mail-Adresse oder Telefonnummer zeigen wir ihnen nie. Du kannst die Firma jederzeit auf der Firmenseite verlassen, dein eigenes Konto bleibt. Wenn du ein Firmenkonto anlegst, speichern wir auch den Namen der Firma, die Zahl der gekauften Plätze, das Land und die Zahlungsart. Wenn dich ein Admin per E-Mail einlädt, speichern wir die Adresse, bis du beitrittst, höchstens 30 Tage, und in verschlüsselter Form 7 Tage, um Missbrauch zu verhindern. Wir verwenden das nur, um das von der Firma bezahlte Buch zu öffnen und damit die Firma ihre Plätze verwalten kann, nach der Vereinbarung mit dir (Artikel 6 Absatz 1 b) und wegen des berechtigten Interesses der Firma (Artikel 6 Absatz 1 f)."
+  ],
+  [
    "Wofür wir es brauchen",
    "Nur um dich anzumelden, dein Passwort zu ändern und dir zu schreiben, wenn Kapitel in deinen gewählten Sprachen fertig sind. Wir schicken keine Werbung und verkaufen keine Daten. Was wir über deine Übungen speichern, nutzen wir nur, um dir die passenden Übungen zu geben."
   ],
@@ -178,6 +182,10 @@
  "oldPassword": "Aktuelles Passwort",
  "emailAdded": "Deine E-Mail-Adresse ist hinzugefügt.",
  "delPhone": "Dein Konto und deine Telefonnummer werden endgültig gelöscht und können nicht wiederhergestellt werden.",
+ "firm": "Für Unternehmen",
+ "firmP": "Die Firma bezahlt, die Mitarbeitenden lesen. Lade sie per E-Mail oder mit einem Link ein und sieh, wer schon angefangen hat.",
+ "firmReg": "Zuerst brauchst du ein eigenes Konto. Danach geht es weiter zur Firmenseite.",
+ "firmPays": "{company} bezahlt dieses Buch.",
  "adults": "Für Erwachsene",
  "kids": "Für Kinder ab 6",
  "kidsT": "Geschichten, mit denen Kinder eine neue Sprache lernen",

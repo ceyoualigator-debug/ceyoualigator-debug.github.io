@@ -119,6 +119,10 @@
    "Bir ebeveyn kendi hesabına çocuk ekleyebilir. Bir takma ad, seçtiğin hayvan, çocuğun erişiminin duraklatılıp duraklatılmadığı ve istersen dört haneli bir kodu şifrelenmiş biçimde saklarız. Lütfen çocuğun gerçek adını değil, bir takma ad yaz. Bir çocuğun bizde hiçbir zaman kendi e-postası, telefon numarası veya şifresi olmaz. Çocuğun ne çalıştığını da saklarız: günlük dakikalar (90 gün sonra silinir), her bölümün hangi kısımlarını dinlediği veya okuduğu, hangi kelimeleri bildiği veya zor bulduğu, konuşmasının kaç kez anlaşıldığı ve belirlediğin süre sınırı. Her bölüm ve her kelime için en son çalışıldığı günü de saklarız. Bunların hepsini yalnızca doğru çocuğun sayfasını açmak, çocuğunun nasıl öğrendiğini sana göstermek ve süre sınırına uymak için, ebeveynle anlaşmamızın bir parçası olarak kullanırız. Seçilen kitap ve kazanılan kartlar yalnızca tarayıcıda kalır. Çocuğun sesi cihazdan asla çıkmaz. Bir çocuğun bilgilerini istediğin zaman değiştirebilir veya kaldırabilirsin; hesabınla birlikte bunlar da silinir."
   ],
   [
+   "Kitabının ücretini şirketin ödüyorsa",
+   "Bir şirkete katıldığında yazdığın adı, rolünü, iş kitabını ve katıldığın günü saklarız. Şirketin yöneticileri bunları ve o kitapta en son hangi bölümü açtığını görür. Alıştırmalarını, hatalarını, okuma sürelerini, e-posta adresini ya da telefon numaranı onlara asla göstermeyiz. Şirketler sayfasından istediğin zaman şirketten ayrılabilirsin; kendi hesabın kalır. Bir şirket hesabı açarsan şirketin adını, kaç yer satın aldığını, ülkeyi ve ödeme yöntemini de saklarız. Bir yönetici seni e-postayla davet ederse adresi sen katılana kadar, en fazla 30 gün, kötüye kullanımı önlemek için de şifrelenmiş biçimde 7 gün saklarız. Bunları yalnızca şirketin ödediği kitabı açmak ve şirketin yerlerini yönetebilmesi için kullanırız; dayanağı seninle yaptığımız anlaşma (madde 6.1 b) ve şirketin meşru menfaatidir (madde 6.1 f)."
+  ],
+  [
    "Ne için kullanılıyor",
    "Yalnızca giriş yapman, şifreni değiştirmen ve seçtiğin dillerdeki bölümler hazır olunca sana e-posta göndermemiz için. Reklam göndermeyiz ve veri satmayız. Alıştırmaların hakkında sakladıklarımızı yalnızca sana doğru alıştırmaları vermek için kullanırız."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Şu anki şifre",
  "emailAdded": "E-posta adresin eklendi.",
  "delPhone": "Hesabın ve telefon numaran kalıcı olarak silinir ve geri getirilemez.",
+ "firm": "Şirketler için",
+ "firmP": "Şirket öder, çalışanlar okur. Onları e-postayla ya da tek bir bağlantıyla davet et ve kimin başladığını gör.",
+ "firmReg": "Önce kendi hesabına ihtiyacın var. Sonra şirketler sayfasına geçersin.",
+ "firmPays": "Bu kitabın ücretini {company} ödüyor.",
  "adults": "Yetişkinler için",
  "kids": "6 yaşından itibaren çocuklar için",
  "kidsT": "Çocuklara yeni bir dil öğreten hikâyeler",

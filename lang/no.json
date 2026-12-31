@@ -119,6 +119,10 @@
    "En forelder kan legge til barn i sin egen konto. Vi lagrer et kallenavn, dyret du velger, om barnet er satt på pause og, hvis du lager en, en firesifret kode i kryptert form. Skriv et kallenavn, ikke barnets virkelige navn. Et barn får aldri egen e-postadresse, eget telefonnummer eller eget passord hos oss. Vi lagrer også hva barnet øver på: minutter per dag (slettes etter 90 dager), hvilke deler av hvert kapittel det har hørt eller lest, hvilke ord det kan eller synes er vanskelige, hvor ofte talen ble forstått, og tidsgrensen du setter. For hvert kapittel og hvert ord lagrer vi også den siste dagen det ble øvd på. Vi bruker alt dette bare for å åpne riktig barns side, vise deg hvordan barnet lærer, og holde tidsgrensen din, som en del av avtalen vår med forelderen. Hvilken bok som er valgt og hvilke kort barnet har vunnet, lagres bare i nettleseren. Barnets stemme forlater aldri enheten. Du kan endre eller fjerne et barn når som helst, og barna slettes sammen med kontoen din."
   ],
   [
+   "Hvis bedriften din betaler for boken din",
+   "Når du blir med i en bedrift, lagrer vi navnet du skriver, rollen din, jobbboken og dagen du ble med. Bedriftens administratorer ser dette, og hvilket kapittel i boken du åpnet sist. Vi viser dem aldri øvelsene dine, feil, lesetider, e-postadressen eller telefonnummeret ditt. Du kan når som helst forlate bedriften på bedriftssiden, og din egen konto blir værende. Hvis du oppretter en bedriftskonto, lagrer vi også bedriftens navn, hvor mange plasser den har kjøpt, landet og betalingsmåten. Hvis en administrator inviterer deg med e-post, lagrer vi adressen til du blir med, i høyst 30 dager, og i kryptert form i 7 dager for å hindre misbruk. Vi bruker dette bare til å åpne boken bedriften betaler for, og til at bedriften kan styre plassene sine, etter avtalen med deg (artikkel 6.1 b) og bedriftens berettigede interesse (artikkel 6.1 f)."
+  ],
+  [
    "Hva det brukes til",
    "Bare til å logge deg inn, bytte passord og skrive til deg når kapitler på språkene dine er klare. Vi sender ikke reklame og selger ikke data. Det vi lagrer om øvingen din, brukes bare til å gi deg riktig øving."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Nåværende passord",
  "emailAdded": "E-postadressen din er lagt til.",
  "delPhone": "Kontoen og telefonnummeret ditt slettes for godt og kan ikke hentes tilbake.",
+ "firm": "For bedrifter",
+ "firmP": "Bedriften betaler, de ansatte leser. Inviter dem med e-post eller én lenke, og se hvem som har begynt.",
+ "firmReg": "Først trenger du din egen konto. Så går du videre til bedriftssiden.",
+ "firmPays": "{company} betaler for denne boken.",
  "adults": "For voksne",
  "kids": "For barn fra 6 år",
  "kidsT": "Historier som lærer barn et nytt språk",

@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=109';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=110';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=109'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=110'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=109');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=110');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -115,7 +115,7 @@ export const setCourse = course => preview ? pretend(() => { fake.course = cours
   : run(() => client.updateUser({ data: { course, ['has_' + course]: true } }));
 export const setPlace = (book, n) => preview ? pretend() : run(() => client.updateUser({ data: { course: book, ['has_' + book]: true, ['at_' + book]: n } }));
 // The student record is also kept in the browser. Hers leaves together with her; practice without an account (ll-coach-zh) stays.
-const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2,3}-|^ll-child$/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
+const dropRecord = () => { try { for (const k of Object.keys(localStorage)) if (/^ll-coach-[a-z]{2,3}-|^ll-(child|join)$/.test(k)) localStorage.removeItem(k); } catch { /* private window */ } };
 export const signOut = async () => { dropRecord(); return preview ? pretend(() => { fake = null; }) : client.signOut({ scope: 'local' }); };
 async function rest(path, options) { // the data server, as the signed-in reader
   const bearer = await token();
@@ -137,10 +137,24 @@ export const dropRequest = (reads, learns) => preview ? pretend(() => { wished =
 let tried = [];
 // `book` is empty for the first book of two languages, and the book's own code for every further one (supabase/more-books.sql)
 export const testOrder = (reads, learns, book, country, method) => preview ? pretend(() => { tried.push({ reads, learns, book, country, method }); }) : rest('test_orders', { method: 'POST', body: JSON.stringify({ reads, learns, book, country, method }) });
-export const myOrders = async () => preview ? tried : rest('test_orders?select=reads,learns,book,country,method');
+// A book that the reader's company pays for counts as bought: the same kind of row, with the company's name in it.
+export const myOrders = async () => {
+  const [mine, c] = await Promise.all([preview ? tried : rest('test_orders?select=reads,learns,book,country,method'), company('my_company').catch(() => null)]); // a company page out of order must not hide the reader's own books
+  return c?.book ? [...mine, { reads: c.book === 'en-work' ? 'zh' : c.book.slice(0, -'-en-work'.length), learns: 'en', book: c.book, company: c.company }] : mine;
+};
+// Company accounts (supabase/company.sql): every step is a function on the server that looks up the caller's own company. company.html uses them.
+export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=110')).answer(name, args) : call(name, args);
+export async function sendInvites() { // emails the invitations that are due (supabase/functions/company-invite)
+  if (preview) return company('send');
+  const bearer = await token();
+  const r = await limited(SUPABASE_URL + '/functions/v1/company-invite', { method: 'POST', headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + bearer, 'content-type': 'application/json' }, body: '{}' }).catch(() => { throw new Error('network'); });
+  if (!r.ok) throw new Error('other');
+  return r.json();
+}
 export const dropTestOrder = (reads, learns, book) => preview ? pretend(() => { tried = tried.filter(o => o.reads !== reads || o.learns !== learns || o.book !== book); })
   : rest(`test_orders?reads=eq.${reads}&learns=eq.${learns}&book=eq.${book}`, { method: 'DELETE' });
 export const adminOrders = () => call('admin_orders');
+export const adminCompanies = () => call('admin_companies');
 export const adminOverview = () => call('admin_overview'); // refused by the server for everyone but the owner
 export async function chapter(book, n) { // the whole page of one chapter; the server gives chapter 1 to every signed-in reader, the others to those who bought the book
   if (preview) { const r = await fetch(`preview/${book}-${n}.html`).catch(() => null); if (r?.ok) return r.text(); throw new Error('locked'); } // a private test version can bring chapters along

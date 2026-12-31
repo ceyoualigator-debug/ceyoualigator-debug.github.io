@@ -120,6 +120,10 @@
    "Un genitore può aggiungere bambini al proprio account. Conserviamo un soprannome, l’animale scelto, se l’accesso del bambino è in pausa e, se lo imposti, un codice di quattro cifre in forma cifrata. Scrivi un soprannome, non il vero nome del bambino. Da noi un bambino non ha mai un’email, un numero di telefono o una password propri. Conserviamo anche ciò che il bambino esercita: i minuti al giorno (cancellati dopo 90 giorni), quali parti di ogni capitolo ha ascoltato o letto, quali parole sa o trova difficili, quante volte è stato capito parlando e il limite di tempo che imposti. Per ogni capitolo e ogni parola conserviamo anche l’ultimo giorno di esercizio. Usiamo tutto questo solo per aprire la pagina del bambino giusto, mostrarti come impara e rispettare il tuo limite di tempo, come parte del nostro accordo con il genitore. Il libro scelto e le carte vinte restano solo nel browser. La voce del bambino non lascia mai il dispositivo. Puoi modificare o rimuovere un bambino in qualsiasi momento, e i suoi dati si cancellano insieme al tuo account."
   ],
   [
+   "Se la tua azienda paga il tuo libro",
+   "Quando entri in un’azienda, conserviamo il nome che scrivi, il tuo ruolo, il libro per il lavoro e il giorno in cui sei entrato. Gli amministratori dell’azienda vedono questo e quale capitolo di quel libro hai aperto per ultimo. Non mostriamo mai loro i tuoi esercizi, gli errori, i tempi di lettura, l’indirizzo e-mail o il numero di telefono. Puoi lasciare l’azienda in qualsiasi momento nella pagina per le aziende, e il tuo account resta. Se crei un account aziendale, conserviamo anche il nome dell’azienda, quanti posti ha comprato, il paese e il modo di pagamento. Se un amministratore ti invita per e-mail, conserviamo l’indirizzo finché non entri, al massimo 30 giorni, e in forma cifrata per 7 giorni per evitare abusi. Lo usiamo solo per aprire il libro pagato dall’azienda e perché l’azienda possa gestire i suoi posti, in base all’accordo con te (articolo 6.1 b) e al legittimo interesse dell’azienda (articolo 6.1 f)."
+  ],
+  [
    "A che cosa serve",
    "Solo per farti accedere, cambiare la password e scriverti quando i capitoli nelle tue lingue sono pronti. Non inviamo pubblicità e non vendiamo dati. Ciò che salviamo sui tuoi esercizi serve solo a darti gli esercizi giusti."
   ],
@@ -179,6 +183,10 @@
  "oldPassword": "Password attuale",
  "emailAdded": "Il tuo indirizzo e-mail è stato aggiunto.",
  "delPhone": "Il tuo account e il tuo numero di telefono saranno eliminati per sempre e non si potranno recuperare.",
+ "firm": "Per le aziende",
+ "firmP": "L’azienda paga, i dipendenti leggono. Invitali per e-mail o con un link e guarda chi ha iniziato.",
+ "firmReg": "Prima ti serve un tuo account. Poi passi alla pagina per le aziende.",
+ "firmPays": "{company} paga questo libro.",
  "adults": "Per adulti",
  "kids": "Per bambini dai 6 anni",
  "kidsT": "Storie che insegnano ai bambini una nuova lingua",

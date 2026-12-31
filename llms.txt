@@ -7,6 +7,7 @@
 - The site can be read in 34 languages, and readers can choose to learn any of the same 34, and also Cantonese, Khmer, Lao, Burmese.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
 - For work: https://mipika.com/business.html has business English for people who know the basics (emails, meetings, negotiations), told as an office story. The story, Reply All, is told for speakers of Chinese, Japanese, Korean, French, German and Spanish.
+- For companies: https://mipika.com/company.html is where a company makes an account, buys places, invites its employees by email or with one link, and sees who has started. One place is one book for one employee, 19.99 USD.
 - Contact: hello@mipika.com
 
 ## Books that exist now

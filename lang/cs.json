@@ -119,6 +119,10 @@
    "Rodič může do svého účtu přidat děti. Ukládáme přezdívku, zvíře, které vybereš, zda je dítě pozastavené, a pokud ho nastavíš, čtyřmístný kód v zašifrované podobě. Napiš prosím přezdívku, ne skutečné jméno dítěte. Dítě u nás nikdy nemá vlastní e-mail, telefonní číslo ani heslo. Ukládáme také, co dítě procvičuje: minuty za den (mažou se po 90 dnech), které části každé kapitoly slyšelo nebo četlo, která slova umí nebo jsou pro něj těžká, jak často bylo jeho mluvení srozumitelné, a časový limit, který nastavíš. U každé kapitoly a každého slova ukládáme také poslední den, kdy je dítě procvičovalo. To vše používáme jen k otevření stránky správného dítěte, k tomu, abychom ti ukázali, jak se dítě učí, a k dodržení časového limitu, v rámci naší dohody s rodičem. Která kniha je vybraná a které kartičky dítě získalo, zůstává jen v prohlížeči. Hlas dítěte nikdy neopustí zařízení. Údaje dítěte můžeš kdykoli změnit nebo odstranit a zmizí i spolu s tvým účtem."
   ],
   [
+   "Když ti knihu platí firma",
+   "Když se připojíš k firmě, ukládáme jméno, které napíšeš, tvou roli, knihu pro práci a den, kdy ses připojil(a). Správci firemního účtu to vidí a vidí také, kterou kapitolu této knihy jsi otevřel(a) naposledy. Nikdy jim neukazujeme tvá cvičení, chyby, časy čtení, e-mailovou adresu ani telefonní číslo. Firmu můžeš kdykoli opustit na stránce pro firmy a tvůj vlastní účet zůstane. Když založíš firemní účet, ukládáme také název firmy, kolik míst koupila, zemi a způsob platby. Když tě správce pozve e-mailem, uchováme adresu, dokud se nepřipojíš, nejdéle 30 dní, a v zašifrované podobě 7 dní jako ochranu proti zneužití. Používáme to jen k otevření knihy, kterou firma platí, a k tomu, aby firma mohla spravovat svá místa, na základě dohody s tebou (čl. 6 odst. 1 písm. b) a oprávněného zájmu firmy (čl. 6 odst. 1 písm. f)."
+  ],
+  [
    "K čemu to slouží",
    "Jen k přihlášení, změně hesla a k tomu, abychom ti napsali, až budou kapitoly ve tvých jazycích hotové. Neposíláme reklamu a neprodáváme data. To, co ukládáme o tvém procvičování, slouží jen k tomu, abychom ti dali správné cvičení."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Současné heslo",
  "emailAdded": "Tvoje e-mailová adresa je přidaná.",
  "delPhone": "Tvůj účet a telefonní číslo budou navždy smazány a nepůjde je obnovit.",
+ "firm": "Pro firmy",
+ "firmP": "Firma platí, zaměstnanci čtou. Pozvi je e-mailem nebo jedním odkazem a uvidíš, kdo už začal.",
+ "firmReg": "Nejdřív potřebuješ vlastní účet. Potom přejdeš na stránku pro firmy.",
+ "firmPays": "Tuto knihu platí {company}.",
  "adults": "Pro dospělé",
  "kids": "Pro děti od 6 let",
  "kidsT": "Příběhy, které děti naučí nový jazyk",

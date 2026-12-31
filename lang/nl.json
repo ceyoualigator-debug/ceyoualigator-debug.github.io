@@ -119,6 +119,10 @@
    "Een ouder kan kinderen toevoegen aan het eigen account. We bewaren een bijnaam, het dier dat je kiest, of het kind op pauze staat en, als je die instelt, een code van vier cijfers in versleutelde vorm. Schrijf een bijnaam, niet de echte naam van het kind. Een kind krijgt bij ons nooit een eigen e-mailadres, telefoonnummer of wachtwoord. We bewaren ook wat het kind oefent: minuten per dag (na 90 dagen verwijderd), welke delen van elk hoofdstuk het heeft beluisterd of gelezen, welke woorden het kent of moeilijk vindt, hoe vaak het bij het spreken werd verstaan, en de tijdslimiet die je instelt. Van elk hoofdstuk en elk woord bewaren we ook de laatste dag waarop het is geoefend. We gebruiken dit alles alleen om de pagina van het juiste kind te openen, je te laten zien hoe je kind leert en je tijdslimiet aan te houden, als onderdeel van onze overeenkomst met de ouder. Welk boek is gekozen en welke kaarten het kind heeft gewonnen, blijft alleen in de browser. De stem van het kind verlaat het apparaat nooit. Je kunt een kind altijd wijzigen of verwijderen, en de gegevens verdwijnen samen met je account."
   ],
   [
+   "Als je bedrijf je boek betaalt",
+   "Als je bij een bedrijf komt, bewaren we de naam die je schrijft, je rol, het zakelijke boek en de dag waarop je erbij kwam. De beheerders van het bedrijf zien dit, en welk hoofdstuk van dat boek je het laatst hebt geopend. We laten hun nooit je oefeningen, fouten, leestijden, e-mailadres of telefoonnummer zien. Je kunt het bedrijf op elk moment verlaten op de bedrijfspagina, en je eigen account blijft. Als je een bedrijfsaccount maakt, bewaren we ook de naam van het bedrijf, hoeveel plaatsen het heeft gekocht, het land en de betaalwijze. Als een beheerder je per e-mail uitnodigt, bewaren we het adres tot je erbij komt, hoogstens 30 dagen, en in versleutelde vorm 7 dagen om misbruik te voorkomen. We gebruiken dit alleen om het boek te openen dat het bedrijf betaalt en om het bedrijf zijn plaatsen te laten beheren, volgens de afspraak met jou (artikel 6.1 b) en het gerechtvaardigde belang van het bedrijf (artikel 6.1 f)."
+  ],
+  [
    "Waarvoor het is",
    "Alleen om je in te loggen, je wachtwoord te wijzigen en je te mailen als hoofdstukken in jouw talen klaar zijn. We sturen geen reclame en verkopen geen gegevens. Wat we over je oefeningen bewaren, gebruiken we alleen om je de juiste oefeningen te geven."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Huidig wachtwoord",
  "emailAdded": "Je e-mailadres is toegevoegd.",
  "delPhone": "Je account en telefoonnummer worden voorgoed verwijderd en kunnen niet worden teruggehaald.",
+ "firm": "Voor bedrijven",
+ "firmP": "Het bedrijf betaalt, de medewerkers lezen. Nodig ze uit per e-mail of met één link en zie wie er begonnen is.",
+ "firmReg": "Eerst heb je een eigen account nodig. Daarna ga je verder naar de bedrijfspagina.",
+ "firmPays": "{company} betaalt dit boek.",
  "adults": "Voor volwassenen",
  "kids": "Voor kinderen vanaf 6",
  "kidsT": "Verhalen die kinderen een nieuwe taal leren",

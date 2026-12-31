@@ -1,7 +1,7 @@
 // The business section: one page that shows what it is, the book, its chapters and how to use it. Only the book told in the reader's own language is shown; without one, the reader can ask for it. The book itself is an ordinary book of the site (`section: 'work'` in text.js), so reading, buying and "My books" work as for all others.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBook, canAskWork, carry } from './text.js?v=109';
-import { PRICE } from './pay.js?v=109';
-import { DOES, HOW, FOR, PICK } from './business-text.js?v=109';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBook, canAskWork, carry } from './text.js?v=110';
+import { PRICE } from './pay.js?v=110';
+import { DOES, HOW, FOR, PICK } from './business-text.js?v=110';
 
 const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 if (store.get('ll-child')) location.replace('children.html'); // a child is using this browser (children.js)
@@ -17,16 +17,17 @@ function draw() {
   for (const [id, page] of [['toAdults', './'], ['toChildren', 'children.html']]) $(id).setAttribute('href', carry(page, lang, store.get('ll-lang')));
   $('footPrivacy').textContent = t('readPrivacy'); $('navShelf').textContent = t('books'); $('navShelf').hidden = !store.get('learnlanguage-account');
   const head = after => `<section class="lead"><img src="art/paint/business.webp" alt="" width="1024" height="768"><div><h1>${t('workT')}</h1><p>${t('workP')}</p>${after}</div></section>`;
+  const firm = `<section class="team"><h2>${t('firm')}</h2><p>${t('firmP')}</p><p class="act"><a class="go" href="${carry('company.html', lang, store.get('ll-lang'))}">${t('firm')}</a></p></section>`;
   const ID = workBook(lang), c = COURSES[ID];
   if (!c) { // no business book in this language yet: it can be asked for, like every missing book (site.js: wished, enter)
-    $('page').innerHTML = head(canAskWork(lang) ? `<p>${t('notYet')}</p><p class="act"><button class="go" type="button" id="askWork">${t('request')}</button></p>` : `<p>${PICK}</p>`);
+    $('page').innerHTML = head(canAskWork(lang) ? `<p>${t('notYet')}</p><p class="act"><button class="go" type="button" id="askWork">${t('request')}</button></p>` : `<p>${PICK}</p>`) + firm;
     return;
   }
   const read = n => `read.html?book=${ID}&amp;chapter=${n}`, button = `<p class="act"><a class="go" href="${read(1)}">${t('chapter1')}</a></p>`;
   $('page').innerHTML = `${head(`<p>${FOR[lang]}</p>${button}`)}
     <section class="thebook"><img src="art/paint/${ID}.webp" alt="" width="864" height="1152"><div><h2>${c.book} ${original(c)}</h2><p class="line">${c.line}</p>
       <ol>${[c.first, ...c.chapters].map((name, i) => `<li><a href="${read(i + 1)}"><b>${name}</b><span>${DOES[lang][i]}</span></a></li>`).join('')}</ol><p class="cost">${t('costs').replace('{price}', PRICE)}</p></div></section>
-    <section class="how"><ol>${HOW[lang].map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>${button}`;
+    <section class="how"><ol>${HOW[lang].map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>${button}${firm}`;
 }
 $('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)), x)).sort((a, b) => a.text.localeCompare(b.text)));
 $('lang').hidden = false;

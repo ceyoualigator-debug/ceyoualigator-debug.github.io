@@ -119,6 +119,10 @@
    "Vanhempi voi lisätä lapsia omaan tiliinsä. Säilytämme lempinimen, valitsemasi eläimen, tiedon siitä, onko lapsen käyttö tauolla, ja halutessasi nelinumeroisen koodin salatussa muodossa. Kirjoita lempinimi, älä lapsen oikeaa nimeä. Lapsella ei ole meillä koskaan omaa sähköpostiosoitetta, puhelinnumeroa eikä salasanaa. Säilytämme myös tiedon siitä, mitä lapsi harjoittelee: minuutit päivässä (poistetaan 90 päivän kuluttua), mitkä osat kustakin luvusta hän on kuunnellut tai lukenut, mitkä sanat hän osaa tai kokee vaikeiksi, kuinka usein hänen puheensa ymmärrettiin, sekä asettamasi aikarajan. Jokaisesta luvusta ja sanasta säilytämme myös viimeisimmän harjoittelupäivän. Käytämme näitä tietoja vain oikean lapsen sivun avaamiseen, lapsen oppimisen näyttämiseen sinulle ja aikarajan noudattamiseen, osana sopimustamme vanhemman kanssa. Valittu kirja ja voitetut kortit säilyvät vain selaimessa. Lapsen ääni ei koskaan poistu laitteelta. Voit muuttaa tai poistaa lapsen tiedot milloin vain, ja ne poistuvat myös tilisi mukana."
   ],
   [
+   "Jos yrityksesi maksaa kirjasi",
+   "Kun liityt yritykseen, säilytämme kirjoittamasi nimen, roolisi, työelämän kirjan ja liittymispäivän. Yrityksen ylläpitäjät näkevät nämä ja sen, minkä luvun avasit kirjasta viimeksi. Emme koskaan näytä heille harjoituksiasi, virheitäsi, lukuaikojasi, sähköpostiosoitettasi tai puhelinnumeroasi. Voit poistua yrityksestä milloin tahansa yrityssivulla, ja oma tilisi säilyy. Jos luot yritystilin, säilytämme myös yrityksen nimen, ostettujen paikkojen määrän, maan ja maksutavan. Jos ylläpitäjä kutsuu sinut sähköpostilla, säilytämme osoitteen, kunnes liityt, enintään 30 päivää, ja salatussa muodossa 7 päivää väärinkäytön estämiseksi. Käytämme näitä vain yrityksen maksaman kirjan avaamiseen ja siihen, että yritys voi hallita paikkojaan, sinun kanssasi tehdyn sopimuksen (6 artiklan 1 kohdan b alakohta) ja yrityksen oikeutetun edun (6 artiklan 1 kohdan f alakohta) perusteella."
+  ],
+  [
    "Mihin sitä käytetään",
    "Vain kirjautumiseen, salasanan vaihtamiseen ja ilmoittamiseen, kun valitsemiesi kielten luvut ovat valmiita. Emme lähetä mainoksia emmekä myy tietoja. Harjoittelustasi tallennettuja tietoja käytetään vain sopivien harjoitusten antamiseen."
   ],
@@ -161,6 +165,10 @@
  "oldPassword": "Nykyinen salasana",
  "emailAdded": "Sähköpostiosoitteesi on lisätty.",
  "delPhone": "Tilisi ja puhelinnumerosi poistetaan lopullisesti, eikä niitä voi palauttaa.",
+ "firm": "Yrityksille",
+ "firmP": "Yritys maksaa, työntekijät lukevat. Kutsu heidät sähköpostilla tai yhdellä linkillä ja katso, ketkä ovat aloittaneet.",
+ "firmReg": "Ensin tarvitset oman tilin. Sitten pääset yrityssivulle.",
+ "firmPays": "{company} maksaa tämän kirjan.",
  "adults": "Aikuisille",
  "kids": "Lapsille 6 vuodesta alkaen",
  "kidsT": "Tarinoita, joista lapsi oppii uuden kielen",
