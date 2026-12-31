@@ -1,9 +1,9 @@
 // Company accounts: an admin buys places, invites employees and sees who has joined; an invited employee joins here. The rules are on the server (supabase/company.sql); this page only shows and asks.
 // An invitation is company.html#join-CODE. The part after # is never sent to the web host.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, carry } from './text.js?v=111';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=111';
-import { FIRM } from './company-text.js?v=111';
-import * as auth from './auth.js?v=111';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry } from './text.js?v=112';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=112';
+import { FIRM } from './company-text.js?v=112';
+import * as auth from './auth.js?v=112';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -19,7 +19,10 @@ const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] instanceof Object 
 const bold = s => ({ html: `<bdi>${esc(s)}</bdi>` });
 
 const BOOKS = Object.keys(COURSES).filter(id => COURSES[id].section === 'work');
-const langName = l => new Intl.DisplayNames([HTML_LANG[own()]], { type: 'language' }).of(l), capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1), langs = () => new Intl.ListFormat([HTML_LANG[own()]], { type: 'conjunction' }).format(BOOKS.map(id => langName(COURSES[id].from)));
+const langName = l => new Intl.DisplayNames([HTML_LANG[own()]], { type: 'language' }).of(l), capital = s => s.charAt(0).toLocaleUpperCase() + s.slice(1), langs = () => new Intl.ListFormat([HTML_LANG[own()]], { type: 'conjunction' }).format(BOOKS.filter(id => COURSES[id].learns === 'en').map(id => langName(COURSES[id].from)));
+const bookName = id => capital(w('bookIn', { learns: langName(COURSES[id].learns), from: langName(COURSES[id].from) })), only = () => lang !== 'en' && workBooks(lang).length === 1 ? workBook(lang) : ''; // English readers and readers without a business book choose for themselves
+const others = () => [...new Set(BOOKS.filter(id => COURSES[id].learns !== 'en').map(id => COURSES[id].learns))].map(langName);
+const also = () => others().length ? `<p>${w('also', { langs: new Intl.ListFormat([HTML_LANG[own()]], { type: 'conjunction' }).format(others()) })}</p>` : '';
 const day = d => new Intl.DateTimeFormat([HTML_LANG[own()]], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d));
 const money = cents => `${(cents / 100).toFixed(2)}\u00a0USD`, EACH = Math.round(parseFloat(PRICE) * 100), methodName = m => m === 'card' ? w('card') : own() === 'zh' && CHINESE[m] || METHODS[m] || m;
 const linkOf = code => `https://mipika.com/company.html#join-${code}`;
@@ -30,7 +33,7 @@ let me = null, firm = null, invite = null, view = '', note = '', noteAt = '', as
 const err = id => `<p class="err" id="err-${id}" role="alert"></p>`, said = id => note && noteAt === id ? `<p class="ok" role="status">${note}</p>` : '';
 const field = (id, label, extra = '', help = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" maxlength="60" ${extra}${help ? ` aria-describedby="${id}H"` : ''}>${help ? `<div class="small" id="${id}H">${help}</div>` : ''}</div>`;
 const sees = () => `<div class="sees"><h3>${w('seesT')}</h3><p>${w('sees')}</p><p>${w('seesNot')}</p></div>`;
-const stories = now => `<div class="field"><label for="book">${w('story')}</label><select id="book">${BOOKS.map(id => `<option value="${id}"${id === now ? ' selected' : ''}>${capital(langName(COURSES[id].from))}</option>`).join('')}</select></div>`;
+const stories = now => `<div class="field"><label for="book">${w('story')}</label><select id="book">${now ? '' : `<option value="">${t('pick')}</option>`}${[...workBooks(lang), ...BOOKS.filter(id => COURSES[id].from !== lang)].map(id => `<option value="${id}"${id === now ? ' selected' : ''}>${bookName(id)}</option>`).join('')}</select></div>`;
 const sure = (id, text, label) => ask !== id ? '' : `<div class="sure"><p>${text}</p><p class="row"><button class="go danger" type="button" data-do="${id.split(' ')[0]}" data-id="${id.split(' ')[1] ?? ''}">${label}</button><button class="plain" type="button" data-do="cancel">${w('cancel')}</button></p></div>`;
 const account = () => `<p class="row"><button class="go" type="button" data-do="register">${t('register')}</button><button class="plain" type="button" data-do="signin">${t('signIn')}</button></p>`;
 const book = () => { // the business book of this person
@@ -39,11 +42,11 @@ const book = () => { // the business book of this person
 
 const PAGES = {
   wait: () => `<p role="status">${t('wait')}</p>${err('page')}`,
-  door: () => `<section class="lead"><img src="art/paint/business.webp" alt="" width="1024" height="768"><div><h1>${w('title')}</h1><p>${w('lead')}</p><p>${w('langs', { langs: langs() })}</p><p><b>${w('price', { price: PRICE })}</b></p></div></section>
+  door: () => `<section class="lead"><img src="art/paint/business.webp" alt="" width="1024" height="768"><div><h1>${w('title')}</h1><p>${w('lead')}</p><p>${w('langs', { langs: langs() })}</p>${also()}<p><b>${w('price', { price: PRICE })}</b></p></div></section>
     <section class="steps"><ol>${FIRM[own()].steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
     <section class="two"><div><h2>${w('start')}</h2>${me ? `<form novalidate data-form="create">${field('company', w('company'), 'autocomplete="organization"')}${field('name', w('me'), 'autocomplete="name"')}${err('create')}<button class="go">${w('create')}</button></form>` : `<p>${w('signFirst')}</p>${account()}`}</div>${sees()}</section>`,
   invited: () => !me ? `<section class="narrow"><h1>${w('invAnon')}</h1><p>${w('invP')}</p><p>${w('signFirst')}</p>${account()}${sees()}</section>`
-    : `<section class="narrow"><h1>${w('invT', { company: bold(invite.company) })}</h1>${invite.full ? `<p>${w('full')}</p>` : `<p>${w('invP')}</p><form novalidate data-form="join">${field('name', w('me'), 'autocomplete="name"', w('nameHelp'))}${stories(workBook(lang) ?? BOOKS[0])}${sees()}${err('join')}<p class="row"><button class="go">${w('join')}</button><button class="plain" type="button" data-do="decline">${w('no')}</button></p></form>`}</section>`,
+    : `<section class="narrow"><h1>${w('invT', { company: bold(invite.company) })}</h1>${invite.full ? `<p>${w('full')}</p>` : `<p>${w('invP')}</p><form novalidate data-form="join">${field('name', w('me'), 'autocomplete="name"', w('nameHelp'))}${stories(only())}${sees()}${err('join')}<p class="row"><button class="go">${w('join')}</button><button class="plain" type="button" data-do="decline">${w('no')}</button></p></form>`}</section>`,
   employee: () => `<section class="narrow"><h1><bdi>${esc(firm.company)}</bdi></h1><p>${w('paid', { company: bold(firm.company) })}</p>${said('page')}${book()}${err('page')}${sees()}<p><button class="plain" type="button" data-do="ask" data-id="leave">${w('leave')}</button></p>${sure('leave', w('leaveP'), w('leave'))}</section>`,
   admin: () => { const { members, invites, orders } = firm, words = find.trim().toLocaleLowerCase(), shown = members.filter(m => m.name.toLocaleLowerCase().includes(words)), used = members.filter(m => m.book).length, admins = members.filter(m => m.role === 'admin').length;
     const invitePart = `<section id="invite"><h2>${w('invite')}</h2>${said('invite')}<form novalidate data-form="invite"><h3>${w('byMail')}</h3><div class="field"><label for="mails">${w('mails')}</label><textarea id="mails" rows="4" dir="ltr" autocapitalize="none" spellcheck="false" aria-describedby="mailsH"></textarea><div class="small" id="mailsH">${w('mailsHelp')}</div></div>${err('invite')}<button class="go">${w('send')}</button></form>
@@ -61,7 +64,7 @@ const PAGES = {
       ${invites.length ? `<h3>${w('waiting')}</h3><ul class="people">${invites.map(i => `<li><div class="who"><b><bdi dir="ltr">${esc(i.email)}</bdi></b></div><div class="how soft">${w(i.emailed ? 'emailed' : 'notEmailed', { day: day(i.until) })}</div><div class="row"><button class="plain" type="button" data-do="copy" data-id="${i.code}">${w('copy')}</button><button class="plain" type="button" data-do="uninvite" data-id="${i.id}">${w('takeBack')}</button></div></li>`).join('')}</ul>` : ''}</section>
     </div><div>
     ${firm.places ? invitePart + buyPart : buyPart + invitePart}
-    <section id="own"><h2>${w('own')}</h2>${said('own')}${firm.book ? book() : `<p>${w('ownP')}</p><p><button class="go quiet" type="button" data-do="take">${w('ownGo')}</button></p>`}${err('own')}${firm.book ? `<p><button class="plain" type="button" data-do="give">${w('ownBack')}</button></p>` : ''}</section>
+    <section id="own"><h2>${w('own')}</h2>${said('own')}${firm.book ? book() : `<p>${w('ownP')}</p>${stories(only())}<p><button class="go quiet" type="button" data-do="take">${w('ownGo')}</button></p>`}${err('own')}${firm.book ? `<p><button class="plain" type="button" data-do="give">${w('ownBack')}</button></p>` : ''}</section>
     </div></div>
     <section id="end">${sees()}<p class="row">${admins > 1 ? `<button class="plain" type="button" data-do="ask" data-id="leave">${w('leave')}</button>` : ''}<button class="plain" type="button" data-do="ask" data-id="close">${w('close')}</button></p>${sure('leave', w('leaveP'), w('leave'))}${sure('close', w('closeP'), w('close'))}${err('end')}</section>`; },
 };
@@ -97,6 +100,7 @@ async function home() { // where this visitor belongs now
 }
 const fail2 = html => page.insertAdjacentHTML('afterbegin', `<p class="ok strip" role="status">${html}</p>`);
 async function mail() { const r = await auth.sendInvites(); if (r?.sent) { await refresh(); draw(); } }
+const chosen = () => { const id = $('book').value; if (!id) { $('book').focus(); throw new Error('book'); } return id; };
 const DO = {
   register() { if (auth.preview) return DO.signin(); store.set('ll-after', 'company'); location.href = carry('./', lang, store.get('ll-lang')) + '#register'; },
   async signin() { if (auth.preview) { await auth.signIn({ email: 'reader@example.com' }, ''); me = await auth.user(); return home(); } store.set('ll-after', 'company'); location.href = carry('./', lang, store.get('ll-lang')) + '#sign-in'; },
@@ -109,7 +113,7 @@ const DO = {
   async uninvite(b) { await auth.company('company_uninvite', { p_id: b.dataset.id }); await again('people'); },
   async link() { await auth.company('company_link', { p_on: true }); await again('invite'); },
   async unlink() { await auth.company('company_link', { p_on: false }); await again('invite'); },
-  async take() { await auth.company('company_read', { p_book: workBook(lang) ?? BOOKS[0] }); await again('own'); },
+  async take() { await auth.company('company_read', { p_book: chosen() }); await again('own'); },
   async give() { await auth.company('company_read', { p_book: null }); await again('own'); },
   async leave() { await auth.company('company_leave'); await home(); },
   async close() { await auth.company('company_close'); await home(); },
@@ -122,7 +126,7 @@ const SUBMIT = {
   },
   async join() {
     const n = $('name').value.trim(); if (!n) { $('name').focus(); throw new Error('name'); }
-    await auth.company('company_join', { p_code: store.get('ll-join'), p_name: n, p_book: $('book').value }); store.set('ll-join', ''); await home();
+    await auth.company('company_join', { p_code: store.get('ll-join'), p_name: n, p_book: chosen() }); store.set('ll-join', ''); await home();
   },
   async invite() {
     const list = $('mails').value.split(/[\s,;，；、]+/).filter(Boolean);
@@ -142,13 +146,13 @@ page.addEventListener('click', e => { const b = e.target.closest('[data-do]'); i
 page.addEventListener('submit', e => { e.preventDefault(); const f = e.target.dataset.form; act(f, SUBMIT[f]); });
 page.addEventListener('input', e => { if (e.target.id === 'places') { places = e.target.value; sum(); } else if (e.target.id === 'find') { find = e.target.value; const at = e.target.selectionStart; draw(); $('find')?.focus(); $('find')?.setSelectionRange(at, at); } });
 page.addEventListener('change', e => { if (e.target.id === 'country') { country = e.target.value; method = ''; draw(); $('country').focus({ preventScroll: true }); } else if (e.target.id === 'way') method = e.target.value;
-  else if (e.target.id === 'book' && firm) { const id = e.target.value; act(partOf(e.target), async () => { await auth.company('company_read', { p_book: id }); await again(firm.role === 'admin' ? 'own' : 'page'); $('book')?.focus({ preventScroll: true }); }); } });
+  else if (e.target.id === 'book' && firm?.book) { const id = e.target.value; act(partOf(e.target), async () => { await auth.company('company_read', { p_book: id }); await again(firm.role === 'admin' ? 'own' : 'page'); $('book')?.focus({ preventScroll: true }); }); } });
 addEventListener('hashchange', () => { if (readCode()) { history.replaceState(null, '', location.pathname); home(); } }); // a second invitation opened in the same tab
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) location.replace('children.html?lock&to=company'); });
 $('out').addEventListener('click', () => act('page', async () => { await auth.signOut(); me = firm = invite = null; await home(); }));
 $('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
-if (auth.preview) (await import('./company-try.js?v=111')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
+if (auth.preview) (await import('./company-try.js?v=112')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
 me = await auth.user(); view = 'wait'; draw(); await home();
 document.body.dataset.ready = '';

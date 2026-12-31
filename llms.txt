@@ -6,7 +6,7 @@
 - Readers can press a word to hear it, and practise saying words and building sentences.
 - The site can be read in 34 languages, and readers can choose to learn any of the same 34, and also Cantonese, Khmer, Lao, Burmese.
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
-- For work: https://mipika.com/business.html has business English for people who know the basics (emails, meetings, negotiations), told as an office story. The story, Reply All, is told for speakers of Chinese, Japanese, Korean, French, German and Spanish.
+- For work: https://mipika.com/business.html has business English for people who know the basics (emails, meetings, negotiations), told as an office story. The story, Reply All, is told for speakers of Chinese, Japanese, Korean, French, German and Spanish. For English speakers there are business books for Japanese, Chinese (Mandarin) and Korean, each with a story of its own.
 - For companies: https://mipika.com/company.html is where a company makes an account, buys places, invites its employees by email or with one link, and sees who has started. One place is one book for one employee, 19.99 USD.
 - Contact: hello@mipika.com
 
@@ -22,8 +22,10 @@
 - [Stolthet och fördom / Pride and Prejudice](https://mipika.com/stolthet-och-fordom-engelska/): English for Swedish speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-learn-chinese/): Chinese (Mandarin) for English speakers, ten chapters
 - [Jane Eyre / 简·爱](https://mipika.com/jane-eyre-learn-chinese/): Chinese (Mandarin) for English speakers, ten chapters
+- [Never Give an Umbrella / 别送伞](https://mipika.com/never-give-an-umbrella/): Chinese (Mandarin) for English speakers, ten chapters
 - [Pride and Prejudice / 高慢と偏見](https://mipika.com/pride-and-prejudice-learn-japanese/): Japanese for English speakers, ten chapters
 - [Jane Eyre / ジェーン・エア](https://mipika.com/jane-eyre-learn-japanese/): Japanese for English speakers, ten chapters
+- [The Seventh Stamp / 七つ目の印鑑](https://mipika.com/the-seventh-stamp-learn-japanese/): Japanese for English speakers, ten chapters
 - [Orgullo y prejuicio / Pride and Prejudice](https://mipika.com/orgullo-y-prejuicio/): English for Spanish speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-ingles/): English for Spanish speakers, ten chapters
 - [Responder a todos / Reply All](https://mipika.com/reply-all-spanish/): English for Spanish speakers, ten chapters
@@ -43,6 +45,7 @@
 - [Jane Eyre](https://mipika.com/jane-eyre-learn-swahili/): Swahili for English speakers, ten chapters
 - [Pride and Prejudice / प्राइड एंड प्रेजुडिस](https://mipika.com/pride-and-prejudice-learn-hindi/): Hindi for English speakers, ten chapters
 - [Pride and Prejudice / 오만과 편견](https://mipika.com/pride-and-prejudice-learn-korean/): Korean for English speakers, ten chapters
+- [We Will Review It / 검토해 보겠습니다](https://mipika.com/we-will-review-it/): Korean for English speakers, ten chapters
 - [Pride and Prejudice / Orgoglio e pregiudizio](https://mipika.com/pride-and-prejudice-learn-italian/): Italian for English speakers, ten chapters
 - [Pride and Prejudice / Гордость и предубеждение](https://mipika.com/pride-and-prejudice-learn-russian/): Russian for English speakers, ten chapters
 - [Pride and Prejudice / كبرياء وهوى](https://mipika.com/pride-and-prejudice-learn-arabic/): Arabic for English speakers, ten chapters

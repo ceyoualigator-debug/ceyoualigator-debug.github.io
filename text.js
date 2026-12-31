@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '111'; // release.py writes the real one
+export const VERSION = '112'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -10,7 +10,7 @@ export const LEARN_ONLY = ['yue', 'km', 'lo', 'my'];
 export const HTML_LANG = { ...Object.fromEntries([...LANGUAGES, ...LEARN_ONLY].map(c => [c, c])), zh: 'zh-CN', no: 'nb', yue: 'yue-Hant' }; // Cantonese in traditional characters, as in Hong Kong
 // `original`: the title a famous book is really published under in the language being learned, never our own translation (none for Swahili: no published translation found). Shown beside the reader's own title
 // The business section (business.html). A reader sees only the business book told in their own language; the others can ask for it, like for any missing book, under the code WORK in the place of the language to learn.
-export const WORK = 'en-work', workBook = lang => Object.keys(COURSES).find(id => COURSES[id].section === 'work' && COURSES[id].from === lang), canAskWork = lang => LANGUAGES.includes(lang) && lang !== 'en' && !workBook(lang);
+export const WORK = 'en-work', workBooks = lang => Object.keys(COURSES).filter(id => COURSES[id].section === 'work' && COURSES[id].from === lang), workBook = lang => workBooks(lang)[0], canAskWork = lang => LANGUAGES.includes(lang) && lang !== 'en' && !workBook(lang);
 export const shownTo = lang => id => !COURSES[id].section || COURSES[id].from === lang;
 export const carry = (page, lang, saved) => page + (lang === (saved || detect()) ? '' : '?lang=' + lang); // a language that came with the address (?lang=) is kept on the way to the next section
 export const original = c => c.original ? `<bdi class="original" lang="${HTML_LANG[c.learns]}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${c.original}</bdi>` : '';
@@ -120,6 +120,14 @@ export const COURSES = {
     chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
     line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
   },
+  'en-zh-work': { // business section, for English readers
+    from: 'en', home: 'Home', learns: 'zh', second: true, story: 'work-zh', section: 'work', word: '有点儿难', above: 'yǒudiǎnr nán', aboveLang: 'zh-Latn', wordLang: 'zh-Hans', icon: 'art/work-zh.svg', sound: 'sound/work-zh.mp3',
+    title: 'Read a story, learn Mandarin for work', note: { zh: '商务汉语，写给说英语的人', sv: 'Affärskinesiska för dig som talar engelska', en: 'Business Chinese (Mandarin), for English speakers' },
+    before: 'The factory says: ', after: '. London hears yes. Hannah hears no.', meaning: 'a bit difficult, which means no', press: 'Press 有点儿难 and listen',
+    go: 'Start reading', book: 'Never Give an Umbrella', original: '别送伞', chapter: 'never-give-an-umbrella/', first: 'One Yuan',
+    chapters: ['The Seat Facing the Door', 'Nineteen Ways to Say No', 'The Red Knot', 'Six Million', 'The Borrowed Umbrella', 'One Word', 'No Knot', 'Clause Nine', 'One Yuan, Again'],
+    line: 'She is only there to take notes. She understands every word. Nobody knows.',
+  },
   'en-ja-pride': {
     from: 'en', home: 'Home', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko-en-ja.svg', sound: 'sound/otoko.mp3',
     title: 'Read a classic, learn Japanese', note: { zh: '日语，给说英语的人', sv: 'Japanska för dig som talar engelska', en: 'Japanese, for English speakers' },
@@ -135,6 +143,14 @@ export const COURSES = {
     go: 'Start reading', book: 'Jane Eyre', original: 'ジェーン・エア', chapter: 'jane-eyre-learn-japanese/',
     chapters: ['Helen', 'The Laugh Upstairs', 'Fire', 'The Guests', 'Under the Chestnut Tree', 'The Wedding', 'The Moor', 'Three Calls', 'Reader, I Married Him'],
     line: 'She has no money, no home and no pretty face. And nobody will make her bow her head.',
+  },
+  'en-ja-work': { // business section, for English readers
+    from: 'en', home: 'Home', learns: 'ja', second: true, story: 'work-ja', section: 'work', word: '稟議書', above: 'ringisho', aboveLang: 'ja-Latn', wordLang: 'ja', icon: 'art/work-ja.svg', sound: 'sound/work-ja.mp3',
+    title: 'Read a story, learn Japanese for work', note: { zh: '商务日语，写给说英语的人', sv: 'Affärsjapanska för dig som talar engelska', en: 'Business Japanese, for English speakers' },
+    before: 'Nobody closes a factory without one of these: seven boxes, seven stamps, one ', after: '.', meaning: 'approval document', press: 'Press 稟議書 and listen',
+    go: 'Start reading', book: 'The Seventh Stamp', original: '七つ目の印鑑', chapter: 'the-seventh-stamp-learn-japanese/', first: 'The Wrong Desk',
+    chapters: ['Five Forty-one', 'With Two Hands', 'Before the Third Ring', 'A Man Called Duck', 'Spinach', 'How to Move a Tree', 'A Stone in the Shoe', 'Not One More', 'The Seventh Box'],
+    line: 'A paper that closes a factory lands on Nora\'s desk in Tokyo. One of the stamps on it is impossible.',
   },
   'es-en-pride': {
     from: 'es', home: 'Inicio', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
@@ -287,6 +303,14 @@ export const COURSES = {
     go: 'Start reading', book: 'Pride and Prejudice', original: '오만과 편견', chapter: 'pride-and-prejudice-learn-korean/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-ko-work': { // business section, for English readers
+    from: 'en', home: 'Home', learns: 'ko', second: true, story: 'work-ko', section: 'work', word: '검토해 보겠습니다', above: 'geom-to-hae bo-get-seum-ni-da', aboveLang: 'ko-Latn', wordLang: 'ko', icon: 'art/work-ko.svg', sound: 'sound/work-ko.mp3',
+    title: 'Read a story, learn Korean for work', note: { zh: '商务韩语，写给说英语的人', sv: 'Affärskoreanska för dig som talar engelska', en: 'Business Korean, for English speakers' },
+    before: 'The client smiles: ', after: '. Nora hears yes.', meaning: 'we will review it, often a polite no', press: 'Press 검토해 보겠습니다 and listen',
+    go: 'Start reading', book: 'We Will Review It', original: '검토해 보겠습니다', chapter: 'we-will-review-it/', first: 'We Will Review It',
+    chapters: ['Four Minutes', 'Nine Calls', 'Ten Thousand', 'The Company Dinner', 'Inside Out', 'It May Be Difficult', 'The First Day of Rain', 'Go Ahead', 'The Polite No'],
+    line: 'Her first meeting in Seoul went beautifully. That was the problem.',
   },
   'en-it-pride': {
     from: 'en', home: 'Home', learns: 'it', second: true, story: 'pride', word: 'uomo', wordLang: 'it', icon: 'art/uomo.svg', sound: 'sound/uomo.mp3',

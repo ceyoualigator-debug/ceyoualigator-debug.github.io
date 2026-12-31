@@ -9,3 +9,10 @@
 @media(min-width:861px){.lead{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px)}.thebook{grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.thebook>img{width:100%;position:sticky;top:24px}.cost{margin-inline-start:0}}
 @media(max-width:360px){.business h1{font-size:27px}}
 .team{margin-top:48px;padding:clamp(22px,3vw,36px);border-radius:26px;background:var(--tint)}.team p{margin:0;font-size:19px;max-width:36em}
+/* several books for one reader: a card for each */
+.choose{margin-bottom:44px}.choose ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.choose li{display:grid}
+.choose a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;padding:16px;border-radius:26px;background:var(--tint);color:inherit;text-decoration:none;border:2px solid transparent}.choose a:hover,.choose a[aria-current]{border-color:currentColor}
+.choose img{width:100%;height:auto;border-radius:14px;display:block}.choose a>span{display:grid;gap:6px}.choose small{font-size:17px;font-weight:700}.choose b{font-size:22px;line-height:1.3}.choose b .original{font-weight:400}.choose span span{font-size:17px;line-height:1.5}
+#chosen{scroll-margin-top:20px}#chosen h2:focus{outline:none}.other{font-size:18px;max-width:36em;margin:36px 0 0}
+@media(max-width:860px){.choose a{display:flow-root}.choose img{float:inline-start;width:84px;margin-inline-end:14px}.choose a>span,.choose small,.choose b,.choose span span{display:block}.choose b{margin:4px 0 0}.choose span span{clear:both;padding-top:12px}}
+@media(min-width:861px){.choose a{grid-template-columns:1fr;padding:18px;gap:14px;align-content:start}.choose img{aspect-ratio:4/3;object-fit:cover;object-position:50% 72%}}

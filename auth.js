@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=111';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=112';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=111'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=112'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=111');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=112');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -140,10 +140,10 @@ export const testOrder = (reads, learns, book, country, method) => preview ? pre
 // A book that the reader's company pays for counts as bought: the same kind of row, with the company's name in it.
 export const myOrders = async () => {
   const [mine, c] = await Promise.all([preview ? tried : rest('test_orders?select=reads,learns,book,country,method'), company('my_company').catch(() => null)]); // a company page out of order must not hide the reader's own books
-  return c?.book ? [...mine, { reads: c.book === 'en-work' ? 'zh' : c.book.slice(0, -'-en-work'.length), learns: 'en', book: c.book, company: c.company }] : mine;
+  return c?.book ? [...mine, { reads: c.book === 'en-work' ? 'zh' : c.book.split('-')[0], learns: c.book === 'en-work' ? 'en' : c.book.split('-')[1], book: c.book, company: c.company }] : mine;
 };
 // Company accounts (supabase/company.sql): every step is a function on the server that looks up the caller's own company. company.html uses them.
-export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=111')).answer(name, args) : call(name, args);
+export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=112')).answer(name, args) : call(name, args);
 export async function sendInvites() { // emails the invitations that are due (supabase/functions/company-invite)
   if (preview) return company('send');
   const bearer = await token();

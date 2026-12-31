@@ -1,6 +1,6 @@
 // Sees how a child reads one chapter, for the parent's page, and keeps the parent's time limit. children-read.js starts it after the chapter is written; the chapter files know nothing of it.
 // Counted: time in which the child listens, reads, plays or speaks. Not the time of an open page that nobody touches. Never saved: the recording, single answers, the time of day.
-import * as auth from './auth.js?v=111';
+import * as auth from './auth.js?v=112';
 
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 // Today's seconds as this browser knows them, for when the server has not heard of the last ones yet.
