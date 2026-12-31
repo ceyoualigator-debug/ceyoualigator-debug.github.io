@@ -1,10 +1,10 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=112';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=112';
-import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=112';
-import { today, remembered, sendLeft } from './children-watch.js?v=112';
-import * as auth from './auth.js?v=112';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=113';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=113';
+import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=113';
+import { today, remembered, sendLeft } from './children-watch.js?v=113';
+import * as auth from './auth.js?v=113';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -39,7 +39,7 @@ const err = '<p class="err" id="err" role="alert"></p>', parents = () => `<butto
 const leave = () => `<button class="go" type="button" data-do="change">${t('signOut')}</button>`; // the child logs out by itself, without a password
 const password = () => `<div class="field"><label for="password">${t('password')}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="current-password"><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div></div>`;
 const methodName = m => m === 'card' ? w('card') : lang === 'zh' && CHINESE[m] || METHODS[m];
-const pageLang = () => WORDS[lang] ? '' : 'en'; // the texts below the first page exist in eleven languages
+const pageLang = () => WORDS[lang] ? '' : 'en'; // the texts below the first page exist in eighteen languages
 
 const PAGES = {
   door: () => `<section class="hero"><img src="art/paint/children-oz.webp" alt="" width="1024" height="768"><div><h1>${t('kidsT')}</h1><p>${t('kidsP')}</p><p>${t('kidsFor', { langs: new Intl.ListFormat([HTML_LANG[lang]], { type: 'conjunction' }).format([...new Set(BOOKS.map(b => b.from))].map(l => langName(l, lang))) })}</p><p><button class="go" type="button" data-do="join">${t('kidsGo')}</button></p>${me ? '' : `<p>${t('have')} <button class="plain" type="button" data-do="signin">${t('signIn')}</button></p>`}</div></section>`,
@@ -127,7 +127,7 @@ const DO = {
   async out() { if (active()) return DO.change(); await auth.signOut(); me = kids = orders = null; open = false; home(); },
   locked() { note = w('locked'); draw(); scrollTo(0, 0); },
   parent() { if (view === 'study') child = null; show(open ? 'parent' : 'lock'); },
-  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=112').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
+  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=113').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   add() { editing = null; show('form'); }, edit(b) { editing = b.dataset.id; show('form'); },
   askDrop(b) { editing = 'drop' + b.dataset.id; draw(); page.querySelector('.danger').focus(); }, noDrop() { editing = null; view = 'parent'; draw(); },
