@@ -45,7 +45,20 @@ export function words(html, n) {
     if (!h.r) h = { ...h, r: forms.find(f => f.w === h.w && f.r)?.r ?? '' };
     if (!h.r && !kid && typeof i[0] === 'string' && i[0] !== h.w && !/[a-z]/i.test(h.w)) h = { ...h, r: plain(i[0]) }; // how it is said, in letters
     if (h.w !== k && h.w.toLowerCase() === k.toLowerCase()) h = { ...h, w: k };
-    out.push({ k, w: h.w, r: h.r === h.w ? '' : h.r, m, p: picture(kid ? i.pic : P[k]), s: A[k], near: [...new Set(near[k] ?? [])] });
+    out.push({ k, w: h.w, r: h.r === h.w ? '' : h.r, m, p: picture(kid ? i.pic : P[k]), s: A[k], also: (kid ? [] : [i[0], i[2]]).filter(x => typeof x === 'string').map(plain), near: [...new Set(near[k] ?? [])] });
   }
   return { n, words: out, faces: (html.match(/@font-face\s*\{[^}]*\}/g) ?? []).filter(f => f.includes('url(data:') || f.includes('url("data:') || f.includes("url('data:")) };
 }
+// The meaning as the word shooter shows and speaks it: one of its parts large, the others small beside it. `has` lists what is recorded in the reader's language (game/say/XX.json).
+export const spokenKey = (s, l) => {
+  s = s.toLowerCase().normalize('NFC').replace(/’/g, "'");
+  if (l === 'ru' || l === 'uk') s = s.replace(/\u0301/g, '');
+  if (l === 'he') s = s.replace(/[\u0591-\u05c7]/g, '');
+  if (l === 'ar' || l === 'fa' || l === 'ur') s = s.replace(/[\u064b-\u0655\u0670\u0640\u200c]/g, '');
+  return s.replace(/\s+/g, ' ').replace(/^[\s.…·~〜～\-–¡¿]+|[\s.!?。！？…·؟।\-–~〜～]+$/g, '');
+};
+export const meaning = (m, l, has = {}) => {
+  const notes = [], rest = m.replace(/\s*[（(]([^）)]*)[）)]/g, (_, n) => { notes.push(n.trim()); return ''; }).trim() || m;
+  const gap = rest.match(/[;，；、\/،؛]\s*/)?.[0] ?? ', ', p = rest.split(/[,;，；、\/،؛]/).map(s => s.trim()).filter(Boolean), i = Math.max(0, p.findIndex(s => Object.hasOwn(has, spokenKey(s, l))));
+  return { show: p[i] ?? m, more: [...p.filter((_, j) => j !== i), ...notes.filter(Boolean)].join(gap), f: p.length && Object.hasOwn(has, spokenKey(p[i], l)) ? has[spokenKey(p[i], l)] : null };
+};

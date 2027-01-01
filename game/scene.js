@@ -1,5 +1,6 @@
 // The world in 3D: the house, the park, the sky, the letter and the three bags. No pictures are loaded; all is built here.
-window.makeScene=(canvas,{kids}={})=>{
+// looks: other skies, one for each round. bags: how many of the three bags stand there (the word shooter has none, or one for children).
+window.makeScene=(canvas,{kids,looks,bags:stand=3}={})=>{
 const T=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 let ratio=Math.min(devicePixelRatio||1,2);R.setPixelRatio(ratio);
@@ -15,9 +16,9 @@ const glowTex=paint(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64)
 const glow=(c,s,x,y,z,p)=>{const o=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:c,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0,fog:false}));o.scale.setScalar(s);o.position.set(x,y,z);p.add(o);return o};
 
 // Sky. One look for each round; the page slides from one to the next.
-const LOOK=[{top:'#1d2450',mid:'#7c4a70',low:'#f09a62',fog:'#6b4a5e',sun:'#ffb98a',amb:1.15,stars:.25},
-  {top:'#0b1434',mid:'#1f3a6e',low:'#5d7fae',fog:'#22345a',sun:'#9dbdff',amb:1,stars:.8},
-  {top:'#070a22',mid:'#1c1c52',low:'#5a3a78',fog:'#1f1b42',sun:'#b9b0ff',amb:.95,stars:1}].map(l=>({...l,top:col(l.top),mid:col(l.mid),low:col(l.low),fog:col(l.fog),sun:col(l.sun)}));
+const LOOK=(looks||[{top:'#1d2450',mid:'#7c4a70',low:'#f09a62',fog:'#6b4a5e',sun:'#ffb98a',amb:1.15,stars:.25,moon:0},
+  {top:'#0b1434',mid:'#1f3a6e',low:'#5d7fae',fog:'#22345a',sun:'#9dbdff',amb:1,stars:.8,moon:1},
+  {top:'#070a22',mid:'#1c1c52',low:'#5a3a78',fog:'#1f1b42',sun:'#b9b0ff',amb:.95,stars:1,moon:1}]).map(l=>({...l,top:col(l.top),mid:col(l.mid),low:col(l.low),fog:col(l.fog),sun:col(l.sun)}));
 const U={top:{value:LOOK[0].top.clone()},mid:{value:LOOK[0].mid.clone()},low:{value:LOOK[0].low.clone()}};
 const sky=mesh(new T.SphereGeometry(220,24,16),new T.ShaderMaterial({uniforms:U,side:T.BackSide,depthWrite:false,fog:false,
   vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -109,7 +110,7 @@ const lay=(x,t,f,w,h,max)=>{const ps=pieces(t,f.lang),lh=TALL[f.lang.slice(0,2)]
 const shorter=t=>{const q=t.replace(/\s*[（(][^）)]*[）)]/g,'').trim()||t,p=q.split(/[,;，；、\/]\s*/).filter(Boolean);return[...new Set([t,q,p.slice(0,2).join(/[，；、]/.test(q)?'，':', '),p[0]])]};
 const write=(x,f,cx,cy,w,h,max,ink)=>{x.textAlign='center';x.textBaseline='middle';x.direction=f.dir;if('lang' in x)x.lang=f.lang;x.fillStyle=ink;const low=f.small?h*.3:0;let g;for(const t of f.cut?shorter(f.text):[f.text]){g=lay(x,t,f,w,h-low,max);if(g.size>=64)break}
   x.font=`${f.weight} ${g.size}px ${f.font}`;const y=cy-low/2;g.lines.forEach((l,i)=>x.fillText(l,cx,y+(i-(g.lines.length-1)/2)*g.size*g.lh+g.size*.04));
-  if(low){const s={...f.small,weight:600},k=lay(x,s.text,s,w,low,Math.min(64,g.size*.62));x.direction=s.dir;x.font=`600 ${k.size}px ${s.font}`;x.fillStyle='#7a5c38';k.lines.forEach((l,i)=>x.fillText(l,cx,y+g.lines.length*g.size*g.lh/2+low*.5+(i-(k.lines.length-1)/2)*k.size*k.lh))}};
+  if(low){const s={...f.small,weight:600},k=lay(x,s.text,s,w,low,Math.min(f.small.max||64,g.size*.62));x.direction=s.dir;x.font=`600 ${k.size}px ${s.font}`;x.fillStyle='#7a5c38';k.lines.forEach((l,i)=>x.fillText(l,cx,y+g.lines.length*g.size*g.lh/2+low*.5+(i-(k.lines.length-1)/2)*k.size*k.lh))}};
 back.draw((x,w,h)=>{paper(x,w,h);x.strokeStyle='rgba(150,110,60,.55)';x.lineWidth=5;x.fillStyle='#f3e6c8';x.beginPath();x.moveTo(6,6);x.lineTo(w/2,h*.6);x.lineTo(w-6,6);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(6,h-6);x.lineTo(w*.4,h*.5);x.moveTo(w-6,h-6);x.lineTo(w*.6,h*.5);x.stroke()});
 const L=new T.Group();S.add(L);L.visible=false;
 const pm=t=>new T.MeshStandardMaterial({map:t,roughness:.85,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.42}),edge=new T.MeshStandardMaterial({color:0xe8d8b4,roughness:.9}),LW=2.3,LH=1.44;
@@ -151,7 +152,7 @@ const step=dt=>{time+=dt;
   for(let i=tweens.length-1;i>=0;i--){const t=tweens[i];t.t+=dt;const k=Math.min(1,t.t/t.d);t.f(t.ease(k));if(k>=1){tweens.splice(i,1);t.done()}}
   aim();const c=still?50:1.9;cp.lerp(wp,1-Math.exp(-c*dt));ct.lerp(wt,1-Math.exp(-c*dt));cam.position.copy(cp);if(!still)cam.position.x+=Math.sin(time*.5)*.06;cam.lookAt(ct);sky.position.copy(cam.position);stars.o.position.copy(cam.position);
   const l=LOOK[lookNo],q=1-Math.exp(-1.2*dt);for(const k of['top','mid','low'])U[k].value.lerp(l[k],q);S.fog.color.lerp(l.fog,q);sun.color.lerp(l.sun,q);flash=Math.max(0,flash-dt*1.6);hemi.intensity=damp(hemi.intensity,l.amb+flash,6,dt);
-  stars.m.uniforms.a.value=damp(stars.m.uniforms.a.value,l.stars*(.9+Math.sin(time*2)*.1),2,dt);moon.material.opacity=damp(moon.material.opacity,lookNo?1:0,1.5,dt);halo.material.opacity=moon.material.opacity*.5;
+  stars.m.uniforms.a.value=damp(stars.m.uniforms.a.value,l.stars*(.9+Math.sin(time*2)*.1),2,dt);moon.material.opacity=damp(moon.material.opacity,l.moon,1.5,dt);halo.material.opacity=moon.material.opacity*.5;
   let sum=0;for(const w of lights){w.on=damp(w.on,w.to,5,dt);sum+=w.on;const f=w.on*(still?1:.94+Math.sin(time*5+w.ph)*.06);w.m.color.copy(DARK).lerp(LIT,f);w.g.material.opacity=f*.5;if(w.ball){w.d.material.opacity=damp(w.d.material.opacity,.92,3,dt);w.d.position.x=w.x0+Math.sin(time*1.7+w.ph)*.2;w.d.scale.x=Math.cos(time*1.7+w.ph)>0?1:-1}else w.d.material.opacity=0}
   pool.material.opacity=sum/15*.55;
   for(const w of lamps){w.on=damp(w.on,w.to,6,dt);w.hot.color.copy(COLD).lerp(HOT,w.on);w.s.material.opacity=w.on*.6;w.f.material.opacity=w.on*.4}
@@ -175,12 +176,14 @@ const api={bags,letter:L,env,LX,tween,wait,still,paused:false,get top(){return t
   sparkle(i){burst(world(bags[i].g,[0,2,.5]),gold,26)},
   streak(p){spark(p.x+(Math.random()-.5)*2,p.y+.7,p.z-.2,0,.8,0,HUES[Math.floor(Math.random()*5)],.7,.26)},
   // Letter `k` of `n` was right: it lights its share of the fifteen lights of this round
-  win(r,i,k,n){const from=Math.floor(k*15/n),to=Math.floor((k+1)*15/n),start=()=>world(bags[i].g,[0,2,.5]);
+  win(r,i,k,n){const from=Math.floor(k*15/n),to=Math.floor((k+1)*15/n),start=()=>i.isVector3?i:world(bags[i].g,[0,2,.5]);   // i: the bag, or the place where the letter was
     if(r===2){rocket();for(let q=from;q<to;q++){const w=lights[ORDER[q]];w.to=1;w.ball=1}return}
     for(let q=from;q<to;q++){if(r===0){const w=lights[ORDER[q]];fly(start(),world(H,w.pos.toArray()),()=>w.to=1)}
       else{fly(start(),world(lamps[q].g,[0,2.25,0]),()=>lamps[q].to=1);if(q%5===1){const e=(q-1)/5,w=wagons[e];w.g.visible=true;w.x=-30;w.g.position.set(-30,0,4.6+e*1.7);w.goal=[2.6,-3.6,-9.8][e]}}}},
   end(){api.over=true;R.dispose();R.forceContextLoss()},
-  rocket,
+  rocket,flash(v){flash=v},
+  kit:{T,S,desk,mesh,box,paint,paper,write,glow,spark,burst,gold,HUES,lam,dark,brass,pm,edge,cam,get BOT(){return BOT},get DZ(){return DZ},get Vh(){return Vh},get time(){return time}},
   set(r){lights.forEach(w=>{w.to=r>0?1:0;w.ball=0});lamps.forEach(l=>l.to=r>1?1:0);wagons.forEach((w,i)=>{w.g.visible=r>1;w.goal=w.x=[2.6,-3.6,-9.8][i];w.g.position.set(w.x,0,4.6+i*1.7)})}};
+bags.forEach((b,i)=>b.g.visible=stand===3||stand===1&&i===1);
 addEventListener('resize',size);
 return api};
