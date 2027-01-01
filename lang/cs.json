@@ -176,6 +176,8 @@
  "kidsP": "Vypravěč čte nahlas a nová slova vstupují do příběhu jedno po druhém. S velkými obrázky, obrázkovou hrou a mluvením.",
  "kidsFor": "První kniha: Čaroděj ze země Oz, v deseti kapitolách. Jazyky příběhu: {langs}. Další jazyky budou následovat.",
  "kidsGo": "Přidat dítě",
+ "kidsLook": "Prohlédnout si 1. kapitolu",
+ "kidsLookP": "Chceš se nejdřív podívat na příběh? Dítě k tomu přidávat nemusíš.",
  "wholeTest": "Tohle je jen zkouška. Žádné peníze se nestrhnou a údaje o kartě nezadávej. Objednávka nám řekne, že chceš celou knihu. Nové kapitoly zatím neotevře.",
  "orderMine": "Tvůj zkušební nákup",
  "orderTest": "Tohle je jen zkouška. Žádné peníze se nestrhnou a údaje o kartě nezadávej. Po zkušební platbě se otevřou kapitoly 2 až 10.",

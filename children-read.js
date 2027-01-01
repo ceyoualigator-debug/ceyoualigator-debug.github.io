@@ -1,12 +1,13 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
+// children-read.html?chapter=1&look: a signed-in grown-up looks at chapter 1 without a child. Nothing of it is counted or kept, and it does not open while a child uses this browser or the page is locked (ll-child).
 // Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=117';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=117';
-import * as auth from './auth.js?v=117';
-import { withHome, addOut } from './home-link.js?v=117';
-import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=117';
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=118';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=118';
+import * as auth from './auth.js?v=118';
+import { withHome, addOut } from './home-link.js?v=118';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=118';
 
-const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
+const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), look = q.has('look'), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';
 try { child = localStorage.getItem('ll-child') || ''; lang = localStorage.getItem('ll-lang') || lang; } catch { /* private window */ }
 if (!await load(lang)) lang = 'en';
@@ -14,9 +15,23 @@ try { await ready(lang); } catch { /* English then */ }
 const t = T[lang], back = why => location.replace('children.html' + (why ? '?' + why : ''));
 document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
 
+async function put(html) {
+  if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
+  document.open(); document.write(html); document.close();
+  while (document.readyState === 'loading') await new Promise(r => setTimeout(r, 50)); // a large chapter is still being read in
+}
+const locked = () => { try { return !!localStorage.getItem('ll-child'); } catch { return false; } };
+async function lookIn() { // the chapter as it is, but its cards are not kept and its last link leads to the first page of the section
+  const html = (await auth.chapter(book.id, 1)).replace(/localStorage\.(?:get|set)Item\(KEY/g, '(()=>null)(KEY').replace(/href="children-read\.html[^"]*"/g, 'href="children.html"');
+  if (locked()) return back();
+  await put(withHome(html, 'children.html', t.back, book.from));
+  addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) location.replace('children.html'); }); // handed over to a child in another tab
+  addEventListener('pageshow', e => { if (e.persisted && locked()) location.replace('children.html'); });
+}
 async function open() {
   state.textContent = t.wait;
   try {
+    if (look) return await lookIn();
     await sendLeft();
     const me = (await auth.myChildren()).find(c => c.id === child);
     if (!me || me.paused) return back(me ? 'paused' : '');
@@ -25,9 +40,7 @@ async function open() {
     let html = withEar(await auth.chapter(book.id, n));
     html = withHome(html.replace("KEY='kids-", `KEY='kid-${child}-`), 'children.html', (WORDS[lang] ?? WORDS.en).myStories, book.from);
     try { localStorage.setItem(placeKey(child, book), n); } catch { /* private window */ }
-    if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
-    document.open(); document.write(html); document.close();
-    while (document.readyState === 'loading') await new Promise(r => setTimeout(r, 50)); // a large chapter is still being read in
+    await put(html);
     addOut(t.signOut, () => { try { localStorage.setItem('ll-child', 'nobody'); } catch { /* private window */ } location.href = 'children.html'; }); // the parent's account stays locked
     watch({ child, book: book.id, chapter: n, used, minutes: me.daily_minutes, soon: (WORDS[lang] ?? WORDS.en).soon });
   } catch (x) {
@@ -37,4 +50,4 @@ async function open() {
     b.addEventListener('click', () => location.reload()); state.append(b); // the whole page: a script the web host refused comes again too
   }
 }
-if (!book || !(n >= 1 && n <= book.chapters.length) || !/^[\w-]+$/.test(child) || !await auth.user()) back(); else open();
+if (!book || !(n >= 1 && n <= book.chapters.length) || (look ? n !== 1 || child : !/^[\w-]+$/.test(child)) || !await auth.user()) back(); else open();

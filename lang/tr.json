@@ -176,6 +176,8 @@
  "kidsP": "Bir anlatıcı yüksek sesle okur ve yeni kelimeler hikâyeye birer birer girer. Büyük resimler, resim oyunu ve konuşma çalışmasıyla.",
  "kidsFor": "İlk kitap: Oz Büyücüsü, on bölüm. Hikâyenin dilleri: {langs}. Başka diller de gelecek.",
  "kidsGo": "Çocuğunu ekle",
+ "kidsLook": "1. bölüme göz at",
+ "kidsLookP": "Hikâyeyi önce kendin görmek ister misin? Çocuk eklemen gerekmez.",
  "wholeTest": "Bu yalnızca bir deneme. Para alınmaz ve kart bilgisi girmemelisin. Siparişin bize kitabın tamamını istediğini söyler. Henüz yeni bir bölüm açmaz.",
  "orderMine": "Deneme satın alman",
  "orderTest": "Bu yalnızca bir deneme. Para alınmaz ve kart bilgisi girmemelisin. Deneme ödemesini yapınca 2–10. bölümler açılır.",

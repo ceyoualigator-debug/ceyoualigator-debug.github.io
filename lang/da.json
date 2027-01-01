@@ -176,6 +176,8 @@
  "kidsP": "En fortæller læser højt, og nye ord sniger sig ind i historien et ad gangen. Med store billeder, et billedspil og taleøvelser.",
  "kidsFor": "Den første bog: Troldmanden fra Oz i ti kapitler. Historiens sprog: {langs}. Flere sprog følger.",
  "kidsGo": "Tilføj dit barn",
+ "kidsLook": "Se kapitel 1",
+ "kidsLookP": "Vil du selv se historien først? Du behøver ikke tilføje et barn.",
  "wholeTest": "Dette er en test. Der bliver ikke trukket penge, og du skal ikke skrive kortoplysninger. Din bestilling fortæller os, at du gerne vil have hele bogen. Den åbner ikke nye kapitler endnu.",
  "orderMine": "Dit testkøb",
  "orderTest": "Dette er en test. Der bliver ikke trukket penge, og du skal ikke skrive kortoplysninger. Når du har ladet, som om du betaler, åbner kapitel 2 til 10.",

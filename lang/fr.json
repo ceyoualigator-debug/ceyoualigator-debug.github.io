@@ -192,5 +192,7 @@
  "kidsT": "Des histoires qui apprennent une nouvelle langue aux enfants",
  "kidsP": "Une voix lit l’histoire, et les mots nouveaux s’y glissent un par un. Avec de grandes images, un jeu d’images et des exercices pour parler.",
  "kidsFor": "Le premier livre : Le Magicien d’Oz, en dix chapitres. Langues de l’histoire : {langs}. D’autres langues suivront.",
- "kidsGo": "Ajouter ton enfant"
+ "kidsGo": "Ajouter ton enfant",
+ "kidsLook": "Regarder le chapitre 1",
+ "kidsLookP": "Tu veux d’abord voir l’histoire toi-même ? Pas besoin d’ajouter un enfant."
 }

@@ -192,5 +192,7 @@
  "kidsT": "Cuentos que enseñan a los niños un idioma nuevo",
  "kidsP": "Un narrador lee en voz alta y las palabras nuevas entran en el cuento una a una. Con imágenes grandes, un juego de imágenes y práctica para hablar.",
  "kidsFor": "El primer libro: El maravilloso mago de Oz, en diez capítulos. Idiomas del cuento: {langs}. Vendrán más idiomas.",
- "kidsGo": "Añade a tu hijo o hija"
+ "kidsGo": "Añade a tu hijo o hija",
+ "kidsLook": "Ver el capítulo 1",
+ "kidsLookP": "¿Quieres ver tú primero el cuento? No hace falta añadir a ningún niño."
 }

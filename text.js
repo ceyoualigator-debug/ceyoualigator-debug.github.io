@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '117'; // release.py writes the real one
+export const VERSION = '118'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -1259,7 +1259,7 @@ export const T = {
   zh: {
     work: "职场商务", workT: "读办公室故事，说得出口的商务英语", workP: "你学过基础英语，可是一开会就说不出话？跟着故事里的人写邮件、开电话会、谈价钱。真正上班用的句子都在故事里：按一下听发音，选出最合适的回答，再大声说出来。",
     firm: "企业专区", firmP: "公司付费，员工阅读。用邮件或一个链接邀请员工，还能看到谁已经开始读。", firmReg: "请先建立你自己的账号，然后会回到企业页面。", firmPays: "这本书由{company}付费。",
-    adults: "成人", kids: "6岁以上儿童", kidsT: "听故事，学外语", kidsP: "有人把故事讲给孩子听，新的单词一个一个悄悄走进故事里。有大图画、看图游戏，还可以开口说。", kidsFor: "第一本书：《绿野仙踪》，一共十章。讲故事的语言：{langs}。以后还会有更多语言。", kidsGo: "添加孩子",
+    adults: "成人", kids: "6岁以上儿童", kidsT: "听故事，学外语", kidsP: "有人把故事讲给孩子听，新的单词一个一个悄悄走进故事里。有大图画、看图游戏，还可以开口说。", kidsFor: "第一本书：《绿野仙踪》，一共十章。讲故事的语言：{langs}。以后还会有更多语言。", kidsGo: "添加孩子", kidsLook: "看看第一章", kidsLookP: "想自己先看看故事吗？不用添加孩子。",
     gone: '我们以前的一本书已经下架了。这里有一本学同一种语言的新书。',
     allBooks: '所有的书', price: '价格', priceT: '一次买断，不用订阅。', privT: '没有 Cookie，没有广告，没有跟踪', find: '搜索语言或书名', noFind: '没有找到这样的书。', theme: '浅色或深色',
     share: '分享给朋友', copied: '链接已复制',
@@ -1296,7 +1296,7 @@ export const T = {
   sv: {
     work: "För jobbet", workT: "Kontorsberättelser som får dig att säga det på mötet", workP: "Du kan grunderna men tystnar på mötet? Följ med i en berättelse där folk skriver mejl, håller möten och förhandlar om priset. Meningarna du behöver på jobbet finns i berättelsen: tryck och lyssna, välj det svar som låter bäst och säg det högt.",
     firm: "För företag", firmP: "Företaget betalar, medarbetarna läser. Bjud in dem med mejl eller en länk och se vilka som har börjat.", firmReg: "Först behöver du ett eget konto. Sedan kommer du vidare till företagssidan.", firmPays: "{company} betalar för den här boken.",
-    adults: "För vuxna", kids: "För barn från 6 år", kidsT: "Sagor som lär barn ett nytt språk", kidsP: "En sagoberättare läser högt, och nya ord smyger sig in i sagan ett i taget. Med stora bilder, ett bildspel och övningar i att tala.", kidsFor: "Den första boken: Trollkarlen från Oz, i tio kapitel. Sagan berättas på: {langs}. Fler språk kommer.", kidsGo: "Lägg till ditt barn",
+    adults: "För vuxna", kids: "För barn från 6 år", kidsT: "Sagor som lär barn ett nytt språk", kidsP: "En sagoberättare läser högt, och nya ord smyger sig in i sagan ett i taget. Med stora bilder, ett bildspel och övningar i att tala.", kidsFor: "Den första boken: Trollkarlen från Oz, i tio kapitel. Sagan berättas på: {langs}. Fler språk kommer.", kidsGo: "Lägg till ditt barn", kidsLook: "Titta på kapitel 1", kidsLookP: "Vill du själv se sagan först? Du behöver inte lägga till något barn.",
     gone: 'En av våra tidigare böcker finns inte kvar. Här är en ny bok för samma språk i stället.',
     allBooks: 'Alla böcker', price: 'Pris', priceT: 'Köp boken en gång. Ingen prenumeration.', privT: 'Inga kakor, ingen reklam, ingen spårning', find: 'Sök efter ett språk eller en bok', noFind: 'Ingen bok passar.', theme: 'Ljust eller mörkt',
     share: 'Dela med en vän', copied: 'Länken är kopierad',
@@ -1333,7 +1333,7 @@ export const T = {
   en: {
     work: "For work", workT: "Office stories that help you speak up at work", workP: "You know the basics, but go quiet in the meeting? Follow a story in which people write emails, hold calls and discuss prices. The sentences you need at work are in the story: press to hear one, choose the reply that sounds right, then say it aloud.",
     firm: "For companies", firmP: "Your company pays, your employees read. Invite them by email or with one link, and see who has started.", firmReg: "First you need an account of your own. Then you go on to the company page.", firmPays: "{company} pays for this book.",
-    adults: "For adults", kids: "For children from 6", kidsT: "Stories that teach children a new language", kidsP: "A storyteller reads aloud, and new words slip into the story one at a time. With big pictures, a picture game and speaking.", kidsFor: "The first book: The Wonderful Wizard of Oz, in ten chapters. The story is told in: {langs}. More languages will follow.", kidsGo: "Add your child",
+    adults: "For adults", kids: "For children from 6", kidsT: "Stories that teach children a new language", kidsP: "A storyteller reads aloud, and new words slip into the story one at a time. With big pictures, a picture game and speaking.", kidsFor: "The first book: The Wonderful Wizard of Oz, in ten chapters. The story is told in: {langs}. More languages will follow.", kidsGo: "Add your child", kidsLook: "Look at chapter 1", kidsLookP: "Want to see the story yourself first? You do not need to add a child.",
     gone: 'One of our earlier books is no longer offered. Here is a new book for the same language instead.',
     allBooks: 'All books', price: 'Price', priceT: 'Buy the book once. No subscription.', privT: 'No cookies, no ads, no tracking', find: 'Search for a language or a book', noFind: 'No book matches.', theme: 'Light or dark',
     share: 'Share with a friend', copied: 'Link copied',

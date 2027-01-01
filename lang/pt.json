@@ -176,6 +176,8 @@
  "kidsP": "Um narrador lê em voz alta, e palavras novas entram na história uma a uma. Com imagens grandes, um jogo de imagens e prática de fala.",
  "kidsFor": "O primeiro livro: O maravilhoso Mágico de Oz, em dez capítulos. Línguas da história: {langs}. Outras línguas virão.",
  "kidsGo": "Adicionar criança",
+ "kidsLook": "Ver o capítulo 1",
+ "kidsLookP": "Quer ver a história antes? Não é preciso adicionar uma criança.",
  "wholeTest": "Isto é um teste. Nada é cobrado, e você não deve informar dados de cartão. Seu pedido nos diz que você quer o livro completo. Ele ainda não abre capítulos novos.",
  "orderMine": "Sua compra de teste",
  "orderTest": "Isto é um teste. Nada é cobrado, e você não deve informar dados de cartão. Depois que você simular o pagamento, os capítulos 2 a 10 se abrem.",

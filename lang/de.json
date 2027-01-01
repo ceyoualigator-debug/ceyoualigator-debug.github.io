@@ -192,5 +192,7 @@
  "kidsT": "Geschichten, mit denen Kinder eine neue Sprache lernen",
  "kidsP": "Eine Erzählstimme liest vor, und neue Wörter schleichen sich eins nach dem anderen in die Geschichte. Mit großen Bildern, einem Bilderspiel und Sprechen.",
  "kidsFor": "Das erste Buch: Der Zauberer von Oz in zehn Kapiteln. Sprachen der Geschichte: {langs}. Weitere Sprachen folgen.",
- "kidsGo": "Kind hinzufügen"
+ "kidsGo": "Kind hinzufügen",
+ "kidsLook": "Kapitel 1 ansehen",
+ "kidsLookP": "Möchtest du die Geschichte erst selbst ansehen? Dafür musst du kein Kind hinzufügen."
 }

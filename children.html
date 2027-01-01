@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mipika.com/children.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Stories for children from 6","description":"Picture stories that teach children from six a new language. A storyteller reads aloud, and new words slip in one at a time. The first book: The Wonderful Wizard of Oz, told in eighteen languages, with a new language to learn inside the story.","url":"https://mipika.com/children.html","inLanguage":"en","typicalAgeRange":"6-","audience":{"@type":"PeopleAudience","suggestedMinAge":6},"isPartOf":{"@type":"WebSite","name":"Mipika","url":"https://mipika.com/"},"publisher":{"@type":"Organization","@id":"https://mipika.com/#publisher","name":"Mipika","url":"https://mipika.com/","email":"hello@mipika.com","logo":"https://mipika.com/art/logo.svg"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-8yy0rKmNfQVoHEAh+A1YLBVBcPz6RGGQS4fY2f2G2Dg=';style-src 'self' 'sha256-QSDKnCgQSH2jyqfenYXxZCeLSXxywdvfWZgzCIeUyKM=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-8+IsD48A+6cw883scN74R+aBVkfY1rYwwNaY6taU+e4=';style-src 'self' 'sha256-Z2syh5rrJv8DF1zU1jJIJHU7dSmvNGqqm/wyQ3xeXc0=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
 <script>// Runs before the page is drawn. A link to an inside page (sign-in, order, my books) must never show the front page first: site.css shows a waiting mark until site.js is ready.
 // On read.html, a visitor who has no account in this browser goes straight to sign-in (for the free chapter 1: to registration), without waiting for the sign-in library.
@@ -58,7 +58,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '117';
+  const VERSION = '118';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent; // #state: the chapter pages, which speak for themselves from then on
   const say = () => {
@@ -325,6 +325,7 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 .sheet .field select{width:100%;min-height:52px;font-size:18px}.sheet .note{font-size:16px;color:var(--soft)}.sheet .err:empty{display:none}
 .learning{margin:-6px 0 0;font-size:18px;color:var(--soft)}
 .others{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}.others button{min-height:56px;padding:8px 24px;border:0;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 2px var(--tint);font:600 20px/1.2 var(--sans)}.others button:hover{box-shadow:inset 0 0 0 4px #ffd267}
+.look{margin-top:26px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.look .field{margin-top:14px;max-width:420px}.look .field select{width:100%;min-height:52px;font-size:18px}.children [data-do=look]{min-height:56px;padding:8px 26px;border:2px solid currentColor;border-radius:28px;font-size:19px;font-weight:600;text-decoration:none}
 .enough svg{width:min(260px,60vw)}.enough h1{margin-top:22px}
 .list .time{display:block;font:500 17px/1.5 var(--sans);color:var(--soft)}.list .row .go{min-height:44px;padding:6px 18px;font-size:16px}
 .study h3{margin:20px 0 8px;font:700 19px/1.35 var(--sans)}.study :is(ul,ol){list-style:none;margin:0 0 14px;padding:0}.study #limitOk:empty{display:none}.study .advice{padding:16px 20px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 2px var(--tint);font-size:20px;font-weight:600}
@@ -336,10 +337,10 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 
 :is(#page,#who):lang(ko),#page :lang(ko),:lang(ko) :is(#page,#who){word-break:keep-all;overflow-wrap:anywhere}
 </style>
-<link rel="modulepreload" href="text.js?v=117">
-<link rel="modulepreload" href="auth.js?v=117">
-<link rel="modulepreload" href="config.js?v=117">
-<link rel="modulepreload" href="vendor/auth-js.js?v=117">
+<link rel="modulepreload" href="text.js?v=118">
+<link rel="modulepreload" href="auth.js?v=118">
+<link rel="modulepreload" href="config.js?v=118">
+<link rel="modulepreload" href="vendor/auth-js.js?v=118">
 </head><body class="children">
 <header>
   <a class="name" href="./"><img src="art/logo.svg" alt="" width="28" height="28">Mipika</a>
@@ -357,5 +358,5 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 </section>
 </main>
 <footer><a href="./#privacy" id="footPrivacy">Read the privacy text</a></footer>
-<script type="module" src="children.js?v=117"></script>
+<script type="module" src="children.js?v=118"></script>
 </body></html>

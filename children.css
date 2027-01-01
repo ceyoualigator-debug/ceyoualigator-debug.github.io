@@ -19,6 +19,7 @@
 .sheet .field select{width:100%;min-height:52px;font-size:18px}.sheet .note{font-size:16px;color:var(--soft)}.sheet .err:empty{display:none}
 .learning{margin:-6px 0 0;font-size:18px;color:var(--soft)}
 .others{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}.others button{min-height:56px;padding:8px 24px;border:0;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 2px var(--tint);font:600 20px/1.2 var(--sans)}.others button:hover{box-shadow:inset 0 0 0 4px #ffd267}
+.look{margin-top:26px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.look .field{margin-top:14px;max-width:420px}.look .field select{width:100%;min-height:52px;font-size:18px}.children [data-do=look]{min-height:56px;padding:8px 26px;border:2px solid currentColor;border-radius:28px;font-size:19px;font-weight:600;text-decoration:none}
 .enough svg{width:min(260px,60vw)}.enough h1{margin-top:22px}
 .list .time{display:block;font:500 17px/1.5 var(--sans);color:var(--soft)}.list .row .go{min-height:44px;padding:6px 18px;font-size:16px}
 .study h3{margin:20px 0 8px;font:700 19px/1.35 var(--sans)}.study :is(ul,ol){list-style:none;margin:0 0 14px;padding:0}.study #limitOk:empty{display:none}.study .advice{padding:16px 20px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 2px var(--tint);font-size:20px;font-weight:600}

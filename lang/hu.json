@@ -176,6 +176,8 @@
  "kidsP": "Egy mesélő hangosan olvas, és az új szavak egyenként bújnak be a mesébe. Nagy képekkel, képes játékkal és beszéddel.",
  "kidsFor": "Az első könyv: Óz, a nagy varázsló, tíz fejezetben. A mese nyelvei: {langs}. További nyelvek is jönnek.",
  "kidsGo": "Gyermek hozzáadása",
+ "kidsLook": "Az 1. fejezet megtekintése",
+ "kidsLookP": "Előbb te néznéd meg a mesét? Ehhez nem kell gyermeket hozzáadnod.",
  "wholeTest": "Ez csak próba. Nem vonunk le pénzt, és ne adj meg kártyaadatokat. A rendelésedből tudjuk, hogy a teljes könyvet szeretnéd. Új fejezeteket még nem nyit meg.",
  "orderMine": "A próbavásárlásod",
  "orderTest": "Ez csak próba. Nem vonunk le pénzt, és ne adj meg kártyaadatokat. A próbafizetés után megnyílik a 2–10. fejezet.",

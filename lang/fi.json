@@ -176,6 +176,8 @@
  "kidsP": "Kertoja lukee ääneen, ja uudet sanat hiipivät tarinaan yksi kerrallaan. Mukana on isoja kuvia, kuvapeli ja puhumista.",
  "kidsFor": "Ensimmäinen kirja: Ihmemaa Oz, kymmenen lukua. Tarinan kielet: {langs}. Lisää kieliä tulossa.",
  "kidsGo": "Lisää lapsesi",
+ "kidsLook": "Katso lukua 1",
+ "kidsLookP": "Haluatko ensin katsoa tarinaa itse? Lasta ei tarvitse lisätä.",
  "wholeTest": "Tämä on testi. Rahaa ei veloiteta, eikä kortin tietoja pidä antaa. Tilauksesi kertoo meille, että haluat koko kirjan. Se ei vielä avaa uusia lukuja.",
  "orderMine": "Testiostoksesi",
  "orderTest": "Tämä on testi. Rahaa ei veloiteta, eikä kortin tietoja pidä antaa. Testimaksun jälkeen luvut 2–10 avautuvat.",

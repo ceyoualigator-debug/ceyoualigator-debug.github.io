@@ -176,6 +176,8 @@
  "kidsP": "Lektor czyta na głos, a nowe słowa wchodzą do opowieści jedno po drugim. Z dużymi obrazkami, grą obrazkową i mówieniem.",
  "kidsFor": "Pierwsza książka: Czarnoksiężnik z Krainy Oz, w dziesięciu rozdziałach. Języki opowieści: {langs}. Kolejne języki wkrótce.",
  "kidsGo": "Dodaj dziecko",
+ "kidsLook": "Zobacz rozdział 1",
+ "kidsLookP": "Chcesz najpierw zobaczyć tę historię? Nie musisz dodawać dziecka.",
  "wholeTest": "To jest test. Nie pobieramy pieniędzy i nie należy podawać danych karty. Twoje zamówienie mówi nam, że chcesz całą książkę. Na razie nie otwiera nowych rozdziałów.",
  "orderMine": "Twój zakup testowy",
  "orderTest": "To jest test. Nie pobieramy pieniędzy i nie należy podawać danych karty. Po testowej płatności otworzą się rozdziały 2–10.",

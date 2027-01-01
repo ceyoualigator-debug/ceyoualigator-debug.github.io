@@ -192,5 +192,7 @@
  "kidsT": "Hadithi zinazowafundisha watoto lugha mpya",
  "kidsP": "Msimulizi anasoma kwa sauti, na maneno mapya yanaingia kwenye hadithi moja baada ya jingine. Pamoja na picha kubwa, mchezo wa picha na mazoezi ya kuzungumza.",
  "kidsFor": "Kitabu cha kwanza: Mchawi wa Ajabu wa Oz, katika sura kumi. Lugha za hadithi: {langs}. Lugha nyingine zitafuata.",
- "kidsGo": "Ongeza mtoto wako"
+ "kidsGo": "Ongeza mtoto wako",
+ "kidsLook": "Tazama sura ya 1",
+ "kidsLookP": "Unataka kuiona hadithi mwenyewe kwanza? Huhitaji kuongeza mtoto."
 }

@@ -192,5 +192,7 @@
  "kidsT": "Mga kuwentong nagtuturo sa mga bata ng bagong wika",
  "kidsP": "May tagapagkuwentong nagbabasa nang malakas, at isa-isang pumapasok sa kuwento ang mga bagong salita. May malalaking larawan, larong larawan at pagsasalita.",
  "kidsFor": "Ang unang libro: Ang Kahanga-hangang Salamangkero ng Oz, sa sampung kabanata. Mga wika ng kuwento: {langs}. May susunod pang ibang mga wika.",
- "kidsGo": "Idagdag ang anak mo"
+ "kidsGo": "Idagdag ang anak mo",
+ "kidsLook": "Tingnan ang kabanata 1",
+ "kidsLookP": "Gusto mo bang ikaw muna ang tumingin sa kuwento? Hindi kailangang magdagdag ng bata."
 }

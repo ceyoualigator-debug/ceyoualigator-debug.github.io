@@ -193,5 +193,7 @@
  "kidsT": "Storie che insegnano ai bambini una nuova lingua",
  "kidsP": "Una voce legge la storia e le parole nuove vi entrano una alla volta. Con grandi immagini, un gioco di figure e un po’ di conversazione.",
  "kidsFor": "Il primo libro: Il meraviglioso mago di Oz, in dieci capitoli. Lingue della storia: {langs}. Seguiranno altre lingue.",
- "kidsGo": "Aggiungi tuo figlio o tua figlia"
+ "kidsGo": "Aggiungi tuo figlio o tua figlia",
+ "kidsLook": "Guarda il capitolo 1",
+ "kidsLookP": "Vuoi vedere prima tu la storia? Non serve aggiungere un bambino."
 }
