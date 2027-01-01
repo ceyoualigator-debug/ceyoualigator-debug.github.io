@@ -202,6 +202,101 @@
 
 Written in the language the reader speaks, at https://mipika.com/READER/LANGUAGE/, with a short scene, sixteen words with their meaning, and what is easy or new for that reader. Example: https://mipika.com/sv/danish/ is Danish for Swedish speakers. READER is one of: sv (Swedish), de (German), fr (French), es (Spanish), it (Italian), sw (Swahili), ja (Japanese), zh (Chinese), fa (Persian). For English speakers: the pages above.
 
+## For children from 6
+
+https://mipika.com/children.html has picture stories that are read aloud, with a picture game and speaking. The first book is The Wonderful Wizard of Oz, in ten chapters, with 80 words of the new language. A parent adds the child to their own account; the child has no sign-in of its own. The parent can see what the child has learned and set a daily time limit. Chapter 1 is free, chapters 2 to 10 cost 19.99 USD together.
+
+- [绿野仙踪](https://mipika.com/zh/children/english/): English for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/japanese/): Japanese for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/korean/): Korean for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/vietnamese/): Vietnamese for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/swedish/): Swedish for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/swahili/): Swahili for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/french/): French for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/german/): German for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/spanish/): Spanish for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/arabic/): Arabic for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/hindi/): Hindi for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/italian/): Italian for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/indonesian/): Indonesian for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/russian/): Russian for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/portuguese/): Portuguese for children who speak Chinese
+- [绿野仙踪](https://mipika.com/zh/children/thai/): Thai for children who speak Chinese
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/chinese-for-children/): Chinese for children who speak English
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/japanese-for-children/): Japanese for children who speak English
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/spanish-for-children/): Spanish for children who speak English
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/french-for-children/): French for children who speak English
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/german-for-children/): German for children who speak English
+- [The Wonderful Wizard of Oz](https://mipika.com/learn/swahili-for-children/): Swahili for children who speak English
+- [Trollkarlen från Oz](https://mipika.com/sv/children/japanese/): Japanese for children who speak Swedish
+- [Trollkarlen från Oz](https://mipika.com/sv/children/chinese/): Chinese for children who speak Swedish
+- [Le Magicien d’Oz](https://mipika.com/fr/children/english/): English for children who speak French
+- [Der Zauberer von Oz](https://mipika.com/de/children/english/): English for children who speak German
+- [El maravilloso mago de Oz](https://mipika.com/es/children/english/): English for children who speak Spanish
+- [オズのまほうつかい](https://mipika.com/ja/children/english/): English for children who speak Japanese
+- [Mchawi wa Ajabu wa Oz](https://mipika.com/sw/children/english/): English for children who speak Swahili
+- [Mchawi wa Ajabu wa Oz](https://mipika.com/sw/children/chinese/): Chinese for children who speak Swahili
+- [Il meraviglioso mago di Oz](https://mipika.com/it/children/chinese/): Chinese for children who speak Italian
+- [جادوگر شهر اُز](https://mipika.com/fa/children/swedish/): Swedish for children who speak Farsi (Persian)
+- [Ang Kahanga-hangang Salamangkero ng Oz](https://mipika.com/fil/children/english/): English for children who speak Filipino
+- [오즈의 마법사](https://mipika.com/ko/children/english/): English for children who speak Korean
+- [ओज़ का अद्भुत जादूगर](https://mipika.com/hi/children/english/): English for children who speak Hindi
+- [Phù thủy xứ Oz](https://mipika.com/vi/children/english/): English for children who speak Vietnamese
+- [Penyihir Hebat dari Oz](https://mipika.com/id/children/english/): English for children who speak Indonesian
+- [Удивительный волшебник из страны Оз](https://mipika.com/ru/children/english/): English for children who speak Russian
+- [O maravilhoso Mágico de Oz](https://mipika.com/pt/children/english/): English for children who speak Portuguese
+- [ساحِرُ أوز الْعَجيبُ](https://mipika.com/ar/children/english/): English for children who speak Arabic
+
+## For work
+
+Business English for people who know the basics, and for English speakers business Japanese, Chinese (Mandarin) and Korean. The section in each language, with useful sentences for meetings, emails and prices:
+
+- [Business English through an office story](https://mipika.com/business.html): in English
+- [الإنجليزية للأعمال: الاجتماعات والرسائل والتفاوض](https://mipika.com/ar/business/): in Arabic, no book in this language yet, it can be asked for
+- [বিজনেস ইংরেজি: মিটিং, ইমেইল আর দরকষাকষি](https://mipika.com/bn/business/): in Bengali, no book in this language yet, it can be asked for
+- [Obchodní angličtina: schůzky, e-maily, vyjednávání](https://mipika.com/cs/business/): in Czech, no book in this language yet, it can be asked for
+- [Forretningsengelsk til møder, mails og forhandlinger](https://mipika.com/da/business/): in Danish, no book in this language yet, it can be asked for
+- [Business-Englisch für Meetings, E-Mails und Verhandlungen](https://mipika.com/de/business/): in German
+- [Επαγγελματικά αγγλικά: συναντήσεις, email, διαπραγματεύσεις](https://mipika.com/el/business/): in Greek, no book in this language yet, it can be asked for
+- [Inglés de negocios: reuniones, correos y negociaciones](https://mipika.com/es/business/): in Spanish
+- [انگلیسی تجاری برای جلسه، ایمیل و مذاکره](https://mipika.com/fa/business/): in Farsi (Persian), no book in this language yet, it can be asked for
+- [Liike-englantia kokouksiin, sähköposteihin ja neuvotteluihin](https://mipika.com/fi/business/): in Finnish, no book in this language yet, it can be asked for
+- [Business English: mga pulong, email at negosasyon](https://mipika.com/fil/business/): in Filipino, no book in this language yet, it can be asked for
+- [Anglais professionnel : réunions, e-mails, négociations](https://mipika.com/fr/business/): in French
+- [אנגלית עסקית לישיבות, למיילים ולמשא ומתן](https://mipika.com/he/business/): in Hebrew, no book in this language yet, it can be asked for
+- [बिज़नेस इंग्लिश: मीटिंग, ईमेल और मोलभाव](https://mipika.com/hi/business/): in Hindi, no book in this language yet, it can be asked for
+- [Üzleti angol: megbeszélések, e-mailek, tárgyalások](https://mipika.com/hu/business/): in Hungarian, no book in this language yet, it can be asked for
+- [Bahasa Inggris bisnis: rapat, email, dan negosiasi](https://mipika.com/id/business/): in Indonesian, no book in this language yet, it can be asked for
+- [Inglese commerciale per riunioni, e-mail e trattative](https://mipika.com/it/business/): in Italian, no book in this language yet, it can be asked for
+- [ビジネス英語：会議、メール、交渉で使える表現](https://mipika.com/ja/business/): in Japanese
+- [비즈니스 영어: 회의, 이메일, 협상에서 쓰는 표현](https://mipika.com/ko/business/): in Korean
+- [Bahasa Inggeris perniagaan: mesyuarat, e-mel, rundingan](https://mipika.com/ms/business/): in Malay, no book in this language yet, it can be asked for
+- [Zakelijk Engels voor vergaderingen, e-mails en onderhandelingen](https://mipika.com/nl/business/): in Dutch, no book in this language yet, it can be asked for
+- [Forretningsengelsk til møter, e-post og forhandlinger](https://mipika.com/no/business/): in Norwegian, no book in this language yet, it can be asked for
+- [Angielski biznesowy: spotkania, maile, negocjacje](https://mipika.com/pl/business/): in Polish, no book in this language yet, it can be asked for
+- [Inglês para negócios: reuniões, e-mails e negociações](https://mipika.com/pt/business/): in Portuguese, no book in this language yet, it can be asked for
+- [Engleza de afaceri: ședințe, e-mailuri, negocieri](https://mipika.com/ro/business/): in Romanian, no book in this language yet, it can be asked for
+- [Деловой английский: встречи, письма, переговоры](https://mipika.com/ru/business/): in Russian, no book in this language yet, it can be asked for
+- [Affärsengelska för möten, mejl och förhandlingar](https://mipika.com/sv/business/): in Swedish, no book in this language yet, it can be asked for
+- [Kiingereza cha kazi: mikutano, barua pepe na bei](https://mipika.com/sw/business/): in Swahili, no book in this language yet, it can be asked for
+- [ภาษาอังกฤษธุรกิจ: ประชุม อีเมล และการต่อรอง](https://mipika.com/th/business/): in Thai, no book in this language yet, it can be asked for
+- [İş İngilizcesi: toplantı, e-posta ve pazarlık](https://mipika.com/tr/business/): in Turkish, no book in this language yet, it can be asked for
+- [Ділова англійська: зустрічі, листи, переговори](https://mipika.com/uk/business/): in Ukrainian, no book in this language yet, it can be asked for
+- [کاروباری انگریزی: میٹنگ، ای میل اور بھاؤ تاؤ](https://mipika.com/ur/business/): in Urdu, no book in this language yet, it can be asked for
+- [Tiếng Anh thương mại: họp, email và đàm phán](https://mipika.com/vi/business/): in Vietnamese, no book in this language yet, it can be asked for
+- [商务英语在线学：会议、邮件、谈判](https://mipika.com/zh/business/): in Chinese
+
+For companies:
+
+- [Business English for your whole team](https://mipika.com/company.html): in English
+- [Business-Englisch für dein ganzes Team](https://mipika.com/de/company/): in German
+- [Inglés de negocios para todo tu equipo](https://mipika.com/es/company/): in Spanish
+- [L’anglais des affaires pour toute l’équipe](https://mipika.com/fr/company/): in French
+- [チーム全員で学ぶビジネス英語](https://mipika.com/ja/company/): in Japanese
+- [팀 전체를 위한 비즈니스 영어](https://mipika.com/ko/company/): in Korean
+- [Affärsengelska för hela teamet](https://mipika.com/sv/company/): in Swedish
+- [让整个团队学好商务英语](https://mipika.com/zh/company/): in Chinese
+
 ## The site in other languages
 
 - [العربية](https://mipika.com/ar/)

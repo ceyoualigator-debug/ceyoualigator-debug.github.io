@@ -13,3 +13,6 @@ body:not([data-view=choose]) #guide,html:not([lang=en]) #guide{display:none}
 html[lang=ur] body{line-height:2}
 #guide{padding-top:0;padding-bottom:36px;margin-top:-24px}#guide summary{max-width:none}
 rt:is(:lang(hi),:lang(bn),:lang(th),:lang(my),:lang(km),:lang(lo)):not(:lang(hi-Latn),:lang(bn-Latn),:lang(th-Latn)){ruby-align:start} /* centred, Chromium tears the first letter from its vowel sign */
+body.page[data-view=choose] .foreign{display:flex}/* the business books: hidden among the covers of the front page (site.css), shown on their own pages */
+.scene{max-width:560px}.scene img{display:block;width:100%;height:auto;border-radius:10px}
+.text ul.wordlist{max-width:1100px;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 24px}.wordlist li{margin:0;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.wordlist b{font-weight:600;margin-inline-end:.3em}

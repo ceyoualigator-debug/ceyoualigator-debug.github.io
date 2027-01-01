@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=114';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=114';
-import { CONTACT } from './config.js?v=114';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=114';
-import * as auth from './auth.js?v=114';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=114';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=115';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=115';
+import { CONTACT } from './config.js?v=115';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=115';
+import * as auth from './auth.js?v=115';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=115';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
