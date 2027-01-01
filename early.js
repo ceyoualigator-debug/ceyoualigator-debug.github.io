@@ -4,7 +4,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '124';
+  const VERSION = '125';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent || !!document.getElementById('home'); // #state: the chapter pages, which speak for themselves from then on; #home: the bar of an opened chapter, which has taken the place of #state
   const say = () => {

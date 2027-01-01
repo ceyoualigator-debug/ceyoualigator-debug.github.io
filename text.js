@@ -1,15 +1,16 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '124'; // release.py writes the real one
+export const VERSION = '125'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
 // For a pair without a book in COURSES we make a free first chapter.
 export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh', 'qse'];
 // A reading language made of two: the story-teller speaks the first, the people in the book the second. The site itself is shown in the first. It can't be learned, and its readers are not offered the two they know (the server refuses it too).
-export const MIXED = { qse: { name: 'Svenska & English', of: ['sv', 'en'] } };
+export const MIXED = { qse: { name: 'Svenska & English', short: 'Sv & En', of: ['sv', 'en'] } };
 export const textLang = l => MIXED[l]?.of[0] ?? l; // the language the site's own words come in
 export const mixedName = (c, inside) => new Intl.ListFormat([HTML_LANG[inside]], { type: 'conjunction' }).format(MIXED[c].of.map(x => new Intl.DisplayNames([HTML_LANG[inside]], { type: 'language' }).of(x))); // "svenska och engelska", in the language of the page
 export const ownName = c => MIXED[c]?.name ?? new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c); // as it stands in the menus
+export function setMenu(menu, lang) { for (const o of menu.options) if (MIXED[o.value]) o.text = o.value === lang && matchMedia('(max-width:420px)').matches ? MIXED[lang].short : MIXED[o.value].name; menu.value = lang; } // the menu in the bar is 92 pixels wide on a phone (site.css): the chosen name must fit
 export const canLearn = (reads, c) => c !== reads && !MIXED[c] && !MIXED[reads]?.of.includes(c);
 // Languages that can be learned but that the site is not read in: the lists of languages to learn have them, the menus for the language of the site do not.
 export const LEARN_ONLY = ['yue', 'km', 'lo', 'my'];

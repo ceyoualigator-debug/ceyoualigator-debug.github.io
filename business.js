@@ -1,7 +1,7 @@
 // The business section: one page that shows what it is, the book, its chapters and how to use it. Only books told in the reader's own language are shown; English readers have several and choose one; without one, the reader can ask for it. The book itself is an ordinary book of the site (`section: 'work'` in text.js), so reading, buying and "My books" work as for all others.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry, MIXED, ownName } from './text.js?v=124';
-import { PRICE } from './pay.js?v=124';
-import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=124';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry, MIXED, ownName, setMenu } from './text.js?v=125';
+import { PRICE } from './pay.js?v=125';
+import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=125';
 
 const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 let lang = 'en';
@@ -12,7 +12,7 @@ const t = k => T[lang][k], capital = s => s.charAt(0).toLocaleUpperCase() + s.sl
 
 function draw() {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; document.title = `${t('work')} · Mipika`;
-  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); for (const [id, k] of [['toAdults', 'adults'], ['toWork', 'work'], ['toChildren', 'kids']]) $(id).lastElementChild.textContent = t(k);
+  setMenu($('lang'), lang); $('lang').setAttribute('aria-label', t('menu')); for (const [id, k] of [['toAdults', 'adults'], ['toWork', 'work'], ['toChildren', 'kids']]) $(id).lastElementChild.textContent = t(k);
   for (const [id, page] of [['toAdults', './'], ['toChildren', 'children.html']]) $(id).setAttribute('href', carry(page, lang, store.get('ll-lang')));
   $('footPrivacy').textContent = t('readPrivacy'); $('navShelf').textContent = t('books'); $('navShelf').hidden = !store.get('learnlanguage-account');
   const inside = !!store.get('learnlanguage-account'), kid = inside && !!store.get('ll-child') && store.get('ll-child') !== 'nobody'; // a child is using this browser (children.js): this page is open to all, but says so
@@ -48,7 +48,7 @@ $('page').addEventListener('click', e => { // site.js saves the request once the
   store.set('ll-wish', `${lang}-${WORK}`); store.set('ll-after', ''); store.set('ll-picked', '');
   location.assign(carry('./', lang, store.get('ll-lang')) + (store.get('learnlanguage-account') ? '#request' : '#register'));
 });
-$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=124')).signOut(); } finally { $('out').disabled = false; draw(); } });
+$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=125')).signOut(); } finally { $('out').disabled = false; draw(); } });
 $('kidIn').lastElementChild.addEventListener('click', () => { store.set('ll-child', 'nobody'); draw(); }); // the child leaves; the parent's account stays locked
 addEventListener('storage', e => { if (['ll-child', 'learnlanguage-account'].includes(e.key)) draw(); }); addEventListener('pageshow', e => { if (e.persisted) draw(); });
 addEventListener('hashchange', () => { draw(); const h = document.querySelector('#chosen h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); $('chosen').scrollIntoView(); } });

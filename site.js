@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn } from './text.js?v=124';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=124';
-import { CONTACT } from './config.js?v=124';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=124';
-import * as auth from './auth.js?v=124';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=124';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=125';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=125';
+import { CONTACT } from './config.js?v=125';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=125';
+import * as auth from './auth.js?v=125';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=125';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -282,7 +282,7 @@ function allowed(v) { // which page a visitor may see right now
 function draw(moved) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   document.body.dataset.view = view; document.body.dataset.course = view === 'shelf' ? '' : course;
-  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu'));
+  setMenu($('lang'), lang); $('lang').setAttribute('aria-label', t('menu'));
   $('ask').textContent = t('ask'); $('pitch').textContent = t('pitch'); $('first').textContent = view === 'choose' ? message : ''; $('first').hidden = !$('first').textContent; $('preview').textContent = t('preview'); $('preview').hidden = !auth.preview;
   $('navSign').textContent = t('signIn'); $('navSign').hidden = !!me || view === 'sign-in';
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';

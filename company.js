@@ -1,9 +1,9 @@
 // Company accounts: an admin buys places, invites employees and sees who has joined; an invited employee joins here. The rules are on the server (supabase/company.sql); this page only shows and asks.
 // An invitation is company.html#join-CODE. The part after # is never sent to the web host.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry, ownName } from './text.js?v=124';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=124';
-import { FIRM } from './company-text.js?v=124';
-import * as auth from './auth.js?v=124';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry, ownName, setMenu } from './text.js?v=125';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=125';
+import { FIRM } from './company-text.js?v=125';
+import * as auth from './auth.js?v=125';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -71,7 +71,7 @@ const PAGES = {
 function sum() { if (!$('sum')) return; const n = Number(places), good = Number.isInteger(n) && n > 0 && n <= 500; $('sum').textContent = good ? `${n} × ${PRICE}` : ''; $('total').textContent = good ? money(n * EACH) : ''; }
 function draw(focus) {
   document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr'; document.title = `${t('firm')} · Mipika`;
-  $('lang').value = lang; $('lang').setAttribute('aria-label', t('menu')); for (const [id, k, to] of [['toAdults', 'adults', './'], ['toWork', 'work', 'business.html'], ['toChildren', 'kids', 'children.html']]) { $(id).lastElementChild.textContent = t(k); $(id).setAttribute('href', carry(to, lang, store.get('ll-lang'))); }
+  setMenu($('lang'), lang); $('lang').setAttribute('aria-label', t('menu')); for (const [id, k, to] of [['toAdults', 'adults', './'], ['toWork', 'work', 'business.html'], ['toChildren', 'kids', 'children.html']]) { $(id).lastElementChild.textContent = t(k); $(id).setAttribute('href', carry(to, lang, store.get('ll-lang'))); }
   $('footPrivacy').textContent = t('readPrivacy'); $('navShelf').textContent = t('books'); $('navShelf').hidden = !me; $('out').textContent = t('signOut'); $('out').hidden = !me;
   const typed = [...page.querySelectorAll('input,textarea')].map(i => [i.id, i.value]); // a new language, or another part of the page that changed, must not empty a form
   page.innerHTML = PAGES[view](); page.lang = own() === lang ? '' : 'en'; page.dir = own() === lang ? '' : 'ltr'; document.body.dataset.view = view;
@@ -153,6 +153,6 @@ addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) locat
 $('out').addEventListener('click', () => act('page', async () => { await auth.signOut(); me = firm = invite = null; await home(); }));
 $('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(ownName(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
-if (auth.preview) (await import('./company-try.js?v=124')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
+if (auth.preview) (await import('./company-try.js?v=125')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
 me = await auth.user(); view = 'wait'; draw(); await home();
 document.body.dataset.ready = '';
