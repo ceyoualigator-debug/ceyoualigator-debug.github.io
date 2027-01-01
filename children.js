@@ -1,10 +1,10 @@
 // The children's section: the parent signs in and adds children, the child touches its own animal and listens. A child has no sign-in of its own.
 // While `ll-child` is set in this browser the account pages are locked; the parent's password opens them (site.js and read.js look at it too).
-import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry } from './text.js?v=123';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=123';
-import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=123';
-import { today, remembered, sendLeft } from './children-watch.js?v=123';
-import * as auth from './auth.js?v=123';
+import { T, HTML_LANG, LANGUAGES, RTL, load, detect, carry, textLang, ownName } from './text.js?v=124';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=124';
+import { WORDS, BOOKS, bookOf, cardKey, placeKey, ready, ANIMALS, animal } from './children-text.js?v=124';
+import { today, remembered, sendLeft } from './children-watch.js?v=124';
+import * as auth from './auth.js?v=124';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -21,10 +21,10 @@ const TO = { company: 'company.html', books: './#shelf', account: './#account' }
 const active = () => { const id = store.get('ll-child'); return id !== 'nobody' && kids?.find(k => k.id === id) || null; }; // the child that is logged in in this browser
 const why = ['lock', 'locked', 'paused', 'enough'].find(k => q.has(k)); if (location.search) history.replaceState(null, '', location.pathname);
 // The book of a child: its own choice on this device, else the parent's choice, else one that is bought (first in the language of the page), else one told in the language of the page.
-const usual = () => bookOf(store.get('ll-kids-book')) ?? BOOKS.find(b => b.from === lang && isBought(b)) ?? BOOKS.find(isBought) ?? BOOKS.find(b => b.from === lang) ?? BOOKS.find(b => b.from === 'en') ?? BOOKS[0];
+const usual = () => bookOf(store.get('ll-kids-book')) ?? BOOKS.find(b => b.from === textLang(lang) && isBought(b)) ?? BOOKS.find(isBought) ?? BOOKS.find(b => b.from === textLang(lang)) ?? BOOKS.find(b => b.from === 'en') ?? BOOKS[0];
 const bookFor = k => bookOf(k && store.get(`kid-${k.id}-book`)) ?? usual();
 const isBought = book => orders?.some(o => o.book === book.id), cardsOf = (id, book, n) => { try { return Object.keys(JSON.parse(store.get(cardKey(id, book, n)) || '{}')).length; } catch { return 0; } };
-const langName = (l, inside) => l === 'fa' && { en: 'Farsi', sv: 'farsi' }[inside] || new Intl.DisplayNames([HTML_LANG[inside]], { type: 'language' }).of(l), big = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+const langName = (l, inside) => l === 'fa' && { en: 'Farsi', sv: 'farsi' }[textLang(inside)] || new Intl.DisplayNames([HTML_LANG[inside]], { type: 'language' }).of(l), big = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const wordsIn = () => WORDS[lang] ? lang : 'en';
 // Time today, and the parent's limit. Every browser of the account adds to the same day.
 const dayBefore = n => { const [y, m, d] = today().split('-').map(Number); return new Date(Date.UTC(y, m - 1, d - n)).toISOString().slice(0, 10); };
@@ -111,7 +111,7 @@ async function start() {
   if (last) note = w('paused');
   home();
 }
-const COUNTRY = { zh: 'CN', sv: 'SE', ja: 'JP', ko: 'KR' };
+const COUNTRY = { qse: 'SE', zh: 'CN', sv: 'SE', ja: 'JP', ko: 'KR' };
 country = COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? COUNTRY[lang] ?? 'US';
 const enterChild = k => { child = k; lockUp(k.id); show(leftOf(k) > 0 ? 'child' : 'enough'); };
 const DO = {
@@ -134,7 +134,7 @@ const DO = {
   async out() { if (active()) return DO.change(); await auth.signOut(); me = kids = orders = null; open = false; home(); },
   locked() { note = w('locked'); draw(); scrollTo(0, 0); },
   parent() { if (view === 'study') child = null; show(open ? 'parent' : 'lock'); },
-  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=123').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
+  async study(b) { const k = kids.find(k => k.id === b.dataset.id); [study, names] = await Promise.all([auth.childStudy(k.id), names ?? import('./children-words.js?v=124').then(m => m.NAMES).catch(() => null)]); child = k; show('study'); },
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   add() { editing = null; show('form'); }, edit(b) { editing = b.dataset.id; show('form'); },
   askDrop(b) { editing = 'drop' + b.dataset.id; draw(); page.querySelector('.danger').focus(); }, noDrop() { editing = null; view = 'parent'; draw(); },
@@ -169,7 +169,7 @@ page.addEventListener('change', e => { if (e.target.id === 'country') { country 
 addEventListener('keydown', e => { if (view !== 'code' || e.ctrlKey || e.metaKey) return; if (/^\d$/.test(e.key)) act(() => DO.digit({ dataset: { n: e.key } })); else if (e.key === 'Backspace') DO.clear(); });
 addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue && kids) { open = false; if (['parent', 'form', 'study'].includes(view) || !active() && ['child', 'enough'].includes(view)) home(); } }); // handed over to a child in another tab
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // never an old, unlocked page from the browser's memory
-$('lang').replaceChildren(...LANGUAGES.map(c => { const n = new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c); return new Option(n.charAt(0).toLocaleUpperCase() + n.slice(1), c); }).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
+$('lang').replaceChildren(...LANGUAGES.map(c => { const n = ownName(c); return new Option(n.charAt(0).toLocaleUpperCase() + n.slice(1), c); }).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
 await start();
 document.body.dataset.ready = '';

@@ -4,13 +4,13 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '123';
+  const VERSION = '124';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent || !!document.getElementById('home'); // #state: the chapter pages, which speak for themselves from then on; #home: the bar of an opened chapter, which has taken the place of #state
   const say = () => {
     if (said) return;
     let lang = navigator.language; try { lang = localStorage.getItem('ll-lang') || lang; } catch { /* private window */ }
-    lang = lang.toLowerCase().split(/[-_]/)[0]; lang = { nb: 'no', nn: 'no', iw: 'he', in: 'id', tl: 'fil' }[lang] ?? lang;
+    lang = lang.toLowerCase().split(/[-_]/)[0]; lang = { nb: 'no', nn: 'no', iw: 'he', in: 'id', tl: 'fil', qse: 'sv' }[lang] ?? lang;
     const known = { zh: ['连不上服务器。请检查网络，再试一次。', '再试一次'], sv: ['Det går inte att nå servern. Kontrollera nätet och försök igen.', 'Försök igen'], en: ['The server cannot be reached. Check your connection and try again.', 'Try again'] };
     const p = said = document.createElement('p'), text = document.createElement('span'), a = document.createElement('a');
     const fill = ([x, y]) => { text.textContent = x; a.textContent = y; }; fill(known[lang] ?? known.en);

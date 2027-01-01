@@ -1,9 +1,9 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=123';
-import * as auth from './auth.js?v=123';
-import { withHome, withShare, addOut } from './home-link.js?v=123';
-import { withGame, addGame } from './game-open.js?v=123';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original, MIXED, textLang } from './text.js?v=124';
+import * as auth from './auth.js?v=124';
+import { withHome, withShare, addOut } from './home-link.js?v=124';
+import { withGame, addGame } from './game-open.js?v=124';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -25,7 +25,7 @@ async function open() {
     window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
     addOut(t.signOut, () => { try { sessionStorage.setItem('ll-out', '1'); } catch { /* private window */ } location.href = './'; }); // the front page signs out, after the chapter has saved its record
-    addGame({ html: plain, book, n, last: c.chapters.length + 1, from: c.from, learns: c.learns ?? book, auth }); // the falling words game: with this chapter's words, and after the last chapter with all words of the book
+    addGame({ html: MIXED[c.from] ? plain.replace(/ · /g, ', ') : plain, book, n, last: c.chapters.length + 1, from: textLang(c.from), learns: c.learns ?? book, auth }); // the falling words game: with this chapter's words, and after the last chapter with all words of the book
   } catch (x) {
     if (x.message === 'locked' && n > 1) { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';

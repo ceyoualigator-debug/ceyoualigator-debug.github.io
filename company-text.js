@@ -154,3 +154,4 @@ export const FIRM = {
     err: { book: 'Elige un libro.', places: 'No hay suficientes plazas libres. Compra más primero.', emails: 'Una de las direcciones no está completa. Revisa la lista.', too_many: 'Como máximo 200 direcciones a la vez.', company_name: 'Escribe el nombre de la empresa con 2 a 60 caracteres y sin dirección web.', name: 'Escribe un nombre.', number: 'Elige de 1 a 500 plazas.', last_admin: 'Primero da permisos de administración a otra persona.', in_company: 'Esta cuenta ya forma parte de una empresa.', not_company_admin: 'Ya no administras esta empresa.' },
   },
 };
+FIRM.qse = FIRM.sv; // Svenska & English

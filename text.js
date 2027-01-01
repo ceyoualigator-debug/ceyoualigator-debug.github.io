@@ -1,17 +1,23 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '123'; // release.py writes the real one
+export const VERSION = '124'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
 // For a pair without a book in COURSES we make a free first chapter.
-export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh'];
+export const LANGUAGES = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'sw', 'th', 'tr', 'uk', 'ur', 'vi', 'zh', 'qse'];
+// A reading language made of two: the story-teller speaks the first, the people in the book the second. The site itself is shown in the first. It can't be learned, and its readers are not offered the two they know (the server refuses it too).
+export const MIXED = { qse: { name: 'Svenska & English', of: ['sv', 'en'] } };
+export const textLang = l => MIXED[l]?.of[0] ?? l; // the language the site's own words come in
+export const mixedName = (c, inside) => new Intl.ListFormat([HTML_LANG[inside]], { type: 'conjunction' }).format(MIXED[c].of.map(x => new Intl.DisplayNames([HTML_LANG[inside]], { type: 'language' }).of(x))); // "svenska och engelska", in the language of the page
+export const ownName = c => MIXED[c]?.name ?? new Intl.DisplayNames([HTML_LANG[c]], { type: 'language' }).of(c); // as it stands in the menus
+export const canLearn = (reads, c) => c !== reads && !MIXED[c] && !MIXED[reads]?.of.includes(c);
 // Languages that can be learned but that the site is not read in: the lists of languages to learn have them, the menus for the language of the site do not.
 export const LEARN_ONLY = ['yue', 'km', 'lo', 'my'];
-export const HTML_LANG = { ...Object.fromEntries([...LANGUAGES, ...LEARN_ONLY].map(c => [c, c])), zh: 'zh-CN', no: 'nb', yue: 'yue-Hant' }; // Cantonese in traditional characters, as in Hong Kong
+export const HTML_LANG = { ...Object.fromEntries([...LANGUAGES, ...LEARN_ONLY].map(c => [c, c])), zh: 'zh-CN', no: 'nb', yue: 'yue-Hant', qse: 'sv' }; // Cantonese in traditional characters, as in Hong Kong
 // `original`: the title a famous book is really published under in the language being learned, never our own translation (none for Swahili: no published translation found). Shown beside the reader's own title
 // The business section (business.html). A reader sees only the business book told in their own language; the others can ask for it, like for any missing book, under the code WORK in the place of the language to learn.
-export const WORK = 'en-work', workBooks = lang => Object.keys(COURSES).filter(id => COURSES[id].section === 'work' && COURSES[id].from === lang), workBook = lang => workBooks(lang)[0], canAskWork = lang => LANGUAGES.includes(lang) && lang !== 'en' && !workBook(lang);
-export const shownTo = lang => id => !COURSES[id].section || COURSES[id].from === lang;
+export const WORK = 'en-work', workBooks = lang => Object.keys(COURSES).filter(id => COURSES[id].section === 'work' && COURSES[id].from === (MIXED[lang]?.of[1] ?? lang)), workBook = lang => workBooks(lang)[0], canAskWork = lang => LANGUAGES.includes(lang) && lang !== 'en' && !MIXED[lang] && !workBook(lang);
+export const shownTo = lang => id => !COURSES[id].section || COURSES[id].from === (MIXED[lang]?.of[1] ?? lang);
 export const carry = (page, lang, saved) => page + (lang === (saved || detect()) ? '' : '?lang=' + lang); // a language that came with the address (?lang=) is kept on the way to the next section
 export const original = c => c.original ? `<bdi class="original" lang="${HTML_LANG[c.learns]}" dir="${RTL.includes(c.learns) ? 'rtl' : 'ltr'}">${c.original}</bdi>` : '';
 
@@ -341,6 +347,14 @@ export const COURSES = {
     title: 'Read a classic, learn Portuguese', note: { zh: '用英语学葡萄牙语', sv: 'Portugisiska för dig som talar engelska', en: 'Portuguese, for English speakers' },
     before: 'Everyone believes one thing: a single ', after: ' with money must be in need of a wife.', meaning: 'man', press: 'Press homem to hear it',
     go: 'Start reading', book: 'Pride and Prejudice', original: 'Orgulho e Preconceito', chapter: 'pride-and-prejudice-learn-portuguese/',
+    chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
+    line: 'He called her “tolerable”. She laughed, and told everyone.',
+  },
+  'en-sv-pride': {
+    from: 'en', home: 'Home', learns: 'sv', second: true, story: 'pride', word: 'rik', wordLang: 'sv', icon: 'art/rik.svg', sound: 'sound/rik.mp3',
+    title: 'Read a classic, learn Swedish', note: { zh: '用英语学瑞典语', sv: 'Svenska för dig som talar engelska', en: 'Swedish, for English speakers' },
+    before: 'Everyone believes one thing: a ', after: ' single man must be in need of a wife.', meaning: 'rich', press: 'Press rik to hear it',
+    go: 'Start reading', book: 'Pride and Prejudice', original: 'Stolthet och fördom', chapter: 'pride-and-prejudice-learn-swedish/',
     chapters: ['Mud on Her Skirt', 'The Red Coats', 'No, Thank You', 'The Worst Proposal', 'A Letter', 'Pemberley', 'Lydia Is Gone', 'What He Didn’t Tell You', 'Ask Again'],
     line: 'He called her “tolerable”. She laughed, and told everyone.',
   },
@@ -1096,6 +1110,30 @@ export const COURSES = {
     chapters: ['치마에 묻은 진흙', '빨간 군복의 남자', '고맙지만 사양할게요', '세상에서 가장 나쁜 청혼', '종이 두 장', '펨벌리', '사라진 리디아', '그가 말하지 않은 것', '같은 질문'],
     line: '“그럭저럭이군.” 그가 그녀를 두고 말했다. 그녀는 웃으며 모두에게 그 이야기를 해 버렸다.',
   },
+  'qse-ja-pride': {
+    from: 'qse', home: 'Startsidan', learns: 'ja', second: true, story: 'pride', word: 'otoko', above: 'おとこ', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/otoko.svg', sound: 'sound/otoko.mp3',
+    title: 'Läs en klassiker, lär dig japanska', note: { zh: '日语，写给会瑞典语和英语的人', sv: 'För dig som kan svenska och engelska', en: 'Japanese, for people who know Swedish and English' },
+    before: 'Mamma ropar: “A ', after: ' with five thousand a year is handsome, whatever he looks like!”', meaning: 'man', press: 'Tryck på otoko och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: '高慢と偏見', chapter: 'stolthet-och-fordom-tva-sprak-japanska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '“She is tolerable,” sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
+  'qse-ja-eyre': {
+    from: 'qse', home: 'Startsidan', learns: 'ja', second: true, story: 'eyre', word: 'aruku', above: 'あるく', aboveLang: 'ja', wordLang: 'ja-Latn', icon: 'art/aruku.svg', sound: 'sound/aruku.mp3',
+    title: 'Bok två: läs Jane Eyre på två språk, lär dig mer japanska', note: { zh: '日语第二本，写给会瑞典语和英语的人', sv: 'Bok två, för dig som kan svenska och engelska', en: 'Japanese, book two, for readers who know Swedish and English' },
+    before: 'Det gick inte att ', after: ' den dagen.', meaning: 'promenera · walk', press: 'Tryck på aruku och lyssna',
+    go: 'Börja läsa boken', book: 'Jane Eyre', original: 'ジェーン・エア', chapter: 'jane-eyre-tva-sprak-japanska/',
+    chapters: ['Vännen', 'Skrattet där uppe', 'Eld', 'Gästerna', 'Under kastanjen', 'Bröllopet', 'Heden', 'Rösten', 'Läsare, jag gifte mig med honom'],
+    line: 'En flicka utan pengar, en låst dörr och ett löfte som någon har brutit.',
+  },
+  'qse-zh-pride': {
+    from: 'qse', home: 'Startsidan', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren-qse-zh.svg', sound: 'sound/nanren-qse-zh.mp3',
+    title: 'Läs en klassiker, lär dig kinesiska', note: { zh: '中文，写给会瑞典语和英语的人', sv: 'För dig som kan svenska och engelska', en: 'Chinese, for readers who know Swedish and English' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på nánrén och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: '傲慢与偏见', chapter: 'stolthet-och-fordom-tva-sprak-kinesiska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
   'uk-en-pride': {
     from: 'uk', home: 'Головна', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man-uk-en.svg', sound: 'sound/man.mp3',
     title: 'Читай класику й вивчай англійську', note: { zh: '英语，写给说乌克兰语的人', sv: 'Engelska för dig som talar ukrainska', en: 'English, for Ukrainian speakers', uk: 'Для тих, хто говорить українською' },
@@ -1368,3 +1406,4 @@ export const T = {
     who: 'This person runs Mipika and is responsible for your data.', dl: 'Download my data', contact: 'Contact', noContact: 'Contact details will be added here before the site opens.',
   },
 };
+for (const l in MIXED) { T[l] = T[textLang(l)]; MANDARIN[l] = MANDARIN[textLang(l)]; }

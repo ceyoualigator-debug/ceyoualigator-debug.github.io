@@ -5,6 +5,7 @@
 - Chapter 1 of every book is free to read with a free account. Chapters 2 to 10 cost 19.99 USD per book.
 - Readers can press a word to hear it, and practise saying words and building sentences.
 - The site can be read in 34 languages, and readers can choose to learn any of the same 34, and also Cantonese, Khmer, Lao, Burmese.
+- For readers who know two languages there are books told in both: Svenska & English (the story-teller speaks Swedish, the people in the book English).
 - For a pair of languages without a book, choosing it is enough: the first chapter is made free, and the reader gets an email when it is ready.
 - For work: https://mipika.com/business.html has business English for people who know the basics (emails, meetings, negotiations), told as an office story. The story, Reply All, is told for speakers of Chinese, Japanese, Korean, French, German and Spanish. For English speakers there are business books for Japanese, Chinese (Mandarin) and Korean, each with a story of its own.
 - For companies: https://mipika.com/company.html is where a company makes an account, buys places, invites its employees by email or with one link, and sees who has started. One place is one book for one employee, 19.99 USD.
@@ -50,6 +51,7 @@
 - [Pride and Prejudice / Гордость и предубеждение](https://mipika.com/pride-and-prejudice-learn-russian/): Russian for English speakers, ten chapters
 - [Pride and Prejudice / كبرياء وهوى](https://mipika.com/pride-and-prejudice-learn-arabic/): Arabic for English speakers, ten chapters
 - [Pride and Prejudice / Orgulho e Preconceito](https://mipika.com/pride-and-prejudice-learn-portuguese/): Portuguese for English speakers, ten chapters
+- [Pride and Prejudice / Stolthet och fördom](https://mipika.com/pride-and-prejudice-learn-swedish/): Swedish for English speakers, ten chapters
 - [Orgueil et préjugés / Pride and Prejudice](https://mipika.com/orgueil-et-prejuges/): English for French speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-fr/): English for French speakers, ten chapters
 - [Répondre à tous / Reply All](https://mipika.com/reply-all-french/): English for French speakers, ten chapters
@@ -144,6 +146,9 @@
 - [오만과 편견 / Pride and Prejudice](https://mipika.com/omangwa-pyeongyeon/): English for Korean speakers, ten chapters
 - [전체 회신 / Reply All](https://mipika.com/reply-all-korean/): English for Korean speakers, ten chapters
 - [오만과 편견 / 高慢と偏見](https://mipika.com/omangwa-pyeongyeon-ilboneo/): Japanese for Korean speakers, ten chapters
+- [Stolthet och fördom / 高慢と偏見](https://mipika.com/stolthet-och-fordom-tva-sprak-japanska/): Japanese for Swedish and English speakers, ten chapters
+- [Jane Eyre / ジェーン・エア](https://mipika.com/jane-eyre-tva-sprak-japanska/): Japanese for Swedish and English speakers, ten chapters
+- [Stolthet och fördom / 傲慢与偏见](https://mipika.com/stolthet-och-fordom-tva-sprak-kinesiska/): Chinese (Mandarin) for Swedish and English speakers, ten chapters
 - [Гордість і упередження / Pride and Prejudice](https://mipika.com/hordist-i-uperedzhennia/): English for Ukrainian speakers, ten chapters
 - [Duma i uprzedzenie / Pride and Prejudice](https://mipika.com/duma-i-uprzedzenie/): English for Polish speakers, ten chapters
 - [Angkuh dan Prasangka / Pride and Prejudice](https://mipika.com/angkuh-dan-prasangka/): English for Malay speakers, ten chapters

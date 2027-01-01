@@ -38,7 +38,7 @@ export function pretty(n) { // +86 13800138000
   const dial = Object.values(DIAL).filter(d => n.startsWith(d)).sort((a, b) => b.length - a.length)[0] ?? '';
   return dial ? `+${dial} ${n.slice(dial.length)}` : '+' + n;
 }
-const HOME = { fil: 'PH', zh: 'CN', ja: 'JP', ko: 'KR', vi: 'VN', th: 'TH', id: 'ID', ms: 'MY', hi: 'IN', bn: 'BD', ur: 'PK', sv: 'SE', da: 'DK', no: 'NO', fi: 'FI', de: 'DE', fr: 'FR', es: 'ES', it: 'IT', pt: 'BR', nl: 'NL', pl: 'PL', cs: 'CZ', hu: 'HU', ro: 'RO', el: 'GR', tr: 'TR', ru: 'RU', uk: 'UA', ar: 'SA', fa: 'IR', he: 'IL', sw: 'KE' };
+const HOME = { qse: 'SE', fil: 'PH', zh: 'CN', ja: 'JP', ko: 'KR', vi: 'VN', th: 'TH', id: 'ID', ms: 'MY', hi: 'IN', bn: 'BD', ur: 'PK', sv: 'SE', da: 'DK', no: 'NO', fi: 'FI', de: 'DE', fr: 'FR', es: 'ES', it: 'IT', pt: 'BR', nl: 'NL', pl: 'PL', cs: 'CZ', hu: 'HU', ro: 'RO', el: 'GR', tr: 'TR', ru: 'RU', uk: 'UA', ar: 'SA', fa: 'IR', he: 'IL', sw: 'KE' };
 export const homeOf = lang => { // the browser's own country when it names one, otherwise the first guess for the language
   for (const l of navigator.languages ?? [navigator.language]) { const r = /[-_]([A-Z]{2})\b/.exec(l)?.[1]; if (DIAL[r] && l.split(/[-_]/)[0] === lang) return r; }
   return HOME[lang] ?? /-([A-Z]{2})\b/.exec(navigator.language)?.[1] ?? 'US';

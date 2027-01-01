@@ -1,9 +1,9 @@
 // Company accounts: an admin buys places, invites employees and sees who has joined; an invited employee joins here. The rules are on the server (supabase/company.sql); this page only shows and asks.
 // An invitation is company.html#join-CODE. The part after # is never sent to the web host.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry } from './text.js?v=123';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=123';
-import { FIRM } from './company-text.js?v=123';
-import * as auth from './auth.js?v=123';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry, ownName } from './text.js?v=124';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=124';
+import { FIRM } from './company-text.js?v=124';
+import * as auth from './auth.js?v=124';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -26,14 +26,14 @@ const also = () => others().length ? `<p>${w('also', { langs: new Intl.ListForma
 const day = d => new Intl.DateTimeFormat([HTML_LANG[own()]], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d));
 const money = cents => `${(cents / 100).toFixed(2)}\u00a0USD`, EACH = Math.round(parseFloat(PRICE) * 100), methodName = m => m === 'card' ? w('card') : own() === 'zh' && CHINESE[m] || METHODS[m] || m;
 const linkOf = code => `https://mipika.com/company.html#join-${code}`;
-const HOME = { zh: 'CN', sv: 'SE', ja: 'JP', ko: 'KR', fr: 'FR', de: 'DE', es: 'ES' };
+const HOME = { qse: 'SE', zh: 'CN', sv: 'SE', ja: 'JP', ko: 'KR', fr: 'FR', de: 'DE', es: 'ES' };
 
 let me = null, firm = null, invite = null, view = '', note = '', noteAt = '', ask = '', find = '', busy = false, places = 10, country = COUNTRIES.find(c => navigator.language.endsWith('-' + c)) ?? HOME[lang] ?? 'US', method = ''; // note: a line that something worked, shown in the part `noteAt`; ask: which "are you sure" is open
 
 const err = id => `<p class="err" id="err-${id}" role="alert"></p>`, said = id => note && noteAt === id ? `<p class="ok" role="status">${note}</p>` : '';
 const field = (id, label, extra = '', help = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" maxlength="60" ${extra}${help ? ` aria-describedby="${id}H"` : ''}>${help ? `<div class="small" id="${id}H">${help}</div>` : ''}</div>`;
 const sees = () => `<div class="sees"><h3>${w('seesT')}</h3><p>${w('sees')}</p><p>${w('seesNot')}</p></div>`;
-const stories = now => `<div class="field"><label for="book">${w('story')}</label><select id="book">${now ? '' : `<option value="">${t('pick')}</option>`}${[...workBooks(lang), ...BOOKS.filter(id => COURSES[id].from !== lang)].map(id => `<option value="${id}"${id === now ? ' selected' : ''}>${bookName(id)}</option>`).join('')}</select></div>`;
+const stories = now => `<div class="field"><label for="book">${w('story')}</label><select id="book">${now ? '' : `<option value="">${t('pick')}</option>`}${[...workBooks(lang), ...BOOKS.filter(id => !workBooks(lang).includes(id))].map(id => `<option value="${id}"${id === now ? ' selected' : ''}>${bookName(id)}</option>`).join('')}</select></div>`;
 const sure = (id, text, label) => ask !== id ? '' : `<div class="sure"><p>${text}</p><p class="row"><button class="go danger" type="button" data-do="${id.split(' ')[0]}" data-id="${id.split(' ')[1] ?? ''}">${label}</button><button class="plain" type="button" data-do="cancel">${w('cancel')}</button></p></div>`;
 const account = () => `<p class="row"><button class="go" type="button" data-do="register">${t('register')}</button><button class="plain" type="button" data-do="signin">${t('signIn')}</button></p>`;
 const book = () => { // the business book of this person
@@ -151,8 +151,8 @@ addEventListener('hashchange', () => { if (readCode()) { history.replaceState(nu
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) location.replace('children.html?lock&to=company'); });
 $('out').addEventListener('click', () => act('page', async () => { await auth.signOut(); me = firm = invite = null; await home(); }));
-$('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
+$('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(ownName(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
-if (auth.preview) (await import('./company-try.js?v=123')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
+if (auth.preview) (await import('./company-try.js?v=124')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
 me = await auth.user(); view = 'wait'; draw(); await home();
 document.body.dataset.ready = '';

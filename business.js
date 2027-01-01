@@ -1,7 +1,7 @@
 // The business section: one page that shows what it is, the book, its chapters and how to use it. Only books told in the reader's own language are shown; English readers have several and choose one; without one, the reader can ask for it. The book itself is an ordinary book of the site (`section: 'work'` in text.js), so reading, buying and "My books" work as for all others.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry } from './text.js?v=123';
-import { PRICE } from './pay.js?v=123';
-import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=123';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry, MIXED, ownName } from './text.js?v=124';
+import { PRICE } from './pay.js?v=124';
+import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=124';
 
 const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 let lang = 'en';
@@ -19,7 +19,7 @@ function draw() {
   $('out').textContent = $('kidIn').lastElementChild.textContent = t('signOut'); $('out').hidden = !inside || kid; $('kidIn').hidden = !kid; $('kidIn').firstElementChild.textContent = t('kidIn');
   const head = after => `<section class="lead"><img src="art/paint/business.webp" alt="" width="1024" height="768"><div><h1>${t('workT')}</h1><p>${t('workP')}</p>${after}</div></section>`;
   const firm = `<section class="team"><h2>${t('firm')}</h2><p>${t('firmP')}</p><p class="act"><a class="go" href="${carry('company.html', lang, store.get('ll-lang'))}">${t('firm')}</a></p></section>`;
-  const books = workBooks(lang), choose = CHOOSE[lang], ID = choose && books.length > 1 ? books.find(id => '#' + id === location.hash) : books[0], c = COURSES[ID];
+  const books = workBooks(lang), choose = CHOOSE[MIXED[lang]?.of[1] ?? lang], ID = choose && books.length > 1 ? books.find(id => '#' + id === location.hash) : books[0], c = COURSES[ID];
   if (!books.length) { // no business book in this language yet: it can be asked for, like every missing book (site.js: wished, enter)
     $('page').innerHTML = head(canAskWork(lang) ? `<p>${t('notYet')}</p><p class="act"><button class="go" type="button" id="askWork">${t('request')}</button></p>` : `<p>${PICK}</p>`) + firm;
     return;
@@ -40,7 +40,7 @@ function details(ID, c) { // the book, its chapters and how it works; the texts 
       <ol>${[c.first, ...c.chapters].map((name, i) => `<li><a href="${read(i + 1)}"><b>${name}</b><span>${does[i]}</span></a></li>`).join('')}</ol><p class="cost">${t('costs').replace('{price}', PRICE)}</p></div></section>
     <section class="how"><ol>${how.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>${button}`;
 }
-$('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)), x)).sort((a, b) => a.text.localeCompare(b.text)));
+$('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(ownName(x)), x)).sort((a, b) => a.text.localeCompare(b.text)));
 $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
 $('page').addEventListener('click', e => { // site.js saves the request once the reader is signed in; until then it waits in this browser, as for other languages
@@ -48,7 +48,7 @@ $('page').addEventListener('click', e => { // site.js saves the request once the
   store.set('ll-wish', `${lang}-${WORK}`); store.set('ll-after', ''); store.set('ll-picked', '');
   location.assign(carry('./', lang, store.get('ll-lang')) + (store.get('learnlanguage-account') ? '#request' : '#register'));
 });
-$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=123')).signOut(); } finally { $('out').disabled = false; draw(); } });
+$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=124')).signOut(); } finally { $('out').disabled = false; draw(); } });
 $('kidIn').lastElementChild.addEventListener('click', () => { store.set('ll-child', 'nobody'); draw(); }); // the child leaves; the parent's account stays locked
 addEventListener('storage', e => { if (['ll-child', 'learnlanguage-account'].includes(e.key)) draw(); }); addEventListener('pageshow', e => { if (e.persisted) draw(); });
 addEventListener('hashchange', () => { draw(); const h = document.querySelector('#chosen h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); $('chosen').scrollIntoView(); } });
