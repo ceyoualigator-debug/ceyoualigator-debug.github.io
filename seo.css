@@ -16,3 +16,5 @@ rt:is(:lang(hi),:lang(bn),:lang(th),:lang(my),:lang(km),:lang(lo)):not(:lang(hi-
 body.page[data-view=choose] .foreign{display:flex}/* the business books: hidden among the covers of the front page (site.css), shown on their own pages */
 .scene{max-width:560px}.scene img{display:block;width:100%;height:auto;border-radius:10px}
 .text ul.wordlist{max-width:1100px;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:0 24px}.wordlist li{margin:0;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.wordlist b{font-weight:600;margin-inline-end:.3em}
+/* Book titles in the long lists use the phone's own letters. With the drawn ones every language's front page fetched 216 KB more: Urdu, Bengali, Farsi, Hebrew and Greek. */
+.text li .original:is(:lang(ur),:lang(bn),:lang(fa),:lang(he),:lang(el)){font-family:serif}
