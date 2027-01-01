@@ -1,8 +1,9 @@
 // Opens one chapter for a signed-in reader: read.html?book=en&chapter=2. Chapter 1 opens for everyone with an account, the others when the book is bought
 // The chapter is a complete page of its own, kept behind the sign-in server, and takes the place of this one.
-import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=119';
-import * as auth from './auth.js?v=119';
-import { withHome, withShare, addOut } from './home-link.js?v=119';
+import { COURSES, GONE, current, T, HTML_LANG, RTL, load, detect, original } from './text.js?v=120';
+import * as auth from './auth.js?v=120';
+import { withHome, withShare, addOut } from './home-link.js?v=120';
+import { withGame, addGame } from './game-open.js?v=120';
 
 const q = new URLSearchParams(location.search), book = q.get('book'), n = Number(q.get('chapter')), c = COURSES[book];
 let lang = detect() ?? c?.from ?? 'en';
@@ -15,15 +16,16 @@ document.documentElement.lang = HTML_LANG[lang]; document.documentElement.dir = 
 async function open() {
   state.textContent = t.wait;
   try {
-    let html = await auth.chapter(book, n);
+    let html = await auth.chapter(book, n); const plain = html;
     if (!/@font-face\s*\{[^}]*font-family:\s*["']?Literata/.test(html)) html = html.replace('</head>', '<link rel="stylesheet" href="fonts/literata.css"></head>'); // the bar and its Aa menu need it; some chapters bring no font, others only one for the letters they teach
     if (n === 1 && c.original && !html.slice(html.indexOf('<header'), html.indexOf('</header>')).toLowerCase().includes(c.original.toLowerCase())) html = html.replace(`<h1>${c.book}</h1>`, h => h + `<p style="margin:0 0 12px;font-size:22px;line-height:1.5">${original(c)}</p>`); // the title page also names the book in the language being learned
-    html = withShare(withHome(html, './', c.home, c.from), 'https://mipika.com/' + c.chapter, c.book, c.from);
+    html = withShare(withHome(withGame(html), './', c.home, c.from), 'https://mipika.com/' + c.chapter, c.book, c.from);
     await Promise.race([auth.setPlace(book, n).catch(() => {}), new Promise(r => setTimeout(r, 1500))]); // the place in this book; a slow answer must not hold up the reading
     if (document.readyState !== 'complete') await new Promise(r => { addEventListener('load', r, { once: true }); setTimeout(r, 5000); }); // a file that never comes must not hold up the chapter
     window.llAccount = auth; // the chapter saves the student record through it
     document.open(); document.write(html); document.close();
     addOut(t.signOut, () => { try { sessionStorage.setItem('ll-out', '1'); } catch { /* private window */ } location.href = './'; }); // the front page signs out, after the chapter has saved its record
+    addGame({ html: plain, book, n, last: c.chapters.length + 1, from: c.from, learns: c.learns ?? book, auth }); // the falling words game: with this chapter's words, and after the last chapter with all words of the book
   } catch (x) {
     if (x.message === 'locked' && n > 1) { await auth.setCourse(book).catch(() => {}); return location.replace('./#order'); } // not bought yet
     state.textContent = (t.err[x.message] || t.err.other) + ' ';

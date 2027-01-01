@@ -1,6 +1,6 @@
 // Sees how a child reads one chapter, for the parent's page, and keeps the parent's time limit. children-read.js starts it after the chapter is written; the chapter files know nothing of it.
 // Counted: time in which the child listens, reads, plays or speaks. Not the time of an open page that nobody touches. Never saved: the recording, single answers, the time of day.
-import * as auth from './auth.js?v=119';
+import * as auth from './auth.js?v=120';
 
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 // Today's seconds as this browser knows them, for when the server has not heard of the last ones yet.
@@ -37,6 +37,8 @@ export function watch({ child, book, chapter, used, minutes, soon }) {
     cur = now; since = Date.now(); if (now < 0) touched = since; // stopped by a touch, or the game begins
   }).observe(document.querySelector('main'), { subtree: true, attributes: true, attributeFilter: ['class'] });
   for (const e of ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchmove']) addEventListener(e, x => { if (x.isTrusted && !(e === 'scroll' && telling())) touched = Date.now(); }, { capture: true, passive: true });
+
+  addEventListener('game-touch', () => { touched = Date.now(); }); // the falling words game, which stands in a frame of its own (game/open.js)
 
   // The picture game. Only the first answer for a word counts: a card that was missed comes back and is then easy.
   const seen = new WeakSet();
@@ -75,7 +77,7 @@ export function watch({ child, book, chapter, used, minutes, soon }) {
     if (today() !== day) { save(); day = today(); used = 0; news.seconds = 0; known.clear(); warned = false; }
     const sees = document.visibilityState === 'visible', busy = telling() || sees && now - touched < IDLE;
     if (busy) news.seconds += dt;
-    if (busy && sees && !telling()) { // reading without the storyteller: the time goes to the first new paragraph on the screen
+    if (busy && sees && !telling() && !document.getElementById('ll-game')) { // reading without the storyteller: the time goes to the first new paragraph on the screen
       const i = P.findIndex((x, i) => { if (done.has(i)) return false; const r = x.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight * .9 && r.bottom > 48; });
       if (i >= 0) { const s = (dwell.get(i) ?? 0) + dt; dwell.set(i, s); if (s >= need[i]) heard(i); }
     }
