@@ -1,7 +1,7 @@
 // The two word games at the end of every chapter, the falling words (play) and the word shooter (shoot) (game-open.js calls gift() once the chapter stands on the page). README.md in this folder explains it.
 // Nothing is sent anywhere and no result is kept. The words of opened chapters stay in this browser (IndexedDB), so that the big game at the end of the book need not fetch ten chapters again.
-import { words, meaning } from './words.js?v=game3';
-const V = 'game3', RTL = ['ar', 'fa', 'he', 'ur'], DB = 'mipika-words';
+import { words, meaning } from './words.js?v=game4';
+const V = 'game4', RTL = ['ar', 'fa', 'he', 'ur'], DB = 'mipika-words';
 
 const base = () => new Promise((yes, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('chapters'); r.onsuccess = () => yes(r.result); r.onerror = r.onblocked = () => no(r.error); });
 const store = async (mode, f) => { const db = await base(); try { return await new Promise((yes, no) => { const t = db.transaction('chapters', mode), r = f(t.objectStore('chapters')); t.oncomplete = () => yes(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };

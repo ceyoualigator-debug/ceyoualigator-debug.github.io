@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mipika.com/children.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Stories for children from 6","description":"Picture stories that teach children from six a new language. A storyteller reads aloud, and new words slip in one at a time. The first book: The Wonderful Wizard of Oz, told in eighteen languages, with a new language to learn inside the story.","url":"https://mipika.com/children.html","inLanguage":"en","typicalAgeRange":"6-","audience":{"@type":"PeopleAudience","suggestedMinAge":6},"isPartOf":{"@type":"WebSite","name":"Mipika","url":"https://mipika.com/"},"publisher":{"@type":"Organization","@id":"https://mipika.com/#publisher","name":"Mipika","url":"https://mipika.com/","email":"hello@mipika.com","logo":"https://mipika.com/art/logo.svg"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-HzcA5xl4s5pEhLEdnC6mTHyjjjLBuk+suA8X3BAzNGk=';style-src 'self' 'sha256-Z2syh5rrJv8DF1zU1jJIJHU7dSmvNGqqm/wyQ3xeXc0=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-pF2dCaJbDyKfgjbOwtEXJT1KRFHgO7Yf46ROs3gCyqc=';style-src 'self' 'sha256-Z2syh5rrJv8DF1zU1jJIJHU7dSmvNGqqm/wyQ3xeXc0=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
 <script>// Runs before the page is drawn. A link to an inside page (sign-in, order, my books) must never show the front page first: site.css shows a waiting mark until site.js is ready.
 // On read.html, a visitor who has no account in this browser goes straight to sign-in (for the free chapter 1: to registration), without waiting for the sign-in library.
@@ -58,7 +58,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '122';
+  const VERSION = '123';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent || !!document.getElementById('home'); // #state: the chapter pages, which speak for themselves from then on; #home: the bar of an opened chapter, which has taken the place of #state
   const say = () => {
@@ -337,10 +337,10 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 
 :is(#page,#who):lang(ko),#page :lang(ko),:lang(ko) :is(#page,#who){word-break:keep-all;overflow-wrap:anywhere}
 </style>
-<link rel="modulepreload" href="text.js?v=122">
-<link rel="modulepreload" href="auth.js?v=122">
-<link rel="modulepreload" href="config.js?v=122">
-<link rel="modulepreload" href="vendor/auth-js.js?v=122">
+<link rel="modulepreload" href="text.js?v=123">
+<link rel="modulepreload" href="auth.js?v=123">
+<link rel="modulepreload" href="config.js?v=123">
+<link rel="modulepreload" href="vendor/auth-js.js?v=123">
 </head><body class="children">
 <header>
   <a class="name" href="./"><img src="art/logo.svg" alt="" width="28" height="28">Mipika</a>
@@ -358,5 +358,5 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 </section>
 </main>
 <footer><a href="./#privacy" id="footPrivacy">Read the privacy text</a></footer>
-<script type="module" src="children.js?v=122"></script>
+<script type="module" src="children.js?v=123"></script>
 </body></html>
