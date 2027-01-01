@@ -3,7 +3,7 @@
 <title>Admin, Mipika</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'sha256-RVNJRDTvjvyWZbwINi13q1dY/g8BgI785TglBjGVK44=';img-src 'self' data:;font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'sha256-Xd+q9shbBtuShD/F8Pb3u/HRtghrfG/26gVV3T8AQZo=';img-src 'self' data:;font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
 <style>@font-face{font-family:Literata;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
 @font-face{font-family:Literata;src:url(fonts/literata-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
@@ -20,6 +20,8 @@
 @font-face{font-family:"Farsi word";src:url(fonts/farsi-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D}
 @font-face{font-family:"Hebrew word";src:url(fonts/hebrew-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0590-05FF}
 @font-face{font-family:"Greek word";src:url(fonts/greek-word.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Bengali word";src:url(fonts/bengali-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Urdu word";src:url(fonts/urdu-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D}
 :root{color-scheme:light dark;--bg:light-dark(#faf7f2,#111315);--card:light-dark(#fff,#1a1d20);--tint:light-dark(#f0eadf,#1f2327);--ink:light-dark(#181715,#f0ece3);--soft:light-dark(#57544d,#b9b4a8);--line:light-dark(#857f73,#858074);--bad:light-dark(#a3121d,#ff9d95);--c:light-dark(#0e3a45,#a9d6da);--on:light-dark(#fff,#0b2229);--gut:max(clamp(16px,3vw,40px),calc(50vw - 620px));--sans:Jakarta,system-ui,-apple-system,"PingFang SC","Hiragino Sans","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body[data-course=ja]{--c:light-dark(#7b2118,#f3b6a6);--on:light-dark(#fff,#330d08)}
@@ -60,7 +62,11 @@ h1{margin:0;padding:20px var(--gut) 24px;font-size:clamp(31px,4.4vw,56px);line-h
 .w:lang(ar){font-family:"Arabic word",Literata,serif;font-size:1.15em}
 .w:lang(hi){font-family:"Hindi word",Literata,serif}
 .w:lang(th){font-family:"Thai word",Literata,serif;font-size:1.1em}
-.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
+#covers [data-course^=zh-ur] .hint:lang(zh){font-family:Literata,"Urdu word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif} 
+p:has(>.w:lang(ur),>.w :lang(ur-Latn)){line-height:2.2!important}.original:lang(ur){line-height:1.8;padding-top:.5em}.w rt:lang(ur){position:relative;top:-.65em} 
+.w:lang(ur),.original:lang(ur){font-family:"Urdu word",Literata,serif}
+.w:lang(bn),.original:lang(bn){font-family:"Bengali word",Literata,serif}
+.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Bengali word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
 .w rt:is(:lang(my),:lang(km),:lang(lo)){position:relative;top:-.3em} 
 .w:lang(el),.original:lang(el){font-family:"Greek word",Literata,serif}
 .w:lang(he),.original:lang(he){font-family:"Hebrew word",Literata,serif;font-size:1.1em}
@@ -232,5 +238,5 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
     <div class="scroll"><table id="latest"><thead><tr><th scope="col">Email</th><th scope="col">Learning</th><th scope="col">Registered</th><th scope="col">Last sign-in</th></tr></thead><tbody></tbody></table></div>
   </div>
 </main>
-<script type="module" src="admin.js?v=116"></script>
+<script type="module" src="admin.js?v=117"></script>
 </body></html>

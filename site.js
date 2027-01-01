@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=116';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=116';
-import { CONTACT } from './config.js?v=116';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=116';
-import * as auth from './auth.js?v=116';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=116';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry } from './text.js?v=117';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=117';
+import { CONTACT } from './config.js?v=117';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=117';
+import * as auth from './auth.js?v=117';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=117';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -81,7 +81,7 @@ function arrange() { // large covers for the books this visitor can read; below,
   const near = id => COURSES[id].from === lang ? 2 : COURSES[id].from === 'en' ? 1 : 0; others.sort((a, b) => near(b) - near(a));
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
   $('more').querySelector('ul').innerHTML = [...mine, ...others].filter(shownTo(lang)).map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
-    const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}${{ fa: ' Farsi', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
+    const own = [learns, c.from].map(x => `${new Intl.DisplayNames([HTML_LANG[x]], { type: 'language' }).of(x)} ${spoken.of(x)}${{ fa: ' Farsi', bn: ' Bengali 孟加拉语', ur: ' 乌尔都语', uk: ' 乌克兰语', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
     return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const tongues = [...new Set(mine.map(id => pairOf(id).learns))];
   if (!tongues.includes(tongue)) tongue = mine.includes(course) ? pairOf(course).learns : tongues[0] ?? '';

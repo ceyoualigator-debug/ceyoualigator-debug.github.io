@@ -48,7 +48,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mipika.com/business.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Business English through an office story","description":"For people who know basic English and want to speak up at work. Read an office story, hear the sentences people use in emails, meetings and negotiations, choose the best reply and say it aloud. For speakers of Chinese, Japanese, Korean, French, German and Spanish. For English speakers: business Japanese, Chinese (Mandarin) and Korean. 商务英语：读办公室故事，练会议、邮件和谈判。","url":"https://mipika.com/business.html","inLanguage":"en","about":["Business English","English for work"],"educationalLevel":"Intermediate","audience":{"@type":"EducationalAudience","educationalRole":"employee"},"isPartOf":{"@type":"WebSite","name":"Mipika","url":"https://mipika.com/"},"publisher":{"@type":"Organization","@id":"https://mipika.com/#publisher","name":"Mipika","url":"https://mipika.com/","email":"hello@mipika.com","logo":"https://mipika.com/art/logo.svg"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-Cg1PJFhqhvTQsBc0eFvj2ZwafJQ/27CbBJdHxaVITuU=';style-src 'self' 'sha256-oH2SNQ5e3nQUfbC2SDJ8Wa5pf+7quOsKJRSy9yDlOw4=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-8yy0rKmNfQVoHEAh+A1YLBVBcPz6RGGQS4fY2f2G2Dg=';style-src 'self' 'sha256-8v/AbxuQCR/3VNMKm7PPIWMrR4DusOLm3aspkZ/zv60=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
 <script>// Runs before the page is drawn. A link to an inside page (sign-in, order, my books) must never show the front page first: site.css shows a waiting mark until site.js is ready.
 // On read.html, a visitor who has no account in this browser goes straight to sign-in (for the free chapter 1: to registration), without waiting for the sign-in library.
@@ -56,7 +56,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '116';
+  const VERSION = '117';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent; // #state: the chapter pages, which speak for themselves from then on
   const say = () => {
@@ -115,6 +115,8 @@
 @font-face{font-family:"Farsi word";src:url(fonts/farsi-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D}
 @font-face{font-family:"Hebrew word";src:url(fonts/hebrew-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0590-05FF}
 @font-face{font-family:"Greek word";src:url(fonts/greek-word.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Bengali word";src:url(fonts/bengali-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Urdu word";src:url(fonts/urdu-word-600.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D}
 :root{color-scheme:light dark;--bg:light-dark(#faf7f2,#111315);--card:light-dark(#fff,#1a1d20);--tint:light-dark(#f0eadf,#1f2327);--ink:light-dark(#181715,#f0ece3);--soft:light-dark(#57544d,#b9b4a8);--line:light-dark(#857f73,#858074);--bad:light-dark(#a3121d,#ff9d95);--c:light-dark(#0e3a45,#a9d6da);--on:light-dark(#fff,#0b2229);--gut:max(clamp(16px,3vw,40px),calc(50vw - 620px));--sans:Jakarta,system-ui,-apple-system,"PingFang SC","Hiragino Sans","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body[data-course=ja]{--c:light-dark(#7b2118,#f3b6a6);--on:light-dark(#fff,#330d08)}
@@ -155,7 +157,11 @@ h1{margin:0;padding:20px var(--gut) 24px;font-size:clamp(31px,4.4vw,56px);line-h
 .w:lang(ar){font-family:"Arabic word",Literata,serif;font-size:1.15em}
 .w:lang(hi){font-family:"Hindi word",Literata,serif}
 .w:lang(th){font-family:"Thai word",Literata,serif;font-size:1.1em}
-.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
+#covers [data-course^=zh-ur] .hint:lang(zh){font-family:Literata,"Urdu word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif} 
+p:has(>.w:lang(ur),>.w :lang(ur-Latn)){line-height:2.2!important}.original:lang(ur){line-height:1.8;padding-top:.5em}.w rt:lang(ur){position:relative;top:-.65em} 
+.w:lang(ur),.original:lang(ur){font-family:"Urdu word",Literata,serif}
+.w:lang(bn),.original:lang(bn){font-family:"Bengali word",Literata,serif}
+.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Bengali word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
 .w rt:is(:lang(my),:lang(km),:lang(lo)){position:relative;top:-.3em} 
 .w:lang(el),.original:lang(el){font-family:"Greek word",Literata,serif}
 .w:lang(he),.original:lang(he){font-family:"Hebrew word",Literata,serif;font-size:1.1em}
@@ -315,7 +321,7 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 @media(max-width:860px){.choose a{display:flow-root}.choose img{float:inline-start;width:84px;margin-inline-end:14px}.choose a>span,.choose small,.choose b,.choose span span{display:block}.choose b{margin:4px 0 0}.choose span span{clear:both;padding-top:12px}}
 @media(min-width:861px){.choose a{grid-template-columns:1fr;padding:18px;gap:14px;align-content:start}.choose img{aspect-ratio:4/3;object-fit:cover;object-position:50% 72%}}
 </style>
-<link rel="modulepreload" href="text.js?v=116">
+<link rel="modulepreload" href="text.js?v=117">
 </head><body class="business">
 <header>
   <a class="name" href="./"><img src="art/logo.svg" alt="" width="28" height="28">Mipika</a>
@@ -339,5 +345,5 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 </section>
 </main>
 <footer><a href="./#privacy" id="footPrivacy">Read the privacy text</a></footer>
-<script type="module" src="business.js?v=116"></script>
+<script type="module" src="business.js?v=117"></script>
 </body></html>

@@ -108,6 +108,9 @@
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-lao/): Lao (Laotian) for Chinese speakers, ten chapters
 - [傲慢与偏见](https://mipika.com/pride-and-prejudice-burmese/): Burmese (Myanmar) for Chinese speakers, ten chapters
 - [傲慢与偏见 / Stolthet og fordom](https://mipika.com/pride-and-prejudice-norwegian/): Norwegian for Chinese speakers, ten chapters
+- [傲慢与偏见 / প্রাইড অ্যান্ড প্রেজুডিস](https://mipika.com/pride-and-prejudice-bengali/): Bengali (Bangla) for Chinese speakers, ten chapters
+- [傲慢与偏见 / تکبر اور تعصب](https://mipika.com/pride-and-prejudice-urdu/): Urdu for Chinese speakers, ten chapters
+- [傲慢与偏见 / Гордість і упередження](https://mipika.com/pride-and-prejudice-ukrainian/): Ukrainian for Chinese speakers, ten chapters
 - [Pride and Prejudice](https://mipika.com/pride-and-prejudice-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Jane Eyre](https://mipika.com/jane-eyre-kwa-kiswahili/): English for Swahili speakers, ten chapters
 - [Pride and Prejudice / 傲慢与偏见](https://mipika.com/pride-and-prejudice-kichina-kwa-kiswahili/): Chinese (Mandarin) for Swahili speakers, ten chapters

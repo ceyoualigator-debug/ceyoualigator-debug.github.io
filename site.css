@@ -38,7 +38,11 @@ h1{margin:0;padding:20px var(--gut) 24px;font-size:clamp(31px,4.4vw,56px);line-h
 .w:lang(ar){font-family:"Arabic word",Literata,serif;font-size:1.15em}
 .w:lang(hi){font-family:"Hindi word",Literata,serif}
 .w:lang(th){font-family:"Thai word",Literata,serif;font-size:1.1em}
-.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
+#covers [data-course^=zh-ur] .hint:lang(zh){font-family:Literata,"Urdu word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif} /* Farsi and Urdu share their letters, not the style */
+p:has(>.w:lang(ur),>.w :lang(ur-Latn)){line-height:2.2!important}.original:lang(ur){line-height:1.8;padding-top:.5em}.w rt:lang(ur){position:relative;top:-.65em} /* Nastaliq is tall: the Latin letters must not touch it */
+.w:lang(ur),.original:lang(ur){font-family:"Urdu word",Literata,serif}
+.w:lang(bn),.original:lang(bn){font-family:"Bengali word",Literata,serif}
+.hint:lang(zh){font-family:Literata,"Burmese word","Khmer word","Lao word","Farsi word","Hebrew word","Greek word","Bengali word","Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif}
 .w rt:is(:lang(my),:lang(km),:lang(lo)){position:relative;top:-.3em} /* tall letters: the Latin ones must not touch them */
 .w:lang(el),.original:lang(el){font-family:"Greek word",Literata,serif}
 .w:lang(he),.original:lang(he){font-family:"Hebrew word",Literata,serif;font-size:1.1em}

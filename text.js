@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '116'; // release.py writes the real one
+export const VERSION = '117'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -805,6 +805,30 @@ export const COURSES = {
     title: '读名著，学挪威语', note: { zh: '挪威语，写给说中文的人', sv: 'Norska för dig som talar kinesiska', en: 'Norwegian, for Chinese speakers' },
     before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 mann，听一听',
     go: '开始读这本书', book: '傲慢与偏见', original: 'Stolthet og fordom', chapter: 'pride-and-prejudice-norwegian/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-bn-pride': {
+    from: 'zh', home: '首页', learns: 'bn', second: true, story: 'pride', word: 'পুরুষ', above: 'purush', aboveLang: 'bn-Latn', wordLang: 'bn', icon: 'art/purush.svg', sound: 'sound/purush.mp3',
+    title: '读名著，学孟加拉语', note: { zh: '孟加拉语，写给说中文的人', sv: 'Bengali för dig som talar kinesiska', en: 'Bengali, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 পুরুষ，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'প্রাইড অ্যান্ড প্রেজুডিস', chapter: 'pride-and-prejudice-bengali/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-ur-pride': {
+    from: 'zh', home: '首页', learns: 'ur', second: true, story: 'pride', word: 'آدمی', above: 'ādmī', aboveLang: 'ur-Latn', wordLang: 'ur', icon: 'art/admi.svg', sound: 'sound/admi.mp3',
+    title: '读名著，学乌尔都语', note: { zh: '乌尔都语，写给说中文的人', sv: 'Urdu för dig som talar kinesiska', en: 'Urdu, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 آدمی，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'تکبر اور تعصب', chapter: 'pride-and-prejudice-urdu/',
+    chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
+    line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
+  },
+  'zh-uk-pride': {
+    from: 'zh', home: '首页', learns: 'uk', second: true, story: 'pride', word: 'чоловік', above: 'cholovík', aboveLang: 'uk-Latn', wordLang: 'uk', icon: 'art/cholovik.svg', sound: 'sound/cholovik.mp3',
+    title: '读名著，学乌克兰语', note: { zh: '乌克兰语，写给说中文的人', sv: 'Ukrainska för dig som talar kinesiska', en: 'Ukrainian, for Chinese speakers' },
+    before: '人人都相信一件事：一个有钱的单身', after: '，一定在找太太。', meaning: '男人', press: '按一下 чоловік，听一听',
+    go: '开始读这本书', book: '傲慢与偏见', original: 'Гордість і упередження', chapter: 'pride-and-prejudice-ukrainian/',
     chapters: ['裙子上的泥', '穿红衣服的人', '不，谢谢', '最糟糕的求婚', '一封信', '彭伯利', '丽迪亚不见了', '他没有告诉你的事', '再问一次'],
     line: '他说她“还过得去”。她笑了，把这句话讲给了所有人听。',
   },
