@@ -11,7 +11,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '121';
+  const VERSION = '122';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent || !!document.getElementById('home'); // #state: the chapter pages, which speak for themselves from then on; #home: the bar of an opened chapter, which has taken the place of #state
   const say = () => {
@@ -259,14 +259,14 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 @supports (color:light-dark(#000,#fff)){body[data-course$=-pride]{--c:light-dark(#121a28,#bcc3d1);--on:light-dark(#fff,#121a28)}}.mine[data-course$=-pride]{background:#121a28}
 :is(h1,h2,h3,.title,.words .title):lang(ur){line-height:2!important}
 </style>
-<link rel="modulepreload" href="text.js?v=121">
-<link rel="modulepreload" href="auth.js?v=121">
-<link rel="modulepreload" href="config.js?v=121">
-<link rel="modulepreload" href="vendor/auth-js.js?v=121">
-<link rel="modulepreload" href="home-link.js?v=121">
-<link rel="modulepreload" href="game-open.js?v=121">
+<link rel="modulepreload" href="text.js?v=122">
+<link rel="modulepreload" href="auth.js?v=122">
+<link rel="modulepreload" href="config.js?v=122">
+<link rel="modulepreload" href="vendor/auth-js.js?v=122">
+<link rel="modulepreload" href="home-link.js?v=122">
+<link rel="modulepreload" href="game-open.js?v=122">
 </head><body>
 <header><a class="name" href="./">Mipika</a></header>
 <main><p class="reading" id="state" role="status"></p></main>
-<script type="module" src="read.js?v=121"></script>
+<script type="module" src="read.js?v=122"></script>
 </body></html>

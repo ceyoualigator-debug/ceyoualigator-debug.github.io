@@ -6,7 +6,7 @@ const ws=new T.Shape();ws.moveTo(0,0);ws.quadraticCurveTo(.25,.62,1.05,.95);ws.q
 const wing=new T.ExtrudeGeometry(ws,{depth:.02,bevelEnabled:false}),wm=new T.MeshStandardMaterial({color:0xfff6e2,emissive:0x8a7a5c,roughness:.8,side:T.DoubleSide});
 const PAGE=kids?[624,560]:[640,400];
 const letters=Array.from({length:5},()=>{const g=new T.Group(),t=paint(...PAGE),m=pm(t),b=new T.Mesh(new T.BoxGeometry(kids?1.95:2.06,kids?1.75:1.28,.07),[edge,edge,edge,edge,m,edge]);g.add(b);
-  const wings=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*.72,kids?.72:.5,-.08);p.scale.set(s*.92,.92,1);mesh(wing,wm,0,0,0,p);g.add(p);return p});
+  const wings=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*.72,kids?.72:.5,-.24);p.scale.set(s*.92,.92,1);mesh(wing,wm,0,0,0,p);g.add(p);return p});
   const gl=glow(0xffc860,4.4,0,0,-.4,g);g.visible=false;S.add(g);return {g,t,m,wings,gl,ph:Math.random()*6}});
 const text=(l,f)=>l.t.draw((x,w,h)=>{paper(x,w,h);if(f.img){const q=h-40;x.fillStyle='#fdf4df';x.fillRect((w-q)/2,20,q,q);try{x.drawImage(f.img,(w-q)/2,20,q,q)}catch{}return}
   x.fillStyle=kids?'#1f7a4d':'#b3202c';x.beginPath();x.arc(w/2,h-6,26,0,7);x.fill();write(x,f.small?{...f,small:{...f.small,max:90}}:f,w/2,h*.47,w-56,h*.84,kids?170:190,'#1f1710')});
@@ -45,7 +45,7 @@ const api={letters,text,fire,explode,tear,
   leave(){gone=1},
   frame(dt){const t=K.time,c=W.kit.cam;aim*=Math.exp(-.5*dt);tube.rotation.z+=(aim-tube.rotation.z)*(1-Math.exp(-14*dt));kick=Math.max(0,kick-dt*5);tube.position.set(Math.sin(tube.rotation.z)*kick*.28,-Math.cos(tube.rotation.z)*kick*.28,0);muzzle.material.opacity=Math.max(0,muzzle.material.opacity-dt*6);
     shake=Math.max(0,shake-dt*2.2);S.position.set(still?0:Math.sin(t*71)*shake*.13,still?0:Math.sin(t*57)*shake*.1,0);
-    for(const l of letters)if(l.g.visible){const f=still?.2:Math.sin(t*9+l.ph)*.5;l.wings[0].rotation.y=-f;l.wings[1].rotation.y=f;l.wings[0].rotation.z=-f*.35;l.wings[1].rotation.z=f*.35}
+    for(const l of letters)if(l.g.visible){const f=still?.3:.5+Math.sin(t*9+l.ph)*.45; /* always backwards: a wing never covers the next letter */l.wings[0].rotation.y=-f;l.wings[1].rotation.y=f;l.wings[0].rotation.z=-(f-.4)*.45;l.wings[1].rotation.z=(f-.4)*.45}
     bits.forEach((b,i)=>{if(b.life<=0)return;b.life-=dt;b.v.y-=7*dt;b.v.multiplyScalar(Math.exp(-1.6*dt));b.p.addScaledVector(b.v,dt);b.r+=b.w*dt;tmp.position.copy(b.p);tmp.rotation.set(b.r,b.r*.7,b.r*.4);tmp.scale.setScalar(Math.max(0,Math.min(1,b.life*2))*b.s);tmp.updateMatrix();scraps.setMatrixAt(i,tmp.matrix)});scraps.instanceMatrix.needsUpdate=true;
     wet+=(wetTo-wet)*(1-Math.exp(-1.5*dt));rain.visible=wet>.02;if(rain.visible){rain.material.opacity=wet*.5;const H=K.Vh*1.5,X=H*c.aspect*1.4;drops.forEach((d,i)=>{d[1]-=dt*(1.5+d[2]*.6);if(d[1]<0)d[1]+=1;tmp.position.set((d[0]-.5)*X+d[1]*1.6+c.position.x,c.position.y+(d[1]-.5)*H,c.position.z-K.DZ-d[2]*7);tmp.rotation.set(0,0,-.1);tmp.scale.setScalar(1);tmp.updateMatrix();rain.setMatrixAt(i,tmp.matrix)});rain.instanceMatrix.needsUpdate=true;
       bolt-=dt;if(bolt<0&&wetTo){bolt=5+Math.random()*6;if(!still)W.flash(.9);api.onBolt&&api.onBolt()}}

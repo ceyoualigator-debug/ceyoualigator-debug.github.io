@@ -52,8 +52,10 @@ const others=(w,n)=>{const out=[w],take=ok=>{for(const v of mix(WORDS))if(out.le
 const next=()=>{touch();if(!taught)return example();if(!queue.length)return finish();
   const w=queue.shift(),n=practice?3:kids?[right<2?2:3,3,right<4?3:4][round]:[right<3?2:3,right<7?3:4,right<6?4:5][round],hit=others(w,n),size=kids?2.3:2.05;
   for(const q of[w,...queue.slice(0,3)])if(mode()!=='word')own(q);
-  const wide=K.Vh*K.cam.aspect,cols=Math.max(3,Math.min(5,Math.floor(wide/2.7))),gap=Math.min(2.9,(wide-(kids?2.45:2.25))/(cols-1)),m=hit.length,used=Math.min(cols,m),off=mix([.2,.55,1.1,.3,.8]),slots=mix(hit.map((_,i)=>i)),me={w,live:true,items:[]};wave=me;pick=-1;if(used%2)off[(used-1)/2]=0;   // the middle one hangs lowest: the question is above it
-  mix(hit).forEach((v,i)=>{const l=A.letters[i],s=slots[i],c=s%used,x=(c-(used-1)/2)*gap;fill(l,v);l.g.position.set(x,W.top+1+off[c]*.9+Math.floor(s/used)*size,0);me.items.push({l,v,x,t:Math.random()*6,on:true,good:v===w})});
+  const wide=K.Vh*K.cam.aspect,cols=Math.max(3,Math.min(5,Math.floor(wide/2.7))),full=kids?2.45:2.25,gap=Math.min(2.9,(wide-full)/(cols-1)),m=hit.length,used=Math.min(cols,m),off=mix([.2,.55,1.1,.3,.8]),slots=mix(hit.map((_,i)=>i)),me={w,live:true,items:[]};wave=me;pick=-1;if(used%2)off[(used-1)/2]=0;   // the middle one hangs lowest: the question is above it
+  // A phone is too narrow for three side by side: two at the edges and the odd one between them, a little lower or higher, so that no letter lies over another
+  const H=kids?1.95:1.5,narrow=m>2&&gap<(kids?2.25:2.4)&&[[[-1,H],[1,H],[0,0]],[[-1,0],[1,.2],[-1,size],[1,size+.2]],[[-1,0],[1,0],[0,H],[-1,2*H],[1,2*H]]][m-3],small=narrow?Math.min(1,2*gap/2.2):1;
+  mix(hit).forEach((v,i)=>{const l=A.letters[i],s=slots[i],c=s%used,x=narrow?narrow[s][0]*gap:(c-(used-1)/2)*gap;fill(l,v);l.g.scale.setScalar(small);l.g.position.set(x,W.top+1+(narrow?narrow[s][1]:off[c]*.9+Math.floor(s/used)*size),0);me.items.push({l,v,x,t:Math.random()*6,on:true,good:v===w})});
   for(let i=m;i<5;i++)A.letters[i].g.visible=false;
   $('prompt').hidden=false;prompt(w,'ask');W.wait(.35).then(()=>wave===me&&me.live&&ask(w))};
 const LAND=kids?2.6:.75;
@@ -114,5 +116,5 @@ addEventListener('keydown',e=>{touch();if($('card').hidden===false)return;const 
   if(k==='ArrowLeft'||k==='ArrowRight'){const s=wave.items.map((it,i)=>[it,i]).filter(([it])=>it.on&&!it.shot).sort((a,b)=>a[0].x-b[0].x||a[0].y-b[0].y);if(!s.length)return;const j=s.findIndex(([,i])=>i===pick);pick=s[j<0?0:(j+(k==='ArrowLeft'?-1:1)+s.length)%s.length][1]}
   else if((k===' '||k==='Enter'||k==='ArrowUp')&&pick>=0&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();shoot(wave.items[pick])}
   else if(k==='r')repeat()});
-window.game={get now(){return wave&&wave.live?{w:wave.w.w,ask:wave.w.say.show,voice:!!wave.w.say.f,mode:mode(),demo:!!wave.demo,items:wave.items.map(i=>({w:i.v.w,m:i.v.m,on:i.on&&!i.shot,good:i.good,at:screen(i.l.g.position)}))}:null},get state(){return{round,right,total,streak,words:WORDS.length,missed:[...missed].map(w=>w.w)}}};   // for tests
+window.game={get now(){return wave&&wave.live?{w:wave.w.w,ask:wave.w.say.show,voice:!!wave.w.say.f,mode:mode(),demo:!!wave.demo,items:wave.items.map(i=>({w:i.v.w,m:i.v.m,on:i.on&&!i.shot,good:i.good,at:screen(i.l.g.position),size:[kids?1.95:2.06,kids?1.75:1.28].map(a=>a*i.l.g.scale.x*innerHeight/K.Vh)}))}:null},get state(){return{round,right,total,streak,words:WORDS.length,missed:[...missed].map(w=>w.w)}}};   // for tests
 return G.ready().then(()=>{W.start();home()})};

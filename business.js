@@ -1,7 +1,7 @@
 // The business section: one page that shows what it is, the book, its chapters and how to use it. Only books told in the reader's own language are shown; English readers have several and choose one; without one, the reader can ask for it. The book itself is an ordinary book of the site (`section: 'work'` in text.js), so reading, buying and "My books" work as for all others.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry } from './text.js?v=121';
-import { PRICE } from './pay.js?v=121';
-import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=121';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, WORK, workBooks, canAskWork, carry } from './text.js?v=122';
+import { PRICE } from './pay.js?v=122';
+import { DOES, HOW, FOR, PICK, CHOOSE } from './business-text.js?v=122';
 
 const $ = id => document.getElementById(id), store = { get(k) { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 let lang = 'en';
@@ -48,7 +48,7 @@ $('page').addEventListener('click', e => { // site.js saves the request once the
   store.set('ll-wish', `${lang}-${WORK}`); store.set('ll-after', ''); store.set('ll-picked', '');
   location.assign(carry('./', lang, store.get('ll-lang')) + (store.get('learnlanguage-account') ? '#request' : '#register'));
 });
-$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=121')).signOut(); } finally { $('out').disabled = false; draw(); } });
+$('out').addEventListener('click', async e => { e.currentTarget.disabled = true; try { await (await import('./auth.js?v=122')).signOut(); } finally { $('out').disabled = false; draw(); } });
 $('kidIn').lastElementChild.addEventListener('click', () => { store.set('ll-child', 'nobody'); draw(); }); // the child leaves; the parent's account stays locked
 addEventListener('storage', e => { if (['ll-child', 'learnlanguage-account'].includes(e.key)) draw(); }); addEventListener('pageshow', e => { if (e.persisted) draw(); });
 addEventListener('hashchange', () => { draw(); const h = document.querySelector('#chosen h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); $('chosen').scrollIntoView(); } });
