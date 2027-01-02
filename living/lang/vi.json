@@ -17,5 +17,6 @@
 "here": "Câu này đọc như thế này.",
 "yes": "Đã hiểu!",
 "again": "Trò chuyện lại và trả lời khác đi",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Bạn đây rồi, {name}!", "top": "Hoàn hảo, {name}!", "well": "Tuyệt lắm, {name}!", "start": "Khởi đầu tốt đấy, {name}!", "said": "{n} trên {t} câu được nói to và nghe hiểu.", "right": "Đúng ngay lần đầu: {n} trên {t}.", "next": "Hẹn gặp ở chương sau, {name}!", "last": "Đó là chương cuối rồi, {name}. Tôi sẽ nhớ bạn.", "quo": ["“", "”"]}
 }

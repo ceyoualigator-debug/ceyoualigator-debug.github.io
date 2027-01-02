@@ -1,9 +1,11 @@
 // The story that remembers the child, for the children's books (README.md). children-read.js gives it a chapter before it is written into the page. The chapter files are not changed, the storyteller's recordings neither:
 // 1. a word the child missed or pressed carries its picture in the text from then on, and comes first in the games; 2. after the story the child is in it: the storyteller tells a place again, and the child answers
 // with a card or aloud, and the story goes on; 3. the list of words to say stays, folded, at the end.
+// 4. At the end it is praised by the nickname its parent chose (name.js), with the true count. The nickname comes from the parent's account with the chapter and is not kept here.
 // What is remembered stays in this browser under the child's own mark (kid-ID-...), and goes when the child is removed. Nothing is sent or stored elsewhere.
-import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living4';
-import { on } from './on.js?v=living4';
+import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living5';
+import { on } from './on.js?v=living5';
+import { namer } from './name.js?v=living5';
 
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
 const LOOK = `#llPlay+.play,#llMore .play{background:var(--wash);color:var(--ink)}#llPlay figure{margin:0 auto 14px;max-width:560px}#llPlay figure img{border-radius:24px;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}#llSaid{background:var(--bg);color:var(--ink);border-radius:24px;padding:10px 16px;margin:0 auto 14px;max-width:560px;font-size:23px;line-height:1.65;text-align:start}#llSaid p{font-size:inherit;line-height:inherit;margin:0}#llSaid .en{display:none}#llSaid .w{background:var(--wash)}
@@ -14,7 +16,7 @@ const LOOK = `#llPlay+.play,#llMore .play{background:var(--wash);color:var(--ink
 .w .ll-pic{display:inline-block;width:1.75em;height:1.75em;border-radius:.4em;overflow:hidden;vertical-align:middle;margin-inline-end:.3em}.ll-pic svg{display:block;width:100%;height:100%}.w:has(.ll-pic) .r{display:inline-block;margin-inline-start:.4em}`;
 
 // child: '' for a grown-up who looks: nothing is kept then
-export function livingKids({ html, book, n, child, from, learns }) {
+export function livingKids({ html, book, n, child, name, from, learns }) {
   const story = book.match(/-(oz)$/)?.[1], list = SCENES[story]?.[n], t = WORDS[from]; if (!on(book) || !list || !t) return null;
   try {
     const KEY = child && `kid-${child}-words-${learns}`, mine = (() => { try { return KEY && json(localStorage.getItem(KEY)); } catch { return null; } })() || {}; mine.v = 1; mine.mem ??= {};
@@ -29,14 +31,15 @@ export function livingKids({ html, book, n, child, from, learns }) {
     // The picture game begins with what this child missed: at most three words of earlier chapters that also stand in this one, then the new ones
     window.llKidFirst = (queue, NEW, I, A) => { try { const w = needs().filter(w => I[w] && A[w]), old = w.filter(x => !NEW.includes(x)).slice(0, 3), first = w.filter(x => queue.includes(x)); return [...old, ...first, ...queue.filter(x => !first.includes(x))]; } catch { return queue; } };
     const words = () => { const { I, A } = window.llKid(); return [...needs().filter(w => !fresh.includes(w) && I[w] && A[w]).slice(0, 3), ...fresh]; };
-    return { html: out, words, run: () => {
-      const go = () => { try { run({ list, t, mem, save, needs, deaf: DEAF[learns] ?? [] }); } catch (x) { console.warn('living', x); document.getElementById('llPlay')?.remove(); } };
+    let nm = null; if (name) fetch(new URL(`lang/${from}.json?v=living5`, import.meta.url)).then(r => r.ok ? r.json() : null).then(d => { if (d?.name) nm = namer(d, from, name, true); }).catch(() => { /* the praise comes without the name */ });
+    return { html: out, words, cheer: () => nm?.cheer() ?? null, run: () => {
+      const go = () => { try { run({ list, t, mem, save, needs, name: () => nm, deaf: DEAF[learns] ?? [] }); } catch (x) { console.warn('living', x); document.getElementById('llPlay')?.remove(); } };
       if (window.llKid || document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go, { once: true }); // a style file that comes late holds the chapter's own code back (open.js)
     } };
   } catch (x) { console.warn('living', x); return null; }
 }
 
-function run({ list, t, mem, save, needs, deaf }) {
+function run({ list, t, mem, save, needs, name, deaf }) {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], page = window.llKid?.(), game = $('#game'), say = $('#say'), sRec = $('#sRec'); if (!page || !game || !say) throw Error('page');
   const X = page.X ?? X1, { A, I, SAY, play } = page, el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 
@@ -61,7 +64,7 @@ function run({ list, t, mem, save, needs, deaf }) {
   const LA = ['lang', 'dir'].map(k => [k, $('#sayW').getAttribute(k)]).filter(a => a[1]), noMic = () => !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder; let off = noMic();
   const item = k => typeof k === 'number' ? { ...SAY[k], w: SAY[k].id in I ? SAY[k].id : SAY[k].w in I ? SAY[k].w : '', h: SAY[k].h ?? SAY[k].w, pic: SAY[k].pic ?? I[SAY[k].w].pic, ear: deaf.includes(SAY[k].id) ? null : SAY[k] } : { w: k, a: k, h: I[k].h ?? k, pic: I[k].pic };
   const turns = list.map(s => ({ ask: s.ask, then: s.then, yes: item(s.say), no: item(s.not) })).filter(s => [...s.ask, ...s.then].every(i => page.P[i]) && A[s.yes.a] && A[s.no.a]); if (!turns.length) throw Error('scene');
-  let at = 0, no = 0, tries = 0, busy = false, good = null, own = '';
+  let at = 0, no = 0, tries = 0, busy = false, good = null, own = '', clean = 0; // clean: right at the first try
   const text = a => { said.replaceChildren(...a.map(i => { const p = $('p:not(.en)', page.P[i]).cloneNode(true); p.querySelectorAll('.ll-pic').forEach(x => x.remove()); p.querySelectorAll('button').forEach(b => { const s = el('span', { className: 'w' }, ...b.childNodes); for (const [k, v] of LA) s.setAttribute(k, v); b.replaceWith(s); }); return p; })); };
   const picture = i => { const f = $$('main figure').filter(f => f.compareDocumentPosition(page.P[i]) & 4).at(-1) ?? $('main figure'), m = $('img', f); pic.src = m.src; pic.alt = m.alt; };
   // On a small screen the picture gives way, so that the cards and the button stay in sight. Where that is not enough, everything in the scene gets smaller
@@ -80,13 +83,13 @@ function run({ list, t, mem, save, needs, deaf }) {
   };
   const ask = async () => { fit(); const me = ++no, s = turns[at], r = dots.getBoundingClientRect(), low = mic.hidden ? hear : mic; if (r.top < 60 || low.getBoundingClientRect().bottom > innerHeight) dots.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); if (!await play(...files(s.ask), 'u3')) return; for (const b of hand.children) { if (me !== no || b.disabled) continue; b.classList.add('on'); const ok = await play(b.ll.a); b.classList.remove('on'); if (!ok) return; } };
   const right = async (first, ...words) => { // the story goes on with the child's answer
-    const s = turns[at]; if (busy) return; busy = true; const me = ++no; good.classList.add('yes'); mic.hidden = true; for (const b of hand.children) b.disabled = true; if (first && s.yes.w) knew(s.yes.w);
+    const s = turns[at]; if (busy) return; busy = true; const me = ++no; good.classList.add('yes'); mic.hidden = true; for (const b of hand.children) b.disabled = true; if (first) clean++; if (first && s.yes.w) knew(s.yes.w);
     msg.textContent = words[0]; if (await play(...words.slice(1))) { text(s.then); await play(...files(s.then)); } if (me !== no) return; text(s.then);
-    await new Promise(r => setTimeout(r, 700)); if (me !== no) return; at++; show(); if (turns[at]) { if (told()) ask(); } else { msg.textContent = X.right; play('u1'); }
+    await new Promise(r => setTimeout(r, 700)); if (me !== no) return; at++; show(); if (turns[at]) { if (told()) ask(); } else { const nm = name(); msg.textContent = nm?.has ? nm.both(nm.say(nm.praise(clean, turns.length)), nm.say('right', { n: clean, t: turns.length })) : X.right; play('u1'); }
   };
   const told = () => { const r = box.getBoundingClientRect(); return !document.hidden && !document.getElementById('ll-game') && r.top < innerHeight && r.bottom > 0; }; // not when the child has gone on to something else
   const pick = (b, x) => { if (busy || b.disabled) return; quiet(); no++; if (b === good) return right(!hand.querySelector('.no'), X.right, x.a, 'u1'); b.classList.add('no'); b.disabled = true; const w = turns[at].yes.w; if (w) missed(w, 2); msg.textContent = X.again; play('u2', turns[at].yes.a); };
-  hear.addEventListener('click', () => { quiet(); if (at >= turns.length) { at = 0; show(); } else if (busy) return; ask(); });
+  hear.addEventListener('click', () => { quiet(); if (at >= turns.length) { at = clean = 0; show(); } else if (busy) return; ask(); });
   window.llTold = () => { if (!at && !busy) setTimeout(() => { if (told()) ask(); }, 1200); }; // the story has been told to its end: it turns to the child by itself
 
   // Aloud: the chapter's own ear judges, here in the page. After a miss the child hears itself, then the teacher; after the second the story goes on kindly

@@ -87,7 +87,7 @@
  "signInT": "Anmelden",
  "again": "Noch einmal versuchen",
  "err": {
-  "email": "Gib deine ganze E-Mail-Adresse ein, zum Beispiel name@example.com.",
+  "name": "Gib deinen Vornamen ein.", "email": "Gib deine ganze E-Mail-Adresse ein, zum Beispiel name@example.com.",
   "short": "Das Passwort braucht mindestens 8 Zeichen.",
   "agree": "Setze das Häkchen, um dich zu registrieren.",
   "code": "Der Code hat sechs Ziffern.",
@@ -106,7 +106,7 @@
  "policy": [
   [
    "Was wir speichern",
-   "Deine E-Mail-Adresse, die gewählten Sprachen und wann du dich registriert und angemeldet hast. Wenn du eine Bestellung ausprobierst, auch das gewählte Land und die Zahlungsart. Dein Passwort wird nur verschlüsselt gespeichert, wir können es nicht sehen. Der Anmeldedienst speichert auch IP-Adressen, um Konten zu schützen. Wir speichern auch, welches Kapitel du in jedem Buch zuletzt geöffnet hast. Gekaufte Kapitel, auch in den Kinderbüchern, zeigen eine Bestellnummer. Sie wird aus dem Konto und dem Buch berechnet und enthält keinen Namen. Wenn eine Kopie ohne Erlaubnis verbreitet wird, können wir an der Nummer erkennen, aus welchem Konto sie stammt, weil wir ein berechtigtes Interesse daran haben, unsere Bücher zu schützen (Artikel 6 Abs. 1 f)."
+   "Deine E-Mail-Adresse, die gewählten Sprachen und wann du dich registriert und angemeldet hast. Wenn du eine Bestellung ausprobierst, auch das gewählte Land und die Zahlungsart. Dein Passwort wird nur verschlüsselt gespeichert, wir können es nicht sehen. Der Anmeldedienst speichert auch IP-Adressen, um Konten zu schützen. Wir speichern auch, welches Kapitel du in jedem Buch zuletzt geöffnet hast. Gekaufte Kapitel, auch in den Kinderbüchern, zeigen eine Bestellnummer. Sie wird aus dem Konto und dem Buch berechnet und enthält keinen Namen. Wenn eine Kopie ohne Erlaubnis verbreitet wird, können wir an der Nummer erkennen, aus welchem Konto sie stammt, weil wir ein berechtigtes Interesse daran haben, unsere Bücher zu schützen (Artikel 6 Abs. 1 f). Wir speichern auch den Vornamen, den du uns nennst. So sprechen dich die Menschen in deinen Büchern an. Auf der Seite kannst du ihn nicht ändern. Ist er falsch, schreib uns."
   ],
   [
    "Wenn du dich mit einer Telefonnummer registrierst",
@@ -175,6 +175,11 @@
  "dl": "Meine Daten herunterladen",
  "phone": "Telefonnummer",
  "region": "Land oder Region",
+ "firstName": "Vorname",
+ "nameWhy": "So sprechen dich die Menschen in deinen Büchern an. Du kannst ihn später nicht ändern.",
+ "nameT": "Wie heißt du mit Vornamen?",
+ "nameLater": "Jetzt nicht",
+ "nameIs": "Vorname: {name}. Ist er falsch, schreib an {mail}.",
  "phoneHint": "Prüfe die Nummer genau. Wir schicken keinen Code, und du meldest dich mit dieser Nummer an.",
  "takenPhone": "Für {phone} gibt es schon ein Konto. Melde dich hier an.",
  "forgotPhone": "Hast du dich mit einer Telefonnummer registriert? Dann geht das nur, wenn du deinem Konto eine E-Mail-Adresse hinzugefügt hast.",

@@ -17,5 +17,6 @@
 "here": "Ganito ang bigkas nito.",
 "yes": "Naintindihan!",
 "again": "Makipag-usap ulit at iba naman ang isagot",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Nandito ka na, {name}!", "top": "Perpekto, {name}!", "well": "Ang galing, {name}!", "start": "Magandang simula, {name}!", "said": "{n} sa {t} ang nabigkas nang malakas at naintindihan.", "right": "{n} sa {t} ang tama sa unang subok.", "next": "Hanggang sa susunod na kabanata, {name}!", "last": "Iyon na ang huling kabanata, {name}. Mami-miss kita.", "quo": ["“", "”"]}
 }

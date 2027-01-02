@@ -1,14 +1,14 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
 // children-read.html?chapter=1&look: a signed-in grown-up looks at chapter 1 without a child. Nothing of it is counted or kept, and it does not open while a child uses this browser or the page is locked (ll-child).
 // Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=131';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=131';
-import * as auth from './auth.js?v=131';
-import { withHome, addOut } from './home-link.js?v=131';
-import { withGame, addGame } from './game-open.js?v=131';
-import { withOrder } from './order-number.js?v=131';
-import { livingKids } from './living/kids.js?v=living4';
-import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=131';
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=132';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=132';
+import * as auth from './auth.js?v=132';
+import { withHome, addOut } from './home-link.js?v=132';
+import { withGame, addGame } from './game-open.js?v=132';
+import { withOrder } from './order-number.js?v=132';
+import { livingKids } from './living/kids.js?v=living5';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=132';
 
 const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), look = q.has('look'), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';
@@ -25,8 +25,8 @@ async function put(html) {
 }
 const locked = () => { try { return !!localStorage.getItem('ll-child'); } catch { return false; } };
 // The story remembers the child, and lets it answer (living/kids.js). Null, or any fault in there: the chapter as it was
-const remember = (html, child) => { try { return livingKids({ html, book: book.id, n, child, from: book.from, learns: book.learns }); } catch (x) { console.warn('living', x); return null; } };
-const game = (html, look, want) => addGame({ html, book: book.id, n, last: book.chapters.length, from: book.from, learns: book.learns, kids: true, look, auth, want });
+const remember = (html, child, name) => { try { return livingKids({ html, book: book.id, n, child, name, from: book.from, learns: book.learns }); } catch (x) { console.warn('living', x); return null; } };
+const game = (html, look, want, cheer) => addGame({ html, book: book.id, n, last: book.chapters.length, from: book.from, learns: book.learns, kids: true, look, auth, want, cheer });
 async function lookIn() { // the chapter as it is, but its cards are not kept and its last link leads to the first page of the section
   const plain = await auth.chapter(book.id, 1), html = plain.replace(/localStorage\.(?:get|set)Item\(KEY/g, '(()=>null)(KEY').replace(/href="children-read\.html[^"]*"/g, 'href="children.html"');
   if (locked()) return back();
@@ -45,13 +45,13 @@ async function open() {
     if (!me || me.paused) return back(me ? 'paused' : '');
     const used = me.daily_minutes ? Math.max(remembered(child), (await auth.childDays(today())).find(d => d.child_id === child && d.day === today())?.seconds ?? 0) : remembered(child);
     if (me.daily_minutes && used >= me.daily_minutes * 60) return back('enough');
-    const plain = await auth.chapter(book.id, n); const html = withEar(withGame(plain)).replace("KEY='kids-", `KEY='kid-${child}-`), live = remember(html, child);
+    const plain = await auth.chapter(book.id, n); const html = withEar(withGame(plain)).replace("KEY='kids-", `KEY='kid-${child}-`), live = remember(html, child, me.nickname);
     const full = withHome(live?.html ?? html, 'children.html', (WORDS[lang] ?? WORDS.en).myStories, book.from);
     try { localStorage.setItem(placeKey(child, book), n); } catch { /* private window */ }
     await put(n > 1 ? await withOrder(full, book.id, book.from, true) : full); live?.run();
     addOut(t.signOut, () => { try { localStorage.setItem('ll-child', 'nobody'); } catch { /* private window */ } location.href = 'children.html'; }); // the parent's account stays locked
     watch({ child, book: book.id, chapter: n, used, minutes: me.daily_minutes, soon: (WORDS[lang] ?? WORDS.en).soon });
-    game(plain, false, live?.words);
+    game(plain, false, live?.words, live?.cheer);
   } catch (x) {
     if (x.message === 'locked' && n > 1) return back('locked');
     state.textContent = (t.err[x.message] || t.err.other) + ' ';

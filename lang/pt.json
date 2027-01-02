@@ -86,7 +86,7 @@
  "signInT": "Entrar",
  "again": "Tentar de novo",
  "err": {
-  "email": "Digite seu e-mail completo, por exemplo name@example.com.",
+  "name": "Escreva o seu primeiro nome.", "email": "Digite seu e-mail completo, por exemplo name@example.com.",
   "short": "A senha precisa de pelo menos 8 caracteres.",
   "agree": "Marque a caixa para se cadastrar.",
   "code": "O código tem seis dígitos.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "O que guardamos",
-   "Seu e-mail, os idiomas que você escolheu e quando você se cadastrou e entrou. Se você testar um pedido, também o país e a forma de pagamento escolhidos. Sua senha é guardada só de forma cifrada, então não podemos vê-la. O serviço de login também guarda endereços IP para proteger as contas. Também guardamos qual capítulo você abriu por último em cada livro. Os capítulos comprados, também nos livros infantis, mostram um número do pedido. Ele é calculado a partir da conta e do livro e não contém nenhum nome. Se uma cópia for espalhada sem permissão, pelo número podemos ver de qual conta ela veio, porque temos um interesse legítimo em proteger os nossos livros (artigo 6.1 f)."
+   "Seu e-mail, os idiomas que você escolheu e quando você se cadastrou e entrou. Se você testar um pedido, também o país e a forma de pagamento escolhidos. Sua senha é guardada só de forma cifrada, então não podemos vê-la. O serviço de login também guarda endereços IP para proteger as contas. Também guardamos qual capítulo você abriu por último em cada livro. Os capítulos comprados, também nos livros infantis, mostram um número do pedido. Ele é calculado a partir da conta e do livro e não contém nenhum nome. Se uma cópia for espalhada sem permissão, pelo número podemos ver de qual conta ela veio, porque temos um interesse legítimo em proteger os nossos livros (artigo 6.1 f). Também guardamos o primeiro nome que você nos dá. As pessoas dos seus livros chamam você assim. Não dá para mudá-lo no site, então escreva para nós se estiver errado."
   ],
   [
    "Se você se cadastrar com um número de telefone",
@@ -158,6 +158,11 @@
  "dl": "Baixar meus dados",
  "phone": "Número de telefone",
  "region": "País ou região",
+ "firstName": "Primeiro nome",
+ "nameWhy": "As pessoas dos seus livros vão chamar você assim. Depois não dá para mudar.",
+ "nameT": "Qual é o seu primeiro nome?",
+ "nameLater": "Agora não",
+ "nameIs": "Primeiro nome: {name}. Se estiver errado, escreva para {mail}.",
  "phoneHint": "Confira bem o número. Não enviamos código, e você vai entrar com este número.",
  "takenPhone": "Já existe uma conta para {phone}. Entre aqui.",
  "forgotPhone": "Você se cadastrou com um número de telefone? Isto só funciona se você adicionou um e-mail à sua conta.",

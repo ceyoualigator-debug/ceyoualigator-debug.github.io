@@ -1,7 +1,7 @@
 // The two word games at the end of every chapter, the falling words (play) and the word shooter (shoot) (game-open.js calls gift() once the chapter stands on the page). README.md in this folder explains it.
 // Nothing is sent anywhere and no result is kept. The words of opened chapters stay in this browser (IndexedDB), so that the big game at the end of the book need not fetch ten chapters again.
 import { words, meaning } from './words.js?v=living1';
-const V = 'game5', RTL = ['ar', 'fa', 'he', 'ur'], DB = 'mipika-words';
+const V = 'game5', PAGE = 'living5', RTL = ['ar', 'fa', 'he', 'ur'], DB = 'mipika-words';
 
 const base = () => new Promise((yes, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('chapters'); r.onsuccess = () => yes(r.result); r.onerror = r.onblocked = () => no(r.error); });
 const store = async (mode, f) => { const db = await base(); try { return await new Promise((yes, no) => { const t = db.transaction('chapters', mode), r = f(t.objectStore('chapters')); t.oncomplete = () => yes(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };
@@ -14,8 +14,8 @@ const CSS = ':host{display:block}*{box-sizing:border-box}.box{max-width:620px;ma
 const el = (tag, o = {}, ...inside) => { const e = Object.assign(document.createElement(tag), o); e.append(...inside); return e; };
 const host = (t, lang, id) => { const h = el('div', { id, lang, dir: RTL.includes(lang) ? 'rtl' : 'ltr' }); h.attachShadow({ mode: 'open' }).append(el('style', { textContent: CSS })); return h; }; // the chapter's styles do not reach in, and these do not reach out
 
-// want: a function that gives the words this reader needs most, for the game of one chapter (living/open.js); add: see words.js
-export async function gift({ html, book, n, last, from, learns, kids, look, auth, want, add }) {
+// want: a function that gives the words this reader needs most, for the game of one chapter (living/open.js); add: see words.js; cheer: gives the praise with the reader's first name, or null (living/name.js)
+export async function gift({ html, book, n, last, from, learns, kids, look, auth, want, add, cheer }) {
   const pack = words(html, n), page = want && html, mine = () => { try { const p = page && words(page, n, { want: want(), add }); return p?.words.length >= 4 ? p : pack; } catch { return pack; } }; html = null;
   if (!pack || pack.words.length < 4 || document.getElementById('gift')) return;
   const r = await fetch(new URL(`lang/${from}.json?v=${V}`, import.meta.url)); if (!r.ok) return;
@@ -45,7 +45,7 @@ export async function gift({ html, book, n, last, from, learns, kids, look, auth
     const button = (s, f) => { const b = el('button', { type: 'button', textContent: s }); b.style.cssText = 'display:block;width:100%;min-height:52px;margin-top:12px;padding:8px 24px;border:1.5px solid #fff8;border-radius:26px;background:none;color:inherit;font:inherit;cursor:pointer'; b.addEventListener('click', f); return b; };
     const others = [...document.body.children].filter(e => !e.inert), root = document.documentElement, was = root.style.overflow;
     const ready = new Promise((yes, no) => { frame.addEventListener('load', () => frame.contentWindow?.start ? yes() : no(Error('game'))); setTimeout(() => no(Error('slow')), 60000); }); ready.catch(() => {});
-    frame.src = new URL(`${game}.html?v=${V}`, import.meta.url); // before it joins the page: then it adds no step to the back button
+    frame.src = new URL(`${game}.html?v=${PAGE}`, import.meta.url); // before it joins the page: then it adds no step to the back button
     for (const e of others) e.inert = true;
     root.style.overflow = 'hidden'; document.body.append(cover); tell.append(button(t.back, () => leave()));
     let gone = false, asked = []; // what the game found out, for the story that remembers its reader; only words of finished rounds count as right
@@ -60,7 +60,7 @@ export async function gift({ html, book, n, last, from, learns, kids, look, auth
         packs = packs.map(p => ({ ...p, words: p.words.map(w => ({ ...w, say: meaning(w.m, from, has) })) }));
       }
       await ready; if (gone) return;
-      await frame.contentWindow.start({ t, lang: from, dir: RTL.includes(from) ? 'rtl' : 'ltr', learns, ldir: RTL.includes(learns) ? 'rtl' : 'ltr', kids, all: whole, packs, says: new URL(`say/${from}/`, import.meta.url).href,
+      await frame.contentWindow.start({ t, lang: from, dir: RTL.includes(from) ? 'rtl' : 'ltr', learns, ldir: RTL.includes(learns) ? 'rtl' : 'ltr', kids, all: whole, packs, cheer: cheer?.() ?? null, says: new URL(`say/${from}/`, import.meta.url).href,
         font: getComputedStyle(document.body).fontFamily, wfont: css('.w ruby, .w i', css('.w', 'serif')),
         touch: () => dispatchEvent(new Event('game-touch')), close: leave });
       if (gone) return;

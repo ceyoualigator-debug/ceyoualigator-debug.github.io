@@ -17,5 +17,6 @@
 "here": "Se kuulostaa tältä.",
 "yes": "Ymmärretty!",
 "again": "Juttele uudelleen ja vastaa toisin",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Siinä sinä olet, {name}!", "top": "Täydellistä, {name}!", "well": "Hienoa, {name}!", "start": "Hyvä alku, {name}!", "said": "{n}/{t} sanottu ääneen ja ymmärretty.", "right": "{n}/{t} oikein ensimmäisellä kerralla.", "next": "Nähdään seuraavassa luvussa, {name}!", "last": "Tämä oli viimeinen luku, {name}. Minun tulee sinua ikävä.", "quo": ["”", "”"]}
 }

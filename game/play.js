@@ -1,6 +1,6 @@
 // The rules of the falling words. A word that went into the wrong bag comes back three letters later, until it is right.
 window.start=o=>{
-const{t,lang,learns,kids,all,touch,close,speed}=o;document.title=t.name;
+const{t,lang,learns,kids,all,touch,close,speed,cheer}=o;document.title=t.name;
 const G=common(o),{$,card,say1,el,WORDS,wordOn,meanOn,alike,mix,deal,learn,quiet,say,wake,tone,bell,noise,climb,button,stars,shout,paces,again,mute}=G;
 $('again').setAttribute('aria-label',t.hear);
 const pics=!!kids&&WORDS.every(w=>w.p);
@@ -59,7 +59,7 @@ const begin=(r,words)=>{wake();hush();party++;practice=!!words;round=r;queue=mix
   if(!practice)W.set(r);W.look(r);W.pose('play');$('card').hidden=true;$('hud').hidden=$('bags').hidden=false;hud();touch();const m=party;W.wait(W.still?.2:1.3).then(()=>m===party&&next())};
 const show=()=>{$('card').hidden=false;$('card').scrollTop=0;$('hud').hidden=$('bags').hidden=true;$('chip').className=''};
 const finish=async()=>{cur=null;live=false;const m=++party;await W.wait(1);if(m!==party)return;W.pose('show');const good=total-redo.size,n=good>=total*.93?3:good>=total*.7?2:1,last=round===2||practice;
-  show();play();card.replaceChildren(stars(n),el('h2',{textContent:t['d'+(practice?3:round+1)]}),el('p',{textContent:say1(t.score,{n:good,t:total})}));
+  show();play();const done=t['d'+(practice?3:round+1)];card.replaceChildren(stars(n),el('h2',{textContent:cheer?cheer[good>=total?0:good>=total*.7?1:2]:done}),el('p',{textContent:say1(t.score,{n:good,t:total})}),...(cheer?[el('p',{textContent:done})]:[]));
   const c=practice?8:[3,5,14][round];(async()=>{await W.wait(.3);for(let i=0;m===party;i++){W.rocket();await W.wait(i<c?.45:round===2?1.5:3.5)}})();
   if(!last){card.append(el('p',{className:'next'},el('b',{textContent:ROUNDS[round+1].name}),ROUNDS[round+1].how));button(t.next,()=>begin(round+1)).focus({preventScroll:true});if(n<3)button(t.again,()=>begin(round),'more');button(t.back,leave,'more')}
   else{const list=practice?[]:[...missed].slice(0,20);if(list.length){again(list);button(t.practise,()=>begin(2,list));button(t.again,home,'more');button(t.back,leave,'more')}else{button(t.back,leave);button(t.again,home,'more')}}};

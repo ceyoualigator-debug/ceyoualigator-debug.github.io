@@ -17,5 +17,6 @@
 "here": "Så här låter det.",
 "yes": "Jag förstod!",
 "again": "Prata igen och svara annorlunda",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Där är du ju, {name}!", "top": "Perfekt, {name}!", "well": "Jättebra, {name}!", "start": "En bra början, {name}!", "said": "{n} av {t} sagda högt och förstådda.", "right": "{n} av {t} rätt på första försöket.", "next": "Vi ses i nästa kapitel, {name}!", "last": "Det var det sista kapitlet, {name}. Jag kommer att sakna dig.", "quo": ["”", "”"]}
 }

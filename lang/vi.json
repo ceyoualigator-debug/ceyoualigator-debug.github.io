@@ -86,7 +86,7 @@
  "signInT": "Đăng nhập",
  "again": "Thử lại",
  "err": {
-  "email": "Hãy nhập đầy đủ địa chỉ email, ví dụ name@example.com.",
+  "name": "Hãy nhập tên của bạn.", "email": "Hãy nhập đầy đủ địa chỉ email, ví dụ name@example.com.",
   "short": "Mật khẩu cần ít nhất 8 ký tự.",
   "agree": "Hãy đánh dấu vào ô để đăng ký.",
   "code": "Mã gồm sáu chữ số.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Chúng tôi lưu gì",
-   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách. Các chương đã mua, cả trong sách thiếu nhi, hiển thị một mã đơn hàng. Mã này được tính từ tài khoản và cuốn sách, không chứa tên. Nếu một bản sao bị phát tán khi chưa được phép, qua mã này chúng tôi có thể xem nó đến từ tài khoản nào, vì chúng tôi có lợi ích chính đáng trong việc bảo vệ sách của mình (Điều 6.1 f)."
+   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách. Các chương đã mua, cả trong sách thiếu nhi, hiển thị một mã đơn hàng. Mã này được tính từ tài khoản và cuốn sách, không chứa tên. Nếu một bản sao bị phát tán khi chưa được phép, qua mã này chúng tôi có thể xem nó đến từ tài khoản nào, vì chúng tôi có lợi ích chính đáng trong việc bảo vệ sách của mình (Điều 6.1 f). Chúng tôi cũng lưu tên mà bạn cho chúng tôi biết. Những người trong sách gọi bạn bằng tên này. Bạn không thể đổi tên trên trang, vì vậy hãy viết cho chúng tôi nếu tên sai."
   ],
   [
    "Nếu bạn đăng ký bằng số điện thoại",
@@ -158,6 +158,11 @@
  "dl": "Tải dữ liệu của tôi",
  "phone": "Số điện thoại",
  "region": "Quốc gia hoặc khu vực",
+ "firstName": "Tên",
+ "nameWhy": "Những người trong sách sẽ gọi bạn bằng tên này. Sau này không đổi được.",
+ "nameT": "Tên bạn là gì?",
+ "nameLater": "Để sau",
+ "nameIs": "Tên: {name}. Nếu sai, hãy viết cho {mail}.",
  "phoneHint": "Hãy kiểm tra kỹ số điện thoại. Chúng tôi không gửi mã, và bạn sẽ đăng nhập bằng số này.",
  "takenPhone": "{phone} đã có tài khoản. Hãy đăng nhập tại đây.",
  "forgotPhone": "Bạn đăng ký bằng số điện thoại? Cách này chỉ dùng được nếu bạn đã thêm địa chỉ email vào tài khoản.",

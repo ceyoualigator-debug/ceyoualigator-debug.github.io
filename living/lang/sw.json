@@ -17,5 +17,6 @@
 "here": "Hivi ndivyo linavyotamkwa.",
 "yes": "Imeeleweka!",
 "again": "Ongea tena na ujibu tofauti",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Umefika, {name}!", "top": "Bora kabisa, {name}!", "well": "Vizuri sana, {name}!", "start": "Mwanzo mzuri, {name}!", "said": "{n} kati ya {t} zimesemwa kwa sauti na kueleweka.", "right": "{n} kati ya {t} sahihi mara ya kwanza.", "next": "Tuonane sura ijayo, {name}!", "last": "Hiyo ilikuwa sura ya mwisho, {name}. Nitakukumbuka sana.", "quo": ["“", "”"]}
 }

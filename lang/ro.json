@@ -86,7 +86,7 @@
  "signInT": "Conectare",
  "again": "Încearcă din nou",
  "err": {
-  "email": "Introdu adresa de e-mail completă, de exemplu name@example.com.",
+  "name": "Scrie-ți prenumele.", "email": "Introdu adresa de e-mail completă, de exemplu name@example.com.",
   "short": "Parola trebuie să aibă cel puțin 8 caractere.",
   "agree": "Bifează căsuța pentru a-ți crea contul.",
   "code": "Codul are șase cifre.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Ce păstrăm",
-   "Adresa ta de e-mail, limbile alese și când ți-ai creat contul și te-ai conectat. Dacă încerci o comandă, și țara și modul de plată alese. Parola este păstrată doar criptat, așa că nu o putem vedea. Serviciul de conectare păstrează și adrese IP pentru a proteja conturile. Păstrăm și ultimul capitol deschis în fiecare carte. Capitolele cumpărate, și în cărțile pentru copii, arată un număr de comandă. Acesta este calculat din cont și din carte și nu conține niciun nume. Dacă o copie este răspândită fără permisiune, putem vedea după număr din ce cont provine, pentru că avem un interes legitim să ne protejăm cărțile (articolul 6 alineatul 1 litera f)."
+   "Adresa ta de e-mail, limbile alese și când ți-ai creat contul și te-ai conectat. Dacă încerci o comandă, și țara și modul de plată alese. Parola este păstrată doar criptat, așa că nu o putem vedea. Serviciul de conectare păstrează și adrese IP pentru a proteja conturile. Păstrăm și ultimul capitol deschis în fiecare carte. Capitolele cumpărate, și în cărțile pentru copii, arată un număr de comandă. Acesta este calculat din cont și din carte și nu conține niciun nume. Dacă o copie este răspândită fără permisiune, putem vedea după număr din ce cont provine, pentru că avem un interes legitim să ne protejăm cărțile (articolul 6 alineatul 1 litera f). Păstrăm și prenumele pe care ni-l dai. Așa îți spun oamenii din cărțile tale. Nu îl poți schimba pe site, așa că scrie-ne dacă este greșit."
   ],
   [
    "Dacă te înregistrezi cu un număr de telefon",
@@ -158,6 +158,11 @@
  "dl": "Descarcă datele mele",
  "phone": "Număr de telefon",
  "region": "Țară sau regiune",
+ "firstName": "Prenume",
+ "nameWhy": "Așa îți vor spune oamenii din cărțile tale. Nu îl mai poți schimba după aceea.",
+ "nameT": "Care este prenumele tău?",
+ "nameLater": "Nu acum",
+ "nameIs": "Prenume: {name}. Dacă este greșit, scrie la {mail}.",
  "phoneHint": "Verifică bine numărul. Nu trimitem niciun cod, iar tu te vei conecta cu acest număr.",
  "takenPhone": "Există deja un cont pentru {phone}. Conectează-te aici.",
  "forgotPhone": "Te-ai înregistrat cu un număr de telefon? Funcționează doar dacă ai adăugat o adresă de e-mail la cont.",

@@ -87,7 +87,7 @@
  "signInT": "Ingia",
  "again": "Jaribu tena",
  "err": {
-  "email": "Weka anwani yako kamili ya barua pepe, kwa mfano name@example.com.",
+  "name": "Andika jina lako la kwanza.", "email": "Weka anwani yako kamili ya barua pepe, kwa mfano name@example.com.",
   "short": "Nenosiri linahitaji angalau herufi 8.",
   "agree": "Weka alama kwenye kisanduku ili ujisajili.",
   "code": "Msimbo una tarakimu sita.",
@@ -106,7 +106,7 @@
  "policy": [
   [
    "Tunachohifadhi",
-   "Anwani yako ya barua pepe, lugha ulizochagua, na wakati ulipojisajili na kuingia. Ukijaribu kununua, pia nchi na njia ya malipo uliyochagua. Nenosiri lako linahifadhiwa kwa njia ya siri tu, kwa hiyo hatuwezi kuliona. Huduma ya kuingia pia huhifadhi anwani za IP ili kulinda akaunti. Pia tunahifadhi sura uliyofungua mwisho katika kila kitabu. Sura zilizonunuliwa, pia katika vitabu vya watoto, zinaonyesha nambari ya oda. Nambari hii inakokotolewa kutokana na akaunti na kitabu, na haina jina lolote. Nakala ikisambazwa bila ruhusa, kwa nambari hii tunaweza kuona imetoka kwenye akaunti gani, kwa sababu tuna maslahi halali ya kulinda vitabu vyetu (Kifungu cha 6.1 f)."
+   "Anwani yako ya barua pepe, lugha ulizochagua, na wakati ulipojisajili na kuingia. Ukijaribu kununua, pia nchi na njia ya malipo uliyochagua. Nenosiri lako linahifadhiwa kwa njia ya siri tu, kwa hiyo hatuwezi kuliona. Huduma ya kuingia pia huhifadhi anwani za IP ili kulinda akaunti. Pia tunahifadhi sura uliyofungua mwisho katika kila kitabu. Sura zilizonunuliwa, pia katika vitabu vya watoto, zinaonyesha nambari ya oda. Nambari hii inakokotolewa kutokana na akaunti na kitabu, na haina jina lolote. Nakala ikisambazwa bila ruhusa, kwa nambari hii tunaweza kuona imetoka kwenye akaunti gani, kwa sababu tuna maslahi halali ya kulinda vitabu vyetu (Kifungu cha 6.1 f). Pia tunahifadhi jina la kwanza unalotupa. Watu wa vitabu vyako wanakuita kwa jina hilo. Huwezi kulibadilisha kwenye tovuti, kwa hiyo tuandikie kama si sahihi."
   ],
   [
    "Ukijisajili kwa nambari ya simu",
@@ -175,6 +175,11 @@
  "dl": "Pakua taarifa zangu",
  "phone": "Nambari ya simu",
  "region": "Nchi au eneo",
+ "firstName": "Jina la kwanza",
+ "nameWhy": "Watu wa vitabu vyako watakuita kwa jina hili. Huwezi kulibadilisha baadaye.",
+ "nameT": "Jina lako la kwanza ni nani?",
+ "nameLater": "Si sasa",
+ "nameIs": "Jina la kwanza: {name}. Kama si sahihi, andika kwa {mail}.",
  "phoneHint": "Kagua nambari vizuri. Hatutumi msimbo, na utaingia kwa nambari hii.",
  "takenPhone": "Tayari kuna akaunti ya {phone}. Ingia hapa.",
  "forgotPhone": "Ulijisajili kwa nambari ya simu? Njia hii inafanya kazi tu ikiwa umeongeza barua pepe kwenye akaunti yako.",

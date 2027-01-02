@@ -17,5 +17,6 @@
 "here": "Így hangzik.",
 "yes": "Értem!",
 "again": "Beszélgess újra, és válaszolj másképp",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Hát itt vagy, {name}!", "top": "Tökéletes, {name}!", "well": "Nagyszerű, {name}!", "start": "Jó kezdet, {name}!", "said": "Hangosan és érthetően: {n} / {t}.", "right": "Elsőre helyes: {n} / {t}.", "next": "Találkozunk a következő fejezetben, {name}!", "last": "Ez volt az utolsó fejezet, {name}. Hiányozni fogsz.", "quo": ["– ", ""]}
 }

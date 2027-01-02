@@ -17,5 +17,6 @@
 "here": "Tak to brzmi.",
 "yes": "Zrozumiano!",
 "again": "Porozmawiaj jeszcze raz i odpowiedz inaczej",
-"and": ", "
+"and": ", ",
+"name": {"hi": "O, jesteś, {name}!", "top": "Doskonale, {name}!", "well": "Świetnie, {name}!", "start": "Dobry początek, {name}!", "said": "Na głos i zrozumiale: {n} z {t}.", "right": "Dobrze za pierwszym razem: {n} z {t}.", "next": "Do następnego rozdziału, {name}!", "last": "To był ostatni rozdział, {name}. Będę tęsknić.", "quo": ["— ", ""], "voc": true}
 }

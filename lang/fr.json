@@ -87,7 +87,7 @@
  "signInT": "Se connecter",
  "again": "Réessayer",
  "err": {
-  "email": "Saisis ton adresse e-mail complète, par exemple name@example.com.",
+  "name": "Écris ton prénom.", "email": "Saisis ton adresse e-mail complète, par exemple name@example.com.",
   "short": "Le mot de passe doit avoir au moins 8 caractères.",
   "agree": "Coche la case pour t’inscrire.",
   "code": "Le code a six chiffres.",
@@ -106,7 +106,7 @@
  "policy": [
   [
    "Ce que nous conservons",
-   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre. Les chapitres achetés, aussi dans les livres pour enfants, affichent un numéro de commande. Il est calculé à partir du compte et du livre et ne contient aucun nom. Si une copie circule sans autorisation, ce numéro nous permet de voir de quel compte elle vient, parce que nous avons un intérêt légitime à protéger nos livres (article 6.1 f)."
+   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre. Les chapitres achetés, aussi dans les livres pour enfants, affichent un numéro de commande. Il est calculé à partir du compte et du livre et ne contient aucun nom. Si une copie circule sans autorisation, ce numéro nous permet de voir de quel compte elle vient, parce que nous avons un intérêt légitime à protéger nos livres (article 6.1 f). Nous conservons aussi le prénom que tu nous donnes. Les personnages de tes livres t’appellent ainsi. Tu ne peux pas le modifier sur le site : s’il est faux, écris-nous."
   ],
   [
    "Si tu t’inscris avec un numéro de téléphone",
@@ -175,6 +175,11 @@
  "dl": "Télécharger mes données",
  "phone": "Numéro de téléphone",
  "region": "Pays ou région",
+ "firstName": "Prénom",
+ "nameWhy": "Les personnages de tes livres t’appelleront ainsi. Tu ne pourras pas le modifier ensuite.",
+ "nameT": "Quel est ton prénom ?",
+ "nameLater": "Pas maintenant",
+ "nameIs": "Prénom : {name}. S’il est faux, écris à {mail}.",
  "phoneHint": "Vérifie bien le numéro. Nous n’envoyons pas de code, et tu te connecteras avec ce numéro.",
  "takenPhone": "Il y a déjà un compte pour {phone}. Connecte-toi ici.",
  "forgotPhone": "Ton compte a été créé avec un numéro de téléphone ? Cela marche seulement si tu y as ajouté une adresse e-mail.",

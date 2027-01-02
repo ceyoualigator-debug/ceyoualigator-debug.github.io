@@ -1,7 +1,7 @@
 // The rules of the word shooter. One rule in all rounds: something is asked, and the one letter that answers it is hit. A word with a mistake comes once more at the end.
 // Children catch the letters: nothing is fired, no storm and no crow, pictures instead of meanings, and the right letter flies into the bag.
 window.start=o=>{
-const{t,lang,dir,kids,all,touch,close}=o;document.title=kids?t.cname:t.sname;
+const{t,lang,dir,kids,all,touch,close,cheer}=o;document.title=kids?t.cname:t.sname;
 const G=common(o),{$,card,say1,el,stacks,WORDS,wordOn,meanOn,alike,mix,deal,learn,speak,quiet,say,own,wake,tone,bell,noise,climb,button,stars,shout,paces,again,mute}=G;
 const pics=!!kids&&WORDS.every(w=>w.p),what=f=>f.replace(/^.*?[:：]\s*/,'');
 const ROUNDS=kids?[{name:t.s1,how:t.k1},{name:t.s2,how:t.c2},{name:t.cr3,how:t.c3}]:[{name:t.s1,how:t.g1},{name:t.s2,how:t.g2},{name:t.s3,how:t.g3}];
@@ -98,7 +98,7 @@ const begin=(r,words)=>{wake();hush();party++;practice=!!words;round=r;queue=mix
 const show=()=>{$('card').hidden=false;$('card').scrollTop=0;$('hud').hidden=$('prompt').hidden=true};
 const finish=async()=>{const over=++party,boss=round===2&&!practice;wipe();await W.wait(.6);if(party!==over)return;if(boss){if(!kids){A.leave();tone(560,0,.6,.07,'sawtooth',180);await W.wait(1.2);if(party!==over)return}W.look(3);A.storm(false)}
   W.pose('show');const n=seen.length,good=n-redo.size,s=good>=n*.93?3:good>=n*.7?2:1;show();play();
-  card.replaceChildren(stars(s),el('h2',{textContent:practice?t.e2:[t.d1,t.e2,kids?t.ce3:t.e3][round]}),el('p',{textContent:say1(t.score,{n:good,t:n})}));
+  const done=practice?t.e2:[t.d1,t.e2,kids?t.ce3:t.e3][round];card.replaceChildren(stars(s),el('h2',{textContent:cheer?cheer[good>=n?0:good>=n*.7?1:2]:done}),el('p',{textContent:say1(t.score,{n:good,t:n})}),...(cheer?[el('p',{textContent:done})]:[]));
   const c=practice?8:[3,5,14][round];(async()=>{for(let i=0;over===party;i++){W.rocket();await W.wait(i<c?.45:round===2?1.5:3.5)}})();
   if(round<2&&!practice){card.append(el('p',{className:'next'},el('b',{textContent:ROUNDS[round+1].name}),ROUNDS[round+1].how));button(t.next,()=>begin(round+1)).focus({preventScroll:true});if(s<3)button(t.again,()=>begin(round),'more');button(t.back,leave,'more')}
   else{const list=practice?[]:[...missed].slice(0,20);if(list.length){again(list);button(t.practise,()=>begin(0,list));button(t.again,home,'more');button(t.back,leave,'more')}else{button(t.back,leave);button(t.again,home,'more')}}};

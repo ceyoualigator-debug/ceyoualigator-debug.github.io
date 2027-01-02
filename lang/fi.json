@@ -86,7 +86,7 @@
  "signInT": "Kirjaudu sisään",
  "again": "Yritä uudelleen",
  "err": {
-  "email": "Kirjoita koko sähköpostiosoitteesi, esimerkiksi name@example.com.",
+  "name": "Kirjoita etunimesi.", "email": "Kirjoita koko sähköpostiosoitteesi, esimerkiksi name@example.com.",
   "short": "Salasanassa pitää olla vähintään 8 merkkiä.",
   "agree": "Merkitse ruutu, niin voit rekisteröityä.",
   "code": "Koodissa on kuusi numeroa.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Mitä säilytämme",
-   "Sähköpostiosoitteesi, valitsemasi kielet sekä rekisteröitymisesi ja kirjautumistesi ajankohdat. Jos kokeilet tilaamista, myös valitsemasi maan ja maksutavan. Salasanasi säilytetään vain salattuna, joten emme näe sitä. Kirjautumispalvelu säilyttää myös IP-osoitteita tilien suojaamiseksi. Säilytämme myös tiedon siitä, minkä luvun avasit viimeksi kussakin kirjassa. Ostetuissa luvuissa, myös lastenkirjoissa, näkyy tilausnumero. Se lasketaan tilistä ja kirjasta, eikä siinä ole nimeä. Jos kopiota levitetään ilman lupaa, näemme numerosta, miltä tililtä se on peräisin, koska meillä on oikeutettu etu suojata kirjojamme (6 artiklan 1 kohdan f alakohta)."
+   "Sähköpostiosoitteesi, valitsemasi kielet sekä rekisteröitymisesi ja kirjautumistesi ajankohdat. Jos kokeilet tilaamista, myös valitsemasi maan ja maksutavan. Salasanasi säilytetään vain salattuna, joten emme näe sitä. Kirjautumispalvelu säilyttää myös IP-osoitteita tilien suojaamiseksi. Säilytämme myös tiedon siitä, minkä luvun avasit viimeksi kussakin kirjassa. Ostetuissa luvuissa, myös lastenkirjoissa, näkyy tilausnumero. Se lasketaan tilistä ja kirjasta, eikä siinä ole nimeä. Jos kopiota levitetään ilman lupaa, näemme numerosta, miltä tililtä se on peräisin, koska meillä on oikeutettu etu suojata kirjojamme (6 artiklan 1 kohdan f alakohta). Säilytämme myös etunimen, jonka annat meille. Kirjojesi ihmiset kutsuvat sinua sillä. Et voi muuttaa sitä sivustolla, joten kirjoita meille, jos se on väärin."
   ],
   [
    "Jos rekisteröidyt puhelinnumerolla",
@@ -158,6 +158,11 @@
  "dl": "Lataa tietoni",
  "phone": "Puhelinnumero",
  "region": "Maa tai alue",
+ "firstName": "Etunimi",
+ "nameWhy": "Kirjojesi ihmiset kutsuvat sinua sillä. Sitä ei voi muuttaa myöhemmin.",
+ "nameT": "Mikä on etunimesi?",
+ "nameLater": "Ei nyt",
+ "nameIs": "Etunimi: {name}. Jos se on väärin, kirjoita osoitteeseen {mail}.",
  "phoneHint": "Tarkista numero huolellisesti. Emme lähetä koodia, ja kirjaudut tällä numerolla.",
  "takenPhone": "Numerolla {phone} on jo tili. Kirjaudu tästä.",
  "forgotPhone": "Rekisteröidyitkö puhelinnumerolla? Tämä toimii vain, jos olet lisännyt tiliisi sähköpostiosoitteen.",

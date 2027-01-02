@@ -17,5 +17,6 @@
 "here": "Böyle söylenir.",
 "yes": "Anlaşıldı!",
 "again": "Yeniden konuş ve farklı cevap ver",
-"and": ", "
+"and": ", ",
+"name": {"hi": "İşte geldin, {name}!", "top": "Mükemmel, {name}!", "well": "Harika, {name}!", "start": "İyi bir başlangıç, {name}!", "said": "Yüksek sesle söylenen ve anlaşılan: {n} / {t}.", "right": "İlk seferde doğru: {n} / {t}.", "next": "Sonraki bölümde görüşürüz, {name}!", "last": "Bu son bölümdü, {name}. Seni özleyeceğim.", "quo": ["“", "”"]}
 }

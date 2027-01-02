@@ -17,5 +17,6 @@
 "here": "Takhle to zní.",
 "yes": "Rozumím!",
 "again": "Promluv si znovu a odpověz jinak",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Tady jsi, {name}!", "top": "Dokonale, {name}!", "well": "Výborně, {name}!", "start": "Dobrý začátek, {name}!", "said": "Nahlas a srozumitelně: {n} z {t}.", "right": "Napoprvé správně: {n} z {t}.", "next": "Na shledanou v další kapitole, {name}!", "last": "To byla poslední kapitola, {name}. Budeš mi chybět.", "quo": ["„", "“"], "voc": true}
 }

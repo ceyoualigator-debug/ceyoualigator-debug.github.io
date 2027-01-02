@@ -17,5 +17,6 @@
 "here": "Voici comment cela se prononce.",
 "yes": "Compris !",
 "again": "Reparler et répondre autrement",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Vous voilà, {name} !", "top": "Parfait, {name} !", "well": "Bravo, {name} !", "start": "Un bon début, {name} !", "said": "{n} sur {t} dites à voix haute et comprises.", "right": "{n} sur {t} justes du premier coup.", "next": "À bientôt, au prochain chapitre, {name} !", "last": "C’était le dernier chapitre, {name}. Vous allez me manquer.", "quo": ["« ", " »"]}
 }

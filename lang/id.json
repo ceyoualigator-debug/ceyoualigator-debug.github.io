@@ -86,7 +86,7 @@
  "signInT": "Masuk",
  "again": "Coba lagi",
  "err": {
-  "email": "Masukkan alamat email lengkap, misalnya name@example.com.",
+  "name": "Tulis nama depanmu.", "email": "Masukkan alamat email lengkap, misalnya name@example.com.",
   "short": "Kata sandi minimal 8 karakter.",
   "agree": "Centang kotak untuk mendaftar.",
   "code": "Kode terdiri dari enam angka.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Yang kami simpan",
-   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku. Bab yang dibeli, juga di buku anak, menampilkan nomor pesanan. Nomor ini dihitung dari akun dan buku, dan tidak berisi nama. Jika ada salinan yang disebarkan tanpa izin, lewat nomor itu kami bisa melihat dari akun mana asalnya, karena kami punya kepentingan sah untuk melindungi buku kami (Pasal 6.1 f)."
+   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku. Bab yang dibeli, juga di buku anak, menampilkan nomor pesanan. Nomor ini dihitung dari akun dan buku, dan tidak berisi nama. Jika ada salinan yang disebarkan tanpa izin, lewat nomor itu kami bisa melihat dari akun mana asalnya, karena kami punya kepentingan sah untuk melindungi buku kami (Pasal 6.1 f). Kami juga menyimpan nama depan yang kamu berikan. Orang-orang di bukumu memanggilmu dengan nama ini. Nama itu tidak bisa diubah di situs, jadi tulis kepada kami kalau salah."
   ],
   [
    "Jika Anda mendaftar dengan nomor telepon",
@@ -158,6 +158,11 @@
  "dl": "Unduh data saya",
  "phone": "Nomor telepon",
  "region": "Negara atau wilayah",
+ "firstName": "Nama depan",
+ "nameWhy": "Orang-orang di bukumu akan memanggilmu dengan nama ini. Nanti tidak bisa diubah.",
+ "nameT": "Siapa nama depanmu?",
+ "nameLater": "Nanti saja",
+ "nameIs": "Nama depan: {name}. Kalau salah, tulis ke {mail}.",
  "phoneHint": "Periksa nomornya baik-baik. Kami tidak mengirim kode, dan kamu akan masuk dengan nomor ini.",
  "takenPhone": "{phone} sudah punya akun. Masuk di sini.",
  "forgotPhone": "Kamu mendaftar dengan nomor telepon? Cara ini hanya bisa dipakai kalau kamu sudah menambahkan alamat email ke akunmu.",

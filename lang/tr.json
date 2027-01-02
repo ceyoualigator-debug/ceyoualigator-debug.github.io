@@ -86,7 +86,7 @@
  "signInT": "Giriş yap",
  "again": "Tekrar dene",
  "err": {
-  "email": "E-posta adresinin tamamını yaz, örneğin name@example.com.",
+  "name": "Adını yaz.", "email": "E-posta adresinin tamamını yaz, örneğin name@example.com.",
   "short": "Şifre en az 8 karakter olmalı.",
   "agree": "Kaydolmak için kutuyu işaretle.",
   "code": "Kod altı hanelidir.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Ne saklıyoruz",
-   "E-posta adresini, seçtiğin dilleri ve ne zaman kaydolup giriş yaptığını. Sipariş vermeyi denersen, seçtiğin ülke ve ödeme yolunu da. Şifren yalnızca şifrelenmiş biçimde saklanır, yani biz göremeyiz. Giriş hizmeti, hesapları korumak için IP adreslerini de saklar. Her kitapta en son hangi bölümü açtığını da saklarız. Satın alınan bölümlerde, çocuk kitaplarında da, bir sipariş numarası görünür. Numara hesaptan ve kitaptan hesaplanır ve içinde isim yoktur. Bir kopya izinsiz yayılırsa, numaradan hangi hesaptan geldiğini görebiliriz, çünkü kitaplarımızı korumakta meşru menfaatimiz var (madde 6.1 f)."
+   "E-posta adresini, seçtiğin dilleri ve ne zaman kaydolup giriş yaptığını. Sipariş vermeyi denersen, seçtiğin ülke ve ödeme yolunu da. Şifren yalnızca şifrelenmiş biçimde saklanır, yani biz göremeyiz. Giriş hizmeti, hesapları korumak için IP adreslerini de saklar. Her kitapta en son hangi bölümü açtığını da saklarız. Satın alınan bölümlerde, çocuk kitaplarında da, bir sipariş numarası görünür. Numara hesaptan ve kitaptan hesaplanır ve içinde isim yoktur. Bir kopya izinsiz yayılırsa, numaradan hangi hesaptan geldiğini görebiliriz, çünkü kitaplarımızı korumakta meşru menfaatimiz var (madde 6.1 f). Bize verdiğin adı da saklarız. Kitaplarındaki insanlar sana böyle seslenir. Sitede değiştiremezsin, yanlışsa bize yaz."
   ],
   [
    "Telefon numarasıyla kaydolursan",
@@ -158,6 +158,11 @@
  "dl": "Verilerimi indir",
  "phone": "Telefon numarası",
  "region": "Ülke veya bölge",
+ "firstName": "Ad",
+ "nameWhy": "Kitaplarındaki insanlar sana böyle seslenecek. Sonra değiştirilemez.",
+ "nameT": "Adın ne?",
+ "nameLater": "Şimdi değil",
+ "nameIs": "Ad: {name}. Yanlışsa {mail} adresine yaz.",
  "phoneHint": "Numarayı dikkatle kontrol et. Kod göndermiyoruz ve bu numarayla giriş yapacaksın.",
  "takenPhone": "{phone} için zaten bir hesap var. Buradan giriş yap.",
  "forgotPhone": "Telefon numarasıyla mı kaydoldun? Bu yalnızca hesabına bir e-posta adresi eklediysen işe yarar.",

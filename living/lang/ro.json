@@ -17,5 +17,6 @@
 "here": "Așa sună.",
 "yes": "Am înțeles!",
 "again": "Vorbește din nou și răspunde altfel",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Ai venit, {name}!", "top": "Perfect, {name}!", "well": "Minunat, {name}!", "start": "Un început bun, {name}!", "said": "{n} din {t} spuse cu voce tare și înțelese.", "right": "{n} din {t} corecte din prima.", "next": "Pe curând, în capitolul următor, {name}!", "last": "Acesta a fost ultimul capitol, {name}. O să-mi fie dor de tine.", "quo": ["— ", ""]}
 }

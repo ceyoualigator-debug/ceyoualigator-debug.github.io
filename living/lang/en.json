@@ -17,5 +17,6 @@
 "here": "This is how it sounds.",
 "yes": "Understood!",
 "again": "Talk again and answer differently",
-"and": ", "
+"and": ", ",
+"name": {"hi": "There you are, {name}!", "top": "Perfect, {name}!", "well": "Great, {name}!", "start": "A good start, {name}!", "said": "{n} of {t} said aloud and understood.", "right": "{n} of {t} right the first time.", "next": "Until the next chapter, {name}!", "last": "That was the last chapter, {name}. I shall miss you.", "quo": ["“", "”"]}
 }

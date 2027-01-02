@@ -17,5 +17,6 @@
 "here": "Zo klinkt het.",
 "yes": "Begrepen!",
 "again": "Praat nog een keer en antwoord anders",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Daar ben je, {name}!", "top": "Perfect, {name}!", "well": "Geweldig, {name}!", "start": "Een goed begin, {name}!", "said": "{n} van de {t} hardop gezegd en begrepen.", "right": "{n} van de {t} in één keer goed.", "next": "Tot het volgende hoofdstuk, {name}!", "last": "Dat was het laatste hoofdstuk, {name}. Ik zal je missen.", "quo": ["“", "”"]}
 }

@@ -86,7 +86,7 @@
  "signInT": "Log ind",
  "again": "Prøv igen",
  "err": {
-  "email": "Skriv hele din e-mailadresse, for eksempel name@example.com.",
+  "name": "Skriv dit fornavn.", "email": "Skriv hele din e-mailadresse, for eksempel name@example.com.",
   "short": "Adgangskoden skal have mindst 8 tegn.",
   "agree": "Sæt kryds i feltet for at oprette en konto.",
   "code": "Koden har seks cifre.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Hvad vi gemmer",
-   "Din e-mailadresse, de sprog, du valgte, og hvornår du oprettede kontoen og loggede ind. Hvis du prøver at bestille, også det land og den betalingsmåde, du valgte. Din adgangskode gemmes kun i krypteret form, så vi kan ikke se den. Login-tjenesten gemmer også IP-adresser for at beskytte konti. Vi gemmer også, hvilket kapitel du sidst åbnede i hver bog. Købte kapitler, også i børnebøgerne, viser et ordrenummer. Det beregnes ud fra kontoen og bogen og indeholder intet navn. Hvis en kopi spredes uden tilladelse, kan vi ud fra nummeret se, hvilken konto den kommer fra, fordi vi har en legitim interesse i at beskytte vores bøger (artikel 6.1 f)."
+   "Din e-mailadresse, de sprog, du valgte, og hvornår du oprettede kontoen og loggede ind. Hvis du prøver at bestille, også det land og den betalingsmåde, du valgte. Din adgangskode gemmes kun i krypteret form, så vi kan ikke se den. Login-tjenesten gemmer også IP-adresser for at beskytte konti. Vi gemmer også, hvilket kapitel du sidst åbnede i hver bog. Købte kapitler, også i børnebøgerne, viser et ordrenummer. Det beregnes ud fra kontoen og bogen og indeholder intet navn. Hvis en kopi spredes uden tilladelse, kan vi ud fra nummeret se, hvilken konto den kommer fra, fordi vi har en legitim interesse i at beskytte vores bøger (artikel 6.1 f). Vi gemmer også det fornavn, du giver os. Personerne i dine bøger kalder dig det. Du kan ikke ændre det på siden, så skriv til os, hvis det er forkert."
   ],
   [
    "Hvis du opretter en konto med et telefonnummer",
@@ -158,6 +158,11 @@
  "dl": "Hent mine data",
  "phone": "Telefonnummer",
  "region": "Land eller region",
+ "firstName": "Fornavn",
+ "nameWhy": "Personerne i dine bøger kalder dig det. Du kan ikke ændre det senere.",
+ "nameT": "Hvad er dit fornavn?",
+ "nameLater": "Ikke nu",
+ "nameIs": "Fornavn: {name}. Skriv til {mail}, hvis det er forkert.",
  "phoneHint": "Tjek nummeret godt. Vi sender ingen kode, og du logger ind med dette nummer.",
  "takenPhone": "Der er allerede en konto for {phone}. Log ind her.",
  "forgotPhone": "Oprettede du kontoen med et telefonnummer? Så virker det kun, hvis du har tilføjet en e-mailadresse til kontoen.",

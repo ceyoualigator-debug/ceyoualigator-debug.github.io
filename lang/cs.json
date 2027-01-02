@@ -86,7 +86,7 @@
  "signInT": "Přihlásit se",
  "again": "Zkusit znovu",
  "err": {
-  "email": "Zadej celou e-mailovou adresu, například name@example.com.",
+  "name": "Napiš svoje jméno.", "email": "Zadej celou e-mailovou adresu, například name@example.com.",
   "short": "Heslo musí mít alespoň 8 znaků.",
   "agree": "Pro registraci zaškrtni políčko.",
   "code": "Kód má šest číslic.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Co ukládáme",
-   "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty. Ukládáme také, kterou kapitolu máš v každé knize otevřenou naposledy. V koupených kapitolách, i v dětských knihách, je vidět číslo objednávky. Vypočítá se z účtu a knihy a neobsahuje žádné jméno. Pokud se kopie šíří bez svolení, můžeme podle čísla zjistit, ze kterého účtu pochází, protože máme oprávněný zájem chránit své knihy (čl. 6 odst. 1 písm. f)."
+   "Tvou e-mailovou adresu, vybrané jazyky a časy registrace a přihlášení. Pokud vyzkoušíš objednávku, také vybranou zemi a způsob platby. Heslo je uloženo jen v zašifrované podobě, takže ho nevidíme. Přihlašovací služba ukládá i IP adresy, aby chránila účty. Ukládáme také, kterou kapitolu máš v každé knize otevřenou naposledy. V koupených kapitolách, i v dětských knihách, je vidět číslo objednávky. Vypočítá se z účtu a knihy a neobsahuje žádné jméno. Pokud se kopie šíří bez svolení, můžeme podle čísla zjistit, ze kterého účtu pochází, protože máme oprávněný zájem chránit své knihy (čl. 6 odst. 1 písm. f). Ukládáme také jméno, které nám řekneš. Tak ti říkají lidé v knihách. Na stránce ho nejde změnit, takže nám napiš, pokud je špatně."
   ],
   [
    "Když se zaregistruješ telefonním číslem",
@@ -158,6 +158,11 @@
  "dl": "Stáhnout moje údaje",
  "phone": "Telefonní číslo",
  "region": "Země nebo oblast",
+ "firstName": "Jméno",
+ "nameWhy": "Tak ti budou říkat lidé v knihách, například: Jano, Petře. Později ho nejde změnit.",
+ "nameT": "Jak ti mají říkat?",
+ "nameLater": "Teď ne",
+ "nameIs": "Jméno: {name}. Pokud je špatně, napiš na {mail}.",
  "phoneHint": "Číslo si dobře zkontroluj. Kód neposíláme a budeš se přihlašovat tímto číslem.",
  "takenPhone": "Pro {phone} už účet existuje. Přihlas se tady.",
  "forgotPhone": "Máš účet založený na telefonní číslo? Tohle funguje jen tehdy, když je k účtu přidaná e-mailová adresa.",

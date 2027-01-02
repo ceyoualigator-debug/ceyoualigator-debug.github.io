@@ -17,5 +17,6 @@
 "here": "Suona così.",
 "yes": "Capito!",
 "again": "Parla di nuovo e rispondi in un altro modo",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Eccoti, {name}!", "top": "Perfetto, {name}!", "well": "Ottimo, {name}!", "start": "Un buon inizio, {name}!", "said": "{n} su {t} dette ad alta voce e capite.", "right": "{n} su {t} giuste al primo colpo.", "next": "Al prossimo capitolo, {name}!", "last": "Era l’ultimo capitolo, {name}. Mi mancherai.", "quo": ["“", "”"]}
 }

@@ -1,10 +1,11 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=131';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=131';
-import { CONTACT } from './config.js?v=131';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=131';
-import * as auth from './auth.js?v=131';
-import { fillOrders } from './order-number.js?v=131';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=131';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=132';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=132';
+import { CONTACT } from './config.js?v=132';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=132';
+import * as auth from './auth.js?v=132';
+import { fillOrders } from './order-number.js?v=132';
+import { tidy } from './living/name.js?v=living5';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=132';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -13,7 +14,7 @@ const store = { // the choice of language and book is remembered on this device
   get(k) { try { return localStorage.getItem('ll-' + k) ?? memory[k]; } catch { return memory[k]; } },
   set(k, v) { memory[k] = v; try { localStorage.setItem('ll-' + k, v); } catch { /* private window */ } },
 };
-const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'shelf', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay', 'add-email'];
+const VIEWS = ['choose', 'register', 'sign-in', 'code', 'forgot', 'new-password', 'shelf', 'books', 'account', 'privacy', 'about', 'request', 'order', 'pay', 'add-email', 'name'];
 
 let lang = 'en';
 async function speak(l) { if (LANGUAGES.includes(l) && await load(l)) lang = l; } // stays with the old language if the new one can't be fetched
@@ -24,7 +25,7 @@ let gone = !!(store.get('gone') || GONE[store.get('course')] || GONE[store.get('
 const byLink = !!store.get('gone'); // by an old link to a chapter: read.js left the new book in `picked`
 store.set('gone', '');
 let course = COURSES[current(store.get('course'))] ? current(store.get('course')) : '';
-let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null, recovered = false; // recovered: a code from the reader's own email was typed on this page
+let me = null, pending = null, message = '', timer = 0, busy = false, view = '', wishes = null, orders = null, paying = null, recovered = false, first = null, typedName = ''; // first: the reader's first name, '' when the account has none, null when not known yet (undefined: on its way). typedName: from the registration form, until the account is there to keep it. recovered: a code from the reader's own email was typed on this page
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w+)\}/g, (_, n) => RTL.includes(lang) ? `\u2068${esc(v[n])}\u2069` : esc(v[n])); // the marks keep an email address or price whole in right-to-left text
 
 const dirOf = c => RTL.includes(c.from) ? 'rtl' : 'ltr'; // a book's own direction
@@ -154,6 +155,12 @@ $('pair').addEventListener('submit', async e => {
 async function enter(fresh) { // fresh: just registered with a phone number, which is shown once more because nothing else checks it
   // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
+  if (me) try { first = typedName ? await auth.setName(typedName) : await auth.myName(); typedName = ''; } catch { first = null; } // the name must not keep anybody out. If it got lost it is asked for later
+  if (first === '' && !store.get('noname')) { next = fresh; return go('name'); } // registered before there was a field for it: asked once, then on to where the reader was going
+  return onwards(fresh);
+}
+let next = false;
+async function onwards(fresh) {
   if (store.get('after') === 'children') { store.set('after', ''); store.set('picked', ''); return location.assign('children.html'); } // came from the children's page
   if (store.get('after') === 'company') { store.set('after', ''); store.set('picked', ''); return location.assign('company.html'); } // came from the company page, often with an invitation
   const picked = current(store.get('picked')), w = wished(); store.set('picked', '');
@@ -188,6 +195,10 @@ async function loadShelf() {
   } catch (x) { return fail(x.message); }
   if (view === 'shelf') draw();
 }
+async function loadName() { // for a reader who is still signed in from before. Without an answer the page simply says nothing about it
+  first = undefined; const was = me; let n = null; try { n = await auth.myName(); } catch { /* next time */ } if (me !== was && me?.email + me?.phone !== was?.email + was?.phone) return; first = n;
+  if (view === 'account' && n !== null || ['shelf', 'books'].includes(view) && n === '') draw(); else if (view === 'name' && n) show();
+}
 async function loadWishes() {
   try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
   if (view === 'request') draw();
@@ -209,6 +220,10 @@ const who = isNew => `<div class="ways" role="group">${['phone', 'email'].map(w 
   `<div class="field"><label for="region">${t('region')}</label><select id="region" autocomplete="tel-country-code">${regions().map(([c, n]) => `<option value="${c}"${c === country() ? ' selected' : ''}>${esc(n)} \u200e+${DIAL[c]}</option>`).join('')}</select></div>
   <div class="field"><label for="phone">${t('phone')}</label><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel-national" maxlength="40" value="${esc(pending?.typed ?? '')}"${isNew ? ' aria-describedby="hint"' : ''}>${isNew ? `<div class="small" id="hint">${t('phoneHint')}</div>` : ''}</div>`);
 const typedPhone = () => { const n = clean($('phone').value, $('region').value); if (!n) fail('phone', 'phone'); else { store.set('country', $('region').value); store.set('way', way = 'phone'); } return n; };
+const nameField = () => `<div class="field"><label for="firstName">${t('firstName')}</label><input id="firstName" type="text" dir="auto" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="30" aria-describedby="nameWhy" value="${esc(typedName)}"><div class="small" id="nameWhy">${t('nameWhy')}</div></div>`;
+const goodName = () => { const n = tidy($('firstName').value, HTML_LANG[lang]); if (!n) fail('name', 'firstName'); return n; };
+const MAIL = CONTACT.match(/[^\s,]+@[^\s,]+/)?.[0] ?? 'hello@mipika.com';
+const nameLine = () => first == null ? '' : first ? `<p id="myName">${esc(T[lang].nameIs).replace('{name}', () => `<b><bdi>${esc(first)}</bdi></b>`).replace('{mail}', () => `<a href="mailto:${MAIL}" dir="ltr">${MAIL}</a>`)}</p>` : `<p id="myName"><a href="#name">${t('nameT')}</a></p>`;
 const password = (isNew, label = 'password') => `<div class="field"><label for="password">${t(label)}</label><div class="pw"><input id="password" type="password" dir="ltr" autocomplete="${isNew ? 'new' : 'current'}-password"${isNew ? ' aria-describedby="rule"' : ''}><button class="plain" type="button" data-do="show" aria-pressed="false">${t('show')}</button></div>${isNew ? `<div class="small" id="rule">${t('rule')}</div>` : ''}</div>`;
 const form = (body, button) => `<form novalidate>${body}<p class="err" id="err" role="alert"></p><button class="go" id="submit">${t(button)}</button></form>`;
 const onlyFirst = id => !COURSES[id].chapters; // the other nine are written when somebody has ordered the complete book; until then an order opens nothing
@@ -225,7 +240,7 @@ const besides = () => { // the other books in the same two languages: a reader w
   const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns && shownTo(lang)(id));
   return ids.map(id => { const c = COURSES[id]; return `<p class="beside"><a href="#books" data-do="book" data-book="${id}"><img src="${$('cover-' + id).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><span><b lang="${HTML_LANG[c.from]}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</b>${orders && ordered(id) ? `<small>${t('bought')}</small>` : ''}</span></a></p>`; }).join(''); };
 const PAGES = {
-  register: () => `<h2>${t('registerT')}</h2><p>${store.get('after') === 'company' ? t('firmReg') : wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(who(true) + password(true) +
+  register: () => `<h2>${t('registerT')}</h2><p>${store.get('after') === 'company' ? t('firmReg') : wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(nameField() + who(true) + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
     `<p class="also">${t('have')} <a href="#sign-in">${t('signIn')}</a></p>`,
   'sign-in': () => `<h2>${t('signInT')}</h2>` + form(who(false) + password(false), 'signIn') +
@@ -233,6 +248,7 @@ const PAGES = {
   code: () => `<h2>${t('codeT')}</h2><p>${t(pending.type === 'recovery' ? 'codePReset' : 'codeP', pending)}</p>${auth.preview ? `<p class="ok">${t('previewCode')}</p>` : ''}` +
     form(`<div class="field"><label for="code">${t('code')}</label><input id="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>`, 'confirm') +
     `<p class="also"><button class="plain" type="button" id="resend" data-do="resend"></button></p>${pending.type === 'email_change' ? `<p><a href="#account">${t('back')}</a></p>` : `<p class="small">${t(pending.type === 'recovery' ? 'codeHelpReset' : 'codeHelp')}</p>`}${pending.type === 'email_change' ? '' : pending.type === 'recovery' && !me ? `<p>${t('none')} <a href="#register">${t('register')}</a></p>` : `<p><a href="#sign-in">${t('signIn')}</a></p>`}`,
+  name: () => `<h2>${t('nameT')}</h2>` + form(nameField(), 'confirm') + `<p class="also"><button class="plain" type="button" data-do="noname">${t('nameLater')}</button></p>`,
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me?.email ? '' : `<p class="small">${t('forgotPhone')}</p>`) + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form((onlyPhone() ? `<div class="field"><label for="old">${t('oldPassword')}</label><input id="old" type="password" dir="ltr" autocomplete="current-password"></div>` : '') + password(true, 'newPassword'), 'save') + (onlyPhone() ? `<p class="also"><a href="#account">${t('back')}</a></p>` : ''),
   'add-email': () => `<h2>${t('addEmail')}</h2><p>${t('addEmailP')}</p>` + form(email(), 'send') + `<p class="also"><a href="#account">${t('back')}</a></p>`,
@@ -258,7 +274,7 @@ const PAGES = {
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
   request: () => `<h2>${t('requestsT')}</h2>` + (!wishes ? `<p>${t('wait')}</p>` : wishes.length ? `<p>${t('requestsP')}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<ul class="chapters wishes">${wishes.map((w, i) => `<li><span>${pairName(w)}</span><button class="plain" type="button" data-do="drop" data-i="${i}" aria-label="${t('takeBack')}: ${pairName(w)}">${t('takeBack')}</button></li>`).join('')}</ul>` : `<p>${t('noRequests')}</p>`) +
     `<p class="err" id="err" role="alert"></p><p class="also"><a href="#">${t('another')}</a></p>`,
-  account: () => `<h2>${t('account')}</h2><p>${esc(signedInAs())}</p>${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="children.html">${t('kids')}</a></p><p><a href="company.html">${t('firm')}</a></p><p><a href="#request">${t('requestsT')}</a></p>
+  account: () => `<h2>${t('account')}</h2><p>${esc(signedInAs())}</p>${nameLine()}${onlyPhone() ? `<p>${t('addEmailP')}</p><p><a href="#add-email">${t('addEmail')}</a></p>` : ''}<p class="row"><button class="go" type="button" data-do="out">${t('signOut')}</button><button class="plain" type="button" data-do="change">${t('changePw')}</button></p><p><a href="children.html">${t('kids')}</a></p><p><a href="company.html">${t('firm')}</a></p><p><a href="#request">${t('requestsT')}</a></p>
     <p class="also"><button class="plain" type="button" data-do="data">${t('dl')}</button></p>
     <p class="also"><button class="plain" type="button" data-do="ask-delete">${t('del')}</button></p><div id="sure" hidden><p>${t(onlyPhone() ? 'delPhone' : 'delP')}</p><p class="row"><button class="go danger" type="button" data-do="delete">${t('delYes')}</button><button class="plain" type="button" data-do="keep">${t('cancel')}</button></p></div><p class="err" id="err" role="alert"></p>`,
   about: () => `<h2>${t('about')}</h2><div class="prose"><p><a href="#privacy">${t('readPrivacy')}</a></p><h3>${t('voices')}</h3><p lang="en">${VOICES}</p><h3>${t('speech')}</h3><p lang="en">${SPEECH}</p><p lang="en">${STORIES}</p></div><p class="also"><button class="plain" type="button" data-do="back">${t('back')}</button></p>`,
@@ -271,7 +287,8 @@ function allowed(v) { // which page a visitor may see right now
   if (!VIEWS.includes(v)) return 'choose';
   if (v === 'new-password' && me?.email && !recovered) v = 'account'; // typing the address is not enough: only a code sent to the reader's email leads here
   if (me && store.get('child') && !['choose', 'privacy', 'about', 'forgot', 'code', 'new-password'].includes(v)) { location.replace('children.html?lock&to=' + (v === 'account' ? 'account' : 'books')); return 'choose'; } // a child is using this browser: the parent's password opens the account (children.js)
-  if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay', 'add-email'].includes(v) && !me) return 'sign-in';
+  if (['shelf', 'books', 'account', 'new-password', 'request', 'order', 'pay', 'add-email', 'name'].includes(v) && !me) return 'sign-in';
+  if (v === 'name' && first) return 'account'; // it can't be changed
   if (['register', 'sign-in'].includes(v) && me) return 'shelf';
   if (v === 'books' && !course) return 'shelf';
   if (v === 'code' && !pending?.type) return me ? 'account' : 'sign-in';
@@ -300,11 +317,12 @@ function draw(moved) {
     const h = $('cover-' + id).querySelector('h2'); h.textContent = !own ? COURSES[id].title : named ? COURSES[id].book : capital(toLearn()(pairOf(id).learns)); }
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
-  p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + (gone && ['shelf', 'books', 'register', 'sign-in'].includes(view) ? `<p class="ok" id="gone">${t('gone')}</p>` : '') + PAGES[view]();
+  p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + (gone && ['shelf', 'books', 'register', 'sign-in'].includes(view) ? `<p class="ok" id="gone">${t('gone')}</p>` : '') + (first === '' && !store.get('noname') && ['shelf', 'books'].includes(view) ? `<p id="askName"><a href="#name">${t('nameT')}</a><br><span class="small">${t('nameWhy')}</span></p>` : '') + PAGES[view]();
   if (view === 'code') tick();
   if (view === 'order') fillOrders(p, orderLang() === 'en' ? 'en' : lang);
   if (view === 'request' && !wishes) loadWishes();
   if (view === 'shelf' && moved) loadShelf();
+  if (['shelf', 'books', 'account', 'name'].includes(view) && first === null) loadName();
   if ((view === 'order' || view === 'books') && !orders) loadOrders();
 }
 function show() {
@@ -332,11 +350,13 @@ function renewed(u) { // a reader of a book that has been replaced sees the new 
 const signedIn = async () => { me = renewed(await auth.user()); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
 const SUBMIT = {
   async register() {
+    const called = goodName(); if (!called) return;
     const byNumber = byPhone(), n = byNumber && typedPhone(), e = byNumber ? '' : $('email').value.trim(), p = $('password').value;
     if (byNumber && !n) return;
     if (!byNumber && !/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
     if (p.length < 8) return fail('short', 'password');
     if (!$('agree').checked) return fail('agree', 'agree');
+    typedName = called;
     if (byNumber) {
       const typed = $('phone').value;
       if (!await auth.registerPhone(n, p, course, textLang(lang))) { pending = { typed }; message = T[lang].takenPhone.replace('{phone}', () => whole2(pretty(n))); return go('sign-in'); }
@@ -374,6 +394,7 @@ const SUBMIT = {
     if (type !== 'recovery') return enter();
     await signedIn(); pending = null; recovered = true; go('new-password');
   },
+  async name() { const n = goodName(); if (!n) return; first = await auth.setName(n); typedName = ''; await onwards(next); },
   async forgot() {
     const e = $('email').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(e)) return fail('email', 'email');
@@ -400,8 +421,8 @@ const DO = {
   book(b) { const here = view === 'books' && b.getAttribute('href') === '#books'; turnTo(b.dataset.book); if (here) { draw(); scrollTo(0, 0); focusPage(); } }, // the link itself then opens the page
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
-  async out() { await auth.signOut(); me = null; gone = false; wishes = orders = paying = null; go('choose'); },
-  way(b) { way = b.dataset.way; store.set('way', way); pending = null; const p = $('password').value, a = $('agree')?.checked; draw(); $('password').value = p; if (a) $('agree').checked = true; document.querySelector(`[data-way=${way}]`).focus(); },
+  async out() { await auth.signOut(); me = null; first = null; typedName = ''; gone = false; wishes = orders = paying = null; go('choose'); },
+  way(b) { way = b.dataset.way; store.set('way', way); pending = null; const p = $('password').value, a = $('agree')?.checked; if ($('firstName')) typedName = $('firstName').value; draw(); $('password').value = p; if (a) $('agree').checked = true; document.querySelector(`[data-way=${way}]`).focus(); },
   async change() { if (onlyPhone()) return go('new-password'); await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
   async data() { // a file that people and other programs can read
@@ -410,10 +431,11 @@ const DO = {
     setTimeout(() => URL.revokeObjectURL(file), 60000);
   },
   keep() { $('sure').hidden = true; },
-  async delete() { await auth.deleteAccount(); me = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
+  async delete() { await auth.deleteAccount(); me = null; first = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
   async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },
   async unorder() { const { reads, learns } = pairOf(course); await auth.dropTestOrder(reads, learns, codeOf(course)); orders = null; draw(); },
   unpaid() { paying.method = ''; message = t('payStopped'); go('order'); },
+  noname() { store.set('noname', '1'); return onwards(next); }, // not asked again in this browser. The question stays under Account
   back() { history.length > 1 ? history.back() : go('choose'); },
 };
 async function act(button, work) {

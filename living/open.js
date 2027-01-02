@@ -1,12 +1,13 @@
 // The story that remembers its reader, for the chapters of every book (README.md). read.js gives it a chapter before it is written into the page and gets it back with more places for the taught words,
 // a person who talks to the reader, and the exercises folded away at the end. The chapter files themselves are not changed: without this module, or when anything here fails, a chapter is as it was.
 // Nothing is sent from here. What the story remembers stays in this browser until the reader logs out (auth.js removes it); pressed and missed words also go into the student record, which the chapter keeps itself.
-import { weave, length, paragraphs, raw } from './text.js?v=living4';
-import * as Rules from './rules.js?v=living4';
-import { talkHtml, startTalk } from './talk.js?v=living4';
-import { LOOK } from './look.js?v=living4';
-import { WIDE } from './wide.js?v=living4';
-import { on, extra } from './on.js?v=living4';
+import { weave, length, paragraphs, raw } from './text.js?v=living5';
+import * as Rules from './rules.js?v=living5';
+import { talkHtml, startTalk } from './talk.js?v=living5';
+import { LOOK } from './look.js?v=living5';
+import { WIDE } from './wide.js?v=living5';
+import { namer, spoken } from './name.js?v=living5';
+import { on, extra } from './on.js?v=living5';
 
 const DAYS = 40; // chapters whose places are kept as they are
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
@@ -15,17 +16,17 @@ const after = (ms, or) => new Promise(r => setTimeout(r, ms, or));
 // The extra file of a chapter, asked for together with the chapter itself. Null when there is none
 export const fetchExtra = (auth, book, n) => on(book) && extra(book) ? auth.chapter(book, 'living/' + n).then(json).then(d => d?.v === 1 ? d : null).catch(() => null) : null;
 
-// html: the chapter. more: the promise of fetchExtra. Gives {html, run, words}, or null when this book opens as before
-export async function living({ html, book, n, from, learns, more, lang = from }) {
+// html: the chapter. more: the promise of fetchExtra. first: the promise of the reader's first name (auth.myName). Gives {html, run, words}, or null when this book opens as before
+export async function living({ html, book, n, from, learns, more, first, lang = from }) {
   if (!on(book)) return null;
   try {
-    const t = await Promise.race([fetch(new URL(`lang/${lang}.json?v=living4`, import.meta.url)).then(r => r.ok ? r.json() : null), after(6000, null)]); if (!t) return null; // on a stalled connection the chapter does not wait
+    const t = await Promise.race([fetch(new URL(`lang/${lang}.json?v=living5`, import.meta.url)).then(r => r.ok ? r.json() : null), after(6000, null)]); if (!t) return null; // on a stalled connection the chapter does not wait
     const data = await Promise.race([more, after(6000, null)]), { html: full, slots, words } = weave(html, data), fresh = json(html.match(/[,\s;]NEW=(\[[^\]]*\])/)?.[1]);
     if (!slots.length || !fresh) return null;
     const me = json(get('learnlanguage-account'))?.user?.id ?? 'preview', KEY = `ll-coach-${learns}-read-${me}`, name = `${book}/${n}`;
     const mine = json(get(KEY)) ?? {}; mine.v = 1; mine.mem ??= {}; mine.ch ??= {};
     const c = mine.ch[name] ??= {}; delete mine.ch[name]; mine.ch[name] = c; for (const k of Object.keys(mine.ch).slice(0, -DAYS)) delete mine.ch[k]; // the last opened stands last
-    c.read ??= []; c.talk ??= [];
+    c.read ??= []; c.talk ??= []; c.loud ??= []; const nm = namer(t, lang, await Promise.race([first, after(6000, '')]).catch(() => ''));
     // What the student record says: words missed on another device, or in an exercise
     for (const [k, s] of Object.entries(json(get(`ll-coach-${learns}-${me}`))?.rec ?? {})) if (k.startsWith('word:') && s.since != null && s.got == null) { const m = Rules.entry(mine.mem, k.slice(5)); if (m.miss !== s.miss) { m.miss = s.miss; m.need = true; m.clean = 0; m.asked ||= 1; } }
     const ch = Rules.prepare(slots, fresh, words), sig = `${slots.length}.${Math.round(words)}`;
@@ -39,8 +40,8 @@ export async function living({ html, book, n, from, learns, more, lang = from })
     out = out.replace('const A=', () => "window.llPage=()=>({A,I,PG:typeof PG==='undefined'?null:PG,EAR:typeof EAR==='undefined'?null:EAR,COACH:typeof COACH==='undefined'?null:COACH,pics:typeof PIC!=='undefined'?PIC:typeof P!=='undefined'?P:{},player,LINES:window.llLines});const A=")
       .replace('const LINES=[', 'const LINES=window.llLines=[').replace(/(hear:\(k,whole,o\)=>)tape\(/, '$1(o.tape||tape)(').replace('const heardIt=(k,j,whole)=>{', s => s + 'if(window.llMute)return;')
       .replace('const judge=(x,k,whole)=>{', () => 'const llWide=' + JSON.stringify(WIDE) + ',judge=(x,k,whole)=>{const w=llWide[k];if(!w)return judge1(x,k,whole);const q=M.lim,g=o=>typeof o==="number"?o*w:Object.fromEntries(Object.entries(o).map(([a,b])=>[a,g(b)]));M.lim=g(q);try{return judge1(x,k,whole)}finally{M.lim=q}};const judge1=(x,k,whole)=>{'); // wide.js: what the ear refuses from the teacher too
-    return { html: out, add: data?.add, words: () => chosen(mine.mem, fresh, ch), run: () => {
-      const go = () => { try { run({ book, n, t, data, mine, c, ch, save, texts: paragraphs(html).map(p => length(raw(p))) }); } catch (x) { console.warn('living', x); document.documentElement.classList.remove('ll-on'); } };
+    return { html: out, add: data?.add, cheer: nm.cheer, words: () => chosen(mine.mem, fresh, ch), run: () => {
+      const go = () => { try { run({ book, n, t, data, mine, c, ch, save, nm, texts: paragraphs(html).map(p => length(raw(p))) }); } catch (x) { console.warn('living', x); document.documentElement.classList.remove('ll-on'); } };
       if (window.llPage || document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go, { once: true }); // read.js gives some chapters the file fonts/literata.css: until it is there, the browser holds the chapter's own code back
     } };
   } catch (x) { console.warn('living', x); return null; }
@@ -51,7 +52,7 @@ function chosen(mem, fresh, ch) {
   return [...need, ...fresh];
 }
 
-function run({ n, t, data, mine, c, ch, save, texts }) {
+function run({ n, t, data, mine, c, ch, save, nm, texts }) {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
   const page = window.llPage?.(); if (!page) throw Error('page');
   if (data?.add) for (const [k, to] of [['A', page.A], ['I', page.I], ['P', page.pics]]) for (const [w, v] of Object.entries(data.add[k] ?? {})) to[w] ??= v; // recordings, meanings and pictures of words that this chapter did not have
@@ -113,8 +114,16 @@ function run({ n, t, data, mine, c, ch, save, texts }) {
   }, 400);
 
   // 5. The talk, and 6. what the games found out (game/open.js says it when a game closes)
-  if (talk) startTalk(talk, data.talk, t, page, c.talk, { change: d => { c.talk = d; save(); }, tell, used: (x, spoken) => {
+  if (talk) startTalk(talk, data.talk, t, page, c.talk, { nm, loud: c.loud, change: (d, l) => { c.talk = d; c.loud = l; save(); }, tell, used: (x, spoken) => {
     const a = page.PG?.sents?.().find(s => s.k === x.k)?.a ?? x.a ?? []; for (const w of a) if (ch.by[w]) Rules.passed(mem, w); if (spoken) try { a.forEach(w => page.COACH?.said(w, true)); } catch { /* the story goes on */ } save(); fresher(); } });
+  // The first name, when the account has one: said by the one who begins the talk and by the one who speaks at the end of the chapter. In business books the choices are counted instead: right at once, or after a miss
+  const last = data?.talk?.turns.at(-1)?.who ?? '', bye = Object.assign(document.createElement('div'), { id: 'llBye' }), on = [...$$('#llNext a')].some(a => +(a.getAttribute('href').match(/[?&]chapter=(\d+)/)?.[1] ?? 0) > n); back.after(bye);
+  const meet = !talk && $('#meet #mOpts') ? { at: -1, n: 0, el: Object.assign(document.createElement('div'), { id: 'llCheer' }) } : null;
+  const cheers = () => { if (meet) meet.el.replaceChildren(...(nm.has && meet.over ? [spoken(nm, '', nm.both(nm.say(nm.praise(meet.n, meet.of)), nm.say('right', { n: meet.n, t: meet.of })))] : [])); };
+  if (nm.has) { bye.append(spoken(nm, last, nm.say(on ? 'next' : 'last'))); $('#llTalk .turn>.who')?.after(Object.assign(document.createElement('p'), { id: 'llHello', className: 'said', textContent: nm.quote(nm.say('hi')) })); }
+  const ended = () => { const over = !$('#mBeat').hidden && meet.at === meet.of; if (over !== !!meet.over) { meet.over = over; cheers(); } };
+  if (meet) { $('#mBeat').after(meet.el); $('#mOpts').addEventListener('click', e => { const b = e.target.closest('button'), [i, of] = ($('#mN').textContent.match(/\d+/g) ?? []).map(Number); if (!b || !of || meet.at === i) return; if (i === 1) { meet.n = 0; meet.over = false; } meet.at = i; meet.of = of; if (b.classList.contains('yes')) meet.n++; ended(); }); // the chapter has already marked the answer, and without a microphone it has ended too
+    new MutationObserver(ended).observe($('#mBeat'), { attributes: true, attributeFilter: ['hidden'] }); }
   addEventListener('ll-game', e => {
     const { missed, right, rounds } = e.detail; for (const w of missed) { Rules.asked(mem, w); record(w, false); }
     for (const w of right) { record(w, true); for (let i = 0; i < Math.min(rounds, 3); i++) Rules.passed(mem, w); } save(); fresher();

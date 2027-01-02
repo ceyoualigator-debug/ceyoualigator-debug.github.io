@@ -17,5 +17,6 @@
 "here": "Slik låter det.",
 "yes": "Forstått!",
 "again": "Snakk igjen og svar noe annet",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Der er du jo, {name}!", "top": "Perfekt, {name}!", "well": "Flott, {name}!", "start": "En god start, {name}!", "said": "{n} av {t} sagt høyt og forstått.", "right": "{n} av {t} riktige på første forsøk.", "next": "Vi ses i neste kapittel, {name}!", "last": "Det var det siste kapittelet, {name}. Jeg kommer til å savne deg.", "quo": ["«", "»"]}
 }

@@ -17,5 +17,6 @@
 "here": "So klingt es.",
 "yes": "Verstanden!",
 "again": "Noch einmal reden und anders antworten",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Da bist du ja, {name}!", "top": "Perfekt, {name}!", "well": "Großartig, {name}!", "start": "Ein guter Anfang, {name}!", "said": "{n} von {t} laut gesagt und verstanden.", "right": "{n} von {t} beim ersten Mal richtig.", "next": "Bis zum nächsten Kapitel, {name}!", "last": "Das war das letzte Kapitel, {name}. Du wirst mir fehlen.", "quo": ["„", "“"]}
 }

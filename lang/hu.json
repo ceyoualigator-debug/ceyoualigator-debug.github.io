@@ -86,7 +86,7 @@
  "signInT": "Bejelentkezés",
  "again": "Újra",
  "err": {
-  "email": "Írd be a teljes e-mail-címedet, például name@example.com.",
+  "name": "Írd be a keresztnevedet.", "email": "Írd be a teljes e-mail-címedet, például name@example.com.",
   "short": "A jelszónak legalább 8 karakter kell.",
   "agree": "A regisztrációhoz jelöld be a négyzetet.",
   "code": "A kód hat számjegyből áll.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Mit tárolunk",
-   "Az e-mail-címedet, a választott nyelveket, valamint a regisztráció és a bejelentkezések idejét. Ha kipróbálod a rendelést, a választott országot és fizetési módot is. A jelszavadat csak titkosítva tároljuk, így nem láthatjuk. A bejelentkezési szolgáltatás IP-címeket is tárol a fiókok védelmére. Azt is tároljuk, hogy az egyes könyvekben melyik fejezetet nyitottad meg utoljára. A megvett fejezetekben, a gyerekkönyvekben is, látható egy rendelésszám. Ezt a fiókból és a könyvből számítjuk ki, és nem tartalmaz nevet. Ha egy másolatot engedély nélkül terjesztenek, a szám alapján láthatjuk, melyik fiókból származik, mert jogos érdekünk a könyveink védelme (6. cikk (1) bekezdés f) pont)."
+   "Az e-mail-címedet, a választott nyelveket, valamint a regisztráció és a bejelentkezések idejét. Ha kipróbálod a rendelést, a választott országot és fizetési módot is. A jelszavadat csak titkosítva tároljuk, így nem láthatjuk. A bejelentkezési szolgáltatás IP-címeket is tárol a fiókok védelmére. Azt is tároljuk, hogy az egyes könyvekben melyik fejezetet nyitottad meg utoljára. A megvett fejezetekben, a gyerekkönyvekben is, látható egy rendelésszám. Ezt a fiókból és a könyvből számítjuk ki, és nem tartalmaz nevet. Ha egy másolatot engedély nélkül terjesztenek, a szám alapján láthatjuk, melyik fiókból származik, mert jogos érdekünk a könyveink védelme (6. cikk (1) bekezdés f) pont). A nekünk megadott keresztnevedet is tároljuk. Így szólítanak a könyveid szereplői. Az oldalon nem tudod megváltoztatni, ezért írj nekünk, ha hibás."
   ],
   [
    "Ha telefonszámmal regisztrálsz",
@@ -158,6 +158,11 @@
  "dl": "Adataim letöltése",
  "phone": "Telefonszám",
  "region": "Ország vagy régió",
+ "firstName": "Keresztnév",
+ "nameWhy": "Így szólítanak majd a könyveid szereplői. Később nem lehet megváltoztatni.",
+ "nameT": "Mi a keresztneved?",
+ "nameLater": "Most nem",
+ "nameIs": "Keresztnév: {name}. Ha hibás, írj ide: {mail}.",
  "phoneHint": "Ellenőrizd jól a számot. Nem küldünk kódot, és ezzel a számmal fogsz bejelentkezni.",
  "takenPhone": "Ehhez a számhoz már van fiók: {phone}. Itt jelentkezz be.",
  "forgotPhone": "Telefonszámmal regisztráltál? Ez csak akkor működik, ha e-mail-címet is adtál a fiókodhoz.",

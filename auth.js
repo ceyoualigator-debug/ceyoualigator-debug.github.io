@@ -1,5 +1,5 @@
 // Everything that talks to the sign-in server (Supabase Auth). The rest of the site only uses these functions.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=131';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=132';
 
 export const preview = !SUPABASE_URL;
 const KEY = 'learnlanguage-account';
@@ -27,7 +27,7 @@ async function unpacked(file) { // chapters may be stored gzipped (about half th
   const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   if (a !== 0x1f || b !== 0x8b) return file.text();
   if (typeof DecompressionStream === 'function') return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const { gunzipSync } = await import('./vendor/gunzip.js?v=131'); // iPhones before iOS 16.4 and Firefox before 113
+  const { gunzipSync } = await import('./vendor/gunzip.js?v=132'); // iPhones before iOS 16.4 and Firefox before 113
   return new TextDecoder().decode(gunzipSync(new Uint8Array(await file.arrayBuffer())));
 }
 async function token() { // renews an old sign-in first, which needs the server
@@ -36,7 +36,7 @@ async function token() { // renews an old sign-in first, which needs the server
   return data.session.access_token;
 }
 if (!preview) {
-  const { AuthClient } = await import('./vendor/auth-js.js?v=131');
+  const { AuthClient } = await import('./vendor/auth-js.js?v=132');
   client = new AuthClient({
     url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY },
     storageKey: KEY, fetch: limited, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false,
@@ -72,6 +72,9 @@ function reader({ email, phone, user_metadata: m = {} }) {
   const ids = start => Object.keys(m).filter(k => k.startsWith(start) && m[k]).map(k => k.slice(start.length));
   return { email: email || '', phone: phone || '', course: m.course, books: [...new Set([m.course, ...ids('has_')])].filter(Boolean), at: Object.fromEntries(ids('at_').map(id => [id, m['at_' + id]])) };
 }
+// The first name, typed once at registration (supabase/first-name.sql). Nobody can change it here: the server keeps the first one and gives it back. '' when there is none. It is asked for when it is needed and not kept in the browser.
+export const myName = async () => preview ? fake?.name ?? '' : (await rest('reader_names?select=first_name'))[0]?.first_name ?? '';
+export const setName = async name => { if (!preview) return call('set_first_name', { p_name: name }); await pretend(() => { fake.name ??= name; }); return fake.name; };
 export async function freshUser() { // asks the server, because books may have been added on another device
   if (preview) return fake;
   const { user: u } = await run(() => client.getUser());
@@ -143,7 +146,7 @@ export const myOrders = async () => {
   return c?.book ? [...mine, { reads: c.book === 'en-work' ? 'zh' : c.book.split('-')[0], learns: c.book === 'en-work' ? 'en' : c.book.split('-')[1], book: c.book, company: c.company }] : mine;
 };
 // Company accounts (supabase/company.sql): every step is a function on the server that looks up the caller's own company. company.html uses them.
-export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=131')).answer(name, args) : call(name, args);
+export const company = async (name, args = {}) => preview ? (await import('./company-try.js?v=132')).answer(name, args) : call(name, args);
 export async function sendInvites() { // emails the invitations that are due (supabase/functions/company-invite)
   if (preview) return company('send');
   const bearer = await token();
@@ -188,7 +191,7 @@ export const childCode = async (id, code) => preview ? (small.find(c => c.id ===
 export const forgetChild = id => { try { for (const k of Object.keys(localStorage)) if (k.startsWith(id ? `kid-${id}-` : 'kid-') || !id && k === 'll-kids-book') localStorage.removeItem(k); } catch { /* private window */ } }; // cards, last chapter and chosen book in this browser
 
 // Everything the server holds about this reader, for the button "Download my data" (supabase/privacy.sql).
-export const myData = async () => preview ? { email: fake.email, phone: fake.phone } : call('export_my_data');
+export const myData = async () => preview ? { email: fake.email, phone: fake.phone, first_name: fake.name } : call('export_my_data');
 export async function deleteAccount() {
   if (preview) return pretend(() => { fake = null; });
   await call('delete_my_account');

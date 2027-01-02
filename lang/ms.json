@@ -86,7 +86,7 @@
  "signInT": "Log masuk",
  "again": "Cuba lagi",
  "err": {
-  "email": "Masukkan alamat e-mel penuh anda, contohnya name@example.com.",
+  "name": "Tulis nama anda.", "email": "Masukkan alamat e-mel penuh anda, contohnya name@example.com.",
   "short": "Kata laluan memerlukan sekurang-kurangnya 8 aksara.",
   "agree": "Tandakan kotak untuk mendaftar.",
   "code": "Kod itu mempunyai enam digit.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Apa yang kami simpan",
-   "Alamat e-mel anda, bahasa yang anda pilih, dan bila anda mendaftar serta log masuk. Jika anda mencuba tempahan, juga negara dan cara bayaran yang anda pilih. Kata laluan anda disimpan dalam bentuk tersulit sahaja, jadi kami tidak dapat melihatnya. Perkhidmatan log masuk juga menyimpan alamat IP untuk melindungi akaun. Kami juga menyimpan bab terakhir yang anda buka dalam setiap buku. Bab yang dibeli, termasuk dalam buku kanak-kanak, memaparkan nombor pesanan. Nombor ini dikira daripada akaun dan buku, dan tidak mengandungi nama. Jika salinan disebarkan tanpa kebenaran, kami boleh melihat melalui nombor itu dari akaun mana ia datang, kerana kami mempunyai kepentingan sah untuk melindungi buku kami (Perkara 6.1 f)."
+   "Alamat e-mel anda, bahasa yang anda pilih, dan bila anda mendaftar serta log masuk. Jika anda mencuba tempahan, juga negara dan cara bayaran yang anda pilih. Kata laluan anda disimpan dalam bentuk tersulit sahaja, jadi kami tidak dapat melihatnya. Perkhidmatan log masuk juga menyimpan alamat IP untuk melindungi akaun. Kami juga menyimpan bab terakhir yang anda buka dalam setiap buku. Bab yang dibeli, termasuk dalam buku kanak-kanak, memaparkan nombor pesanan. Nombor ini dikira daripada akaun dan buku, dan tidak mengandungi nama. Jika salinan disebarkan tanpa kebenaran, kami boleh melihat melalui nombor itu dari akaun mana ia datang, kerana kami mempunyai kepentingan sah untuk melindungi buku kami (Perkara 6.1 f). Kami juga menyimpan nama yang anda berikan. Orang dalam buku anda memanggil anda dengan nama ini. Ia tidak boleh ditukar di laman, jadi tulis kepada kami jika salah."
   ],
   [
    "Jika anda mendaftar dengan nombor telefon",
@@ -158,6 +158,11 @@
  "dl": "Muat turun data saya",
  "phone": "Nombor telefon",
  "region": "Negara atau wilayah",
+ "firstName": "Nama",
+ "nameWhy": "Orang dalam buku anda akan memanggil anda dengan nama ini. Ia tidak boleh ditukar kemudian.",
+ "nameT": "Siapakah nama anda?",
+ "nameLater": "Bukan sekarang",
+ "nameIs": "Nama: {name}. Jika salah, tulis kepada {mail}.",
  "phoneHint": "Semak nombor dengan teliti. Kami tidak menghantar kod, dan anda akan log masuk dengan nombor ini.",
  "takenPhone": "{phone} sudah mempunyai akaun. Log masuk di sini.",
  "forgotPhone": "Anda mendaftar dengan nombor telefon? Cara ini hanya boleh digunakan jika anda telah menambah alamat e-mel pada akaun anda.",

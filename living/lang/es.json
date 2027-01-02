@@ -17,5 +17,6 @@
 "here": "Así suena.",
 "yes": "¡Entendido!",
 "again": "Hablar otra vez y responder de otra manera",
-"and": ", "
+"and": ", ",
+"name": {"hi": "¡Ya estás aquí, {name}!", "top": "¡Perfecto, {name}!", "well": "¡Genial, {name}!", "start": "¡Buen comienzo, {name}!", "said": "{n} de {t} dichas en voz alta y entendidas.", "right": "{n} de {t} bien a la primera.", "next": "¡Hasta el próximo capítulo, {name}!", "last": "Este era el último capítulo, {name}. Te voy a echar de menos.", "quo": ["«", "»"]}
 }

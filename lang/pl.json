@@ -86,7 +86,7 @@
  "signInT": "Zaloguj się",
  "again": "Spróbuj ponownie",
  "err": {
-  "email": "Wpisz cały adres e-mail, na przykład name@example.com.",
+  "name": "Wpisz swoje imię.", "email": "Wpisz cały adres e-mail, na przykład name@example.com.",
   "short": "Hasło musi mieć co najmniej 8 znaków.",
   "agree": "Zaznacz pole, aby założyć konto.",
   "code": "Kod ma sześć cyfr.",
@@ -105,7 +105,7 @@
  "policy": [
   [
    "Co przechowujemy",
-   "Twój adres e-mail, wybrane języki oraz daty założenia konta i logowania. Jeśli wypróbujesz zamawianie, także wybrany kraj i sposób płatności. Hasło przechowujemy tylko w postaci zaszyfrowanej, więc go nie widzimy. Usługa logowania przechowuje też adresy IP, aby chronić konta. Zapisujemy też, który rozdział był ostatnio otwarty w każdej książce. W kupionych rozdziałach, także w książkach dla dzieci, widać numer zamówienia. Jest obliczany na podstawie konta i książki i nie zawiera imienia ani nazwiska. Jeśli kopia jest rozpowszechniana bez zgody, możemy po numerze sprawdzić, z którego konta pochodzi, ponieważ mamy prawnie uzasadniony interes w ochronie naszych książek (art. 6 ust. 1 lit. f)."
+   "Twój adres e-mail, wybrane języki oraz daty założenia konta i logowania. Jeśli wypróbujesz zamawianie, także wybrany kraj i sposób płatności. Hasło przechowujemy tylko w postaci zaszyfrowanej, więc go nie widzimy. Usługa logowania przechowuje też adresy IP, aby chronić konta. Zapisujemy też, który rozdział był ostatnio otwarty w każdej książce. W kupionych rozdziałach, także w książkach dla dzieci, widać numer zamówienia. Jest obliczany na podstawie konta i książki i nie zawiera imienia ani nazwiska. Jeśli kopia jest rozpowszechniana bez zgody, możemy po numerze sprawdzić, z którego konta pochodzi, ponieważ mamy prawnie uzasadniony interes w ochronie naszych książek (art. 6 ust. 1 lit. f). Przechowujemy też imię, które nam podasz. Tak zwracają się do ciebie ludzie w książkach. Na stronie nie można go zmienić, więc napisz do nas, jeśli jest błędne."
   ],
   [
    "Jeśli zakładasz konto na numer telefonu",
@@ -158,6 +158,11 @@
  "dl": "Pobierz moje dane",
  "phone": "Numer telefonu",
  "region": "Kraj lub region",
+ "firstName": "Imię",
+ "nameWhy": "Tak będą się do ciebie zwracać ludzie w książkach, na przykład: Anno, Piotrze. Później nie można go zmienić.",
+ "nameT": "Jak mają się do ciebie zwracać?",
+ "nameLater": "Nie teraz",
+ "nameIs": "Imię: {name}. Jeśli jest błędne, napisz na {mail}.",
  "phoneHint": "Sprawdź dokładnie numer. Nie wysyłamy kodu, a logować się będziesz tym numerem.",
  "takenPhone": "Dla numeru {phone} jest już konto. Zaloguj się tutaj.",
  "forgotPhone": "Konto założone na numer telefonu? To zadziała tylko wtedy, gdy do konta dodano adres e-mail.",

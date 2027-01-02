@@ -87,7 +87,7 @@
  "signInT": "Mag-sign in",
  "again": "Subukan ulit",
  "err": {
-  "email": "Ilagay ang buong email address mo, gaya ng name@example.com.",
+  "name": "I-type ang pangalan mo.", "email": "Ilagay ang buong email address mo, gaya ng name@example.com.",
   "short": "Hindi bababa sa 8 character ang kailangan ng password.",
   "agree": "Lagyan ng tsek ang kahon para makapagrehistro.",
   "code": "Anim na numero ang code.",
@@ -106,7 +106,7 @@
  "policy": [
   [
    "Ano ang itinatago namin",
-   "Ang email address mo, ang mga wikang pinili mo, at kung kailan ka nagrehistro at nag-sign in. Kung susubukan mong mag-order, pati ang bansa at paraan ng pagbabayad na pinili mo. Nakatago ang password mo sa anyong hindi nababasa, kaya hindi namin ito nakikita. Nagtatago rin ang serbisyo sa pag-sign in ng mga IP address para protektahan ang mga account. Itinatago rin namin kung aling kabanata ang huli mong binuksan sa bawat libro. Ang mga nabiling kabanata, pati sa mga librong pambata, ay may ipinapakitang numero ng order. Kinukuwenta ito mula sa account at sa libro, at walang pangalan dito. Kung may kopyang ikinalat nang walang pahintulot, makikita namin sa numero kung saang account ito galing, dahil may lehitimong interes kami sa pagprotekta sa aming mga libro (Artikulo 6.1 f)."
+   "Ang email address mo, ang mga wikang pinili mo, at kung kailan ka nagrehistro at nag-sign in. Kung susubukan mong mag-order, pati ang bansa at paraan ng pagbabayad na pinili mo. Nakatago ang password mo sa anyong hindi nababasa, kaya hindi namin ito nakikita. Nagtatago rin ang serbisyo sa pag-sign in ng mga IP address para protektahan ang mga account. Itinatago rin namin kung aling kabanata ang huli mong binuksan sa bawat libro. Ang mga nabiling kabanata, pati sa mga librong pambata, ay may ipinapakitang numero ng order. Kinukuwenta ito mula sa account at sa libro, at walang pangalan dito. Kung may kopyang ikinalat nang walang pahintulot, makikita namin sa numero kung saang account ito galing, dahil may lehitimong interes kami sa pagprotekta sa aming mga libro (Artikulo 6.1 f). Itinatago rin namin ang pangalang ibinibigay mo sa amin. Ito ang itinatawag sa iyo ng mga tao sa mga aklat mo. Hindi mo ito mababago sa site, kaya sumulat ka sa amin kung mali ito."
   ],
   [
    "Kung magrehistro ka gamit ang numero ng telepono",
@@ -175,6 +175,11 @@
  "dl": "I-download ang data ko",
  "phone": "Numero ng telepono",
  "region": "Bansa o rehiyon",
+ "firstName": "Pangalan",
+ "nameWhy": "Ito ang itatawag sa iyo ng mga tao sa mga aklat mo. Hindi na ito mababago pagkatapos.",
+ "nameT": "Ano ang pangalan mo?",
+ "nameLater": "Huwag muna",
+ "nameIs": "Pangalan: {name}. Kung mali ito, sumulat sa {mail}.",
  "phoneHint": "Tingnang mabuti ang numero. Hindi kami nagpapadala ng code, at ang numerong ito ang gagamitin mo sa pag-sign in.",
  "takenPhone": "May account na para sa {phone}. Mag-sign in dito.",
  "forgotPhone": "Nagrehistro ka ba gamit ang numero ng telepono? Gagana lang ito kung nagdagdag ka ng email address sa account mo.",

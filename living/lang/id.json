@@ -17,5 +17,6 @@
 "here": "Begini bunyinya.",
 "yes": "Sudah dipahami!",
 "again": "Bicara lagi dan jawab dengan cara lain",
-"and": ", "
+"and": ", ",
+"name": {"hi": "Kamu sudah datang, {name}!", "top": "Sempurna, {name}!", "well": "Hebat, {name}!", "start": "Awal yang bagus, {name}!", "said": "{n} dari {t} diucapkan dengan lantang dan dipahami.", "right": "{n} dari {t} benar pada percobaan pertama.", "next": "Sampai jumpa di bab berikutnya, {name}!", "last": "Ini bab terakhir, {name}. Aku akan merindukanmu.", "quo": ["“", "”"]}
 }
