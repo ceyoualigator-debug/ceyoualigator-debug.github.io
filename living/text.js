@@ -36,29 +36,38 @@ export const length = s => { let n = 0; for (const w of s.replace(/&\w+;/g, ' ')
 const BEFORE = /[“‘«„「『（(¿¡—-]+$/u, AFTER = /^[^\s\p{L}\p{N}\p{M}<]+/u;
 const button = (h, g, n) => h.replace(/^<button class="w[^"]*"/, `<button class="w"`).replace(/data-g="[^"]*"/, () => `data-g="${g}"`);
 
+// Chinese, Japanese or Thai text has no spaces between words. Some books still put one on each side of a taught word, others don't. In a book that does, the two spaces
+// belong to the foreign word: they go when the reader's own word stands there again (LOOK hides them), and a new place brings them along.
+const NOSPACE = '[\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Thai}\\p{sc=Lao}\\p{sc=Khmer}\\p{sc=Myanmar}ー]', TIGHT = new RegExp(`${NOSPACE}$`, 'u'), LOOSE = new RegExp(`^${NOSPACE}`, 'u'), GAP = '<span class="ll-g"> </span>';
+const spaced = ps => { const all = ps.map(raw).join('\n'), n = x => all.match(new RegExp(`${NOSPACE}${x}${WORD}`, 'gu'))?.length ?? 0; return n(' ') > n(''); };
+
 // html: the chapter. data: its extra file, or null. Gives back the chapter with all places in it, all of them closed except today's words, and the list of places.
 // A place that no longer fits the text (the chapter was corrected after its extra file was made) is left out.
 export function weave(html, data) {
-  const ps = paragraphs(html), slots = [], lost = []; let out = '', at = 0, pos = 0, base = 0;
+  const ps = paragraphs(html), slots = [], lost = [], gaps = spaced(ps); let out = '', at = 0, pos = 0, base = 0;
   const by = (ps, list) => { const m = new Map(); for (const x of list ?? []) (m.get(x[0]) ?? m.set(x[0], []).get(x[0])).push(x); return m; };
   const places = by(ps, data?.p), own = by(ps, data?.x);
   ps.forEach((p, i) => {
     const text = raw(p), here = (places.get(i) ?? []).filter(x => { const ok = text.substr(x[1], x[2].length) === x[2]; if (!ok) lost.push(x); return ok; }).sort((a, b) => a[1] - b[1]);
-    let s = '', o = 0;
+    let s = '', o = 0, eat = false;
     const slot = (inside, x) => { const id = slots.push({ id: slots.length, p: i, pos, ...x }) - 1; return `<span class="ll" data-i="${id}">${inside}</span>`; };
+    const put = x => { s += eat ? x.slice(1) : x; if (x) eat = false; };
     for (const part of p.parts) {
       if (part.t) { s += part.t; continue; }
-      if (part.b) { const back = data?.b?.[base++]; s += slot((back ? `<span class="ll-r" hidden>${back}</span>` : '') + part.b, { w: part.w, b: 1, first: part.first, back: !!back }); pos += 1; o += 1; continue; }
+      if (part.b) { const back = data?.b?.[base++], far = gaps && back, left = far && text[o - 1] === ' ' && TIGHT.test(text.slice(0, o - 1)) && / (?:<[^<>]*>)*$/.test(s), right = far && text[o + 1] === ' ' && LOOSE.test(text.slice(o + 2));
+        if (left) s = s.replace(/ ((?:<[^<>]*>)*)$/, '$1'); eat = right;
+        s += slot((back ? `<span class="ll-r" hidden>${back}</span>` : '') + (left ? GAP : '') + part.b + (right ? GAP : ''), { w: part.w, b: 1, first: part.first, back: !!back }); pos += 1; o += 1; continue; }
       let t = part.s;
       while (here.length && here[0][1] < o + t.length) {
         const [, a, old, w, g, h] = here.shift(), cut = a - o;
         if (cut < 0 || cut + old.length > t.length) { lost.push([i, a, old, w]); continue; } // a tag stands in the middle of it
         let lead = t.slice(0, cut), rest = t.slice(cut + old.length); const q = lead.match(BEFORE)?.[0] ?? '', e = rest.match(AFTER)?.[0] ?? '';
         lead = lead.slice(0, lead.length - q.length); rest = rest.slice(e.length); pos += length(lead);
-        const one = slot(`<span class="ll-r">${old}</span>${button(data.h[h], g).replace('<button ', '<button hidden ')}`, { w });
-        s += lead + (q || e ? `<span class="k">${q}${one}${e}</span>` : one); pos += length(old); o += t.length - rest.length; t = rest;
+        const near = (x, y) => gaps && x && (y.test(x) || x === WORD) ? GAP : '';
+        const one = slot(`<span class="ll-r">${old}</span>${q ? '' : near(text.slice(0, a).match(/.$/su)?.[0], TIGHT)}${button(data.h[h], g).replace('<button ', '<button hidden ')}${e ? '' : near(text.slice(a + old.length).match(/^./su)?.[0], LOOSE)}`, { w });
+        put(lead); s += (q || e ? `<span class="k">${q}${one}${e}</span>` : one); pos += length(old); o += t.length - rest.length; t = rest;
       }
-      s += t; pos += length(t); o += t.length;
+      put(t); pos += length(t); o += t.length;
     }
     for (const [, before, w, g, after, h] of own.get(i) ?? []) { // a small sentence of our own, only for a reader who needs the word in it
       const q = before.match(BEFORE)?.[0] ?? '', e = after.match(AFTER)?.[0] ?? '', id = slots.push({ id: slots.length, p: i, pos: pos + length(before), w, x: 1 }) - 1;

@@ -1,6 +1,6 @@
 // The styles of everything that the living story adds to a chapter. The chapter brings its own colours: --bg, --ink, --soft, --red, --wash, --night.
 // Every foreign word keeps the colour of the text around it. On the dark talk a pressed word must not get the page's pale wash behind its pale letters.
-export const LOOK = `.ll [hidden],.ll[hidden],#llTalk [hidden]{display:none!important}.ll-on :is(#due,#coBar){display:none!important}
+export const LOOK = `.sign b s{opacity:1!important}.ll [hidden],.ll[hidden],#llTalk [hidden],.ll-r:not([hidden])~.ll-g{display:none!important}.ll-on :is(#due,#coBar){display:none!important}
 #llMade{flex:1 1 100%;font-weight:600}#llMade:empty{display:none}
 #llTalk{padding-block:56px 64px}#llTalk>div{max-width:680px;margin:auto;padding-inline:20px}#llTalk h2{margin-bottom:12px}#llTalk .lead{margin:0 0 28px;font-size:18px;line-height:1.7;color:#d5dcea}
 #llTalk .turn{margin:0 0 28px}#llTalk .who{display:block;font-size:16px;line-height:1.4;color:#c3ccdd;margin:0 0 4px}#llTalk .said,#llTalk .back{margin:0;font-size:20px;line-height:1.9;color:#fff6f0}#llTalk .back{margin-top:20px}
