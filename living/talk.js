@@ -4,8 +4,9 @@ const QUIET = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAA
 const safe = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 
 // T: {head, scene, turns: [{who, t: text or hear: {k, h, m}, say: [{k: recording, h: how it is written, m: what it means, b: what happens then}]}], end}
-export function talkHtml(T, t, priv) {
-  const line = (x, tag) => `<button type="button" ${tag}>${x.h}<small>${x.m}</small></button>`;
+// lang: the language being learned. Its lines run in their own direction, also in a page that runs from right to left
+export function talkHtml(T, t, priv, lang = '') {
+  const line = (x, tag) => `<button type="button" ${tag}><span lang="${safe(lang)}" dir="auto">${x.h.replace('<span lang="">', '<span>')}</span><small>${x.m}</small></button>`;
   return `<section id="llTalk"><div><h2>${T.head}</h2><p class="lead">${T.scene}</p>${T.turns.map((u, i) => `<div class="turn" data-t="${i}"${i ? ' hidden' : ''}><span class="who">${u.who}</span>${u.hear ? line(u.hear, `class="ll-line" data-k="${safe(u.hear.k)}"`) : `<p class="said">${u.t}</p>`}<div class="can">${u.say.map((x, a) => line(x, `data-a="${a}"`)).join('')}</div>${u.say.map((x, a) => `<div class="did" data-a="${a}" hidden><div class="you"><span class="who">${t.you}</span>${line(x, `class="ll-line" data-k="${safe(x.k)}"`)}</div><p class="back">${x.b}</p></div>`).join('')}</div>`).join('')}<div class="speak"><button type="button">${t.mic}</button><p aria-live="polite">${t.pick}</p></div><p class="end" hidden>${T.end}</p><p class="end" hidden><button type="button" class="pill">${t.again}</button></p>${priv ? `<p class="ll-priv">${priv}</p>` : ''}</div></section>`;
 }
 

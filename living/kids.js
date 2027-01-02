@@ -2,13 +2,14 @@
 // 1. a word the child missed or pressed carries its picture in the text from then on, and comes first in the games; 2. after the story the child is in it: the storyteller tells a place again, and the child answers
 // with a card or aloud, and the story goes on; 3. the list of words to say stays, folded, at the end.
 // What is remembered stays in this browser under the child's own mark (kid-ID-...), and goes when the child is removed. Nothing is sent or stored elsewhere.
-import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living2';
-import { on } from './on.js?v=living2';
+import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living3';
+import { on } from './on.js?v=living3';
 
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
 const LOOK = `#llPlay+.play,#llMore .play{background:var(--wash);color:var(--ink)}#llPlay figure{margin:0 auto 14px;max-width:560px}#llPlay figure img{border-radius:24px;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}#llSaid{background:var(--bg);color:var(--ink);border-radius:24px;padding:10px 16px;margin:0 auto 14px;max-width:560px;font-size:23px;line-height:1.65;text-align:start}#llSaid p{font-size:inherit;line-height:inherit;margin:0}#llSaid .en{display:none}#llSaid .w{background:var(--wash)}
 #llPlay .cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px;margin:12px auto 8px;gap:12px}#llPlay .cards button{aspect-ratio:auto;background:#fffaf0;color:#22201c;display:flex;flex-direction:column}#llPlay .cards svg{height:auto;aspect-ratio:1;flex:none}#llPlay .cards span.h{display:grid;place-items:center;flex:1;padding:4px 8px 6px;font-size:23px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}#llPlay .cards .h .r{color:#5d594f}#llPlay .cards .on{border-color:#fffaf0;transform:scale(1.05)}#llPlay .cards .yes{border-color:var(--sun)}
 #llPlay .dots{display:flex;justify-content:center;gap:10px;margin:0 0 14px;scroll-margin-top:14px}#llPlay .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}#llPlay .dots .got{background:var(--sun);border-color:var(--sun)}#llPlay #llMsg{min-height:1.4em;line-height:1.4;font-weight:700;margin-bottom:8px}#llPlay .two .big{min-height:58px;font-size:21px;padding:6px 20px 6px 14px;gap:10px}#llPlay .two .big svg{width:28px;height:28px}@media(max-width:560px){#llPlay figure img{aspect-ratio:2/1}}
+#llPlay.tight #llSaid{font-size:19px;line-height:1.45;padding:8px 14px;margin-bottom:10px}#llPlay.tight figure{margin-bottom:10px}#llPlay.tight figure img{border-radius:16px}#llPlay.tight .cards{max-width:216px;margin:8px auto 4px}#llPlay.tight .cards span.h{font-size:19px;padding:2px 6px 4px}#llPlay.tight #llMsg{margin-bottom:4px}#llPlay.tight .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#llPlay.tight .two .big{width:100%;min-width:0;font-size:17px;line-height:1.2;padding:6px 10px;gap:8px;overflow-wrap:anywhere}#llPlay.tight .two .big[hidden]{display:none}#llPlay.tight .two .big:only-child,#llPlay.tight .two:has([hidden]) .big{grid-column:1/-1}
 #llMore summary{cursor:pointer;max-width:720px;margin:auto;padding:16px 20px;min-height:56px;text-align:center;font-size:21px;text-decoration:underline;text-underline-offset:5px}#llNext{padding:36px 20px 24px}#llNext .next{margin:0}
 .w .ll-pic{display:inline-block;width:1.75em;height:1.75em;border-radius:.4em;overflow:hidden;vertical-align:middle;margin-inline-end:.3em}.ll-pic svg{display:block;width:100%;height:100%}.w:has(.ll-pic) .r{display:inline-block;margin-inline-start:.4em}`;
 
@@ -63,8 +64,13 @@ function run({ list, t, mem, save, needs, deaf }) {
   let at = 0, no = 0, tries = 0, busy = false, good = null, own = '';
   const text = a => { said.replaceChildren(...a.map(i => { const p = $('p:not(.en)', page.P[i]).cloneNode(true); p.querySelectorAll('.ll-pic').forEach(x => x.remove()); p.querySelectorAll('button').forEach(b => { const s = el('span', { className: 'w' }, ...b.childNodes); for (const [k, v] of LA) s.setAttribute(k, v); b.replaceWith(s); }); return p; })); };
   const picture = i => { const f = $$('main figure').filter(f => f.compareDocumentPosition(page.P[i]) & 4).at(-1) ?? $('main figure'), m = $('img', f); pic.src = m.src; pic.alt = m.alt; };
-  // On a small screen the picture gives way, so that the cards and the button stay in sight
-  const fit = () => { pic.style.height = pic.style.aspectRatio = ''; const low = [mic, hear, hand].find(e => !e.hidden), was = pic.getBoundingClientRect().height, over = low.getBoundingClientRect().bottom - dots.getBoundingClientRect().top + 84 - innerHeight; if (over > 0) { pic.style.aspectRatio = 'auto'; pic.style.height = Math.max(88, was - over) + 'px'; } };
+  // On a small screen the picture gives way, so that the cards and the button stay in sight. Where that is not enough, everything in the scene gets smaller
+  const fit = () => {
+    const over = () => [mic, hear, hand].find(e => !e.hidden).getBoundingClientRect().bottom - dots.getBoundingClientRect().top + 84 - innerHeight, high = h => { pic.style.aspectRatio = 'auto'; pic.style.height = h + 'px'; };
+    box.classList.remove('tight'); fig.hidden = false; pic.style.height = pic.style.aspectRatio = ''; let o = over(); if (o <= 0) return;
+    const h = pic.getBoundingClientRect().height - o; high(Math.max(88, h)); if (h >= 88) return;
+    box.classList.add('tight'); o = over(); if (o <= 0) return high(Math.min(140, 88 - o)); if (88 - o >= 60) high(88 - o); else fig.hidden = true;
+  };
   const files = a => a.map(i => page.P[i].dataset.a), quiet = () => { page.shut(); page.stop(); page.hold(); };
   const show = () => {
     const s = turns[at], over = !s; tries = 0; busy = false; [...dots.children].forEach((d, i) => { d.hidden = i >= turns.length; d.classList.toggle('got', i < at); }); hand.hidden = over; $('span', hear).textContent = over ? X.playagain : X.hear; mic.hidden = over || off || !s.yes.ear;

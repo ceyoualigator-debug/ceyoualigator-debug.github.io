@@ -17,7 +17,7 @@ const gives = s => !s.b || s.back; // may this place go back to the reader's own
 export const kind = m => !m ? 'soft' : m.need ? 'need' : m.clean >= SURE ? 'sure' : 'soft';
 // The best next place for a word: as far as possible from the places where it already stands
 function pick(ch, w, open, extra, gap) {
-  const own = ch.by[w].filter(s => open.has(s.id)), end = ch.slots.at(-1).pos; let best = null, far = -1;
+  const own = ch.by[w].filter(s => open.has(s.id)), end = ch.slots.at(-1).pos; let best = null, far = -Infinity;
   for (const s of ch.by[w]) { if (open.has(s.id) || s.x && !extra || !fits(s, open, ch.slots, gap && s.x ? 0 : gap)) continue; const d = own.length ? Math.min(...own.map(o => Math.abs(o.pos - s.pos))) : end - s.pos; if (d > far) { far = d; best = s; } }
   return best;
 }
