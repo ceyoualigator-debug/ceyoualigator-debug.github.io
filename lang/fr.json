@@ -106,7 +106,7 @@
  "policy": [
   [
    "Ce que nous conservons",
-   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre."
+   "Ton adresse e-mail, les langues choisies, et les dates de ton inscription et de tes connexions. Si tu essaies de commander, aussi le pays et le moyen de paiement choisis. Ton mot de passe n’est conservé que sous forme chiffrée, nous ne pouvons pas le voir. Le service de connexion conserve aussi des adresses IP pour protéger les comptes. Nous conservons aussi le dernier chapitre ouvert dans chaque livre. Les chapitres achetés, aussi dans les livres pour enfants, affichent un numéro de commande. Il est calculé à partir du compte et du livre et ne contient aucun nom. Si une copie circule sans autorisation, ce numéro nous permet de voir de quel compte elle vient, parce que nous avons un intérêt légitime à protéger nos livres (article 6.1 f)."
   ],
   [
    "Si tu t’inscris avec un numéro de téléphone",

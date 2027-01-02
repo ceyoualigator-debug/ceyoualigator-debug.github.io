@@ -105,7 +105,7 @@
  "policy": [
   [
    "Yang kami simpan",
-   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku."
+   "Alamat emailmu, bahasa yang kamu pilih, serta kapan kamu mendaftar dan masuk. Jika kamu mencoba memesan, juga negara dan cara pembayaran yang kamu pilih. Kata sandimu hanya disimpan dalam bentuk teracak, jadi kami tidak bisa melihatnya. Layanan masuk juga menyimpan alamat IP untuk melindungi akun. Kami juga menyimpan bab terakhir yang kamu buka di setiap buku. Bab yang dibeli, juga di buku anak, menampilkan nomor pesanan. Nomor ini dihitung dari akun dan buku, dan tidak berisi nama. Jika ada salinan yang disebarkan tanpa izin, lewat nomor itu kami bisa melihat dari akun mana asalnya, karena kami punya kepentingan sah untuk melindungi buku kami (Pasal 6.1 f)."
   ],
   [
    "Jika Anda mendaftar dengan nomor telepon",

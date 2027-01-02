@@ -106,7 +106,7 @@
  "policy": [
   [
    "Qué guardamos",
-   "Tu correo electrónico, los idiomas que elegiste y cuándo te registraste e iniciaste sesión. Si pruebas a hacer un pedido, también el país y la forma de pago que elegiste. Tu contraseña se guarda solo cifrada, así que no podemos verla. El servicio de inicio de sesión también guarda direcciones IP para proteger las cuentas. También guardamos qué capítulo abriste por última vez en cada libro."
+   "Tu correo electrónico, los idiomas que elegiste y cuándo te registraste e iniciaste sesión. Si pruebas a hacer un pedido, también el país y la forma de pago que elegiste. Tu contraseña se guarda solo cifrada, así que no podemos verla. El servicio de inicio de sesión también guarda direcciones IP para proteger las cuentas. También guardamos qué capítulo abriste por última vez en cada libro. Los capítulos comprados, también en los libros infantiles, muestran un número de pedido. Se calcula a partir de la cuenta y del libro y no contiene ningún nombre. Si una copia se difunde sin permiso, con el número podemos ver de qué cuenta procede, porque tenemos un interés legítimo en proteger nuestros libros (artículo 6.1 f)."
   ],
   [
    "Si te registras con un número de teléfono",

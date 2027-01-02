@@ -105,7 +105,7 @@
  "policy": [
   [
    "Chúng tôi lưu gì",
-   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách."
+   "Địa chỉ email, các ngôn ngữ bạn chọn, và thời điểm bạn đăng ký và đăng nhập. Nếu bạn thử đặt mua, thêm cả quốc gia và cách thanh toán bạn chọn. Mật khẩu chỉ được lưu ở dạng mã hóa nên chúng tôi không thể xem. Dịch vụ đăng nhập cũng lưu địa chỉ IP để bảo vệ tài khoản. Chúng tôi cũng lưu chương bạn mở gần nhất trong mỗi cuốn sách. Các chương đã mua, cả trong sách thiếu nhi, hiển thị một mã đơn hàng. Mã này được tính từ tài khoản và cuốn sách, không chứa tên. Nếu một bản sao bị phát tán khi chưa được phép, qua mã này chúng tôi có thể xem nó đến từ tài khoản nào, vì chúng tôi có lợi ích chính đáng trong việc bảo vệ sách của mình (Điều 6.1 f)."
   ],
   [
    "Nếu bạn đăng ký bằng số điện thoại",

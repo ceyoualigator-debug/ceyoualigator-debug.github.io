@@ -1,9 +1,10 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=130';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=130';
-import { CONTACT } from './config.js?v=130';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=130';
-import * as auth from './auth.js?v=130';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=130';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=131';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=131';
+import { CONTACT } from './config.js?v=131';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=131';
+import * as auth from './auth.js?v=131';
+import { fillOrders } from './order-number.js?v=131';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=131';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -249,9 +250,9 @@ const PAGES = {
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from], beside = besides(), up = !ordered() && beside.includes('<small>'); // a bought book stands above one that is not bought
     return `${up ? beside : ''}<h2 lang="${l}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</h2><p class="bookline" lang="${l}"><bdi dir="${dirOf(c)}">${c.line}</bdi></p><p><a class="go" href="${firstOf(course)}" target="_blank" rel="noopener">${t('chapter1')}</a></p>${isOpen(course) ? rest(c, l) : auth.preview ? `<p class="small">${t('rest')}</p>` : whole()}${up ? '' : beside}<p><a href="#">${t('other')}</a></p>`; },
-  order: () => orders && ordered()?.company ? `<h2 lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book} ${original(COURSES[course])}</h2><p>${t('firmPays', { company: ordered().company })}</p><p class="err" id="err" role="alert"></p><p class="row"><a class="go" href="company.html">${t('firm')}</a></p><p class="also"><a href="#books">${t('back')}</a></p>`
+  order: () => orders && ordered()?.company ? `<h2 lang="${HTML_LANG[COURSES[course].from]}">${COURSES[course].book} ${original(COURSES[course])}</h2><p>${t('firmPays', { company: ordered().company })}</p><p class="small" data-order="${course}"></p><p class="err" id="err" role="alert"></p><p class="row"><a class="go" href="company.html">${t('firm')}</a></p><p class="also"><a href="#books">${t('back')}</a></p>`
     : `<h2>${onlyFirst(course) ? orderText('whole') : t('orderT')}</h2><p class="test">${onlyFirst(course) ? t('wholeTest') : t('orderTest')}</p>` + (!orders ? `<p>${t('wait')}</p><p class="err" id="err" role="alert"></p>` : bookLine() + (ordered() ?
-    `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
+    `<p>${onlyFirst(course) ? orderText('wholeSaved') : t('orderSaved', { way: methodName(ordered().method), country: countryName(ordered().country) })}</p><p class="small" data-order="${course}"></p><p class="err" id="err" role="alert"></p><p class="row"><button class="plain" type="button" data-do="unorder">${onlyFirst(course) ? orderText('takeBack') : t('orderDrop')}</button></p>`
     : form(`<div class="field"><label for="country">${t('country')}</label><select id="country">${COUNTRIES.map(c => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], orderLang())).map(([c, n]) => `<option value="${c}"${c === choice().country ? ' selected' : ''}>${n}</option>`).join('')}</select></div><fieldset><legend>${t('ways')}</legend><div id="ways">${drawMethods()}</div></fieldset>`, 'toPay')))
     + `<p class="also"><a href="#books">${t('back')}</a></p>`,
   pay: () => `<h2>${methodName(paying.method)}</h2><p class="test">${t('payTest')}</p>${bookLine()}<p>${paying.method === 'card' ? t('payCard') : t('payP', { way: methodName(paying.method) })}</p>` + form('', 'payYes') + `<p class="also"><button class="plain" type="button" data-do="unpaid">${t('payNo')}</button></p>`,
@@ -301,6 +302,7 @@ function draw(moved) {
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + (gone && ['shelf', 'books', 'register', 'sign-in'].includes(view) ? `<p class="ok" id="gone">${t('gone')}</p>` : '') + PAGES[view]();
   if (view === 'code') tick();
+  if (view === 'order') fillOrders(p, orderLang() === 'en' ? 'en' : lang);
   if (view === 'request' && !wishes) loadWishes();
   if (view === 'shelf' && moved) loadShelf();
   if ((view === 'order' || view === 'books') && !orders) loadOrders();

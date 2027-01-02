@@ -105,7 +105,7 @@
  "policy": [
   [
    "Hvad vi gemmer",
-   "Din e-mailadresse, de sprog, du valgte, og hvornår du oprettede kontoen og loggede ind. Hvis du prøver at bestille, også det land og den betalingsmåde, du valgte. Din adgangskode gemmes kun i krypteret form, så vi kan ikke se den. Login-tjenesten gemmer også IP-adresser for at beskytte konti. Vi gemmer også, hvilket kapitel du sidst åbnede i hver bog."
+   "Din e-mailadresse, de sprog, du valgte, og hvornår du oprettede kontoen og loggede ind. Hvis du prøver at bestille, også det land og den betalingsmåde, du valgte. Din adgangskode gemmes kun i krypteret form, så vi kan ikke se den. Login-tjenesten gemmer også IP-adresser for at beskytte konti. Vi gemmer også, hvilket kapitel du sidst åbnede i hver bog. Købte kapitler, også i børnebøgerne, viser et ordrenummer. Det beregnes ud fra kontoen og bogen og indeholder intet navn. Hvis en kopi spredes uden tilladelse, kan vi ud fra nummeret se, hvilken konto den kommer fra, fordi vi har en legitim interesse i at beskytte vores bøger (artikel 6.1 f)."
   ],
   [
    "Hvis du opretter en konto med et telefonnummer",

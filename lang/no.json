@@ -105,7 +105,7 @@
  "policy": [
   [
    "Hva vi lagrer",
-   "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer. Vi lagrer også hvilket kapittel du sist åpnet i hver bok."
+   "E-postadressen din, språkene du valgte, og når du registrerte deg og logget inn. Hvis du prøver å bestille, også landet og betalingsmåten du valgte. Passordet lagres bare i kryptert form, så vi kan ikke se det. Innloggingstjenesten lagrer også IP-adresser for å beskytte kontoer. Vi lagrer også hvilket kapittel du sist åpnet i hver bok. Kjøpte kapitler, også i barnebøkene, viser et ordrenummer. Det regnes ut fra kontoen og boken og inneholder ikke noe navn. Hvis en kopi spres uten tillatelse, kan vi ut fra nummeret se hvilken konto den kommer fra, fordi vi har en berettiget interesse i å beskytte bøkene våre (artikkel 6.1 f)."
   ],
   [
    "Hvis du registrerer deg med et telefonnummer",
