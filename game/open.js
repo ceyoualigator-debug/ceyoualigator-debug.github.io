@@ -1,6 +1,6 @@
 // The two word games at the end of every chapter, the falling words (play) and the word shooter (shoot) (game-open.js calls gift() once the chapter stands on the page). README.md in this folder explains it.
 // Nothing is sent anywhere and no result is kept. The words of opened chapters stay in this browser (IndexedDB), so that the big game at the end of the book need not fetch ten chapters again.
-import { words, meaning } from './words.js?v=game5';
+import { words, meaning } from './words.js?v=living1';
 const V = 'game5', RTL = ['ar', 'fa', 'he', 'ur'], DB = 'mipika-words';
 
 const base = () => new Promise((yes, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('chapters'); r.onsuccess = () => yes(r.result); r.onerror = r.onblocked = () => no(r.error); });
@@ -14,8 +14,9 @@ const CSS = ':host{display:block}*{box-sizing:border-box}.box{max-width:620px;ma
 const el = (tag, o = {}, ...inside) => { const e = Object.assign(document.createElement(tag), o); e.append(...inside); return e; };
 const host = (t, lang, id) => { const h = el('div', { id, lang, dir: RTL.includes(lang) ? 'rtl' : 'ltr' }); h.attachShadow({ mode: 'open' }).append(el('style', { textContent: CSS })); return h; }; // the chapter's styles do not reach in, and these do not reach out
 
-export async function gift({ html, book, n, last, from, learns, kids, look, auth }) {
-  const pack = words(html, n); html = null;
+// want: a function that gives the words this reader needs most, for the game of one chapter (living/open.js); add: see words.js
+export async function gift({ html, book, n, last, from, learns, kids, look, auth, want, add }) {
+  const pack = words(html, n), page = want && html, mine = () => { try { const p = page && words(page, n, { want: want(), add }); return p?.words.length >= 4 ? p : pack; } catch { return pack; } }; html = null;
   if (!pack || pack.words.length < 4 || document.getElementById('gift')) return;
   const r = await fetch(new URL(`lang/${from}.json?v=${V}`, import.meta.url)); if (!r.ok) return;
   const t = await r.json(), key = i => `${book}/${i}`, all = n === last && n > 1 && !look;
@@ -47,12 +48,13 @@ export async function gift({ html, book, n, last, from, learns, kids, look, auth
     frame.src = new URL(`${game}.html?v=${V}`, import.meta.url); // before it joins the page: then it adds no step to the back button
     for (const e of others) e.inert = true;
     root.style.overflow = 'hidden'; document.body.append(cover); tell.append(button(t.back, () => leave()));
-    let gone = false;
-    shut = () => { shut = null; gone = true; removeEventListener('popstate', popped); cover.remove(); for (const e of others) e.inert = false; root.style.overflow = was; here?.focus?.({ preventScroll: true }); };
+    let gone = false, asked = []; // what the game found out, for the story that remembers its reader; only words of finished rounds count as right
+    const result = () => { try { const s = frame.contentWindow?.game?.state; if (!s) return; const rounds = s.round + (s.total > 1 && s.right >= s.total ? 1 : 0), missed = asked.filter(w => s.missed.includes(w.w)).map(w => w.k); dispatchEvent(new CustomEvent('ll-game', { detail: { rounds, missed, right: rounds && !whole ? asked.map(w => w.k).filter(k => !missed.includes(k)) : [] } })); } catch { /* the book goes on */ } };
+    shut = () => { shut = null; gone = true; result(); removeEventListener('popstate', popped); cover.remove(); for (const e of others) e.inert = false; root.style.overflow = was; here?.focus?.({ preventScroll: true }); };
     const popped = () => shut?.(), leave = () => { if (gone) return; const back = history.state?.llGame; shut(); if (back) history.back(); };
     history.pushState({ llGame: 1 }, ''); addEventListener('popstate', popped); // the phone's back button closes the game, not the book
     try {
-      let packs = whole ? await some(s => { text.textContent = `${t.wait} ${s}`; }) : [pack];
+      let packs = whole ? await some(s => { text.textContent = `${t.wait} ${s}`; }) : [mine()]; asked = packs.flatMap(p => p.words);
       if (game === 'shoot') { // what of the meanings can be heard in the reader's own language
         const has = await fetch(new URL(`say/${from}.json?v=${V}`, import.meta.url)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
         packs = packs.map(p => ({ ...p, words: p.words.map(w => ({ ...w, say: meaning(w.m, from, has) })) }));
@@ -72,7 +74,7 @@ export async function gift({ html, book, n, last, from, learns, kids, look, auth
   const card = el('section', { className: 'card' }), part = (game, art, text) => { card.insertAdjacentHTML('beforeend', art); card.append(el('div', { className: 'in' }, ...(all && game === 'play' ? [el('p', { textContent: t.cardAll })] : []), el('h2', { textContent: title[game] }), ...(all ? [] : [el('p', { textContent: text })]), ...(all ? [play(t.playAll, true, game), play(t.link, false, game, 'quiet')] : [play(t.play, false, game)]))); };
   part('play', ART, t.card); part('shoot', ART2, kids ? t.ccard : t.scard);
   box.shadowRoot.append(el('div', { className: 'box' }, card));
-  const test = document.querySelector('section#test'), end = document.querySelector('.grown, #share');
+  const test = document.getElementById('ll-gift-here') ?? document.querySelector('section#test'), end = document.querySelector('.grown, #share');
   if (test) test.after(box); else if (end) end.before(box); else document.body.append(box);
   const next = document.querySelector('main .next'); // most readers go on from here and never see the end of the page
   if (next) {

@@ -1,0 +1,21 @@
+{
+"made": "Ebben a fejezetben neked: {words}.",
+"soon": "A(z) {word} szó hamarosan visszatér.",
+"kept": "A történet megjegyezte ezt a szót: {word}.",
+"back": "A történet emlékszik: {words}.",
+"more": "Még egy kis gyakorlás, ha szeretnél",
+"you": "Te",
+"pick": "Válaszolj, ahogy szeretnél: mondd ki hangosan a két mondat egyikét, vagy nyomd meg az egyiket.",
+"only": "Nyomd meg a neked tetsző választ. Meghallod, hogyan hangzik; mondd vele együtt.",
+"mic": "Mondd ki hangosan",
+"stop": "Kész",
+"retry": "Mondd ki újra",
+"live": "Figyelek…",
+"quiet": "Nem hallatszott hang. Nyomd meg a gombot, és beszélj egy kicsit hangosabban.",
+"miss": "Majdnem. Hallgasd meg, aztán mondd ki még egyszer.",
+"press": "Nyomd meg azt a választ, amelyikre gondoltál.",
+"here": "Így hangzik.",
+"yes": "Értem!",
+"again": "Beszélgess újra, és válaszolj másképp",
+"and": ", "
+}

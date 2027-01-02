@@ -1,0 +1,21 @@
+{
+"made": "Tässä luvussa sinulle: {words}.",
+"soon": "Sana {word} palaa pian.",
+"kept": "Tarina muistaa sanan {word}.",
+"back": "Tarina muistaa: {words}.",
+"more": "Lisää harjoitusta, jos haluat",
+"you": "Sinä",
+"pick": "Vastaa miten haluat: sano toinen lauseista ääneen tai paina toista.",
+"only": "Paina vastausta, josta pidät. Kuulet, miltä se kuulostaa; sano se mukana.",
+"mic": "Sano ääneen",
+"stop": "Valmis",
+"retry": "Sano uudelleen",
+"live": "Kuunnellaan…",
+"quiet": "Ääntä ei kuulunut. Paina painiketta ja puhu vähän kovempaa.",
+"miss": "Ei ihan. Kuuntele ja sano se vielä kerran.",
+"press": "Paina vastausta, jota tarkoitit.",
+"here": "Se kuulostaa tältä.",
+"yes": "Ymmärretty!",
+"again": "Juttele uudelleen ja vastaa toisin",
+"and": ", "
+}

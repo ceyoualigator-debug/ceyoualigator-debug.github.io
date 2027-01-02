@@ -1,0 +1,21 @@
+{
+"made": "In this chapter for you: {words}.",
+"soon": "{word} comes back soon.",
+"kept": "The story remembers {word}.",
+"back": "The story remembers: {words}.",
+"more": "More practice, if you like",
+"you": "You",
+"pick": "Answer as you like: say one of the two aloud, or press one.",
+"only": "Press the answer that you like. You hear how it sounds; say it along.",
+"mic": "Say it aloud",
+"stop": "Done",
+"retry": "Say it again",
+"live": "Listening…",
+"quiet": "No voice was heard. Press the button and speak a little louder.",
+"miss": "Not quite. Listen, then say it once more.",
+"press": "Press the answer that you meant.",
+"here": "This is how it sounds.",
+"yes": "Understood!",
+"again": "Talk again and answer differently",
+"and": ", "
+}

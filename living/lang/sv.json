@@ -1,0 +1,21 @@
+{
+"made": "I det här kapitlet för dig: {words}.",
+"soon": "{word} kommer snart tillbaka.",
+"kept": "Berättelsen minns {word}.",
+"back": "Berättelsen minns: {words}.",
+"more": "Mer övning, om du vill",
+"you": "Du",
+"pick": "Svara som du vill: säg en av de två högt, eller tryck på en.",
+"only": "Tryck på det svar du vill ge. Du får höra hur det låter; säg det samtidigt.",
+"mic": "Säg det högt",
+"stop": "Klar",
+"retry": "Säg det igen",
+"live": "Lyssnar …",
+"quiet": "Ingen röst hördes. Tryck på knappen och tala lite högre.",
+"miss": "Nästan. Lyssna och säg det en gång till.",
+"press": "Tryck på svaret du menade.",
+"here": "Så här låter det.",
+"yes": "Jag förstod!",
+"again": "Prata igen och svara annorlunda",
+"and": ", "
+}

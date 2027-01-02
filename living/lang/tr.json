@@ -1,0 +1,21 @@
+{
+"made": "Bu bölümde senin için: {words}.",
+"soon": "{word} yakında geri gelecek.",
+"kept": "Hikâye {word} kelimesini hatırlıyor.",
+"back": "Hikâye şunları hatırlıyor: {words}.",
+"more": "İstersen biraz daha alıştırma",
+"you": "Sen",
+"pick": "İstediğin gibi cevap ver: ikisinden birini yüksek sesle söyle ya da birine dokun.",
+"only": "Beğendiğin cevaba dokun. Nasıl söylendiğini duyacaksın; sen de birlikte söyle.",
+"mic": "Yüksek sesle söyle",
+"stop": "Bitti",
+"retry": "Tekrar söyle",
+"live": "Dinliyor…",
+"quiet": "Ses duyulmadı. Düğmeye dokun ve biraz daha yüksek sesle konuş.",
+"miss": "Tam olmadı. Dinle, sonra bir kez daha söyle.",
+"press": "Söylemek istediğin cevaba dokun.",
+"here": "Böyle söylenir.",
+"yes": "Anlaşıldı!",
+"again": "Yeniden konuş ve farklı cevap ver",
+"and": ", "
+}

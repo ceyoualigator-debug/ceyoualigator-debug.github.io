@@ -29,10 +29,11 @@ const picture = p => { // always an SVG of a known size: Firefox draws none with
   const end = p.indexOf('>'), head = p.slice(0, end).replace(/ (width|height|xmlns)="[^"]*"/g, '');
   return 'data:image/svg+xml,' + encodeURIComponent(head.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"') + p.slice(end));
 };
-export function words(html, n) {
-  const A = sounds(html), I = list(html, 'I', '{')?.value, NEW = list(html, 'NEW', '[')?.value;
-  if (!A || !I || !NEW) return null;
-  const P = list(html, 'PIC', '{')?.value ?? list(html, 'P', '{')?.value ?? {}, near = {}, by = (a, b) => { (near[a] ??= []).push(b); (near[b] ??= []).push(a); };
+// want: other words than the new ones of the chapter, for a reader who needs them (living/open.js); add: recordings, meanings and pictures of words the chapter does not have itself
+export function words(html, n, { want, add } = {}) {
+  const A = { ...add?.A, ...sounds(html) }, I = { ...add?.I, ...list(html, 'I', '{')?.value }, NEW = want ?? list(html, 'NEW', '[')?.value;
+  if (!NEW || !Object.keys(I).length) return null;
+  const P = { ...add?.P, ...(list(html, 'PIC', '{')?.value ?? list(html, 'P', '{')?.value) }, near = {}, by = (a, b) => { (near[a] ??= []).push(b); (near[b] ??= []).push(a); };
   for (const name of ['NEARBY', 'ALIKE', 'NEAR']) { const o = list(html, name, '{')?.value; if (o) for (const [a, bs] of Object.entries(o)) if (Array.isArray(bs)) for (const b of bs) by(a, b); }
   for (const m of (html.match(/[,\s;]ALIKE=\[(\[.*?\])\]/s)?.[1] ?? '').matchAll(/\[(['"])(.*?)\1, ?(['"])(.*?)\3\]/g)) by(m[2], m[4]); // pairs, in the children's chapters
   const seen = {}; // how the story writes each word: the same word may stand there with a capital or another ending

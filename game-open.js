@@ -6,6 +6,6 @@ export async function addGame(what) {
   try {
     while (document.readyState === 'loading') await new Promise(r => setTimeout(r, 100));
     await new Promise(r => 'requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 3000 }) : setTimeout(r, 600));
-    await (await import('./game/open.js?v=game5')).gift(what);
+    await (await import('./game/open.js?v=living1')).gift(what);
   } catch (x) { console.warn('game', x); }
 }

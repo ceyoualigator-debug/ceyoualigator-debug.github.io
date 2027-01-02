@@ -1,9 +1,9 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=125';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=125';
-import { CONTACT } from './config.js?v=125';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=125';
-import * as auth from './auth.js?v=125';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=125';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=126';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=126';
+import { CONTACT } from './config.js?v=126';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=126';
+import * as auth from './auth.js?v=126';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=126';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
