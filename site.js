@@ -1,11 +1,11 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=132';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=132';
-import { CONTACT } from './config.js?v=132';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=132';
-import * as auth from './auth.js?v=132';
-import { fillOrders } from './order-number.js?v=132';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=133';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=133';
+import { CONTACT } from './config.js?v=133';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=133';
+import * as auth from './auth.js?v=133';
+import { fillOrders } from './order-number.js?v=133';
 import { tidy } from './living/name.js?v=living5';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=132';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=133';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -77,14 +77,13 @@ function search() { // all books, or those that hold every word typed
   $('noFind').textContent = found ? '' : t('noFind'); $('noFind').hidden = !!found;
 }
 $('find').addEventListener('input', search);
-function arrange() { // large covers for the books this visitor can read; below, a list of all books, the visitor's own first, then those in English
-  const mine = [], others = [], n = names(), learn = toLearn();
-  for (const id in COURSES) { const here = COURSES[id].from === lang && !COURSES[id].section; (here ? mine : others).push(id); $('cover-' + id).classList.toggle('foreign', !here); }
-  const near = id => { const f = COURSES[id].from; return f === lang ? 2 : f === 'en' || MIXED[lang]?.of.includes(f) || MIXED[f]?.of.includes(lang) ? 1 : 0; }; others.sort((a, b) => near(b) - near(a));
+function arrange() { // large covers for the books this visitor can read; below, a list of the same books and nothing else: no book told in another language (jerry, 2027-01-02). Who reads in several languages changes "I speak"
+  const mine = [], work = [], learn = toLearn();
+  for (const id in COURSES) { const own = COURSES[id].from === lang, here = own && !COURSES[id].section; if (own) (here ? mine : work).push(id); $('cover-' + id).classList.toggle('foreign', !here); }
   const spoken = new Intl.DisplayNames(['en'], { type: 'language' });
-  $('more').querySelector('ul').innerHTML = [...mine, ...others].filter(shownTo(lang)).map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
-    const own = [learns, c.from].map(x => MIXED[x] ? `${ownName(x)} ${mixedName(x, 'en')}` : `${ownName(x)} ${spoken.of(x)}${{ fa: ' Farsi', bn: ' Bengali 孟加拉语', ur: ' 乌尔都语', uk: ' 乌克兰语', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
-    return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${n(c.from)} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)} (${n(c.from)})</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
+  $('more').querySelector('ul').innerHTML = [...mine, ...work].map(id => { const c = COURSES[id], l = HTML_LANG[c.from], { learns } = pairOf(id);
+    const own = [learns].map(x => `${ownName(x)} ${spoken.of(x)}${{ fa: ' Farsi', bn: ' Bengali 孟加拉语', ur: ' 乌尔都语', uk: ' 乌克兰语', yue: ' 粤语 粵語 广东话 廣東話 白话 粤拼 Jyutping', my: ' 缅甸语 缅语 မြန်မာ Myanmar', km: ' 高棉语 柬埔寨语 ខ្មែរ Cambodian', lo: ' 老挝语 寮语 ລາວ Laotian' }[x] ?? ''}`).join(' '); // the search also finds a language by its own name and its English one
+    return `<li data-course="${id}" data-find="${esc(plain(`${learn(learns)} ${c.book} ${c.original ?? ''} ${own}`))}"><span><b>${capital(learn(learns))}</b><bdi lang="${l}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</span><button class="go" type="button" data-book="${id}" lang="${l}">${c.go}</button></li>`; }).join('');
   const tongues = [...new Set(mine.map(id => pairOf(id).learns))];
   if (!tongues.includes(tongue)) tongue = mine.includes(course) ? pairOf(course).learns : tongues[0] ?? '';
   const single = mine.filter(id => pairOf(id).learns === tongue);
@@ -156,7 +155,7 @@ async function enter(fresh) { // fresh: just registered with a phone number, whi
   // where a reader lands after signing in, or after a request
   await signedIn(); pending = null;
   if (me) try { first = typedName ? await auth.setName(typedName) : await auth.myName(); typedName = ''; } catch { first = null; } // the name must not keep anybody out. If it got lost it is asked for later
-  if (first === '' && !store.get('noname')) { next = fresh; return go('name'); } // registered before there was a field for it: asked once, then on to where the reader was going
+  if (first === '' && !store.get('noname') && !wished()) { next = fresh; return go('name'); } // registered before there was a field for it: asked once, then on to where the reader was going. Somebody who asks for a new book is not stopped: the request is sent first, and the line above the books asks for the name
   return onwards(fresh);
 }
 let next = false;
@@ -306,7 +305,7 @@ function draw(moved) {
   $('navBook').textContent = t('books'); $('navBook').hidden = !me || view === 'shelf';
   $('navAccount').textContent = t('account'); $('navAccount').hidden = !me || view === 'account';
   const kid = !!me && !!store.get('child') && store.get('child') !== 'nobody'; $('out').textContent = $('kidIn').lastElementChild.textContent = t('signOut'); $('out').hidden = !me || kid; $('kidIn').hidden = !kid; $('kidIn').firstElementChild.textContent = t('kidIn');
-  arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; $('lang').hidden = view === 'choose';
+  arrange(); drawMenus(); for (const id of ['hero', 'learnH', 'facts', 'pair', 'more', 'share']) $(id).hidden = view !== 'choose'; document.querySelector('header [data-to=more]').hidden = $('more').querySelectorAll('li').length < 2; $('more').hidden ||= $('more').querySelectorAll('li').length < 2; /* the large cover already shows a single book */ $('lang').hidden = view === 'choose';
   $('footAbout').textContent = t('about'); $('who').hidden = view !== 'choose'; $('toAdults').lastElementChild.textContent = t('adults'); $('toWork').lastElementChild.textContent = t('work'); for (const [id, page] of [['toWork', 'business.html'], ['toChildren', 'children.html']]) $(id).setAttribute('href', carry(page, lang, store.get('lang'))); $('toChildren').lastElementChild.textContent = t('kids');
   const [toBooks, toPrice] = document.querySelectorAll('header .to'); toBooks.textContent = t('allBooks'); toPrice.textContent = t('price');
   $('theme').setAttribute('aria-label', t('theme')); $('theme').title = T[lang].theme;
