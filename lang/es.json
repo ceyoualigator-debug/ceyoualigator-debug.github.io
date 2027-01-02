@@ -35,6 +35,8 @@
  "kidIn": "Hay un niño con la sesión iniciada aquí.",
  "account": "Cuenta",
  "books": "Mis libros",
+ "looked": "Otros libros que has abierto",
+ "remove": "Quitar",
  "menu": "Idioma del sitio",
  "other": "Elegir otro idioma para aprender",
  "register": "Registrarse",

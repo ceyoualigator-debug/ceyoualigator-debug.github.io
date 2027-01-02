@@ -34,6 +34,8 @@
  "kidIn": "Lapsi on kirjautunut sisään täällä.",
  "account": "Tili",
  "books": "Omat kirjani",
+ "looked": "Muut avaamasi kirjat",
+ "remove": "Poista",
  "menu": "Sivuston kieli",
  "other": "Valitse toinen kieli opittavaksi",
  "register": "Rekisteröidy",

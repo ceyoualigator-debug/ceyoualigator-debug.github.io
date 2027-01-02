@@ -1,11 +1,11 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=133';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=133';
-import { CONTACT } from './config.js?v=133';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=133';
-import * as auth from './auth.js?v=133';
-import { fillOrders } from './order-number.js?v=133';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=134';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=134';
+import { CONTACT } from './config.js?v=134';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=134';
+import * as auth from './auth.js?v=134';
+import { fillOrders } from './order-number.js?v=134';
 import { tidy } from './living/name.js?v=living5';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=133';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=134';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -22,6 +22,7 @@ const asked = new URLSearchParams(location.search), askedLang = asked.get('lang'
 if (asked.size) history.replaceState(null, '', location.pathname + location.hash);
 await speak(LANGUAGES.includes(askedLang) ? askedLang : store.get('lang') || detect());
 let gone = !!(store.get('gone') || GONE[store.get('course')] || GONE[store.get('picked')]); // this visitor came for a book that a newer one has replaced: a line says so
+let told = false, replaced = []; // told: a signed-in reader has the line on the page now, or had it. It is shown once. replaced: the new books it is about, until the account knows them
 const byLink = !!store.get('gone'); // by an old link to a chapter: read.js left the new book in `picked`
 store.set('gone', '');
 let course = COURSES[current(store.get('course'))] ? current(store.get('course')) : '';
@@ -92,9 +93,12 @@ function arrange() { // large covers for the books this visitor can read; below,
   for (const [name, on] of [['one', single.length === 1], ['two', single.length === 2], ['three', [3, 5, 6, 9].includes(single.length)]]) $('covers').classList.toggle(name, on); $('covers').classList.toggle('several', single.length > 1); $('more').open = !mine.length; $('covers').hidden = !mine.length && view === 'choose';
 }
 function turnTo(id) { // the signed-in reader takes out this book: it joins the reader's books and is the current one
-  gone = false; course = me.course = id; store.set('course', id); if (!me.books.includes(id)) me.books.push(id);
-  auth.setCourse(id).catch(() => {});
+  gone = false; course = me.course = id; store.set('course', id); removed.delete(id); if (!me.books.includes(id)) me.books.push(id);
+  save(() => auth.setCourse(id)).catch(() => {});
 }
+const removed = new Set(); // books taken out of My books on this page: an answer that was already on its way must not bring them back
+let saving = Promise.resolve(); // changes to the reader's books go to the server one after the other
+const save = work => { const done = saving.then(work); saving = done.catch(() => {}); return done; };
 async function start(id) { // a book that exists
   const c = COURSES[id]; wish(null); gone = false; store.set('after', '');
   if (!me) { course = id; store.set('course', id); }
@@ -190,7 +194,7 @@ async function loadOrders() {
 async function loadShelf() {
   try {
     let [o, w, u] = await Promise.all([auth.myOrders(), auth.myRequests(), auth.freshUser()]);
-    orders = o; wishes = w; u = renewed(u); if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])] };
+    orders = o; wishes = w; u = renewed(u); if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])].filter(id => !removed.has(id)) };
   } catch (x) { return fail(x.message); }
   if (view === 'shelf') draw();
 }
@@ -238,6 +242,7 @@ const rest = (c, l) => { // chapters 2 to 10: links once the book is bought, oth
 const besides = () => { // the other books in the same two languages: a reader who has one of them always finds the other
   const mine = pairOf(course), ids = Object.keys(COURSES).filter(id => id !== course && COURSES[id].from === COURSES[course].from && pairOf(id).learns === mine.learns && shownTo(lang)(id));
   return ids.map(id => { const c = COURSES[id]; return `<p class="beside"><a href="#books" data-do="book" data-book="${id}"><img src="${$('cover-' + id).querySelector('.paint').getAttribute('src')}" alt="" width="864" height="1152"><span><b lang="${HTML_LANG[c.from]}"><bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}</b>${orders && ordered(id) ? `<small>${t('bought')}</small>` : ''}</span></a></p>`; }).join(''); };
+let lookedOpen; // whether the reader has opened or closed the list of other books
 const PAGES = {
   register: () => `<h2>${t('registerT')}</h2><p>${store.get('after') === 'company' ? t('firmReg') : wished() ? t('registerWish', { pair: pairName(wished()) }) : t('registerAll', { price: PRICE })}</p>` + form(nameField() + who(true) + password(true) +
     `<label class="tick"><input type="checkbox" id="agree"><span>${t('agree')}</span></label><p class="under"><a href="#privacy">${t('readPrivacy')}</a></p>`, 'register') +
@@ -251,16 +256,17 @@ const PAGES = {
   forgot: () => `<h2>${t('forgotT')}</h2><p>${t('forgotP')}</p>` + form(email(), 'send') + (me?.email ? '' : `<p class="small">${t('forgotPhone')}</p>`) + (me ? '' : `<p class="also">${t('none')} <a href="#register">${t('register')}</a></p>`) + `<p class="also"><a href="${me ? '#account' : '#sign-in'}">${t('back')}</a></p>`,
   'new-password': () => `<h2>${t('newT')}</h2>` + form((onlyPhone() ? `<div class="field"><label for="old">${t('oldPassword')}</label><input id="old" type="password" dir="ltr" autocomplete="current-password"></div>` : '') + password(true, 'newPassword'), 'save') + (onlyPhone() ? `<p class="also"><a href="#account">${t('back')}</a></p>` : ''),
   'add-email': () => `<h2>${t('addEmail')}</h2><p>${t('addEmailP')}</p>` + form(email(), 'send') + `<p class="also"><a href="#account">${t('back')}</a></p>`,
-  shelf: () => { // every book of this reader: chosen, bought or on its way. The one last read is first, then the bought ones
-    const rank = id => id === current(me.course) ? 0 : ordered(id) ? 1 : 2;
-    const mine = Object.keys(COURSES).filter(id => me.books.includes(id) || ordered(id)).sort((a, b) => rank(a) - rank(b));
+  shelf: () => { // the book last read and the bought ones, large. Every other book this reader has opened is in a closed list below, where it can be removed (jerry, 2027-01-02)
+    const last = id => id === current(me.course), all = Object.keys(COURSES).filter(id => me.books.includes(id) || ordered(id));
+    const mine = all.filter(id => last(id) || ordered(id)).sort((a, b) => last(b) - last(a)), looked = all.filter(id => !mine.includes(id));
     const card = id => { const c = COURSES[id], l = HTML_LANG[c.from], bought = ordered(id), at = me.at[id];
       const to = (href, label, cls = 'go') => `<a class="${cls}" href="${href}" data-do="book" data-book="${id}"${/^(http|read)/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
       return `<li class="mine" data-course="${id}"><h3 lang="${l}">${to('#books', `<bdi dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}`, 'title')}</h3><p>${pairName(pairOf(id))}</p>` +
         (onlyFirst(id) ? `<p class="state">${bought ? t('wholeSaved') : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${bought || auth.preview ? '' : to('#order', t('whole'), 'buyit')}</p>`
           : bought ? `<p class="state">${bought.company ? t('firmPays', { company: bought.company }) : t('bought')}</p><p class="row">${at ? to(`read.html?book=${id}&amp;chapter=${at}`, t('goOn', { n: lang === 'fa' ? at.toLocaleString('fa') : at })) : to('#books', t('openBook'))}</p>`
           : `<p class="state">${isOpen(id) ? t('costs', { price: PRICE }) : ''}</p><p class="row">${to(firstOf(id), t('chapter1'))}${isOpen(id) ? to('#order', t('orderLink'), 'buyit') : ''}</p>`) + '</li>'; };
-    return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf${mine.length > 4 ? ' many' : ''}">${mine.map(card).join('')}</ul>`) +
+    return `<h2>${t('books')}</h2><p>${t('shelfP', { price: PRICE })}</p>` + (!orders ? `<p>${t('wait')}</p>` : `<ul class="shelf${mine.length > 4 ? ' many' : ''}">${mine.map(card).join('')}</ul>` + (!looked.length ? '' : `<details class="looked"${lookedOpen ?? !mine.length ? ' open' : ''}><summary>${t('looked')} (${looked.length.toLocaleString(HTML_LANG[lang])})</summary><ul>${looked.map(id => { const c = COURSES[id], name = `<bdi lang="${HTML_LANG[c.from]}" dir="${dirOf(c)}">${c.book}</bdi> ${original(c)}`;
+        return `<li data-course="${id}"><span><a href="#books" data-do="book" data-book="${id}">${name}</a><small>${pairName(pairOf(id))}</small></span><button class="plain" type="button" data-do="remove" data-book="${id}" aria-label="${esc(`${T[lang].remove}: ${c.book}. ${pairName(pairOf(id))}`)}">${t('remove')}</button></li>`; }).join('')}</ul></details>`)) +
       (wishes?.length ? `<h3><a href="#request">${t('requestsT')}</a></h3><ul class="coming">${wishes.map(w => `<li>${pairName(w)}</li>`).join('')}</ul>` : '') +
       `<p class="err" id="err" role="alert"></p><p class="more"><a class="go" href="#">${t('other')}</a></p>`; },
   books: () => { const c = COURSES[course], l = HTML_LANG[c.from], beside = besides(), up = !ordered() && beside.includes('<small>'); // a bought book stands above one that is not bought
@@ -317,6 +323,8 @@ function draw(moved) {
   const p = $('panel'); p.hidden = view === 'choose';
   const english = ['order', 'pay'].includes(view) && orderLang() === 'en'; p.lang = english ? 'en' : ''; p.dir = english ? 'ltr' : '';
   p.innerHTML = view === 'choose' ? '' : (message ? `<p class="ok" role="status">${esc(message)}</p>` : '') + (gone && ['shelf', 'books', 'register', 'sign-in'].includes(view) ? `<p class="ok" id="gone">${t('gone')}</p>` : '') + (first === '' && !store.get('noname') && ['shelf', 'books'].includes(view) ? `<p id="askName"><a href="#name">${t('nameT')}</a><br><span class="small">${t('nameWhy')}</span></p>` : '') + PAGES[view]();
+  const looked = p.querySelector('.looked'); if (looked) looked.addEventListener('toggle', () => { if (looked.isConnected) lookedOpen = looked.open; });
+  if (me && $('gone')) { told = true; if (replaced.length) { const ids = replaced; replaced = []; save(() => auth.keepBooks(ids)).catch(() => {}); } } // not on the next visit, and not on another device either
   if (view === 'code') tick();
   if (view === 'order') fillOrders(p, orderLang() === 'en' ? 'en' : lang);
   if (view === 'request' && !wishes) loadWishes();
@@ -327,7 +335,7 @@ function draw(moved) {
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);
-  const change = () => { view = v; draw(moved); message = ''; if (moved) scrollTo(0, 0); };
+  const change = () => { if (moved && told) gone = false; view = v; draw(moved); message = ''; if (moved) scrollTo(0, 0); };
   if (moved && !first && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const x = document.startViewTransition(change); x.ready.catch(() => {}); x.updateCallbackDone.then(focusPage); } // a quick second click skips the first animation
   else { change(); if (moved && !first) focusPage(); }
 }
@@ -341,12 +349,12 @@ function tick() {
 
 /* what the forms and buttons do */
 const fail = (code, field) => { const e = $('err'); if (e) e.textContent = T[lang].err[code] || T[lang].err.other; if (field) { $(field).setAttribute('aria-invalid', 'true'); $(field).focus(); } };
-function renewed(u) { // a reader of a book that has been replaced sees the new one, and a line about it until they have opened the new one
+function renewed(u) { // a reader of a book that has been replaced sees the new one, and once a line about it
   if (!u) return u;
-  gone ||= u.books.some(id => GONE[id] && !u.books.includes(current(id)));
+  if (!told) { replaced = [...new Set(u.books.filter(id => GONE[id]).map(current))].filter(id => !u.books.includes(id)); gone ||= !!replaced.length; }
   return { ...u, course: current(u.course), books: [...new Set(u.books.map(current))] };
 }
-const signedIn = async () => { me = renewed(await auth.user()); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
+const signedIn = async () => { const was = me; me = renewed(await auth.user()); if (!was) removed.clear(); if (COURSES[me?.course]) { course = me.course; store.set('course', course); } };
 const SUBMIT = {
   async register() {
     const called = goodName(); if (!called) return;
@@ -420,7 +428,7 @@ const DO = {
   book(b) { const here = view === 'books' && b.getAttribute('href') === '#books'; turnTo(b.dataset.book); if (here) { draw(); scrollTo(0, 0); focusPage(); } }, // the link itself then opens the page
   show(b) { const i = $('password'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = t(on ? 'hide' : 'show'); b.setAttribute('aria-pressed', on); },
   async resend() { await auth.resend(pending.email, pending.type); pending.sent = Date.now(); message = t('resent'); show(); },
-  async out() { await auth.signOut(); me = null; first = null; typedName = ''; gone = false; wishes = orders = paying = null; go('choose'); },
+  async out() { await auth.signOut(); me = null; first = null; typedName = ''; gone = told = false; replaced = []; lookedOpen = undefined; wishes = orders = paying = null; go('choose'); },
   way(b) { way = b.dataset.way; store.set('way', way); pending = null; const p = $('password').value, a = $('agree')?.checked; if ($('firstName')) typedName = $('firstName').value; draw(); $('password').value = p; if (a) $('agree').checked = true; document.querySelector(`[data-way=${way}]`).focus(); },
   async change() { if (onlyPhone()) return go('new-password'); await auth.sendReset(me.email); pending = { email: me.email, type: 'recovery', sent: Date.now() }; go('code'); },
   'ask-delete'() { $('sure').hidden = false; $('sure').querySelector('button').focus(); },
@@ -430,8 +438,13 @@ const DO = {
     setTimeout(() => URL.revokeObjectURL(file), 60000);
   },
   keep() { $('sure').hidden = true; },
-  async delete() { await auth.deleteAccount(); me = null; first = null; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
+  async delete() { await auth.deleteAccount(); me = null; first = null; gone = told = false; replaced = []; lookedOpen = undefined; wishes = orders = paying = null; message = t('deleted'); go('sign-in'); },
   async drop(b) { const w = wishes[b.dataset.i]; await auth.dropRequest(w.reads, w.learns); wishes = null; draw(); },
+  async remove(b) { // the older books it took the place of leave with it, or it would come back. A bought book has no such button
+    const id = b.dataset.book, i = [...$('panel').querySelectorAll('[data-do=remove]')].indexOf(b), ids = [id, ...Object.keys(GONE).filter(old => current(old) === id)];
+    await save(() => auth.dropBooks(ids)); removed.add(id); if (!me) return; me.books = me.books.filter(x => x !== id); if (view !== 'shelf') return; draw();
+    const left = $('panel').querySelectorAll('[data-do=remove]'); (left[Math.min(i, left.length - 1)] ?? $('panel')).focus({ preventScroll: true });
+  },
   async unorder() { const { reads, learns } = pairOf(course); await auth.dropTestOrder(reads, learns, codeOf(course)); orders = null; draw(); },
   unpaid() { paying.method = ''; message = t('payStopped'); go('order'); },
   noname() { store.set('noname', '1'); return onwards(next); }, // not asked again in this browser. The question stays under Account

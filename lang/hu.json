@@ -34,6 +34,8 @@
  "kidIn": "Itt egy gyerek van bejelentkezve.",
  "account": "Fiók",
  "books": "Könyveim",
+ "looked": "További könyvek, amelyeket megnyitottál",
+ "remove": "Eltávolítás",
  "menu": "Az oldal nyelve",
  "other": "Másik tanulandó nyelv választása",
  "register": "Regisztráció",
