@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '128'; // release.py writes the real one
+export const VERSION = '129'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -108,6 +108,22 @@ export const COURSES = {
     title: 'Läs en klassiker, lär dig engelska', note: { zh: '英语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'English, for Swedish speakers' },
     before: 'Ett stort ', after: ' som länge hade stått tomt fick en ny granne.', meaning: 'hus', press: 'Tryck på house och lyssna',
     go: 'Börja läsa boken', book: 'Stolthet och fördom', original: 'Pride and Prejudice', chapter: 'stolthet-och-fordom-engelska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
+  'sv-th-pride': {
+    from: 'sv', home: 'Startsidan', learns: 'th', second: true, story: 'pride', word: 'ผู้ชาย', above: 'phuu chaai', aboveLang: 'th-Latn', wordLang: 'th', icon: 'art/phuuchaai.svg', sound: 'sound/phuuchaai.mp3',
+    title: 'Läs en klassiker, lär dig thailändska', note: { zh: '泰语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Thai, for Swedish speakers' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på ผู้ชาย och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: 'สาวทรงเสน่ห์', chapter: 'stolthet-och-fordom-thailandska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
+  'sv-fil-pride': {
+    from: 'sv', home: 'Startsidan', learns: 'fil', second: true, story: 'pride', word: 'lalaki', wordLang: 'fil', icon: 'art/lalaki.svg', sound: 'sound/lalaki.mp3',
+    title: 'Läs en klassiker, lär dig filippinska', note: { zh: '菲律宾语，写给说瑞典语的人', sv: 'För dig som talar svenska', en: 'Filipino, for Swedish speakers' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på lalaki och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: 'Pagmamataas at Pagkiling', chapter: 'stolthet-och-fordom-filippinska/',
     chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
     line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
   },
