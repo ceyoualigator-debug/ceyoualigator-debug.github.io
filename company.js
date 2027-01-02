@@ -1,9 +1,9 @@
 // Company accounts: an admin buys places, invites employees and sees who has joined; an invited employee joins here. The rules are on the server (supabase/company.sql); this page only shows and asks.
 // An invitation is company.html#join-CODE. The part after # is never sent to the web host.
-import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry, ownName, setMenu } from './text.js?v=134';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=134';
-import { FIRM } from './company-text.js?v=134';
-import * as auth from './auth.js?v=134';
+import { COURSES, T, HTML_LANG, LANGUAGES, RTL, load, detect, original, workBook, workBooks, carry, ownName, setMenu } from './text.js?v=135';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=135';
+import { FIRM } from './company-text.js?v=135';
+import * as auth from './auth.js?v=135';
 
 const $ = id => document.getElementById(id), page = $('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -153,6 +153,6 @@ addEventListener('storage', e => { if (e.key === 'll-child' && e.newValue) locat
 $('out').addEventListener('click', () => act('page', async () => { await auth.signOut(); me = firm = invite = null; await home(); }));
 $('lang').replaceChildren(...LANGUAGES.map(x => new Option(capital(ownName(x)), x)).sort((a, b) => a.text.localeCompare(b.text))); $('lang').hidden = false;
 $('lang').addEventListener('change', async e => { await speak(e.target.value); store.set('ll-lang', lang); draw(); });
-if (auth.preview) (await import('./company-try.js?v=134')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
+if (auth.preview) (await import('./company-try.js?v=135')).bar(auth, async code => { store.set('ll-join', code ?? ''); me = await auth.user(); await home(); });
 me = await auth.user(); view = 'wait'; draw(); await home();
 document.body.dataset.ready = '';

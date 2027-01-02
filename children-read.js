@@ -1,14 +1,14 @@
 // Opens one chapter for a child that a parent has added: children-read.html?chapter=2&book=kids-zh-ja-oz (without a book: the first one, zh learning en). The parent's account gets the chapter; the child has no sign-in of its own.
 // children-read.html?chapter=1&look: a signed-in grown-up looks at chapter 1 without a child. Nothing of it is counted or kept, and it does not open while a child uses this browser or the page is locked (ll-child).
 // Cards won and the last chapter are kept in this browser only, apart for each child. What the parent sees, and the time limit: children-watch.js.
-import { T, HTML_LANG, RTL, load, detect } from './text.js?v=134';
-import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=134';
-import * as auth from './auth.js?v=134';
-import { withHome, addOut } from './home-link.js?v=134';
-import { withGame, addGame } from './game-open.js?v=134';
-import { withOrder } from './order-number.js?v=134';
+import { T, HTML_LANG, RTL, load, detect } from './text.js?v=135';
+import { WORDS, bookOf, placeKey, ready } from './children-text.js?v=135';
+import * as auth from './auth.js?v=135';
+import { withHome, addOut } from './home-link.js?v=135';
+import { withGame, addGame } from './game-open.js?v=135';
+import { withOrder } from './order-number.js?v=135';
 import { livingKids } from './living/kids.js?v=living5';
-import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=134';
+import { watch, withEar, today, remembered, sendLeft } from './children-watch.js?v=135';
 
 const q = new URLSearchParams(location.search), n = Number(q.get('chapter')), look = q.has('look'), book = bookOf(q.get('book') ?? 'kids-en-oz'), state = document.getElementById('state');
 let child = '', lang = detect() ?? 'zh';

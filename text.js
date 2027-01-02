@@ -1,5 +1,5 @@
 // Every word on the site, in the three languages of the menu.
-export const VERSION = '134'; // release.py writes the real one
+export const VERSION = '135'; // release.py writes the real one
 export const RTL = ['ar', 'fa', 'he', 'ur']; // read from right to left
 
 // Every language in the two menus. The browser knows their names in all three site languages.
@@ -126,6 +126,14 @@ export const COURSES = {
     go: 'Börja läsa boken', book: 'Stolthet och fördom', original: 'Pagmamataas at Pagkiling', chapter: 'stolthet-och-fordom-filippinska/',
     chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
     line: '”Hon duger väl”, sa han om henne. Hon skrattade, och berättade det för alla.',
+  },
+  'sv-es-pride': {
+    from: 'sv', home: 'Startsida', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Läs en klassiker och lär dig spanska', note: { zh: '西班牙语，写给说瑞典语的人', sv: 'Spanska, för dig som talar svenska', en: 'Spanish, for Swedish speakers' },
+    before: 'En sak är alla överens om: en ogift ', after: ' med pengar måste vara på jakt efter en fru.', meaning: 'man', press: 'Tryck på hombre och lyssna',
+    go: 'Börja läsa boken', book: 'Stolthet och fördom', original: 'Orgullo y prejuicio', chapter: 'stolthet-och-fordom-spanska/',
+    chapters: ['Lera på kjolen', 'Han i den röda rocken', 'Nej tack, herr Collins', 'Det sista hon väntade sig', 'Två ark papper', 'Pemberley', 'Lydia är borta', 'En hemlighet slinker ut', 'Ett år senare'],
+    line: '”Hon duger väl”, sa han om henne. Hon skrattade och berättade det för alla.',
   },
   'en-zh-pride': {
     from: 'en', home: 'Home', learns: 'zh', second: true, story: 'pride', word: 'nánrén', above: '男人', aboveLang: 'zh-Hans', wordLang: 'zh-Latn', icon: 'art/nanren.svg', sound: 'sound/nanren.mp3',
@@ -919,6 +927,14 @@ export const COURSES = {
     chapters: ['Fango sulla gonna', 'Le giubbe rosse', 'No, grazie', 'La peggiore proposta', 'Una lettera', 'Pemberley', 'Lydia è scappata', 'Quello che non ti ha detto', 'Chiedilo ancora'],
     line: 'Lui l’ha definita “passabile”. Lei ha riso, e l’ha raccontato a tutti.',
   },
+  'it-es-pride': {
+    from: 'it', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Leggi un classico, impara lo spagnolo', note: { zh: '西班牙语，写给说意大利语的人', sv: 'Spanska för dig som talar italienska', en: 'Spanish, for Italian speakers', it: 'Spagnolo, per chi parla italiano' },
+    before: 'Tutti sono convinti di una cosa: un ', after: ' solo e pieno di soldi ha per forza bisogno di una moglie.', meaning: 'uomo', press: 'Premi hombre e ascolta',
+    go: 'Inizia a leggere', book: 'Orgoglio e pregiudizio', original: 'Orgullo y prejuicio', chapter: 'orgoglio-e-pregiudizio-spagnolo/',
+    chapters: ['Fango sulla gonna', 'Le giubbe rosse', 'No, grazie', 'La peggiore proposta', 'Una lettera', 'Pemberley', 'Lydia è scappata', 'Quello che non ti ha detto', 'Chiedilo ancora'],
+    line: 'Lui l’ha definita “passabile”. Lei ha riso, e l’ha raccontato a tutti.',
+  },
   'ja-en-pride': {
     from: 'ja', home: 'ホーム', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man.svg', sound: 'sound/man.mp3',
     title: '名作で英語を学ぶ', note: { zh: '英语，写给说日语的人', sv: 'Engelska för dig som talar japanska', en: 'English, for Japanese speakers', ja: '日本語を話す人のために' },
@@ -1167,6 +1183,14 @@ export const COURSES = {
     chapters: ['Błoto na spódnicy', 'Mężczyzna w czerwonym mundurze', 'Nie, dziękuję', 'Najgorsze oświadczyny świata', 'Dwa arkusze papieru', 'Pemberley', 'Lydia zniknęła', 'To, o czym nie powiedział', 'To samo pytanie'],
     line: '„Ujdzie”, powiedział o niej. Roześmiała się i opowiedziała to wszystkim.',
   },
+  'pl-es-pride': {
+    from: 'pl', home: 'Strona główna', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Czytaj klasykę i ucz się hiszpańskiego', note: { zh: '西班牙语，写给说波兰语的人', sv: 'Spanska, för dig som talar polska', en: 'Spanish, for Polish speakers', pl: 'Dla osób, które mówią po polsku' },
+    before: 'Wszyscy wierzą w jedno: jeśli ', after: ' jest bogaty i nieżonaty, to na pewno potrzebuje żony.', meaning: 'mężczyzna', press: 'Naciśnij hombre i posłuchaj',
+    go: 'Zacznij książkę', book: 'Duma i uprzedzenie', original: 'Orgullo y prejuicio', chapter: 'duma-i-uprzedzenie-hiszpanski/',
+    chapters: ['Błoto na spódnicy', 'Mężczyzna w czerwonym mundurze', 'Nie, dziękuję', 'Najgorsze oświadczyny świata', 'Dwa arkusze papieru', 'Pemberley', 'Lydia zniknęła', 'To, o czym nie powiedział', 'To samo pytanie'],
+    line: '„Ujdzie”, powiedział o niej. Roześmiała się i opowiedziała to wszystkim.',
+  },
   'ms-en-pride': {
     from: 'ms', home: 'Laman utama', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man-ms-en.svg', sound: 'sound/man.mp3',
     title: 'Baca karya klasik, belajar bahasa Inggeris', note: { zh: '英语，写给说马来语的人', sv: 'Engelska för dig som talar malajiska', en: 'English, for Malay speakers', ms: 'Untuk penutur bahasa Melayu' },
@@ -1183,11 +1207,27 @@ export const COURSES = {
     chapters: ['Noroi pe fustă', 'Bărbatul în haină roșie', 'Nu, mulțumesc', 'Cea mai proastă cerere în căsătorie', 'Două foi de hârtie', 'Pemberley', 'Lydia a dispărut', 'Ce nu ți-a spus el', 'Aceeași întrebare'],
     line: '„Acceptabilă”, a zis el despre ea. Ea a râs și a povestit tuturor.',
   },
+  'ro-es-pride': {
+    from: 'ro', home: 'Acasă', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Citește clasici și învață spaniola', note: { zh: '西班牙语，写给说罗马尼亚语的人', sv: 'Spanska för dig som talar rumänska', en: 'Spanish, for Romanian speakers', ro: 'Spaniolă, pentru vorbitorii de română' },
+    before: 'Toată lumea crede un lucru: un ', after: ' singur și cu bani are neapărat nevoie de o soție.', meaning: 'bărbat', press: 'Apasă pe hombre și ascultă',
+    go: 'Începe cartea', book: 'Mândrie și prejudecată', original: 'Orgullo y prejuicio', chapter: 'mandrie-si-prejudecata-spaniola/',
+    chapters: ['Noroi pe fustă', 'Bărbatul în haină roșie', 'Nu, mulțumesc', 'Cea mai proastă cerere în căsătorie', 'Două foi de hârtie', 'Pemberley', 'Lydia a dispărut', 'Ce nu ți-a spus el', 'Aceeași întrebare'],
+    line: '„Acceptabilă”, a zis el despre ea. Ea a râs și a povestit tuturor.',
+  },
   'nl-en-pride': {
     from: 'nl', home: 'Home', learns: 'en', second: true, story: 'pride', word: 'house', wordLang: 'en', icon: 'art/house-nl-en.svg', sound: 'sound/house.mp3',
     title: 'Lees een klassieker en leer Engels', note: { zh: '英语，写给说荷兰语的人', sv: 'Engelska för dig som talar nederländska', en: 'English, for Dutch speakers', nl: 'Voor wie Nederlands spreekt' },
     before: 'Het grote ', after: ' dat zo lang had leeggestaan, kreeg een nieuwe bewoner.', meaning: 'huis', press: 'Druk op house en luister',
     go: 'Begin met het boek', book: 'Trots en vooroordeel', original: 'Pride and Prejudice', chapter: 'trots-en-vooroordeel/',
+    chapters: ['Modder aan haar rok', 'De man in de rode jas', 'Nee, dank u', 'Het slechtste aanzoek ter wereld', 'Twee vellen papier', 'Pemberley', 'Lydia is weg', 'Wat hij verzweeg', 'Dezelfde vraag'],
+    line: '“Kan ermee door,” zei hij over haar. Ze lachte en vertelde het aan iedereen.',
+  },
+  'nl-es-pride': {
+    from: 'nl', home: 'Home', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Lees een klassieker en leer Spaans', note: { zh: '西班牙语，写给说荷兰语的人', sv: 'Spanska, för dig som talar nederländska', en: 'Spanish, for Dutch speakers', nl: 'Spaans, voor wie Nederlands spreekt' },
+    before: 'Iedereen gelooft één ding: een rijke ', after: ' zonder vrouw moet er wel naar een op zoek zijn.', meaning: 'man', press: 'Druk op hombre en luister',
+    go: 'Begin met het boek', book: 'Trots en vooroordeel', original: 'Orgullo y prejuicio', chapter: 'trots-en-vooroordeel-spaans/',
     chapters: ['Modder aan haar rok', 'De man in de rode jas', 'Nee, dank u', 'Het slechtste aanzoek ter wereld', 'Twee vellen papier', 'Pemberley', 'Lydia is weg', 'Wat hij verzweeg', 'Dezelfde vraag'],
     line: '“Kan ermee door,” zei hij over haar. Ze lachte en vertelde het aan iedereen.',
   },
@@ -1199,11 +1239,27 @@ export const COURSES = {
     chapters: ['Bláto na sukni', 'Muž v červeném kabátě', 'Ne, děkuji', 'Nejhorší nabídka na světě', 'Dva listy papíru', 'Pemberley', 'Lydia je pryč', 'O čem pomlčel', 'Stejná otázka'],
     line: '„Ujde,“ řekl o ní. Rozesmála se a pověděla to všem.',
   },
+  'cs-es-pride': {
+    from: 'cs', home: 'Domů', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Čti klasiku a uč se španělsky', note: { zh: '西班牙语，写给说捷克语的人', sv: 'Spanska, för dig som talar tjeckiska', en: 'Spanish, for Czech speakers', cs: 'Španělština pro ty, kdo mluví česky' },
+    before: 'Všichni věří jedné věci: svobodný ', after: ' s penězi nutně potřebuje ženu.', meaning: 'muž', press: 'Klepni na hombre a poslouchej',
+    go: 'Začít knihu', book: 'Pýcha a předsudek', original: 'Orgullo y prejuicio', chapter: 'pycha-a-predsudek-spanelstina/',
+    chapters: ['Bláto na sukni', 'Muž v červeném kabátě', 'Ne, děkuji', 'Nejhorší nabídka na světě', 'Dva listy papíru', 'Pemberley', 'Lydia je pryč', 'O čem pomlčel', 'Stejná otázka'],
+    line: '„Ujde,“ řekl o ní. Rozesmála se a pověděla to všem.',
+  },
   'el-en-pride': {
     from: 'el', home: 'Αρχική', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man-el-en.svg', sound: 'sound/man.mp3',
     title: 'Διάβασε κλασικά και μάθε αγγλικά', note: { zh: '英语，写给说希腊语的人', sv: 'Engelska för dig som talar grekiska', en: 'English, for Greek speakers', el: 'Για όσους μιλούν ελληνικά' },
     before: 'Όλοι πιστεύουν ένα πράγμα: ένας ανύπαντρος ', after: ' με χρήματα χρειάζεται οπωσδήποτε γυναίκα.', meaning: 'άντρας', press: 'Πάτησε το man και άκου',
     go: 'Ξεκίνα το βιβλίο', book: 'Περηφάνια και προκατάληψη', original: 'Pride and Prejudice', chapter: 'perifania-kai-prokatalipsi/',
+    chapters: ['Λάσπη στη φούστα', 'Ο άντρας με το κόκκινο σακάκι', 'Όχι, σας ευχαριστώ', 'Η χειρότερη πρόταση του κόσμου', 'Δύο φύλλα χαρτί', 'Πέμπερλι', 'Η Λίντια χάθηκε', 'Αυτό που δεν είπε', 'Η ίδια ερώτηση'],
+    line: '«Υποφερτή», είπε εκείνος για αυτήν. Εκείνη γέλασε, και το είπε σε όλους.',
+  },
+  'el-es-pride': {
+    from: 'el', home: 'Αρχική', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Διάβασε ένα κλασικό βιβλίο και μάθε ισπανικά', note: { zh: '西班牙语，写给说希腊语的人', sv: 'Spanska, för dig som talar grekiska', en: 'Spanish, for Greek speakers', el: 'Ισπανικά, για όσους μιλούν ελληνικά' },
+    before: 'Όλοι πιστεύουν ένα πράγμα: ένας ανύπαντρος ', after: ' με χρήματα χρειάζεται οπωσδήποτε γυναίκα.', meaning: 'άντρας', press: 'Πάτησε hombre και άκου',
+    go: 'Ξεκίνα το βιβλίο', book: 'Περηφάνια και προκατάληψη', original: 'Orgullo y prejuicio', chapter: 'perifania-kai-prokatalipsi-ispanika/',
     chapters: ['Λάσπη στη φούστα', 'Ο άντρας με το κόκκινο σακάκι', 'Όχι, σας ευχαριστώ', 'Η χειρότερη πρόταση του κόσμου', 'Δύο φύλλα χαρτί', 'Πέμπερλι', 'Η Λίντια χάθηκε', 'Αυτό που δεν είπε', 'Η ίδια ερώτηση'],
     line: '«Υποφερτή», είπε εκείνος για αυτήν. Εκείνη γέλασε, και το είπε σε όλους.',
   },
@@ -1223,11 +1279,27 @@ export const COURSES = {
     chapters: ['Sár a szoknyán', 'A piros kabátos férfi', 'Köszönöm, nem', 'A világ legrosszabb lánykérése', 'Két ív papír', 'Pemberley', 'Lydia eltűnt', 'Amit nem mondott el', 'Ugyanaz a kérdés'],
     line: '„Elmegy” – mondta róla a férfi. Ő meg nevetett, és elmesélte mindenkinek.',
   },
+  'hu-es-pride': {
+    from: 'hu', home: 'Kezdőlap', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Olvass egy klasszikust, és tanulj spanyolul', note: { zh: '西班牙语，写给说匈牙利语的人', sv: 'Spanska, för dig som talar ungerska', en: 'Spanish, for Hungarian speakers', hu: 'Spanyol, magyarul beszélőknek' },
+    before: 'Egy dolgot mindenki biztosra vesz: ha egy nőtlen ', after: ' gazdag, akkor feleséget keres.', meaning: 'férfi', press: 'Nyomd meg a hombre szót, és hallgasd meg',
+    go: 'Kezdd el a könyvet', book: 'Büszkeség és balítélet', original: 'Orgullo y prejuicio', chapter: 'buszkeseg-es-balitelet-spanyol/',
+    chapters: ['Sár a szoknyán', 'A piros kabátos férfi', 'Köszönöm, nem', 'A világ legrosszabb lánykérése', 'Két ív papír', 'Pemberley', 'Lydia eltűnt', 'Amit nem mondott el', 'Ugyanaz a kérdés'],
+    line: '„Elmegy” – mondta róla a férfi. Ő meg nevetett, és elmesélte mindenkinek.',
+  },
   'da-en-pride': {
     from: 'da', home: 'Forside', learns: 'en', second: true, story: 'pride', word: 'man', wordLang: 'en', icon: 'art/man-da-en.svg', sound: 'sound/man.mp3',
     title: 'Læs en klassiker, og lær engelsk', note: { zh: '英语，写给说丹麦语的人', sv: 'Engelska för dig som talar danska', en: 'English, for Danish speakers', da: 'For dig, der taler dansk' },
     before: 'Alle er enige om én ting: En enlig ', after: ' med penge må have brug for en kone.', meaning: 'mand', press: 'Tryk på man, og lyt',
     go: 'Begynd på bogen', book: 'Stolthed og fordom', original: 'Pride and Prejudice', chapter: 'stolthed-og-fordom/',
+    chapters: ['Mudder på kjolen', 'Manden i den røde frakke', 'Nej tak', 'Verdens værste frieri', 'To ark papir', 'Pemberley', 'Lydia er væk', 'Det, han ikke fortalte dig', 'Det samme spørgsmål'],
+    line: '»Hun er tålelig,« sagde han om hende. Hun lo og fortalte det til alle.',
+  },
+  'da-es-pride': {
+    from: 'da', home: 'Forside', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Læs en klassiker, og lær spansk', note: { zh: '西班牙语，写给说丹麦语的人', sv: 'Spanska för dig som talar danska', en: 'Spanish, for Danish speakers', da: 'Spansk for dig, der taler dansk' },
+    before: 'Alle er enige om én ting: En enlig ', after: ' med penge må have brug for en kone.', meaning: 'mand', press: 'Tryk på hombre, og lyt',
+    go: 'Begynd på bogen', book: 'Stolthed og fordom', original: 'Orgullo y prejuicio', chapter: 'stolthed-og-fordom-spansk/',
     chapters: ['Mudder på kjolen', 'Manden i den røde frakke', 'Nej tak', 'Verdens værste frieri', 'To ark papir', 'Pemberley', 'Lydia er væk', 'Det, han ikke fortalte dig', 'Det samme spørgsmål'],
     line: '»Hun er tålelig,« sagde han om hende. Hun lo og fortalte det til alle.',
   },
@@ -1239,11 +1311,27 @@ export const COURSES = {
     chapters: ['Kuraa hameessa', 'Mies punaisessa takissa', 'Kiitos, ei', 'Maailman huonoin kosinta', 'Kaksi arkkia paperia', 'Pemberley', 'Lydia on poissa', 'Se, mitä hän ei kertonut', 'Sama kysymys'],
     line: '”Menettelee”, mies sanoi hänestä. Hän nauroi ja kertoi sen kaikille.',
   },
+  'fi-es-pride': {
+    from: 'fi', home: 'Etusivu', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Lue klassikko ja opi espanjaa', note: { zh: '西班牙语，写给说芬兰语的人', sv: 'Spanska, för dig som talar finska', en: 'Spanish, for Finnish speakers', fi: 'Espanjaa suomenkielisille' },
+    before: 'Kaikki uskovat yhteen asiaan: kun ', after: ' on rikas ja naimaton, hän etsii vaimoa.', meaning: 'mies', press: 'Napauta sanaa hombre ja kuuntele',
+    go: 'Aloita kirja', book: 'Ylpeys ja ennakkoluulo', original: 'Orgullo y prejuicio', chapter: 'ylpeys-ja-ennakkoluulo-espanja/',
+    chapters: ['Kuraa hameessa', 'Mies punaisessa takissa', 'Kiitos, ei', 'Maailman huonoin kosinta', 'Kaksi arkkia paperia', 'Pemberley', 'Lydia on poissa', 'Se, mitä hän ei kertonut', 'Sama kysymys'],
+    line: '”Menettelee”, mies sanoi hänestä. Hän nauroi ja kertoi sen kaikille.',
+  },
   'no-en-pride': {
     from: 'no', home: 'Hjem', learns: 'en', second: true, story: 'pride', word: 'house', wordLang: 'en', icon: 'art/house-no-en.svg', sound: 'sound/house.mp3',
     title: 'Les en klassiker, lær engelsk', note: { zh: '英语，写给说挪威语的人', sv: 'Engelska för dig som talar norska', en: 'English, for Norwegian speakers', no: 'For deg som snakker norsk' },
     before: 'Et stort ', after: ' som lenge hadde stått tomt, fikk en ny nabo.', meaning: 'hus', press: 'Trykk på house og lytt',
     go: 'Begynn på boken', book: 'Stolthet og fordom', original: 'Pride and Prejudice', chapter: 'stolthet-og-fordom/',
+    chapters: ['Søle på skjørtet', 'Mannen i den røde frakken', 'Nei takk', 'Verdens verste frieri', 'To ark papir', 'Pemberley', 'Lydia er borte', 'Det han ikke sa', 'Det samme spørsmålet'],
+    line: '«Hun er tålelig», sa han om henne. Hun lo, og fortalte det til alle.',
+  },
+  'no-es-pride': {
+    from: 'no', home: 'Hjem', learns: 'es', second: true, story: 'pride', word: 'hombre', wordLang: 'es', icon: 'art/hombre.svg', sound: 'sound/hombre.mp3',
+    title: 'Les en klassiker, lær spansk', note: { zh: '西班牙语，写给说挪威语的人', sv: 'Spanska, för dig som talar norska', en: 'Spanish, for Norwegian speakers', no: 'Spansk, for deg som snakker norsk' },
+    before: 'Én ting tror alle på: En ugift ', after: ' med penger må da trenge en kone.', meaning: 'mann', press: 'Trykk på hombre og lytt',
+    go: 'Begynn på boken', book: 'Stolthet og fordom', original: 'Orgullo y prejuicio', chapter: 'stolthet-og-fordom-spansk/',
     chapters: ['Søle på skjørtet', 'Mannen i den røde frakken', 'Nei takk', 'Verdens verste frieri', 'To ark papir', 'Pemberley', 'Lydia er borte', 'Det han ikke sa', 'Det samme spørsmålet'],
     line: '«Hun er tålelig», sa han om henne. Hun lo, og fortalte det til alle.',
   },

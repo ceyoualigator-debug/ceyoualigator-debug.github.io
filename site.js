@@ -1,11 +1,11 @@
-import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=134';
-import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=134';
-import { CONTACT } from './config.js?v=134';
-import { VOICES, SPEECH, STORIES } from './credits.js?v=134';
-import * as auth from './auth.js?v=134';
-import { fillOrders } from './order-number.js?v=134';
+import { COMING, COURSES, GONE, current, LANGUAGES, LEARN_ONLY, MANDARIN, T, HTML_LANG, RTL, VERSION, load, detect, original, WORK, canAskWork, shownTo, carry, MIXED, textLang, mixedName, ownName, canLearn, setMenu } from './text.js?v=135';
+import { PRICE, METHODS, CHINESE, COUNTRIES, methodsIn } from './pay.js?v=135';
+import { CONTACT } from './config.js?v=135';
+import { VOICES, SPEECH, STORIES } from './credits.js?v=135';
+import * as auth from './auth.js?v=135';
+import { fillOrders } from './order-number.js?v=135';
 import { tidy } from './living/name.js?v=living5';
-import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=134';
+import { DIAL, PHONE_FIRST, clean, homeOf, pretty } from './phone.js?v=135';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -189,22 +189,22 @@ const drawMethods = () => methodsIn(choice().country).map((m, i) => `<label clas
 const bookLine = () => `<p class="total"><span lang="${HTML_LANG[COURSES[course].from]}" dir="${dirOf(COURSES[course])}">${COURSES[course].book} ${original(COURSES[course])}</span><b>${PRICE}</b></p>`;
 async function loadOrders() {
   try { orders = await auth.myOrders(); } catch (x) { return fail(x.message); }
-  if (view === 'order' || view === 'books') draw();
+  if (view === 'order' || view === 'books') redraw();
 }
 async function loadShelf() {
   try {
     let [o, w, u] = await Promise.all([auth.myOrders(), auth.myRequests(), auth.freshUser()]);
     orders = o; wishes = w; u = renewed(u); if (me && u) me = { ...u, books: [...new Set([...me.books, ...u.books])].filter(id => !removed.has(id)) };
   } catch (x) { return fail(x.message); }
-  if (view === 'shelf') draw();
+  if (view === 'shelf') redraw();
 }
 async function loadName() { // for a reader who is still signed in from before. Without an answer the page simply says nothing about it
   first = undefined; const was = me; let n = null; try { n = await auth.myName(); } catch { /* next time */ } if (me !== was && me?.email + me?.phone !== was?.email + was?.phone) return; first = n;
-  if (view === 'account' && n !== null || ['shelf', 'books'].includes(view) && n === '') draw(); else if (view === 'name' && n) show();
+  if (view === 'account' && n !== null || ['shelf', 'books'].includes(view) && n === '') redraw(); else if (view === 'name' && n) show();
 }
 async function loadWishes() {
   try { wishes = await auth.myRequests(); } catch (x) { return fail(x.message); }
-  if (view === 'request') draw();
+  if (view === 'request') redraw();
 }
 
 /* pages */
@@ -332,6 +332,7 @@ function draw(moved) {
   if (['shelf', 'books', 'account', 'name'].includes(view) && first === null) loadName();
   if ((view === 'order' || view === 'books') && !orders) loadOrders();
 }
+const redraw = () => { message = $('panel').querySelector('.ok[role=status]')?.textContent ?? ''; draw(); message = ''; }; // something arrived from the server while the page stands there: a line such as "the test purchase is finished" stays
 function show() {
   const want = location.hash.slice(1) || 'choose', v = allowed(want), first = !view, moved = v !== view;
   if (v !== want) history.replaceState(null, '', v === 'choose' ? location.pathname + location.search : '#' + v);

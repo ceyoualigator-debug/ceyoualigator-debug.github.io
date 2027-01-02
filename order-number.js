@@ -1,6 +1,6 @@
 // The quiet line with the order number in every bought chapter (jerry, 2027-01-02). read.js and children-read.js add it when a chapter is opened; the chapter files in the storage do not contain it.
 // The number is worked out from the account and the book, in the browser, every time: nothing new is stored, and it says nothing about the reader. The owner finds the account of a number with supabase/order-number.sql, which must work it out in the same way.
-import { HTML_LANG, RTL, textLang } from './text.js?v=134';
+import { HTML_LANG, RTL, textLang } from './text.js?v=135';
 
 export const ORDER_WORDS = { ar: 'رقم الطلب', bn: 'অর্ডার নম্বর', cs: 'Číslo objednávky', da: 'Ordrenummer', de: 'Bestellnummer', el: 'Αριθμός παραγγελίας', en: 'Order number', es: 'Número de pedido', fa: 'شمارهٔ سفارش', fi: 'Tilausnumero', fil: 'Numero ng order', fr: 'Numéro de commande', he: 'מספר הזמנה', hi: 'ऑर्डर नंबर', hu: 'Rendelésszám', id: 'Nomor pesanan', it: 'Numero d’ordine', ja: '注文番号', ko: '주문 번호', ms: 'Nombor pesanan', nl: 'Bestelnummer', no: 'Ordrenummer', pl: 'Numer zamówienia', pt: 'Número do pedido', ro: 'Numărul comenzii', ru: 'Номер заказа', sv: 'Ordernummer', sw: 'Nambari ya oda', th: 'หมายเลขคำสั่งซื้อ', tr: 'Sipariş numarası', uk: 'Номер замовлення', ur: 'آرڈر نمبر', vi: 'Mã đơn hàng', zh: '订单号' };
 const account = () => { try { return JSON.parse(localStorage.getItem('learnlanguage-account'))?.user?.id; } catch { return null; } };
