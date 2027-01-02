@@ -48,7 +48,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mipika.com/business.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebPage","LearningResource"],"name":"Business English through an office story","description":"For people who know basic English and want to speak up at work. Read an office story, hear the sentences people use in emails, meetings and negotiations, choose the best reply and say it aloud. For speakers of Chinese, Japanese, Korean, French, German and Spanish. For English speakers: business Japanese, Chinese (Mandarin) and Korean. 商务英语：读办公室故事，练会议、邮件和谈判。","url":"https://mipika.com/business.html","inLanguage":"en","about":["Business English","English for work"],"educationalLevel":"Intermediate","audience":{"@type":"EducationalAudience","educationalRole":"employee"},"isPartOf":{"@type":"WebSite","name":"Mipika","url":"https://mipika.com/"},"publisher":{"@type":"Organization","@id":"https://mipika.com/#publisher","name":"Mipika","url":"https://mipika.com/","email":"hello@mipika.com","logo":"https://mipika.com/art/logo.svg"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-bpAMmZHq6hhanFHU/6oeVgDkHnDnd3aMLgC83ObAJbg=';style-src 'self' 'sha256-8v/AbxuQCR/3VNMKm7PPIWMrR4DusOLm3aspkZ/zv60=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'sha256-3Xsfl/v1JpcO5mslBuOS2NuGUs5TvBMsXaEHVbxrST4=';style-src 'self' 'sha256-8v/AbxuQCR/3VNMKm7PPIWMrR4DusOLm3aspkZ/zv60=';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
 <link rel="icon" href="art/logo.svg">
 <script>// Runs before the page is drawn. A link to an inside page (sign-in, order, my books) must never show the front page first: site.css shows a waiting mark until site.js is ready.
 // On read.html, a visitor who has no account in this browser goes straight to sign-in (for the free chapter 1: to registration), without waiting for the sign-in library.
@@ -56,7 +56,7 @@
   const root = document.documentElement;
   // The web host sometimes refuses a single file ("Checking your browser"). Without that script the page never starts, so the page is loaded once more: at most once in ten minutes, and only before it is ready, when nothing has been typed.
   // If that did not help, or if the page has not started after 25 seconds, a line in the reader's language says so.
-  const VERSION = '129';
+  const VERSION = '130';
   let failed = false, said = null;
   const started = () => document.body?.dataset.ready !== undefined || !!document.getElementById('state')?.textContent || !!document.getElementById('home'); // #state: the chapter pages, which speak for themselves from then on; #home: the bar of an opened chapter, which has taken the place of #state
   const say = () => {
@@ -321,7 +321,7 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 @media(max-width:860px){.choose a{display:flow-root}.choose img{float:inline-start;width:84px;margin-inline-end:14px}.choose a>span,.choose small,.choose b,.choose span span{display:block}.choose b{margin:4px 0 0}.choose span span{clear:both;padding-top:12px}}
 @media(min-width:861px){.choose a{grid-template-columns:1fr;padding:18px;gap:14px;align-content:start}.choose img{aspect-ratio:4/3;object-fit:cover;object-position:50% 72%}}
 </style>
-<link rel="modulepreload" href="text.js?v=129">
+<link rel="modulepreload" href="text.js?v=130">
 </head><body class="business">
 <header>
   <a class="name" href="./"><img src="art/logo.svg" alt="" width="28" height="28">Mipika</a>
@@ -345,5 +345,5 @@ body[data-view=choose] .several .paint,body[data-view=choose] .several .cover>sv
 </section>
 </main>
 <footer><a href="./#privacy" id="footPrivacy">Read the privacy text</a></footer>
-<script type="module" src="business.js?v=129"></script>
+<script type="module" src="business.js?v=130"></script>
 </body></html>

@@ -1,11 +1,12 @@
 // The story that remembers its reader, for the chapters of every book (README.md). read.js gives it a chapter before it is written into the page and gets it back with more places for the taught words,
 // a person who talks to the reader, and the exercises folded away at the end. The chapter files themselves are not changed: without this module, or when anything here fails, a chapter is as it was.
 // Nothing is sent from here. What the story remembers stays in this browser until the reader logs out (auth.js removes it); pressed and missed words also go into the student record, which the chapter keeps itself.
-import { weave, length, paragraphs, raw } from './text.js?v=living3';
-import * as Rules from './rules.js?v=living3';
-import { talkHtml, startTalk } from './talk.js?v=living3';
-import { LOOK } from './look.js?v=living3';
-import { on, extra } from './on.js?v=living3';
+import { weave, length, paragraphs, raw } from './text.js?v=living4';
+import * as Rules from './rules.js?v=living4';
+import { talkHtml, startTalk } from './talk.js?v=living4';
+import { LOOK } from './look.js?v=living4';
+import { WIDE } from './wide.js?v=living4';
+import { on, extra } from './on.js?v=living4';
 
 const DAYS = 40; // chapters whose places are kept as they are
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
@@ -18,7 +19,7 @@ export const fetchExtra = (auth, book, n) => on(book) && extra(book) ? auth.chap
 export async function living({ html, book, n, from, learns, more, lang = from }) {
   if (!on(book)) return null;
   try {
-    const t = await Promise.race([fetch(new URL(`lang/${lang}.json?v=living3`, import.meta.url)).then(r => r.ok ? r.json() : null), after(6000, null)]); if (!t) return null; // on a stalled connection the chapter does not wait
+    const t = await Promise.race([fetch(new URL(`lang/${lang}.json?v=living4`, import.meta.url)).then(r => r.ok ? r.json() : null), after(6000, null)]); if (!t) return null; // on a stalled connection the chapter does not wait
     const data = await Promise.race([more, after(6000, null)]), { html: full, slots, words } = weave(html, data), fresh = json(html.match(/[,\s;]NEW=(\[[^\]]*\])/)?.[1]);
     if (!slots.length || !fresh) return null;
     const me = json(get('learnlanguage-account'))?.user?.id ?? 'preview', KEY = `ll-coach-${learns}-read-${me}`, name = `${book}/${n}`;
@@ -36,7 +37,8 @@ export async function living({ html, book, n, from, learns, more, lang = from })
     let out = full.replace('</head>', () => `<style>${shows && !html.includes('.w.n::after') ? `.w.n::after{${shows}}` : ''}${LOOK}</style></head>`);
     if (data?.talk) { const spot = ['<div class="signs"', '<div class="say" id="say"', '<section id="test"'].map(s => out.indexOf(s)).filter(i => i > 0).sort((a, b) => a - b)[0]; if (spot) out = out.slice(0, spot) + talkHtml(data.talk, t, priv, full.match(/class="w"[^>]*>\s*<i lang="([\w-]+)"/)?.[1] ?? full.match(/class="w"[^>]* lang="([\w-]+)"/)?.[1]) + out.slice(spot); }
     out = out.replace('const A=', () => "window.llPage=()=>({A,I,PG:typeof PG==='undefined'?null:PG,EAR:typeof EAR==='undefined'?null:EAR,COACH:typeof COACH==='undefined'?null:COACH,pics:typeof PIC!=='undefined'?PIC:typeof P!=='undefined'?P:{},player,LINES:window.llLines});const A=")
-      .replace('const LINES=[', 'const LINES=window.llLines=[').replace(/(hear:\(k,whole,o\)=>)tape\(/, '$1(o.tape||tape)(').replace('const heardIt=(k,j,whole)=>{', s => s + 'if(window.llMute)return;');
+      .replace('const LINES=[', 'const LINES=window.llLines=[').replace(/(hear:\(k,whole,o\)=>)tape\(/, '$1(o.tape||tape)(').replace('const heardIt=(k,j,whole)=>{', s => s + 'if(window.llMute)return;')
+      .replace('const judge=(x,k,whole)=>{', () => 'const llWide=' + JSON.stringify(WIDE) + ',judge=(x,k,whole)=>{const w=llWide[k];if(!w)return judge1(x,k,whole);const q=M.lim,g=o=>typeof o==="number"?o*w:Object.fromEntries(Object.entries(o).map(([a,b])=>[a,g(b)]));M.lim=g(q);try{return judge1(x,k,whole)}finally{M.lim=q}};const judge1=(x,k,whole)=>{'); // wide.js: what the ear refuses from the teacher too
     return { html: out, add: data?.add, words: () => chosen(mine.mem, fresh, ch), run: () => {
       const go = () => { try { run({ book, n, t, data, mine, c, ch, save, texts: paragraphs(html).map(p => length(raw(p))) }); } catch (x) { console.warn('living', x); document.documentElement.classList.remove('ll-on'); } };
       if (window.llPage || document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go, { once: true }); // read.js gives some chapters the file fonts/literata.css: until it is there, the browser holds the chapter's own code back
@@ -60,10 +62,10 @@ function run({ n, t, data, mine, c, ch, save, texts }) {
   window.llPage = () => page;
 
   // 1. The places
-  const at = $$('.ll').reduce((a, e) => { a[+e.dataset.i] = e; return a; }, []), { mem } = mine;
-  const draw = () => { const open = new Set(c.plan.open), show = new Set(c.plan.show); for (const s of ch.slots) { const e = at[s.id], r = $('.ll-r', e), b = $('.w', e), yes = open.has(s.id); if (s.x) e.hidden = !yes; else if (r) { r.hidden = yes; b.hidden = !yes; } b.classList.toggle('n', show.has(s.id)); } };
+  const at = $$('.ll').reduce((a, e) => { a[+e.dataset.i] = e; return a; }, []), josa = $$('.ll-j'), { mem } = mine;
+  const draw = () => { const open = new Set(c.plan.open), show = new Set(c.plan.show); for (const s of ch.slots) { const e = at[s.id], r = $('.ll-r', e), b = $('.w', e), yes = open.has(s.id); if (s.x) e.hidden = !yes; else if (r) { r.hidden = yes; b.hidden = !yes; } b.classList.toggle('n', show.has(s.id)); } for (const e of josa) { const yes = open.has(+e.dataset.j); e.firstChild.hidden = yes; e.lastChild.hidden = !yes; } };
   draw();
-  const list = a => a.map(w => shape(w)).join(t.and), shape = w => $(`.w[data-w="${CSS.escape(w)}"]`) ? word(w) : w;
+  const list = a => a.map(w => shape(w)).map(w => /[\u0590-\u08ff]/.test(w) || root.dir === 'rtl' ? `\u2068${w}\u2069` : w).join(t.and), shape = w => $(`.w[data-w="${CSS.escape(w)}"]`) ? word(w) : w;
   const word = w => { const b = $(`.w[data-w="${CSS.escape(w)}"]`)?.cloneNode(true); if (!b) return w; b.querySelectorAll('rt,rp,.r').forEach(x => x.remove()); const s = b.textContent.trim(); return s.toLowerCase() === w.toLowerCase() ? w : s; };
   const say = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
   let tellEnd = 0; const box = Object.assign(document.createElement('div'), { id: 'llTell' }); box.setAttribute('role', 'status'); document.body.append(box);

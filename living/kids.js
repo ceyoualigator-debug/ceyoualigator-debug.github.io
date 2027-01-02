@@ -2,8 +2,8 @@
 // 1. a word the child missed or pressed carries its picture in the text from then on, and comes first in the games; 2. after the story the child is in it: the storyteller tells a place again, and the child answers
 // with a card or aloud, and the story goes on; 3. the list of words to say stays, folded, at the end.
 // What is remembered stays in this browser under the child's own mark (kid-ID-...), and goes when the child is removed. Nothing is sent or stored elsewhere.
-import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living3';
-import { on } from './on.js?v=living3';
+import { SCENES, WORDS, DEAF, X1 } from './kids-scenes.js?v=living4';
+import { on } from './on.js?v=living4';
 
 const json = s => { try { return JSON.parse(s); } catch { return null; } };
 const LOOK = `#llPlay+.play,#llMore .play{background:var(--wash);color:var(--ink)}#llPlay figure{margin:0 auto 14px;max-width:560px}#llPlay figure img{border-radius:24px;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}#llSaid{background:var(--bg);color:var(--ink);border-radius:24px;padding:10px 16px;margin:0 auto 14px;max-width:560px;font-size:23px;line-height:1.65;text-align:start}#llSaid p{font-size:inherit;line-height:inherit;margin:0}#llSaid .en{display:none}#llSaid .w{background:var(--wash)}

@@ -1,6 +1,6 @@
 // The children's section: its animals and the words for parents and children. Chinese, Swedish and English here, eight more in children-lang.js, seven in children-lang-2.js; other languages use English. The books are in children-books.js.
 // The first words on the page and the front page's switch are in text.js and lang/, in every language.
-export { BOOKS, bookOf, cardKey, placeKey } from './children-books.js?v=129';
+export { BOOKS, bookOf, cardKey, placeKey } from './children-books.js?v=130';
 export const WORDS = {
   zh: { isIn: '{name}正在这里登录。', noneIn: '你以家长身份登录，没有孩子在登录。', childOut: '{name}已退出登录。', whoT: '谁来听故事？', parents: '家长', myStories: '我的故事', hello: '你好，{name}！', cards: '{n} 张卡片', chapter: '第 {n} 章', goOn: '接着听第 {n} 章', start: '开始听第一章', change: '换一个小朋友', locked: '这一章还没有打开。请爸爸妈妈来帮忙。', paused: '今天先休息。问问爸爸妈妈吧。', codeT: '{name}，你的密码是什么？', codeNo: '不对，再试一次。', codeWait: '错了太多次。等五分钟再试，或者请家长来。', clear: '删掉',
     lockT: '家长请输入密码', lockP: '用你账号的密码打开家长页面。', lockGo: '打开', lockNo: '密码不对。', toKids: '回到孩子的页面',
@@ -26,7 +26,7 @@ export const WORDS = {
 };
 const FIRST = 'fr de es it sw ja fa fil'.split(' '), LATER = 'ko hi vi id ru pt ar'.split(' ');
 WORDS.qse = WORDS.sv; // Svenska & English
-export const ready = async l => { if (WORDS[l]) return; if (FIRST.includes(l)) Object.assign(WORDS, { [l]: (await import('./children-lang.js?v=129')).MORE[l] }); if (LATER.includes(l)) Object.assign(WORDS, { [l]: (await import('./children-lang-2.js?v=129')).MORE[l] }); }; // before the first text in language l
+export const ready = async l => { if (WORDS[l]) return; if (FIRST.includes(l)) Object.assign(WORDS, { [l]: (await import('./children-lang.js?v=130')).MORE[l] }); if (LATER.includes(l)) Object.assign(WORDS, { [l]: (await import('./children-lang-2.js?v=130')).MORE[l] }); }; // before the first text in language l
 // Twelve animal faces, drawn here. Each is the child's own sign on the "who is listening" page.
 const E = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, O = (x, y, a, b, c) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`, P = (d, c) => `<path d="${d}" fill="${c}"/>`, L = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const K = '#2b211c', eyes = (y = 54, d = 15, r = 4.5) => E(60 - d, y, r, K) + E(60 + d, y, r, K), smile = (y = 74, c = K) => L(`M52 ${y}Q56 ${y + 5} 60 ${y}Q64 ${y + 5} 68 ${y}`, c), nose = (y = 67, c = K) => P(`M54 ${y - 4}H66L60 ${y + 3}Z`, c);
